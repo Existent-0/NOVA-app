@@ -1,0 +1,36 @@
+{
+  "note": "Short or spoken names -> the name UEX uses. Keys are matched after normalizing (lowercase, no punctuation).",
+  "aliases": {
+    "quant": "Quantainium",
+    "quanta": "Quantainium",
+    "quantanium": "Quantainium",
+    "quantainium": "Quantainium",
+    "lara": "Laranite",
+    "larinite": "Laranite",
+    "laronite": "Laranite",
+    "agri": "Agricium",
+    "agricum": "Agricium",
+    "bex": "Bexalite",
+    "taranite": "Taranite",
+    "tarinite": "Taranite",
+    "hads": "Hadanite",
+    "hadinite": "Hadanite",
+    "titan": "Titanium",
+    "rmc": "Recycled Material Composite",
+    "cmat": "Construction Materials",
+    "c mat": "Construction Materials",
+    "stims": "Stims",
+    "widow": "WiDoW",
+    "slam": "SLAM"
+  },
+  "places_note": "Place names the game spells differently from UEX: the game's name -> UEX's. Used by the route planner (routes/places.py).",
+  "places": {
+    "Pyro 5a": "Ignis",
+    "Pyro 5b": "Vatra",
+    "Pyro 5c": "Adir",
+    "Pyro 5d": "Fairo",
+    "Pyro 5e": "Fuego",
+    "Pyro 5f": "Vuur",
+    "Ariel": "Arial"
+  }
+}

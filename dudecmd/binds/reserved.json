@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "_note": "Keys and combos NOVA never suggests, each with the reason the app can show. F1 to F12 are worked out from the game's defaults at each import (reserved.py); F13 to F24 aren't in the key table at all.",
+  "keys": [
+    {"keys": ["escape"], "reason": "Opens the game menu"},
+    {"keys": ["grave"], "reason": "Opens the game console"},
+    {"keys": ["print"], "reason": "Takes a screenshot in game"},
+    {"keys": ["lwin", "rwin", "apps"], "reason": "Windows uses it"},
+    {"keys": ["numlock", "scrolllock", "pause"], "reason": "Changes how other keys behave"},
+    {"keys": ["capslock"], "reason": "Push-to-talk starts on Caps Lock"},
+    {"keys": ["enter", "np_enter"], "reason": "Opens chat in game"},
+    {"keys": ["lctrl", "rctrl", "lshift", "rshift", "lalt", "ralt"], "reason": "Used as a modifier"}
+  ],
+  "combos": [
+    {"combo": "lalt+tab", "reason": "Windows switches windows with it"},
+    {"combo": "ralt+tab", "reason": "Windows switches windows with it"},
+    {"combo": "lalt+f4", "reason": "Closes the game"},
+    {"combo": "ralt+f4", "reason": "Closes the game"},
+    {"combo": "lalt+escape", "reason": "Windows switches windows with it"},
+    {"combo": "lctrl+escape", "reason": "Opens the Start menu"},
+    {"combo": "rctrl+escape", "reason": "Opens the Start menu"},
+    {"combo": "lctrl+lshift+escape", "reason": "Opens Task Manager"},
+    {"combo": "lctrl+lalt+delete", "reason": "Windows uses it"},
+    {"combo": "rctrl+ralt+delete", "reason": "Windows uses it"},
+    {"combo": "lalt+enter", "reason": "Switches the game between full screen and a window"},
+    {"combo": "ralt+enter", "reason": "Switches the game between full screen and a window"},
+    {"combo": "lalt+space", "reason": "Opens the window menu"},
+    {"combo": "lctrl+lalt+f1", "reason": "Linux desktops switch to a text console with it"},
+    {"combo": "lctrl+lalt+backspace", "reason": "Some Linux desktops restart with it"},
+    {"combo": "lalt+f2", "reason": "Linux desktops open their run box with it"}
+  ]
+}

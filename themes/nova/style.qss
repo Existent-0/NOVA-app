@@ -1,0 +1,627 @@
+/* NOVA: round pills, the name beside the logo and a purple sweep behind it. Words in braces are filled from the palette in theme.json. */
+
+* {
+    font-family: "{font}";
+    font-size: {font_size}pt;
+    color: {text};
+}
+
+QMainWindow, QDialog, QWizard, QWizardPage { background: {background}; }
+QWidget#central { background: {background}; }
+
+/* Tooltips: room around the words, an edge you can see, and the app's rounded corners
+   (access.py makes the window behind them clear, and wraps long ones). */
+QToolTip {
+    background: {raised}; color: {text}; border: 1px solid {accent_deep};
+    border-radius: 6px; padding: 6px 10px;
+}
+
+/* Panels */
+QFrame#panel, QTreeWidget, QListWidget, QTableWidget, QPlainTextEdit, QTextEdit,
+QScrollArea#editorScroll {
+    background: {surface};
+    border: 1px solid {hairline};
+    border-radius: 10px;
+}
+/* Only the editor's own page: a dialog opened from the editor is a child too, and must
+   keep the dialog background (labels drew square panel-colored boxes). */
+QScrollArea#editorScroll > QWidget#qt_scrollarea_viewport > QWidget { background: {surface}; }
+
+QFrame#card { background: {surface}; border: 1px solid {hairline}; border-radius: 10px; }
+QFrame#editorCard { background: {surface}; border: 1px solid {hairline}; border-radius: 10px; }
+QFrame#editorCard QListWidget#phraseChips { background: transparent; border: none; }
+QFrame#stepBox { background: {raised}; border: 1px solid {hairline}; border-radius: 8px; }
+QLabel#cardSection { font-family: "{title_font}"; font-size: 11pt; color: {accent_light}; font-weight: 600; }
+
+/* Settings: a heading over a soft box of rows, hairlines between them. */
+QLabel#groupTitle { color: {accent_light}; font-size: 9pt; font-weight: 600; padding-left: 2px; }
+QToolButton#foldButton { background: transparent; border: none; padding: 0; margin: 0; min-width: 0; min-height: 0; }
+QToolButton#foldButton:hover { background: {raised}; border-radius: 3px; }
+/* A warning that folds open (SharedNote): warning text, no box. */
+QToolButton#sharedToggle { background: transparent; border: none; padding: 0; margin: 0; min-height: 0; color: {warning}; }
+QToolButton#sharedToggle:hover { color: {text}; }
+/* "Unbind" beside a shared warning: a small button of its own, so it reads as one. */
+QPushButton#sharedFix {
+    background: {accent_tint}; border: 1px solid {accent_deep}; border-radius: 4px;
+    padding: 1px 9px; margin: 0; min-height: 0; color: {accent_light}; font-weight: 600;
+}
+QPushButton#sharedFix:hover { background: {accent_deep}; color: #FFFFFF; }
+QPushButton#sharedFix:pressed { background: {accent}; color: #FFFFFF; }
+QPushButton#sharedFix:focus { border-color: {accent_light}; }
+QFrame#foldBanner { background: transparent; border: none; }
+QFrame#foldBanner[open="true"] { border-bottom: 1px solid {hairline}; }
+QFrame#foldBanner:hover QLabel { color: {text}; }
+QFrame#settingsGroup { background: {surface}; border: 1px solid {hairline}; border-radius: 10px; }
+QFrame#settingRow { background: transparent; border: none; }
+QFrame#settingRow[divider="true"] { border-top: 1px solid {hairline}; }
+QLabel#rowName { color: {text}; }
+QLabel#rowHint { color: {muted}; font-size: 9pt; }
+QFrame#settingRow:disabled QLabel#rowName { color: {muted}; }
+QPushButton#rowLink, QPushButton#backLink {
+    background: transparent; border: none; color: {accent_light}; padding: 4px 2px; min-height: 0;
+}
+QPushButton#rowLink:hover, QPushButton#backLink:hover { color: {text}; text-decoration: underline; }
+QPushButton#rowLink:disabled { color: {muted}; }
+QPushButton#rowChevron {
+    background: transparent; border: none; border-radius: 6px; padding: 0;
+    min-height: 0; min-width: 0;
+}
+QPushButton#rowChevron:hover { background: {raised}; }
+QFrame#settingRow[found="true"] { background: {accent_wash}; border-radius: 8px; }
+QLineEdit#settingsSearch { padding: 5px 8px; }
+QFrame#footLine { border: none; background: {hairline}; min-height: 1px; max-height: 1px; }
+QListWidget#searchResults::item { padding: 8px 10px; border-bottom: 1px solid {hairline}; }
+QLabel#cardTitle { font-family: "{title_font}"; font-size: 11pt; font-weight: 600; color: {text}; }
+QLabel#title { font-family: "{title_font}"; font-size: 15pt; font-weight: 600; }
+QLabel#subtitle { color: {muted}; }
+QLabel#muted { color: {muted}; }
+QLabel#section {
+    font-family: "{title_font}"; font-size: 11pt; color: {accent_light}; font-weight: 600;
+    padding-top: 6px;
+}
+QLabel#statCaption { color: {muted}; font-size: 9pt; }
+QFrame#tip { background: {surface}; border: 1px solid {border}; border-radius: 10px; }
+QFrame#panelAsk { background: {raised}; border: 1px solid {accent}; border-radius: 8px; }
+QLabel#notice {
+    background: {warning_wash}; border: 1px solid {warning}; border-radius: 10px; padding: 8px;
+}
+QLabel#errorText { color: {error}; }
+QLabel#warningText { color: {warning}; }
+QLabel#okText { color: {success}; }
+QLabel#warnText { color: {warning}; }
+
+/* Inputs */
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox {
+    background: {raised};
+    border: 1px solid {field_border};
+    border-radius: 14px;
+    padding: 4px 10px;
+    selection-background-color: {accent_deep};
+    selection-color: #FFFFFF;
+}
+QLineEdit:hover, QComboBox:hover, QSpinBox:hover, QDoubleSpinBox:hover { border-color: {muted}; }
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus {
+    border: 1px solid {accent};
+}
+/* Switched off (like an unticked Set All Timings row): flatter and dimmer. */
+QLineEdit:disabled, QComboBox:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled {
+    background: {surface}; color: {muted}; border-color: {border};
+}
+QComboBox { padding-right: 28px; }
+QComboBox::drop-down {
+    subcontrol-origin: padding; subcontrol-position: center right;
+    width: 26px; border: none; background: transparent;
+}
+QComboBox::down-arrow { image: url({images}/chevron-down.svg); width: 12px; height: 12px; }
+QComboBox::down-arrow:on { image: url({images}/chevron-up.svg); }
+QSpinBox, QDoubleSpinBox { padding-right: 30px; }
+/* One slim column of arrows on the right, split by a hairline, inside the rounded box. */
+QSpinBox::up-button, QSpinBox::down-button, QDoubleSpinBox::up-button,
+QDoubleSpinBox::down-button {
+    subcontrol-origin: border; width: 24px; border: none;
+    border-left: 1px solid {border}; background: transparent;
+}
+QSpinBox::up-button, QDoubleSpinBox::up-button {
+    subcontrol-position: top right; margin: 1px 1px 0 0; border-top-right-radius: 5px;
+}
+QSpinBox::down-button, QDoubleSpinBox::down-button {
+    subcontrol-position: bottom right; margin: 0 1px 1px 0; border-bottom-right-radius: 5px;
+}
+QSpinBox::up-button:hover, QSpinBox::down-button:hover,
+QDoubleSpinBox::up-button:hover, QDoubleSpinBox::down-button:hover { background: {surface}; }
+QSpinBox::up-button:pressed, QSpinBox::down-button:pressed,
+QDoubleSpinBox::up-button:pressed, QDoubleSpinBox::down-button:pressed { background: {border}; }
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow {
+    image: url({images}/chevron-up.svg); width: 9px; height: 9px;
+}
+QSpinBox::down-arrow, QDoubleSpinBox::down-arrow {
+    image: url({images}/chevron-down.svg); width: 9px; height: 9px;
+}
+QSpinBox::up-arrow:off, QSpinBox::down-arrow:off,
+QDoubleSpinBox::up-arrow:off, QDoubleSpinBox::down-arrow:off { image: none; }
+/* A dropdown's list: the same edge as menus and tooltips, and a rounded highlight. */
+QComboBox QAbstractItemView {
+    background: {raised}; border: 1px solid {accent_deep}; border-radius: 6px; padding: 4px;
+    outline: none; selection-background-color: {accent_tint}; selection-color: #FFFFFF;
+}
+QComboBox { combobox-popup: 0; }  /* the list opens below the box, as a plain list */
+QComboBoxPrivateContainer { background: transparent; border: none; padding: 0; margin: 0; }
+QComboBox QAbstractItemView::item { padding: 5px 10px; border-radius: 4px; min-height: 18px; }
+QComboBox QAbstractItemView::item:selected { background: {accent_tint}; color: #FFFFFF; }
+
+/* Buttons */
+QPushButton, QToolButton {
+    font-family: "{font}";
+    background: {raised};
+    border: 1px solid {border};
+    border-radius: 14px;
+    padding: 5px 14px;
+}
+QPushButton:hover, QToolButton:hover { border-color: {accent}; }
+QPushButton:pressed, QToolButton:pressed { background: {accent_deep}; }
+QPushButton:disabled { color: {muted}; }
+QPushButton#primary { background: {accent}; border-color: {accent}; font-weight: 600; }
+QPushButton#primary:hover { background: {accent_hover}; }
+QPushButton#primary:pressed { background: {accent_deep}; }
+/* Not ready yet (Apply before anything is ticked): an ordinary flat button, so gray text
+   never sits on the purple fill. */
+QPushButton#primary:disabled { background: {raised}; border-color: {border}; color: {muted}; }
+/* Buttons that delete or remove something: red, so they never pass for an ordinary one. */
+QPushButton#danger { color: {danger_text}; border-color: #6B2A34; background: #2A1820; }
+QPushButton#danger:hover { color: #FFFFFF; border-color: {error}; background: #5A1E28; }
+QPushButton#danger:pressed { background: #74222F; }
+QPushButton#danger:disabled { color: {muted}; border-color: {border}; background: {raised}; }
+/* Voice buttons (first-run wizard): small, named, one picked. */
+QPushButton#voiceTile {
+    background: {background}; border: 1px solid {border}; border-radius: 7px;
+    padding: 0; text-align: left; min-height: 0;
+}
+QPushButton#voiceTile:hover { border-color: {accent}; }
+QPushButton#voiceTile:pressed { background: {background}; }
+QPushButton#voiceTile:checked { background: {accent_wash}; border: 1px solid {accent_light}; }
+QLabel#voiceName { font-family: "{title_font}"; font-size: 9.5pt; color: {text}; background: transparent; }
+QToolButton#tilePlay {
+    background: transparent; border: 1px solid transparent; border-radius: 11px; padding: 0;
+}
+QToolButton#tilePlay:hover { background: {accent_deep}; border-color: {accent_light}; }
+QToolButton#tilePlay:pressed { background: {accent}; }
+QToolButton#replyPlay {
+    background: {raised}; border: 1px solid {border}; border-radius: 13px; padding: 0;
+}
+QToolButton#replyPlay:hover { background: {accent_deep}; border-color: {accent_light}; }
+QToolButton#replyPlay:pressed { background: {accent}; }
+/* Remove one line of your own voice: quiet until hovered */
+QToolButton#lineRemove {
+    background: transparent; border: 1px solid transparent; border-radius: 13px; padding: 0;
+}
+QToolButton#lineRemove:hover { background: {raised}; border-color: {border}; }
+QToolButton#lineRemove:pressed { background: {accent_deep}; }
+/* Smaller everyday buttons where a page has many (Vocal Feedback). */
+QPushButton[small="true"] { padding: 3px 12px; font-size: 9pt; border-radius: 11px; }
+QLabel#galleryHeading {
+    color: {muted}; font-size: 8.5pt; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; background: transparent; padding-top: 2px;
+}
+QPushButton#chip {
+    border-radius: 12px; padding: 3px 12px; background: {surface};
+}
+QPushButton#chip:checked { background: {accent_tint}; border-color: {accent}; color: {text}; }
+/* Hold to Talk: a round-ended pill, the page's one main action. Green while held. */
+QPushButton#talk {
+    background: {accent}; border: 1px solid {accent}; border-radius: 16px;
+    padding: 0 20px 0 16px; font-weight: 600; color: #FFFFFF;
+}
+QPushButton#talk:hover { background: {accent_hover}; border-color: {accent_light}; }
+QPushButton#talk:pressed { background: {success}; border-color: {success}; color: {background}; }
+/* In the wizard it's a raised button: Next is the page's one purple button. Still green while held. */
+QPushButton#talk[quiet="true"] { background: {raised}; border-color: {border}; color: {text}; }
+QPushButton#talk[quiet="true"]:hover { background: {raised}; border-color: {accent}; }
+QPushButton#talk[quiet="true"]:pressed { background: {success}; border-color: {success}; color: {background}; }
+
+QCheckBox::indicator, QRadioButton::indicator {
+    width: 16px; height: 16px; border: 1px solid {field_border}; background: {raised};
+}
+QCheckBox::indicator { border-radius: 3px; }
+QRadioButton::indicator { border-radius: 8px; }
+QCheckBox::indicator:hover, QRadioButton::indicator:hover { border-color: {accent}; }
+QCheckBox::indicator:checked, QRadioButton::indicator:checked {
+    background: {accent}; border-color: {accent};
+}
+QCheckBox::indicator:checked { image: url({images}/check.svg); }
+/* Tick boxes inside lists and tables look like every other tick box. */
+QListWidget::indicator, QTreeView::indicator, QTableView::indicator {
+    width: 16px; height: 16px; border: 1px solid {field_border}; background: {raised};
+    border-radius: 3px;
+}
+QListWidget::indicator:hover, QTreeView::indicator:hover, QTableView::indicator:hover {
+    border-color: {accent};
+}
+QListWidget::indicator:checked, QTreeView::indicator:checked, QTableView::indicator:checked {
+    background: {accent}; border-color: {accent}; image: url({images}/check.svg);
+}
+
+/* Lists and trees. A little room inside the rounded border, so a highlighted row
+   never covers its corners; single-column lists round the highlight too. */
+QTreeWidget, QListWidget, QTableWidget { padding: 3px; }
+QTreeWidget::item, QListWidget::item { padding: 3px 2px; }
+/* Every row has a hidden left edge, so the selected row's bright one doesn't change
+   its height. Trees draw theirs in code (widgets/rows.py). */
+QListWidget::item { border: none; border-radius: 4px; }
+QTreeView { show-decoration-selected: 1; }
+QListWidget#keyList::item { padding: 4px 6px; }
+QListWidget#searchList::item { padding: 7px 10px; }
+QListWidget#settingsNav, QTreeWidget#settingsNav { padding: 6px; outline: 0; }
+QTreeWidget#settingsNav::item { padding: 7px 8px; border-radius: 6px; }
+QListWidget#settingsNav::item:focus { outline: 0; }
+/* No dotted or white focus box around the current item in any list. */
+QAbstractItemView { outline: 0; }
+QListWidget#settingsNav::item { padding: 8px 10px; border-radius: 6px; }
+QLabel#keyBox {
+    background: {surface}; border: 1px solid {border}; border-radius: 6px; padding: 0 10px;
+}
+/* Selected: a purple tint with a bright left edge. Solid purple is kept for the main
+   button on each screen. The selected row stays tinted under the mouse. */
+QTreeWidget::item:selected, QListWidget::item:selected, QTableWidget::item:selected,
+QTreeWidget::item:selected:hover, QListWidget::item:selected:hover,
+QTableWidget::item:selected:hover { background: {accent_tint}; color: #FFFFFF; }
+QListWidget::item:selected { border: none; }
+QTreeView::branch:selected { background: transparent; }
+QTreeWidget::item:hover, QListWidget::item:hover { background: {raised}; }
+/* The Sequences list draws its own hover, inside a folder's edges: Qt's ran across the
+   whole row, out past the folder. */
+QTreeWidget#sequenceList::item:hover { background: transparent; }
+QTreeWidget#sequenceList::item:selected,
+QTreeWidget#sequenceList::item:selected:hover { background: {accent_tint}; color: #FFFFFF; }
+/* Small uppercase labels (the style uppercases them). */
+QHeaderView { background: transparent; }
+QHeaderView::section {
+    background: transparent; color: {faint}; border: none;
+    border-bottom: 1px solid {hairline}; padding: 6px 5px;
+}
+QTableWidget { gridline-color: {border}; }
+
+/* Drag and drop: where the item will land */
+QListWidget { show-decoration-selected: 1; }
+QAbstractItemView::drop-indicator { color: {accent_light}; }
+
+/* Tabs */
+QTabWidget::pane { border: none; }
+QTabBar::tab {
+    background: transparent; color: {muted}; padding: 8px 18px;
+    border-bottom: 2px solid transparent;
+}
+QTabBar::tab:selected { color: {text}; border-bottom: 2px solid {accent}; }
+QTabBar::tab:hover { color: {text}; }
+
+/* Top bar: the logo menu, pages, actions */
+/* The purple glow behind the logo is painted by GlowBar (ui/main_window.py). */
+QFrame#topbar { background: {background}; border-bottom: 1px solid {border}; }
+QWidget#wordmark { background: transparent; }
+QLabel#wordmarkName { color: {text}; background: transparent; }
+QLabel#wordmarkTag { color: {muted}; background: transparent; font-size: 7pt; }
+QFrame#navDivider { background: {border}; }
+QPushButton#navAction, QPushButton#navMute {
+    font-family: "{font}"; font-size: 10pt;
+    background: transparent; border: 1px solid transparent; border-radius: 16px;
+    padding: 0 14px; color: {muted};
+}
+/* Tabs are 34 px, centered in the bar; the current tab's underline sits just under its
+   word. The same 2 px edge is always there, so the text never moves when a tab is
+   picked. */
+/* The page tabs sit in one tray; the current one's raised box is painted by NavTray. */
+QFrame#navTray { background: {background}; border: 1px solid {border}; border-radius: 20px; }
+QPushButton#navTab {
+    font-family: "{font}"; font-size: 10pt; color: {muted};
+    background: transparent; border: none; border-radius: 16px;
+    padding: 0 18px; min-height: 0;
+}
+QPushButton#navTab:hover { color: {text}; }
+/* The logo is the menu: it lights up on hover, with a small arrow beside it. */
+QToolButton#brandMenu {
+    background: transparent; border: 1px solid transparent; border-radius: 10px;
+    padding: 0 18px 0 3px;
+}
+QToolButton#brandMenu:hover, QToolButton#brandMenu:pressed {
+    background: {raised}; border-color: {border};
+}
+QToolButton#brandMenu::menu-indicator {
+    image: url({images}/chevron-down.svg); width: 10px; height: 10px;
+    subcontrol-origin: padding; subcontrol-position: right center; right: 5px;
+}
+QPushButton#navAction:hover,
+QPushButton#navMute:hover { color: {text}; background: {raised}; border-color: {border}; }
+QPushButton#navTab:checked { color: #FFFFFF; }
+
+/* The live status pill in the middle of the top bar */
+QFrame#livePill { background: {surface}; border: 1px solid {accent_deep}; border-radius: 16px; }
+QFrame#livePill QLabel { color: {muted}; background: transparent; }
+QFrame#livePill QLabel#liveLast { color: {text}; }
+/* The same status, in the middle of the bottom bar */
+QFrame#livePillFoot { background: {surface}; border: 1px solid {accent_deep}; border-radius: 12px; }
+QFrame#livePillFoot QLabel { color: {muted}; background: transparent; }
+QFrame#livePillFoot QLabel#liveLast { color: {text}; }
+QFrame#liveDivider { background: {border}; border: none; }
+QPushButton#navMute:checked { color: {text}; background: #5A1E28; border-color: {error}; }
+
+/* The page itself has no frame: its panels stand on their own. */
+QFrame#page { background: transparent; border: none; }
+
+/* Toolbar and status bar */
+QToolBar { background: {surface}; border: none; border-bottom: 1px solid {border}; spacing: 4px;
+           padding: 4px; }
+QToolBar QToolButton { background: transparent; border: 1px solid transparent; }
+QToolBar QToolButton:hover { border-color: {border}; background: {raised}; }
+QToolBar QToolButton:checked { background: {accent_deep}; border-color: {accent}; }
+QStatusBar { background: {surface}; border-top: 1px solid {border}; }
+QStatusBar::item { border: none; }  /* no divider lines between the parts */
+QStatusBar QLabel { color: {muted}; padding: 0 8px; }
+QStatusBar QLabel#plain { padding: 0; }
+QStatusBar QLabel#statusMessage { color: {text}; padding-left: 16px; }
+
+/* Thin scrollbars that brighten under the mouse */
+QScrollBar:vertical { background: transparent; width: 8px; margin: 2px; }
+QScrollBar::handle:vertical { background: {border}; border-radius: 3px; min-height: 30px; }
+QScrollBar:horizontal { background: transparent; height: 8px; margin: 2px; }
+QScrollBar::handle:horizontal { background: {border}; border-radius: 3px; min-width: 30px; }
+QScrollBar::handle:hover { background: {muted}; }
+QScrollBar::add-line, QScrollBar::sub-line { height: 0; width: 0; }
+QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
+/* Builder and guide pages: long reading, so the bar shows plainly on its own track. */
+QScrollArea#builderArea QScrollBar:vertical { background: {surface}; width: 12px; margin: 0; border-radius: 6px; }
+QScrollArea#builderArea QScrollBar::handle:vertical { background: {muted}; min-height: 40px; border-radius: 5px; margin: 1px; }
+QScrollArea#builderArea QScrollBar::handle:vertical:hover { background: {accent_light}; }
+/* The guide's check and its buttons, pinned under the page. */
+QFrame#checkBar { background: {surface}; border: 1px solid {border}; border-radius: 8px; }
+QFrame#builderSubRow { background: transparent; border: none; border-top: 1px solid {hairline}; }
+
+QSplitter::handle { background: {background}; }
+/* Menus match tooltips: the purple edge, rounded (access.py clears the window behind),
+   and each item's highlight rounded inside it. */
+QMenu {
+    background: {raised}; border: 1px solid {accent_deep}; border-radius: 8px; padding: 5px;
+}
+QMenu::item { padding: 6px 14px; min-width: 170px; border-radius: 4px; }
+QMenu::separator { height: 1px; background: {border}; margin: 4px 8px; }
+QMenu::item:selected { background: {accent_tint}; color: #FFFFFF; }
+QMenu#columnsMenu::item:disabled { color: {muted}; font-size: 8pt; padding: 5px 18px 3px 12px; }
+QMenu#columnsMenu::item { min-width: 130px; padding: 6px 18px 6px 10px; }
+QMenu#columnsMenu::indicator { width: 14px; height: 14px; margin-left: 8px; }
+QToolButton#columnsButton {
+    background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 4px;
+}
+QToolButton#columnsButton:hover, QToolButton#columnsButton:open {
+    background: {raised}; border-color: {border};
+}
+QToolButton#columnsButton::menu-indicator { image: none; width: 0; }
+QProgressBar {
+    background: {raised}; border: 1px solid {border}; border-radius: 6px; text-align: center;
+}
+QProgressBar::chunk { background: {accent}; border-radius: 5px; }
+QSlider::groove:horizontal { height: 4px; background: {border}; border-radius: 2px; }
+QSlider::handle:horizontal {
+    background: {accent_light}; width: 14px; margin: -6px 0; border-radius: 7px;
+}
+
+QFrame#updateBanner {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 {accent_deep}, stop:1 {raised});
+    border-bottom: 1px solid {accent};
+}
+QLabel#updateText { color: {text}; font-weight: 600; }
+
+/* The main window's panels are flat: edge to edge, split by 1 px lines (the splitter
+   draws them), a 48 px heading with a hairline under it. See docs/DESIGN.md. */
+QFrame#editorDock { background: transparent; border: none; border-radius: 0; }
+QFrame#editorDock QScrollArea#editorScroll { border: none; border-radius: 0; background: transparent; }
+QScrollArea#editorScroll > QWidget#qt_scrollarea_viewport > QWidget { background: transparent; }
+QFrame#paneHead, QFrame#paneBar {
+    background: transparent; border: none; border-bottom: 1px solid {hairline}; border-radius: 0;
+}
+QLabel#dockTitle { font-family: "{title_font}"; color: {text}; font-size: 11pt; font-weight: 600; }
+/* Lists that fill a panel: no box of their own. */
+QTreeWidget[flat="true"], QTableWidget[flat="true"], QListWidget[flat="true"] {
+    background: transparent; border: none; border-radius: 0; padding: 0;
+}
+/* Qt adds 3 px inside every cell, so 13 + 3 puts the text 16 px in, level with the
+   headings above it. */
+QTreeWidget[flat="true"]::item, QTableWidget[flat="true"]::item { padding: 0 5px; }
+QTreeWidget[flat="true"]::item:first, QTableWidget[flat="true"]::item:first { padding-left: 13px; }
+QTreeWidget[flat="true"] QHeaderView::section, QTableWidget[flat="true"] QHeaderView::section {
+    padding: 0 8px; min-height: 29px;
+}
+QTreeWidget[flat="true"] QHeaderView::section:first,
+QTableWidget[flat="true"] QHeaderView::section:first { padding-left: 16px; }
+QTreeWidget[flat="true"] QHeaderView::section:last,
+QTableWidget[flat="true"] QHeaderView::section:last { padding-right: 16px; }
+QTreeWidget#categoryTree::item:last { padding-right: 13px; }
+QPushButton#segment {
+    background: {background}; border: 1px solid {border}; border-radius: 0; padding: 5px 6px;
+    color: {muted}; font-size: 9pt; min-height: 0;
+}
+/* Neighbors share one line: the left edge of the button on the right (join_segments) */
+QPushButton#segment[edge="first"] {
+    border-top-left-radius: 13px; border-bottom-left-radius: 13px; border-right: none;
+    padding-left: 10px;
+}
+QPushButton#segment[edge="last"] { border-top-right-radius: 13px; border-bottom-right-radius: 13px; padding-right: 10px; }
+QPushButton#segment[edge="middle"] { border-right: none; }
+QPushButton#segment:hover { color: {text}; background: {raised}; }
+QPushButton#segment:checked { background: {accent_tint}; border-color: {accent}; color: {text}; }
+QPushButton#segment[after_checked="true"] { border-left-color: {accent}; }
+QToolButton#dockButton {
+    color: {accent_light}; background: transparent; border: 1px solid transparent;
+    border-radius: 6px; padding: 0 7px; font-size: 13pt;
+}
+QToolButton#dockButton:hover { background: {raised}; border-color: {border}; color: {text}; }
+QSplitter::handle:horizontal { background: transparent; }
+
+/* Guided tour */
+QFrame#tourCard {
+    background: {surface}; border: 1px solid {accent}; border-radius: 10px;
+}
+QPushButton#link { background: transparent; border: none; color: {muted}; padding: 6px 4px; }
+QPushButton#link:hover { color: {text}; }
+QPushButton#tipClose { background: transparent; border: none; border-radius: 12px; color: {muted}; padding: 0; font-size: 9pt; }
+QPushButton#tipClose:hover { background: {raised}; color: {text}; }
+/* Notes over the game: a quiet toolbar while editing. */
+QFrame#noteBar { background: transparent; border: none; border-bottom: 1px solid {border}; }
+QLabel#noteTitle { color: {muted}; font-size: 9pt; padding-left: 2px; }
+QPushButton#noteTool { background: transparent; border: none; border-radius: 6px; color: {text}; padding: 0; font-weight: 600; }
+QPushButton#noteTool:hover { background: {raised}; }
+QPushButton#noteTool:focus { border: 1px solid {accent_light}; }
+/* The Contract Board: rows on the panel's own background */
+QScrollArea#boardScroll, QScrollArea#boardScroll > QWidget > QWidget#boardBody { background: transparent; }
+QFrame#boardRow { background: transparent; border: none; }
+QFrame#boardRow QLabel, QWidget#boardBody QLabel { color: {text}; background: transparent; }
+QLabel#boardPlace { font-size: 11pt; }
+QPushButton#boardAction { background: transparent; border: 1px solid {border}; border-radius: 6px; color: {muted}; padding: 2px 10px; font-size: 9pt; min-height: 0; }
+QPushButton#boardAction:hover { color: {text}; background: {raised}; }
+QPushButton#boardAction:focus { border-color: {accent_light}; }
+QLabel#stripText { color: {text}; background: transparent; }
+/* UEX Lookup: tiles that are also tabs, and prices in aligned columns */
+QWidget#priceBody { background: transparent; }
+QWidget#priceBody QLabel, QPushButton#priceTile QLabel { background: transparent; }
+QLabel#priceName { font-family: "{title_font}"; font-size: 14pt; font-weight: 600; color: {text}; }
+QLabel#priceSection { font-family: "{title_font}"; font-size: 11pt; color: {accent_light}; }
+QFrame#priceCaution { background: {warning_wash}; border: 1px solid {warning}; border-radius: 6px; }
+QLabel#priceTrade { color: {text}; background: {raised}; border: 1px solid {hairline}; border-radius: 6px; padding: 6px 10px; }
+QLabel#tableHeading, QLabel#tileHeading { color: {muted}; font-size: 8.5pt; font-weight: 600; }
+QPushButton#priceBack {
+    background: transparent; border: none; border-radius: 6px; color: {text}; padding: 0 0 2px 0;
+    font-size: 14pt; min-height: 0;
+}
+QPushButton#priceBack:hover { background: {raised}; }
+QPushButton#priceBack:focus { border: 1px solid {accent_light}; }
+QPushButton#priceTile {
+    background: {surface}; border: 1px solid {border}; border-radius: 8px; padding: 0;
+    min-height: 0; text-align: left;
+}
+QPushButton#priceTile:hover { border-color: {accent}; }
+QPushButton#priceTile:checked { background: {accent_tint}; border-color: {accent}; }
+QPushButton#priceTile:focus { border-color: {accent_light}; }
+QLabel#tileValue { font-family: "{title_font}"; font-size: 14pt; font-weight: 600; color: {text}; }
+QLabel#tileUnit, QLabel#tileSub { color: {muted}; font-size: 9pt; }
+QLabel#tileHeading[on="true"], QLabel#tileUnit[on="true"], QLabel#tileSub[on="true"] { color: {text}; }
+QFrame#priceTable { background: {surface}; border: 1px solid {border}; border-radius: 8px; }
+QFrame#priceTable QLabel, QFrame#priceTable QWidget#cell { background: transparent; }
+QFrame#priceRule { background: {hairline}; border: none; }
+QLabel#cellPrice { color: {text}; font-weight: 600; }
+QLabel#cellText, QLabel#resultName { color: {text}; }
+QLabel#cellSub, QLabel#resultGroup, QLabel#priceFoot { color: {muted}; font-size: 9pt; }
+QLabel#ageFresh { color: {success}; font-size: 9pt; }
+QLabel#ageOld { color: {warning}; font-size: 9pt; }
+QListWidget#priceList { background: {surface}; border: 1px solid {border}; border-radius: 8px; padding: 2px; }
+QListWidget#priceList QLabel { background: transparent; }
+
+/* User guide */
+QTextBrowser#guide { background: {surface}; border: 1px solid {hairline}; border-radius: 10px; padding: 6px 12px; }
+QScrollArea#coachScroll, QWidget#coachInner { background: transparent; }
+
+/* On-screen overlay: the toolbar shown while arranging it */
+QFrame#overlayBar {
+    background: {surface}; border: 1px solid {accent}; border-radius: 10px;
+}
+QFrame#overlayBar QLabel { color: {muted}; font-family: "{title_font}"; font-weight: 600; }
+QFrame#callout { background: {raised}; border: 1px solid {accent}; border-radius: 10px; }
+QLabel#calloutTitle {
+    font-family: "{title_font}"; font-size: 11pt; font-weight: 600; color: {text};
+    background: transparent; border: none;
+}
+QLabel#calloutText { color: {text}; background: transparent; border: none; }
+QLabel#calloutNote { color: {muted}; font-size: 9pt; background: transparent; border: none; }
+QLabel#stepNumber {
+    background: {accent_tint}; color: {accent_light}; border-radius: 10px;
+    font-size: 8pt; font-weight: 600;
+}
+QLabel#pathChip {
+    background: {surface}; color: {text}; border: 1px solid {border}; border-radius: 5px;
+    padding: 2px 7px;
+}
+QLabel#pathSep { color: {muted}; background: transparent; }
+QLabel#emptyHint { color: {muted}; background: transparent; }
+
+/* Bottom-right corner: referral code and Donate, quiet until hovered */
+QPushButton#statusLink {
+    background: transparent; border: 1px solid transparent; border-radius: 6px;
+    color: {muted}; padding: 1px 8px; min-height: 0;
+}
+QPushButton#statusLink:hover { color: {accent_light}; border-color: {border}; background: {raised}; }
+/* Donate: just the coins, centered in a square the height of the referral link */
+QPushButton#statusIcon {
+    background: transparent; border: 1px solid transparent; border-radius: 6px;
+    padding: 0; min-height: 0; min-width: 0;
+}
+QPushButton#statusIcon:hover { border-color: {border}; background: {raised}; }
+
+/* the ms / s switch next to a hold time */
+QPushButton#unitToggle { padding: 0; min-width: 34px; max-width: 34px; font-size: 9pt; color: {muted}; }
+QPushButton#unitToggle:hover { color: {text}; border-color: {accent_light}; }
+
+/* Command and Sequence editors (main window) */
+QLabel#editorTitle { font-family: "{title_font}"; font-size: 14pt; font-weight: 600; color: {text}; }
+QLabel#kvName { color: {muted}; }
+QFrame#editorFoot { border: none; border-top: 1px solid {hairline}; background: transparent; }
+/* "Add a command…": a dashed chip after the phrase chips */
+QLineEdit#addChip {
+    background: transparent; border: 1px dashed {field_border}; border-radius: 13px;
+    padding: 0 11px; min-height: 24px; max-height: 24px; color: {text};
+}
+QLineEdit#addChip:hover { border-color: {muted}; }
+QLineEdit#addChip:focus { border: 1px solid {accent}; background: {raised}; }
+QListWidget#phraseChips { background: transparent; border: none; padding: 0; }
+QListWidget#phraseChips::item, QListWidget#phraseChips::item:selected,
+QListWidget#phraseChips::item:hover { background: transparent; border: none; }
+QFrame#paneFoot { background: transparent; border: none; border-top: 1px solid {hairline}; }
+/* A name you can click to change: reads as a title until hovered or focused */
+QLineEdit#titleEdit {
+    font-family: "{title_font}"; font-size: 14pt; font-weight: 600; color: {text};
+    background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 0 6px;
+}
+QLineEdit#titleEdit:hover { border-color: {field_border}; }
+QLineEdit#titleEdit:focus { border-color: {accent}; background: {raised}; }
+QTreeWidget#sequenceList::item { padding: 0; }
+
+/* Diagnostics: the numbers in the strip at the top */
+QFrame#stat { background: transparent; border: none; border-left: 1px solid {border}; border-radius: 0; }
+QLabel#statValue { font-family: "{title_font}"; font-size: 15pt; font-weight: 600; color: {text}; }
+QLabel#statName { color: {muted}; font-size: 9pt; }
+QFrame#coachPanel { background: transparent; border: none; }
+QTableWidget[flat="true"]::item:selected, QTableWidget[flat="true"]::item:selected:hover {
+    background: {accent_tint}; color: #FFFFFF;
+}
+QTableWidget[flat="true"]::item:hover { background: {raised}; }
+
+/* Builder (DESIGN.md §11) */
+QPushButton#choiceCard {
+    background: {surface}; border: 1px solid {border}; border-radius: 10px;
+    padding: 0; text-align: left;
+}
+QPushButton#choiceCard:hover { background: {raised}; }
+QPushButton#choiceCard:checked { background: {accent_tint}; border-color: {accent}; }
+QPushButton#choiceCard:focus { border-color: {accent_light}; }
+QPushButton#choiceCard:disabled { background: {surface}; border-color: {hairline}; }
+QLabel#cardTitle[off="true"], QLabel#muted[off="true"] { color: {muted}; }
+QWidget#builderScroll { background: transparent; }
+QFrame#builderRow { background: {surface}; border: 1px solid {hairline}; border-radius: 8px; }
+QLabel#keyChip {
+    background: {raised}; border: 1px solid {border}; border-radius: 5px;
+    padding: 2px 8px; color: {text};
+}
+QLabel#keyChip[none="true"] { color: {muted}; }
+/* A stick row's key is its button: click it, then press. The menu sits beside it. */
+QPushButton#keyButton {
+    background: {raised}; border: 1px solid {border}; border-radius: 6px;
+    padding: 5px 14px; color: {text}; font-weight: 600; min-width: 150px;
+}
+QPushButton#keyButton:hover { border-color: {accent}; }
+QPushButton#keyButton:focus { border-color: {accent_light}; }
+QPushButton#keyButton[none="true"] {
+    background: transparent; border-style: dashed; color: {muted}; font-weight: 400;
+}
+QPushButton#keyButton[live="true"] { border: 2px solid {accent}; color: {accent_light}; }
+QPushButton#keyButton:disabled { color: {muted}; }
+QPushButton#moreButton {
+    background: transparent; border: none; color: {muted}; padding: 2px 8px;
+    min-width: 0; font-size: 16px;
+}
+QPushButton#moreButton:hover, QPushButton#moreButton:focus { background: {raised}; color: {text}; border-radius: 5px; }
+QLabel#accentText { color: {accent_light}; }

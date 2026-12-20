@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+# Never commit game files or speech models
+cache/
+*.p4k
+models/
+out/
+voice-lines/*/recordings/
+packaging/version_info.txt
+voice-lines/*/paste/
+promo/
+# The packed macro pad plug-ins (made by Show Plug-in Files / Install)
+Macro Pad Plug-ins/
+
+# Telemetry recordings (tools/record_telemetry.py): the player's own play, never committed
+recordings/
+*.sctelemetry
+
+# Internal planning: kept locally, not published
+docs/specs/
+docs/audit/
+docs/mockups/

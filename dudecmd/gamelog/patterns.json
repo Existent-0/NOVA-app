@@ -1,0 +1,57 @@
+{
+  "version": 2,
+  "verified": true,
+  "note": "Checked against 577 real game logs (builds 10766222 to 13220821, Dec 2025 to Dec 2026): every pattern matched. Build 10766222 (Dec 2025) logged no HUD notifications at all, and the missing-pattern warning fires on its sessions, as it should. Run tools/check_gamelog.py after each patch.",
+  "patterns": [
+    {
+      "name": "notification",
+      "why": "Any HUD notification. Once missions show up in the log there are always some, so none means the format moved. Sessions that never leave the menu have none, so it waits for mission activity.",
+      "regex": "<SHUDEvent_OnNotification>",
+      "expect_within_min": 10,
+      "expect_if": "<EndMission>|<MissionEnded>|<ObjectiveUpserted>|<MissionShared>"
+    },
+    {
+      "name": "contract_accepted",
+      "regex": "Added notification \"Contract Accepted: (?P<title>.+?):? \"(?=.*MissionId: \\[(?P<mission_id>[0-9A-Fa-f-]+)\\])"
+    },
+    {
+      "name": "contract_shared",
+      "regex": "Added notification \"Contract Shared: (?P<title>.+?):? \"(?:(?=.*MissionId: \\[(?P<mission_id>[0-9A-Fa-f-]+)\\]))?"
+    },
+    {
+      "name": "share_push",
+      "regex": "Received share push message: ownerId\\[(?P<owner_id>[^\\]]*)\\] - missionId\\[(?P<mission_id>[^\\]]*)\\]"
+    },
+    {
+      "name": "new_objective",
+      "regex": "Added notification \"New Objective: (?P<text>.+?):? \"(?:(?=.*MissionId: \\[(?P<mission_id>[0-9A-Fa-f-]+)\\]))?"
+    },
+    {
+      "name": "contract_template",
+      "why": "The game's own name for the contract, on its map marker: hauling ones name the cargo (HaulCargo_AToB_Processed_Stims_...), a guess when no objective says it.",
+      "regex": "<CLocalMissionPhaseMarker::CreateMarker> Creating objective marker: missionId \\[(?P<mission_id>[0-9A-Fa-f-]+)\\].*?contract \\[(?P<template>[^\\]]+)\\]"
+    },
+    {
+      "name": "contract_complete",
+      "regex": "Added notification \"Contract Complete: (?P<title>.+?):? \"(?:(?=.*MissionId: \\[(?P<mission_id>[0-9A-Fa-f-]+)\\]))?"
+    },
+    {
+      "name": "end_mission",
+      "regex": "<EndMission>(?=.*MissionId\\[(?P<mission_id>[0-9A-Fa-f-]+)\\])(?:(?=.*CompletionType\\[(?P<completion>[^\\]]+)\\]))?"
+    },
+    {
+      "name": "mission_ended",
+      "regex": "<MissionEnded>(?:(?=.*mission_id (?P<mission_id>[0-9A-Fa-f-]+)))?(?:(?=.*mission_state MISSION_STATE_(?P<state>[A-Z_]+)))?"
+    },
+    {
+      "name": "location",
+      "why": "Where the player opened an inventory or terminal: the star system for UEX Lookup (F6).",
+      "regex": "<RequestLocationInventory> .*?Location\\[(?P<location>[^\\]]+)\\]"
+    },
+    {
+      "name": "armistice",
+      "why": "Entering or leaving an armistice zone (stations, cities, landing zones). Nothing can be mined there, so the mining scan search slows down. The game doesn't always say so for the zone you spawn in.",
+      "regex": "Added notification \"(?P<armistice>Entering|Leaving) Armistice Zone"
+    }
+  ]
+}

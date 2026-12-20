@@ -1,0 +1,237 @@
+name: Release
+
+# Push a tag like v0.10.0 (matching dudecmd/__init__.py) to build Windows and Linux and
+# publish both on one release.
+#
+# Pushing a work branch that changes how the app is built or packaged does the same
+# builds without publishing anything, so packaging problems show up before a release.
+on:
+  push:
+    tags: ["v*"]
+    branches-ignore: [main]
+    paths:
+      - ".github/workflows/release.yml"
+      - "dudecmd.spec"
+      - "updater.spec"
+      - "bridge.spec"
+      - "packaging/**"
+      - "tools/release.py"
+      - "tools/fetch_models.py"
+      - "dudecmd/system/**"
+      - "pyproject.toml"
+
+permissions:
+  contents: write
+
+env:
+  IS_RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') }}
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -e ".[dev]"
+
+      - name: Check the tag matches the app version
+        shell: pwsh
+        run: |
+          $v = python -c "import dudecmd; print(dudecmd.__version__)"
+          if ($env:IS_RELEASE -eq "true" -and "v$v" -ne "${{ github.ref_name }}") {
+            throw "Tag ${{ github.ref_name }} doesn't match version $v"
+          }
+          "VERSION=$v" | Out-File -Append $env:GITHUB_ENV
+
+      - run: python -m pytest -q
+
+      - name: Speech models (cached)
+        uses: actions/cache@v6
+        with:
+          path: models
+          key: whisper-models-tiny.en-base.en-ocr-v2
+      - run: python tools/fetch_models.py tiny.en base.en ocr
+
+      - run: python -m PyInstaller --noconfirm dudecmd.spec
+      - run: python -m PyInstaller --noconfirm updater.spec
+      - run: python -m PyInstaller --noconfirm bridge.spec
+      - run: python tools/release.py stage
+
+      - name: Smoke test the build
+        shell: pwsh
+        run: |
+          $p = Start-Process out\stage\NOVA.exe -ArgumentList "--smoke-test" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw "Smoke test failed ($($p.ExitCode))" }
+          $p = Start-Process out\stage\NOVA.exe -ArgumentList "--self-test", "out\selftest.txt" -PassThru -Wait
+          Get-Content out\selftest.txt
+          if ($p.ExitCode -ne 0) { throw "Self-test failed ($($p.ExitCode))" }
+          Remove-Item out\selftest.txt
+
+      - name: Previous release's manifest (to reuse unchanged components)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out\prev | Out-Null
+          gh release download update-files --repo "${{ github.repository }}" --pattern update.json --dir out\prev 2>$null
+          if (-not $?) {
+            # Releases before 1.0 kept update.json on the version's own page.
+            gh release download --repo "${{ github.repository }}" --pattern update.json --dir out\prev 2>$null
+            if (-not $?) { "No previous release; every component is new." }
+          }
+          exit 0
+
+      - name: Component zips and signed update.json
+        run: python tools/release.py manifest --repo "${{ github.repository }}" --previous out/prev/update.json
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+
+      - name: Installer
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /DAppVersion=$env:VERSION packaging\installer.iss
+          if ($LASTEXITCODE -ne 0) { throw "Installer build failed" }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-release
+          path: out/release/*
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-packages
+          path: out/packages/*
+          if-no-files-found: error
+
+  # Built on AlmaLinux 9 (the free Red Hat Enterprise Linux 9 rebuild), so the AppImage
+  # runs on RHEL 9 and anything newer: current Fedora, Ubuntu 22.04+, and so on.
+  linux:
+    runs-on: ubuntu-latest
+    container: almalinux:9
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - name: Build tools and libraries
+        run: |
+          dnf install -y dnf-plugins-core epel-release
+          dnf config-manager --set-enabled crb
+          dnf install -y git python3.12 python3.12-pip python3.12-devel binutils file \
+            findutils portaudio alsa-lib mesa-libEGL mesa-libGL libxkbcommon \
+            libxkbcommon-x11 fontconfig freetype dbus-libs glib2 libX11 libXext libxcb \
+            xcb-util-wm xcb-util-image xcb-util-keysyms xcb-util-renderutil xcb-util-cursor \
+            libICE libSM
+      - uses: actions/checkout@v7
+      - run: python3.12 -m pip install -e ".[dev]"
+
+      - name: Check the tag matches the app version
+        run: |
+          v=$(python3.12 -c "import dudecmd; print(dudecmd.__version__)")
+          if [ "$IS_RELEASE" = "true" ] && [ "v$v" != "${{ github.ref_name }}" ]; then
+            echo "Tag ${{ github.ref_name }} doesn't match version $v"; exit 1
+          fi
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+
+      - name: Speech models (cached)
+        uses: actions/cache@v6
+        with:
+          path: models
+          key: whisper-models-tiny.en-base.en-ocr-v2
+      - run: python3.12 tools/fetch_models.py tiny.en base.en ocr
+
+      - run: python3.12 -m PyInstaller --noconfirm dudecmd.spec
+      - run: python3.12 tools/release.py stage
+
+      - name: Smoke test the build
+        run: |
+          ./out/stage/NOVA --smoke-test
+          ./out/stage/NOVA --self-test out/selftest.txt || { cat out/selftest.txt; exit 1; }
+          cat out/selftest.txt
+          rm out/selftest.txt
+
+      - name: AppImage
+        run: |
+          curl -fsSL -o /usr/local/bin/appimagetool \
+            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x /usr/local/bin/appimagetool
+          python3.12 tools/release.py appimage --tool /usr/local/bin/appimagetool
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux-release
+          path: out/release/*.AppImage
+          if-no-files-found: error
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v8
+        with:
+          name: windows-release
+          path: out/release
+      - uses: actions/download-artifact@v8
+        with:
+          name: linux-release
+          path: out/release
+      - uses: actions/download-artifact@v8
+        with:
+          name: windows-packages
+          path: out/packages
+
+      # Linux updates swap in the whole AppImage, so update.json carries its checksum.
+      - name: Add the AppImage to update.json
+        run: python tools/release.py add-appimage --repo "${{ github.repository }}"
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+
+      # Component zips and update.json go on one shared pre-release, so each version's page
+      # only shows the downloads. Zips are named by content, so ones already there are
+      # skipped. update.json goes up last, once the release is published, so the app never
+      # offers a version whose files aren't all there yet.
+      - name: Upload update pieces
+        run: |
+          repo="${{ github.repository }}"
+          python tools/release.py notes --update-files --out out/update-files-notes.md
+          if gh release view update-files --repo "$repo" > /dev/null 2>&1; then
+            gh release edit update-files --repo "$repo" --notes-file out/update-files-notes.md
+          else
+            gh release create update-files --repo "$repo" --prerelease --latest=false \
+              --target "${{ github.sha }}" --title "Update files" \
+              --notes-file out/update-files-notes.md
+          fi
+          have=$(gh release view update-files --repo "$repo" --json assets --jq '.assets[].name')
+          for f in out/packages/*; do
+            name=$(basename "$f")
+            if grep -qxF "$name" <<< "$have"; then echo "Already uploaded: $name"; continue; fi
+            gh release upload update-files "$f" --repo "$repo"
+          done
+
+      - name: Publish the release
+        run: |
+          v=$(python -c "import dudecmd; print(dudecmd.__version__)")
+          python tools/release.py notes --out out/notes.md --downloads out/release
+          gh release create "${{ github.ref_name }}" out/release/*.exe out/release/*.AppImage \
+            --repo "${{ github.repository }}" --title "NOVA $v" \
+            --notes-file out/notes.md
+
+      - name: Point the app at the new version
+        run: gh release upload update-files out/release/update.json --clobber --repo "${{ github.repository }}"
+
+      # The patch notes go to #announcements on the Discord server. Skipped (not failed)
+      # while the DISCORD_WEBHOOK_URL secret isn't set.
+      - name: Post the patch notes to Discord
+        run: python tools/release.py announce --repo "${{ github.repository }}"
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

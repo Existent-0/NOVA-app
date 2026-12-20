@@ -1,0 +1,57 @@
+{
+  "model_id": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "packs": {
+    "Driftwood": {
+      "voice_id": "",
+      "voice_settings": {
+        "stability": 0.35
+      }
+    },
+    "Haze": {
+      "voice_id": "",
+      "voice_settings": {
+        "stability": 0.35
+      }
+    },
+    "Jeeves": {
+      "voice_id": "",
+      "voice_settings": {
+        "stability": 0.6
+      }
+    },
+    "Officer": {
+      "voice_id": "",
+      "voice_settings": {
+        "stability": 0.6
+      }
+    },
+    "Vanguard": {
+      "voice_id": "",
+      "voice_settings": {
+        "stability": 0.55
+      }
+    },
+    "Joe": {
+      "voice_id": "",
+      "voice_settings": {
+        "stability": 0.5
+      }
+    },
+    "Duchess": {
+      "voice_id": "",
+      "voice_settings": {
+        "stability": 0.45
+      }
+    },
+    "Tactical": {
+      "voice_id": "",
+      "voice_settings": {
+        "stability": 0.65
+      }
+    }
+  }
+}

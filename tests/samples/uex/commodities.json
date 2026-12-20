@@ -1,0 +1,132 @@
+{
+ "status": "ok",
+ "http_code": 200,
+ "data": [
+  {
+   "id": 1,
+   "id_item": 5848,
+   "name": "Agricium",
+   "code": "AGRI",
+   "slug": "agricium",
+   "kind": "Metal",
+   "is_visible": 1
+  },
+  {
+   "id": 2,
+   "id_item": 5849,
+   "name": "Agricium (Ore)",
+   "code": "AGRI",
+   "slug": "agricium-ore",
+   "kind": "Metal",
+   "is_visible": 1
+  },
+  {
+   "id": 19,
+   "id_item": 5884,
+   "name": "Construction Materials",
+   "code": "CMAT",
+   "slug": "construction-materials",
+   "kind": "Scrap",
+   "is_visible": 1
+  },
+  {
+   "id": 36,
+   "id_item": 3992,
+   "name": "Hadanite",
+   "code": "HADA",
+   "slug": "hadanite",
+   "kind": "Mineral",
+   "is_visible": 1
+  },
+  {
+   "id": 47,
+   "id_item": 5923,
+   "name": "Laranite",
+   "code": "LARA",
+   "slug": "laranite",
+   "kind": "Metal",
+   "is_visible": 1
+  },
+  {
+   "id": 58,
+   "id_item": 4745,
+   "name": "Quantainium",
+   "code": "QUAN",
+   "slug": "quantainium",
+   "kind": "Mineral",
+   "is_visible": 1
+  },
+  {
+   "id": 59,
+   "id_item": 5950,
+   "name": "Quantainium (Raw)",
+   "code": "QUAN",
+   "slug": "quantainium-raw",
+   "kind": "Mineral",
+   "is_visible": 1
+  },
+  {
+   "id": 63,
+   "id_item": 5955,
+   "name": "Recycled Material Composite",
+   "code": "RMC",
+   "slug": "recycled-material-composite",
+   "kind": "Scrap",
+   "is_visible": 1
+  },
+  {
+   "id": 68,
+   "id_item": 5975,
+   "name": "SLAM",
+   "code": "SLAM",
+   "slug": "slam",
+   "kind": "Drug",
+   "is_visible": 1
+  },
+  {
+   "id": 70,
+   "id_item": 5979,
+   "name": "Stims",
+   "code": "STIM",
+   "slug": "stims",
+   "kind": "Vice",
+   "is_visible": 1
+  },
+  {
+   "id": 73,
+   "id_item": 5980,
+   "name": "Taranite",
+   "code": "TARA",
+   "slug": "taranite",
+   "kind": "Mineral",
+   "is_visible": 1
+  },
+  {
+   "id": 75,
+   "id_item": 5987,
+   "name": "Titanium",
+   "code": "TITA",
+   "slug": "titanium",
+   "kind": "Metal",
+   "is_visible": 1
+  },
+  {
+   "id": 79,
+   "id_item": 5994,
+   "name": "Waste",
+   "code": "WAST",
+   "slug": "waste",
+   "kind": "Waste",
+   "is_visible": 1
+  },
+  {
+   "id": 80,
+   "id_item": 5995,
+   "name": "WiDoW",
+   "code": "WIDO",
+   "slug": "widow",
+   "kind": "Drug",
+   "is_visible": 1
+  }
+ ]
+}

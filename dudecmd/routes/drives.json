@@ -1,0 +1,23 @@
+{
+  "note": "Quantum drives for travel time estimates (routes/travel.py). Speeds in km/s, accelerations in km/s^2, times in seconds. stage1 is the constant first-stage acceleration up to the engage speed; stage2 ramps linearly from stage1 to its own value at top speed. 'measured': fitted by the starcitizen.tools quantum travel guide (Alpha 4.10.0). 'derived': worked back from that guide's acceleration time and distance table and the drive's top speed (4.10.3), so close, not exact. A patch that changes drives is an edit here.",
+  "version": "4.10",
+  "default": "Huracan",
+  "drives": {
+    "Atlas": {"size": 1, "top_speed": 259100.0, "stage1": 10310.2, "stage2": 25675.9, "engage": 0.0, "spool": 4.2, "fit": "derived"},
+    "Huracan": {"size": 2, "top_speed": 303573.0, "stage1": 7927.5, "stage2": 10993.7, "engage": 84000.0, "spool": 5.0, "fit": "measured"},
+    "TS-2": {"size": 3, "top_speed": 509700.0, "stage1": 5075.6, "stage2": 6349.7, "engage": 190000.0, "spool": 6.3, "fit": "measured"},
+    "Erebos": {"size": 3, "top_speed": 629300.0, "stage1": 4099.8, "stage2": 5878.2, "engage": 187772.9, "spool": 7.3, "fit": "derived"},
+    "Allegro": {"size": 4, "top_speed": 1262900.0, "stage1": 2398.1, "stage2": 21963.5, "engage": 199519.2, "spool": 9.9, "fit": "derived"}
+  },
+  "times": {
+    "note": "Rough defaults, in seconds, for how a run is flown. dock: landing or docking at a place and getting off the pad again, by kind (orbit: setting off from space, nothing to undock from) (cities take longest: hangars and traffic control). climb: up through a body's atmosphere to where a quantum jump can start, and the same back down, by body: charged only when you leave that body or arrive at it, so stops on one planet or moon are cheaper together. surface: a hop between two places on the same planet or moon. orbital: from a station to its own planet or another station around it, no long jump. quantum: aligning and calibrating before each jump (the drive's spool is added). jump: one gateway tunnel. stop: handling at a stop. per_scu: the freight elevator, per SCU moved.",
+    "dock": {"orbit": 0, "station": 60, "gateway": 60, "city": 150, "outpost": 45, "poi": 60, "": 60},
+    "climb": {"planet": 120, "moon": 45, "": 90},
+    "surface": 120,
+    "orbital": 60,
+    "quantum": 30,
+    "jump": 150,
+    "stop": 90,
+    "per_scu": 2
+  }
+}

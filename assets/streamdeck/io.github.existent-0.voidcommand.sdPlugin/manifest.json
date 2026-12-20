@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "io.github.existent-0.voidcommand",
+  "Name": "NOVA",
+  "Version": "0.13.0.0",
+  "Author": "NOVA",
+  "Description": "Press your Star Citizen keybinds, run your NOVA Sequences, and control its overlays from Stream Deck buttons.",
+  "URL": "https://github.com/Existent-0/NOVA-app",
+  "Icon": "imgs/plugin/icon",
+  "Category": "NOVA",
+  "CategoryIcon": "imgs/plugin/category",
+  "CodePath": "bin/plugin.js",
+  "Nodejs": { "Version": "24" },
+  "SDKVersion": 2,
+  "Software": { "MinimumVersion": "7.1" },
+  "OS": [{ "Platform": "windows", "MinimumVersion": "10" }],
+  "Actions": [
+    {
+      "UUID": "io.github.existent-0.voidcommand.keybind",
+      "Name": "Keybinds",
+      "Tooltip": "Press one of your Star Citizen keybinds.",
+      "Icon": "imgs/actions/keybind/icon",
+      "PropertyInspectorPath": "ui/keybind.html",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/actions/keybind/key", "TitleAlignment": "bottom", "FontSize": 10 }]
+    },
+    {
+      "UUID": "io.github.existent-0.voidcommand.sequence",
+      "Name": "Sequences",
+      "Tooltip": "Run one of your NOVA Sequences.",
+      "Icon": "imgs/actions/sequence/icon",
+      "PropertyInspectorPath": "ui/sequence.html",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/actions/sequence/key", "TitleAlignment": "bottom", "FontSize": 10 }]
+    },
+    {
+      "UUID": "io.github.existent-0.voidcommand.overlay",
+      "Name": "Overlays",
+      "Tooltip": "Open the Contract Board or UEX Lookup, show your notes, hide every overlay, or switch layouts.",
+      "Icon": "imgs/actions/overlay/icon",
+      "PropertyInspectorPath": "ui/overlay.html",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/actions/overlay/key", "TitleAlignment": "bottom", "FontSize": 10 }]
+    },
+    {
+      "UUID": "io.github.existent-0.voidcommand.app",
+      "Name": "NOVA",
+      "Tooltip": "Mute or unmute, show NOVA, or open one of its pages.",
+      "Icon": "imgs/actions/app/icon",
+      "PropertyInspectorPath": "ui/app.html",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/actions/app/key", "TitleAlignment": "bottom", "FontSize": 10 }]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>NOVA</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body data-kind="app">
+    <div class="head">
+      <div class="title">NOVA</div>
+      <div class="status" id="status" data-status="off"><span class="dot"></span><span id="status-text">Looking for NOVA</span></div>
+    </div>
+    <div class="group">
+      <div class="row">
+        <label for="search">Search</label>
+        <input type="search" id="search" placeholder="Type what it does" autocomplete="off" spellcheck="false" aria-controls="results" />
+        <div class="results hidden" id="results" role="listbox" aria-label="Search results"></div>
+      </div>
+      <div class="row">
+        <label for="item">Control</label>
+        <select id="item"></select>
+        <div class="hint" id="hint"></div>
+      </div>
+      <div class="row">
+        <label for="show-name">Name on key</label>
+        <label class="switch"><input type="checkbox" id="show-name" checked /><span></span></label>
+      </div>
+      <div class="row" id="name-row">
+        <label for="custom-name">Name</label>
+        <input type="text" id="custom-name" maxlength="40" autocomplete="off" spellcheck="true" />
+        <div class="hint">Leave it empty for the usual name.</div>
+      </div>
+      <div class="row" id="size-row">
+        <label for="text-size">Text size</label>
+        <div class="slider">
+          <input type="range" id="text-size" min="75" max="200" step="5" value="100" />
+          <span id="text-size-value">100%</span>
+        </div>
+        <div class="hint" id="size-hint"></div>
+      </div>
+      <div class="row" id="own-row">
+        <label for="own-size">Only this key</label>
+        <label class="switch"><input type="checkbox" id="own-size" /><span></span></label>
+      </div>
+    </div>
+    <div class="note" id="note"></div>
+    <script src="panel.js"></script>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+# Words and patterns that never appear in text a player sees.
+# tests/test_copy.py checks every string in dudecmd/ui, the guide, and the changelog
+# against this list. A hit fails the build.
+#
+# One rule per line:   <regex>  ||  <why, shown when the test fails>
+# The regex is case-insensitive. Lines starting with # are comments.
+# Add a word: put it on its own line with a reason. See docs/WRITING.md section 2.
+
+# Hype and filler (WRITING.md §2, spec 0A)
+\bseamless(ly)?\b || hype: say what it does
+\beffortless(ly)?\b || hype: say what it does
+\bpowerful\b || hype: say what it does
+\brobust\b || hype: say what it does
+\belevate[sd]?\b || hype: say what it does
+\bunlock(s|ed|ing)?\b || hype: say what it does
+\bleverag(e|es|ed|ing)\b || hype: say what it does
+\bstreamlin(e|es|ed|ing)\b || hype: say what it does
+\benhanc(e|es|ed|ing)\b || hype: say what it does
+\bto the next level\b || hype: say what it does
+\bwith ease\b || filler
+\bin (just )?a few clicks\b || filler
+\bquick and easy\b || paired adjectives
+\bclean and simple\b || paired adjectives
+
+# Padding words (WRITING.md §2)
+(^|[.!?]\s+)simply\b || drop "simply"
+(^|[.!?]\s+)easily\b || drop "easily"
+\ballows you to\b || start with the verb instead
+\bthis feature\b || start with the verb instead
+\bcan be used to\b || start with the verb instead
+\bplease note\b || state the fact
+\bit'?s important to\b || state the fact
+\bkeep in mind\b || state the fact
+\bwhether you'?re\b || pick the case that matters
+\bmay possibly\b || one honest "may"
+\bmight potentially\b || one honest "may"
+
+# Openers that announce (spec 0A)
+^here you can\b || announcing opener: say what happens
+^this page lets you\b || announcing opener: say what happens
+^use this to\b || announcing opener: say what happens
+^get started by\b || announcing opener: say what happens
+
+# Reassurance nobody asked for (spec 0A)
+\bdon'?t worry\b || reassurance
+\bno problem\b || reassurance
+\byou'?ve got this\b || reassurance
+\bgreat!(\s|$) || reassurance
+
+# NOVA is never "we" (WRITING.md §1)
+\bwe('re|'ll|'ve)?\b || NOVA is "NOVA" or "it", never "we"
+\bour\b || NOVA is "NOVA" or "it", never "we"
+
+# Fixed words (WRITING.md §4)
+\bmacros?\b(?!\s*pads?\b) || say "Sequences" (Macro Pad is fine)
+\bcolour || US spelling: color
+\bF(1[3-9]|2[0-4])\b || never suggest F13 to F24
+
+# Punctuation (WRITING.md §2)
+\w\s?—\s?\w || no em-dash asides in UI text
+[a-z]!(\s|$) || no exclamation marks

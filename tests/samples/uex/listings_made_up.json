@@ -1,0 +1,58 @@
+{
+ "status": "ok",
+ "http_code": 200,
+ "data": [
+  {
+   "id": 1,
+   "id_item": 5848,
+   "operation": "sell",
+   "price": 2900000,
+   "currency": "UEC",
+   "quality": 800,
+   "location": "Port Tressler",
+   "user_username": "test_seller_one",
+   "date_expiration": 1798000000,
+   "is_sold_out": 0,
+   "slug": "made-up-1"
+  },
+  {
+   "id": 2,
+   "id_item": 5848,
+   "operation": "sell",
+   "price": 3100000,
+   "currency": "UEC",
+   "quality": 500,
+   "location": "Ruin Station",
+   "user_username": "test_seller_two",
+   "date_expiration": 1798100000,
+   "is_sold_out": 0,
+   "slug": "made-up-2"
+  },
+  {
+   "id": 3,
+   "id_item": 5848,
+   "operation": "buy",
+   "price": 2500000,
+   "currency": "UEC",
+   "quality": 0,
+   "location": "Area18",
+   "user_username": "test_buyer",
+   "date_expiration": 0,
+   "is_sold_out": 0,
+   "slug": "made-up-3"
+  },
+  {
+   "id": 4,
+   "id_item": 5848,
+   "operation": "sell",
+   "price": 1000,
+   "currency": "UEC",
+   "quality": 0,
+   "location": "Lorville",
+   "user_username": "sold_already",
+   "date_expiration": 0,
+   "is_sold_out": 1,
+   "slug": "made-up-4"
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "status": "ok",
+ "http_code": 200,
+ "data": [
+  {
+   "id": 1,
+   "id_star_system": 68,
+   "id_planet": 116,
+   "id_orbit": 116,
+   "name": "Aberdeen",
+   "name_origin": "Stanton I b",
+   "star_system_name": "Stanton",
+   "planet_name": "Hurston"
+  },
+  {
+   "id": 2,
+   "id_star_system": 64,
+   "id_planet": 244,
+   "id_orbit": 244,
+   "name": "Adir",
+   "name_origin": "Adir",
+   "star_system_name": "Pyro",
+   "planet_name": "Pyro V"
+  },
+  {
+   "id": 4,
+   "id_star_system": 68,
+   "id_planet": 116,
+   "id_orbit": 116,
+   "name": "Arial",
+   "name_origin": "Stanton I a",
+   "star_system_name": "Stanton",
+   "planet_name": "Hurston"
+  },
+  {
+   "id": 16,
+   "id_star_system": 68,
+   "id_planet": 190,
+   "id_orbit": 190,
+   "name": "Calliope",
+   "name_origin": "Stanton IV a",
+   "star_system_name": "Stanton",
+   "planet_name": "MicroTech"
+  },
+  {
+   "id": 18,
+   "id_star_system": 68,
+   "id_planet": 59,
+   "id_orbit": 59,
+   "name": "Cellin",
+   "name_origin": "Stanton II a",
+   "star_system_name": "Stanton",
+   "planet_name": "Crusader"
+  },
+  {
+   "id": 23,
+   "id_star_system": 68,
+   "id_planet": 190,
+   "id_orbit": 190,
+   "name": "Clio",
+   "name_origin": "Stanton IV b",
+   "star_system_name": "Stanton",
+   "planet_name": "MicroTech"
+  },
+  {
+   "id": 25,
+   "id_star_system": 68,
+   "id_planet": 59,
+   "id_orbit": 59,
+   "name": "Daymar",
+   "name_origin": "Stanton II b",
+   "star_system_name": "Stanton",
+   "planet_name": "Crusader"
+  },
+  {
+   "id": 34,
+   "id_star_system": 68,
+   "id_planet": 190,
+   "id_orbit": 190,
+   "name": "Euterpe",
+   "name_origin": "Stanton IV c",
+   "star_system_name": "Stanton",
+   "planet_name": "MicroTech"
+  },
+  {
+   "id": 35,
+   "id_star_system": 64,
+   "id_planet": 244,
+   "id_orbit": 244,
+   "name": "Fairo",
+   "name_origin": "Fairo",
+   "star_system_name": "Pyro",
+   "planet_name": "Pyro V"
+  },
+  {
+   "id": 36,
+   "id_star_system": 64,
+   "id_planet": 244,
+   "id_orbit": 244,
+   "name": "Fuego",
+   "name_origin": "Fuego",
+   "star_system_name": "Pyro",
+   "planet_name": "Pyro V"
+  },
+  {
+   "id": 43,
+   "id_star_system": 64,
+   "id_planet": 244,
+   "id_orbit": 244,
+   "name": "Ignis",
+   "name_origin": "Ignis",
+   "star_system_name": "Pyro",
+   "planet_name": "Pyro V"
+  },
+  {
+   "id": 45,
+   "id_star_system": 68,
+   "id_planet": 116,
+   "id_orbit": 116,
+   "name": "Ita",
+   "name_origin": "Stanton I d",
+   "star_system_name": "Stanton",
+   "planet_name": "Hurston"
+  },
+  {
+   "id": 50,
+   "id_star_system": 68,
+   "id_planet": 4,
+   "id_orbit": 4,
+   "name": "Lyria",
+   "name_origin": "Stanton III a",
+   "star_system_name": "Stanton",
+   "planet_name": "ArcCorp"
+  },
+  {
+   "id": 51,
+   "id_star_system": 68,
+   "id_planet": 116,
+   "id_orbit": 116,
+   "name": "Magda",
+   "name_origin": "Stanton I c",
+   "star_system_name": "Stanton",
+   "planet_name": "Hurston"
+  },
+  {
+   "id": 69,
+   "id_star_system": 64,
+   "id_planet": 244,
+   "id_orbit": 244,
+   "name": "Vatra",
+   "name_origin": "Vatra",
+   "star_system_name": "Pyro",
+   "planet_name": "Pyro V"
+  },
+  {
+   "id": 73,
+   "id_star_system": 64,
+   "id_planet": 244,
+   "id_orbit": 244,
+   "name": "Vuur",
+   "name_origin": "Vuur",
+   "star_system_name": "Pyro",
+   "planet_name": "Pyro V"
+  },
+  {
+   "id": 74,
+   "id_star_system": 68,
+   "id_planet": 4,
+   "id_orbit": 4,
+   "name": "Wala",
+   "name_origin": "Stanton III b",
+   "star_system_name": "Stanton",
+   "planet_name": "ArcCorp"
+  },
+  {
+   "id": 75,
+   "id_star_system": 68,
+   "id_planet": 59,
+   "id_orbit": 59,
+   "name": "Yela",
+   "name_origin": "Stanton II c",
+   "star_system_name": "Stanton",
+   "planet_name": "Crusader"
+  }
+ ]
+}

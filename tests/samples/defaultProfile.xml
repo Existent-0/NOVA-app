@@ -1,0 +1,33 @@
+<!-- Hand-made sample in the shape of the game's defaultProfile.xml. Not game data. -->
+<profile version="1" optionsVersion="2" rebindVersion="2">
+  <ActivationModes>
+    <ActivationMode name="tap" onPress="0" onHold="0" onRelease="1" multiTap="1" multiTapBlock="1" pressTriggerThreshold="-1" releaseTriggerThreshold="0.25" releaseTriggerDelay="0" retriggerable="0" />
+    <ActivationMode name="press" onPress="1" onHold="0" onRelease="0" multiTap="1" multiTapBlock="1" pressTriggerThreshold="-1" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="0" />
+    <ActivationMode name="double_tap" onPress="1" onHold="0" onRelease="0" multiTap="2" multiTapBlock="1" pressTriggerThreshold="-1" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="0" />
+    <ActivationMode name="delayed_press_long" onPress="1" onHold="0" onRelease="0" multiTap="1" multiTapBlock="1" pressTriggerThreshold="1.5" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="0" />
+  </ActivationModes>
+  <actionmap name="ship_general" version="1" UILabel="@ui_CGShipGeneral" UICategory="@ui_CCShip">
+    <action name="v_toggle_gear" activationMode="tap" keyboard="n" gamepad="dpad_down" joystick="button12" UILabel="@ui_CIToggleGear" UIDescription="@ui_CIToggleGearDesc" />
+    <action name="v_eject" activationMode="press" keyboard="u+lshift" joystick=" " UILabel="@ui_CIEject" />
+    <action name="v_self_destruct" activationMode="delayed_press_long" keyboard="backspace" UILabel="@ui_CISelfDestruct" />
+    <action name="v_fire" activationMode="press" mouse="mouse1" joystick="button1" UILabel="@ui_CIFire" />
+    <action name="v_look_x" keyboard=" " mouse="maxis_x" UILabel="@ui_CILookX" />
+    <action name="v_cooler_up" onPress="1" onHold="1" keyboard=" " joystick=" " UILabel="@ui_CICoolerUp" />
+    <action name="v_hidden_internal" activationMode="press" keyboard="f12" />
+    <action name="v_nothing" activationMode="press" keyboard=" " joystick=" " UILabel="@ui_CINothing" />
+  </actionmap>
+  <actionmap name="on_foot" version="1" UILabel="@ui_CGOnFoot" UICategory="@ui_CCFPS">
+    <action name="prone_roll_left" joystick=" " UILabel="@ui_CIProneRollLeft">
+      <keyboard activationMode="double_tap" input="q" />
+      <gamepad activationMode="tap" input="shoulderl+thumbl_left" />
+    </action>
+    <action name="wave" activationMode="press" UILabel="@ui_CIWave">
+      <keyboard>
+        <inputdata input="lalt+w" />
+      </keyboard>
+    </action>
+  </actionmap>
+  <actionmap name="debug" version="1">
+    <action name="debug_thing" activationMode="press" keyboard="f11" UILabel="@ui_Debug" />
+  </actionmap>
+</profile>

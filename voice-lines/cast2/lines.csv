@@ -1,0 +1,442 @@
+pack,clip,n,text
+Driftwood,confirmed,1,"[Relaxed] Yeah, man. Done."
+Driftwood,confirmed,2,"[Lazy drawl] Sure thing, dude."
+Driftwood,confirmed,3,[Mellow] Totally on it.
+Driftwood,confirmed,4,"[Chill, half-smiling] Easy. Done."
+Driftwood,confirmed,5,[Drawn out] Ohhh yeah. Got it.
+Driftwood,confirmed,6,"[Laid-back] No worries, man."
+Driftwood,confirmed,7,[Sleepy] Mm-hm. Handled.
+Driftwood,confirmed,8,[Amused] Heh. Right on.
+Driftwood,confirmed,9,"[Relaxed] You got it, brother."
+Driftwood,confirmed,10,"[Unhurried] Done and done, man."
+Driftwood,confirmed,11,"[Mellow] Cool, cool. It's happening."
+Driftwood,confirmed,12,[Chill] Far out. Done.
+Driftwood,confirmed,13,"[Lazy, pleased] Smooth."
+Driftwood,confirmed,14,[Content sigh] Ahh... yeah. Did it.
+Driftwood,confirmed,15,"[Easygoing] Whatever you need, man."
+Driftwood,confirmed,16,"[Relaxed chuckle] Heh, nice. Done."
+Driftwood,confirmed,17,"[Drowsy] Yeah... yeah, that's done."
+Driftwood,confirmed,18,[Mellow] Groovy.
+Driftwood,confirmed,19,"[Laid-back] It's all good, man."
+Driftwood,confirmed,20,"[Unbothered] Sure, why not."
+Driftwood,confirmed,21,"[Chill] Right on, right on."
+Driftwood,confirmed,22,[Lazy drawl] Consider it... handled.
+Driftwood,confirmed,23,"[Amused] Ha. Nailed it, man."
+Driftwood,confirmed,24,[Relaxed] Mm. Flowin'.
+Driftwood,confirmed,25,"[Easygoing] Yeah dude, no stress."
+Driftwood,confirmed,26,"[Mellow, approving] Nice vibe. Done."
+Driftwood,confirmed,27,[Slow] Okay... cool. Did the thing.
+Driftwood,confirmed,28,"[Relaxed, unsure] Copy that, man... I think."
+Driftwood,confirmed,29,[Content] Easy breezy.
+Driftwood,confirmed,30,"[Lazy grin] Way ahead of you, man."
+Driftwood,repeat,1,"[Confused] Wait, what, man?"
+Driftwood,repeat,2,[Drowsy] Huh? Say that again.
+Driftwood,repeat,3,"[Sheepish] Sorry, dude, I zoned out."
+Driftwood,repeat,4,[Confused] Come again?
+Driftwood,repeat,5,"[Mellow] Didn't catch that, man."
+Driftwood,repeat,6,[Slow] Uh... one more time?
+Driftwood,repeat,7,[Amused] Heh. No idea what you said.
+Driftwood,repeat,8,[Confused] Whoa. Run that by me again.
+Driftwood,repeat,9,"[Spaced out] I was somewhere else, man. Again?"
+Driftwood,repeat,10,[Sleepy] Mm? What was that?
+Driftwood,repeat,11,"[Puzzled] That went right over my head, dude."
+Driftwood,repeat,12,"[Chill] Say it slower, man."
+Driftwood,repeat,13,"[Hazy] Sorry, my brain's buffering."
+Driftwood,repeat,14,[Confused] Uhh... what?
+Driftwood,repeat,15,"[Laid-back] Didn't land, man. Again?"
+Driftwood,repeat,16,"[Gentle] Try that one more time, dude."
+Driftwood,repeat,17,[Lost] I heard words... just not which ones.
+Driftwood,repeat,18,[Drowsy] Huh... say again?
+Driftwood,repeat,19,"[Amused] Dude, I got nothing."
+Driftwood,repeat,20,[Confused chuckle] Heh... what?
+Driftwood,unavailable,1,"[Apologetic] Can't, man. Nothing's bound to that."
+Driftwood,unavailable,2,"[Mellow] That one's got no key, dude."
+Driftwood,unavailable,3,"[Confused] There's no button for that, man."
+Driftwood,unavailable,4,[Laid-back] No key set for that one. Bummer.
+Driftwood,unavailable,5,"[Shrugging] Nothing to press, dude."
+Driftwood,aborted,1,"[Unbothered] Okay, stopping. No biggie."
+Driftwood,aborted,2,"[Relaxed] Bailing on that, man."
+Driftwood,aborted,3,"[Mellow] Cool, we'll skip it."
+Driftwood,aborted,4,[Easygoing] Scrapped. All good.
+Driftwood,aborted,5,[Lazy] Aaand... stopped.
+Haze,confirmed,1,"[Dreamy] Mmm, okay. Done."
+Haze,confirmed,2,"[Giggly] Hehe, got it."
+Haze,confirmed,3,"[Relaxed] Sure thing, babe."
+Haze,confirmed,4,[Mellow] Totally.
+Haze,confirmed,5,"[Soft, sleepy] Yeah... done."
+Haze,confirmed,6,"[Cheerful, slow] Ooh, yes. On it."
+Haze,confirmed,7,[Laid-back] Easy peasy.
+Haze,confirmed,8,"[Dreamy] Done, and it was beautiful."
+Haze,confirmed,9,"[Amused] Ha, okay. Did it."
+Haze,confirmed,10,"[Chill] You got it, friend."
+Haze,confirmed,11,[Content sigh] Mm. Handled.
+Haze,confirmed,12,[Warm] Yep. All set.
+Haze,confirmed,13,[Drawn out] Suuure.
+Haze,confirmed,14,"[Playful] Aye aye, space cadet."
+Haze,confirmed,15,[Mellow] Good vibes. Done.
+Haze,confirmed,16,"[Giggles] Okay, okay. Did it."
+Haze,confirmed,17,[Relaxed] No problem at all.
+Haze,confirmed,18,[Dreamy] Floating... and done.
+Haze,confirmed,19,[Easygoing] Mm-hm. Took care of it.
+Haze,confirmed,20,"[Approving] Ooh, nice one."
+Haze,confirmed,21,[Laid-back] Smooth sailing.
+Haze,confirmed,22,"[Sleepy] Yeah, yeah. Got you."
+Haze,confirmed,23,[Cheerful] Doing the thing!
+Haze,confirmed,24,"[Mellow] It is done, my friend."
+Haze,confirmed,25,[Soft laugh] Heh. Easy.
+Haze,confirmed,26,"[Relaxed] Sure, why not."
+Haze,confirmed,27,[Warm] Anything for you.
+Haze,confirmed,28,[Dreamy] Cosmic. Done.
+Haze,confirmed,29,[Chill] Right on.
+Haze,confirmed,30,[Playful] Look at us go.
+Haze,repeat,1,[Confused] Wait... what?
+Haze,repeat,2,"[Giggles] Sorry, I spaced."
+Haze,repeat,3,[Dreamy] Hm? Say it again?
+Haze,repeat,4,"[Puzzled] I didn't get that, friend."
+Haze,repeat,5,[Sleepy] Huh? One more time.
+Haze,repeat,6,"[Amused] Hehe, no clue what that was."
+Haze,repeat,7,[Soft] Could you say that again?
+Haze,repeat,8,[Lost] My brain went somewhere else. Again?
+Haze,repeat,9,"[Confused] Uhh, what now?"
+Haze,repeat,10,[Mellow] Didn't quite catch it.
+Haze,repeat,11,"[Hazy] Wait, I lost it. Repeat that?"
+Haze,repeat,12,"[Playful] Say what, space cadet?"
+Haze,repeat,13,"[Gentle] Slower, maybe?"
+Haze,repeat,14,[Confused giggle] That made no sense to me.
+Haze,repeat,15,"[Drowsy] Mm? Sorry, what?"
+Haze,repeat,16,[Curious] Was that a command?
+Haze,repeat,17,[Dreamy] Pretty words. No idea what they meant.
+Haze,repeat,18,[Laid-back] Didn't land. Try again?
+Haze,repeat,19,[Puzzled] Hm... come again?
+Haze,repeat,20,"[Apologetic] Sorry, babe. Missed it."
+Haze,unavailable,1,"[Apologetic] Hmm, there's no key for that."
+Haze,unavailable,2,[Confused] That one isn't bound to anything.
+Haze,unavailable,3,"[Mellow] No button for that, friend."
+Haze,unavailable,4,[Soft] Can't. Nothing's set for that.
+Haze,unavailable,5,[Dreamy sigh] No key... no can do.
+Haze,aborted,1,"[Relaxed] Okay, stopping."
+Haze,aborted,2,"[Mellow] Never mind, then."
+Haze,aborted,3,[Unbothered] Cancelled. No stress.
+Haze,aborted,4,[Soft] Letting that one go.
+Haze,aborted,5,[Giggles] Aaand we're not doing that.
+Jeeves,confirmed,1,"[Polished] Very good, sir."
+Jeeves,confirmed,2,[Calm] Done.
+Jeeves,confirmed,3,"[Dry, courteous] Right away."
+Jeeves,confirmed,4,[Composed] Consider it done.
+Jeeves,confirmed,5,[Crisp] Executed.
+Jeeves,confirmed,6,"[Refined] At once, sir."
+Jeeves,confirmed,7,[Measured] Confirmed.
+Jeeves,confirmed,8,[Understated] Of course.
+Jeeves,confirmed,9,"[Warm, dry] As you wish."
+Jeeves,confirmed,10,[Calm] Handled.
+Jeeves,confirmed,11,[Composed] Certainly.
+Jeeves,confirmed,12,"[Crisp] Done, sir."
+Jeeves,confirmed,13,[Dry wit] A sound choice. Done.
+Jeeves,confirmed,14,[Courteous] It's taken care of.
+Jeeves,confirmed,15,[Measured] Underway.
+Jeeves,confirmed,16,[Polished] Quite so.
+Jeeves,confirmed,17,[Calm] All in order.
+Jeeves,confirmed,18,"[Understated] Done, as requested."
+Jeeves,confirmed,19,[Refined] Right you are.
+Jeeves,confirmed,20,[Composed] Acknowledged.
+Jeeves,confirmed,21,[Dry] Naturally.
+Jeeves,confirmed,22,[Crisp] Complete.
+Jeeves,confirmed,23,[Courteous] With pleasure.
+Jeeves,confirmed,24,[Calm] Proceeding.
+Jeeves,confirmed,25,[Dry amusement] Already seen to.
+Jeeves,repeat,1,[Polite] I beg your pardon?
+Jeeves,repeat,2,"[Courteous] Once more, sir?"
+Jeeves,repeat,3,[Measured] I didn't quite catch that.
+Jeeves,repeat,4,"[Calm] Say again, please."
+Jeeves,repeat,5,[Dry] I'm afraid that eluded me.
+Jeeves,repeat,6,[Polished] Could you repeat that?
+Jeeves,repeat,7,"[Courteous] Sorry, sir?"
+Jeeves,repeat,8,[Composed] Not understood.
+Jeeves,repeat,9,"[Dry wit] I don't believe that was English, sir."
+Jeeves,repeat,10,"[Measured] Again, if you would."
+Jeeves,repeat,11,[Polite] Pardon?
+Jeeves,repeat,12,"[Calm] I missed that, sir."
+Jeeves,repeat,13,[Refined] Would you mind repeating that?
+Jeeves,repeat,14,"[Dry] Unclear, I'm afraid."
+Jeeves,repeat,15,"[Courteous] One more time, please."
+Jeeves,repeat,16,[Composed] I didn't recognise that order.
+Jeeves,unavailable,1,[Polite] I'm afraid that has no key assigned.
+Jeeves,unavailable,2,"[Measured] There's no binding for that, sir."
+Jeeves,unavailable,3,[Courteous] That action isn't bound.
+Jeeves,unavailable,4,"[Dry] Nothing to press for that one, I'm afraid."
+Jeeves,unavailable,5,"[Calm] Unable, sir. No key is set."
+Jeeves,aborted,1,[Calm] Stopping.
+Jeeves,aborted,2,[Composed] Belay that. Halted.
+Jeeves,aborted,3,"[Polished] Cancelled, sir."
+Jeeves,aborted,4,[Measured] Standing down.
+Jeeves,aborted,5,"[Dry] Never mind, then."
+Officer,confirmed,1,[Crisp] Confirmed.
+Officer,confirmed,2,[Professional] Acknowledged.
+Officer,confirmed,3,[Brisk] Done.
+Officer,confirmed,4,[Composed] Copy.
+Officer,confirmed,5,[Efficient] Executing.
+Officer,confirmed,6,[Firm] Understood.
+Officer,confirmed,7,[Crisp] Order received.
+Officer,confirmed,8,[Calm] Complete.
+Officer,confirmed,9,[Professional] On it.
+Officer,confirmed,10,[Brisk] Right away.
+Officer,confirmed,11,[Composed] Carried out.
+Officer,confirmed,12,[Crisp] Affirmative.
+Officer,confirmed,13,[Efficient] Handled.
+Officer,confirmed,14,"[Calm] Done, Captain."
+Officer,confirmed,15,[Professional] Roger.
+Officer,confirmed,16,[Firm] Proceeding.
+Officer,confirmed,17,[Composed] As ordered.
+Officer,confirmed,18,[Crisp] Copy that.
+Officer,confirmed,19,[Efficient] Complete. Standing by.
+Officer,confirmed,20,"[Professional] Confirmed, Captain."
+Officer,confirmed,21,[Brisk] Underway.
+Officer,confirmed,22,[Calm] Taken care of.
+Officer,confirmed,23,[Crisp] Aye.
+Officer,confirmed,24,[Composed] Done. Next?
+Officer,repeat,1,[Crisp] Say again.
+Officer,repeat,2,"[Professional] Repeat, please."
+Officer,repeat,3,[Composed] Not understood.
+Officer,repeat,4,[Calm] Didn't catch that.
+Officer,repeat,5,[Firm] Unclear. Say again.
+Officer,repeat,6,"[Brisk] Again, please."
+Officer,repeat,7,[Professional] Command not recognised.
+Officer,repeat,8,[Composed] Please repeat.
+Officer,repeat,9,[Crisp] Negative copy.
+Officer,repeat,10,"[Calm] One more time, Captain."
+Officer,repeat,11,[Efficient] Unclear order.
+Officer,repeat,12,[Professional] I missed that.
+Officer,repeat,13,[Firm] Repeat your last.
+Officer,repeat,14,[Crisp] Garbled. Again.
+Officer,repeat,15,"[Composed] Say again, Captain."
+Officer,repeat,16,[Calm] Please restate.
+Officer,unavailable,1,[Professional] That action has no key bound.
+Officer,unavailable,2,[Crisp] No binding set.
+Officer,unavailable,3,[Composed] Unable. Nothing is bound to that.
+Officer,unavailable,4,[Firm] No key assigned to that action.
+Officer,unavailable,5,"[Calm] Can't do that, Captain. It's not bound."
+Officer,aborted,1,[Crisp] Aborted.
+Officer,aborted,2,[Firm] Halting.
+Officer,aborted,3,[Professional] Cancelled.
+Officer,aborted,4,[Composed] Standing down.
+Officer,aborted,5,[Brisk] Stopped.
+Vanguard,confirmed,1,"[Deep, grave] It is done."
+Vanguard,confirmed,2,[Commanding] Done.
+Vanguard,confirmed,3,"[Low, firm] Acknowledged."
+Vanguard,confirmed,4,[Stern] As you command.
+Vanguard,confirmed,5,[Gravelly] Executed.
+Vanguard,confirmed,6,"[Heavy, resolute] It shall be done."
+Vanguard,confirmed,7,[Deep] Understood.
+Vanguard,confirmed,8,[Grim satisfaction] Good.
+Vanguard,confirmed,9,[Stern] Without delay.
+Vanguard,confirmed,10,"[Low, powerful] Complete."
+Vanguard,confirmed,11,[Proud] A worthy order.
+Vanguard,confirmed,12,[Gravelly] Confirmed.
+Vanguard,confirmed,13,[Grave] It is finished.
+Vanguard,confirmed,14,[Commanding] Proceeding.
+Vanguard,confirmed,15,[Stern approval] Acceptable.
+Vanguard,confirmed,16,[Deep] Done. Without hesitation.
+Vanguard,confirmed,17,[Resolute] It is seen to.
+Vanguard,confirmed,18,[Low growl] Carried out.
+Vanguard,confirmed,19,[Heavy] Your order stands.
+Vanguard,confirmed,20,[Proud] Swiftly done.
+Vanguard,confirmed,21,[Grave] So it is.
+Vanguard,confirmed,22,[Commanding] Affirmative.
+Vanguard,confirmed,23,[Stern] Executed with honor.
+Vanguard,confirmed,24,"[Deep, satisfied] Good. It is complete."
+Vanguard,confirmed,25,[Resolute] Your will is done.
+Vanguard,confirmed,26,"[Low, firm] At once."
+Vanguard,repeat,1,[Stern] Repeat yourself.
+Vanguard,repeat,2,"[Deep, impatient] Speak clearly."
+Vanguard,repeat,3,[Gravelly] I did not understand.
+Vanguard,repeat,4,[Commanding] Again.
+Vanguard,repeat,5,[Grave] Your words were unclear.
+Vanguard,repeat,6,[Stern] State your order plainly.
+Vanguard,repeat,7,"[Low, firm] Say it again."
+Vanguard,repeat,8,[Irritated growl] What?
+Vanguard,repeat,9,[Deep] That is not an order I know.
+Vanguard,repeat,10,[Commanding] Speak up.
+Vanguard,repeat,11,[Stern] Unclear. Repeat.
+Vanguard,repeat,12,[Heavy sigh] Again. Clearly this time.
+Vanguard,repeat,13,[Grave] I heard nothing worth answering.
+Vanguard,repeat,14,[Low] Your command was lost.
+Vanguard,repeat,15,[Stern] Say again.
+Vanguard,repeat,16,[Impatient] Do not mumble.
+Vanguard,repeat,17,[Deep] I await a clear order.
+Vanguard,repeat,18,[Gravelly] Repeat the command.
+Vanguard,unavailable,1,[Stern] There is no key for that.
+Vanguard,unavailable,2,[Deep] That action is unbound.
+Vanguard,unavailable,3,[Grave] I cannot. Nothing is bound to it.
+Vanguard,unavailable,4,[Irritated] No key. Assign one.
+Vanguard,unavailable,5,"[Low, firm] Unbound. It cannot be done."
+Vanguard,aborted,1,[Grave] Halted.
+Vanguard,aborted,2,[Stern] We stand down.
+Vanguard,aborted,3,[Commanding] Abort.
+Vanguard,aborted,4,[Deep] It is stopped.
+Vanguard,aborted,5,[Grim] Withdrawn.
+Joe,confirmed,1,[Matter-of-fact] Done.
+Joe,confirmed,2,[Casual] Got it.
+Joe,confirmed,3,[Flat] Yep.
+Joe,confirmed,4,"[Neutral] Okay, done."
+Joe,confirmed,5,[Casual] On it.
+Joe,confirmed,6,[Plain] Sure.
+Joe,confirmed,7,[Matter-of-fact] Handled.
+Joe,confirmed,8,[Casual] Alright.
+Joe,confirmed,9,[Neutral] There you go.
+Joe,confirmed,10,"[Flat] Yeah, done."
+Joe,confirmed,11,[Practical] Taken care of.
+Joe,confirmed,12,[Casual] Okay.
+Joe,confirmed,13,[Matter-of-fact] All set.
+Joe,confirmed,14,[Plain] Sure thing.
+Joe,confirmed,15,[Easy] No problem.
+Joe,confirmed,16,[Neutral] Did it.
+Joe,confirmed,17,"[Casual] Yep, got it."
+Joe,confirmed,18,[Matter-of-fact] That's done.
+Joe,confirmed,19,[Brief] Okay. Next.
+Joe,confirmed,20,[Practical] Easy enough.
+Joe,confirmed,21,[Casual] You got it.
+Joe,confirmed,22,[Flat] Done deal.
+Joe,confirmed,23,"[Neutral] Alright, that's set."
+Joe,confirmed,24,[Casual] Copy.
+Joe,confirmed,25,"[Matter-of-fact] Okay, doing it."
+Joe,confirmed,26,[Plain] Can do.
+Joe,confirmed,27,"[Easy] Yep, no problem."
+Joe,confirmed,28,[Neutral] Right.
+Joe,confirmed,29,[Casual] Sorted.
+Joe,confirmed,30,[Matter-of-fact] Okay. Finished.
+Joe,repeat,1,[Casual] What was that?
+Joe,repeat,2,[Neutral] Didn't get that.
+Joe,repeat,3,[Plain] Say again?
+Joe,repeat,4,[Flat] Huh?
+Joe,repeat,5,[Matter-of-fact] Didn't catch it.
+Joe,repeat,6,[Casual] One more time?
+Joe,repeat,7,"[Neutral] Sorry, what?"
+Joe,repeat,8,[Practical] Try that again.
+Joe,repeat,9,"[Flat] Nope, missed it."
+Joe,repeat,10,[Casual] Come again?
+Joe,repeat,11,[Matter-of-fact] Not sure what you said.
+Joe,repeat,12,[Neutral] Again?
+Joe,repeat,13,[Plain] Didn't hear you.
+Joe,repeat,14,[Casual] Lost me there.
+Joe,repeat,15,[Matter-of-fact] That's not a command I know.
+Joe,repeat,16,[Neutral] Repeat that?
+Joe,repeat,17,[Casual] Say that again?
+Joe,repeat,18,[Flat] What?
+Joe,repeat,19,"[Practical] Slower, maybe."
+Joe,repeat,20,[Neutral] Missed that one.
+Joe,unavailable,1,[Matter-of-fact] That's not bound to anything.
+Joe,unavailable,2,[Casual] No key for that one.
+Joe,unavailable,3,[Neutral] Can't. Nothing's set for that.
+Joe,unavailable,4,[Flat] No keybind.
+Joe,unavailable,5,[Practical] You'll need to bind that first.
+Joe,aborted,1,[Matter-of-fact] Stopped.
+Joe,aborted,2,"[Casual] Okay, cancelling."
+Joe,aborted,3,[Flat] Never mind.
+Joe,aborted,4,[Neutral] Called it off.
+Joe,aborted,5,"[Plain] Alright, stopping."
+Duchess,confirmed,1,"[Bright, posh] Lovely. Done."
+Duchess,confirmed,2,"[Warm] Of course, darling."
+Duchess,confirmed,3,[Crisp] Right away.
+Duchess,confirmed,4,[Pleased] Splendid.
+Duchess,confirmed,5,[Polite] Certainly.
+Duchess,confirmed,6,[Cheerful] Done and dusted.
+Duchess,confirmed,7,[Composed] Consider it done.
+Duchess,confirmed,8,[Warm] There we are.
+Duchess,confirmed,9,[Brisk] Jolly good.
+Duchess,confirmed,10,[Polished] Quite right.
+Duchess,confirmed,11,"[Amused] Oh, easily."
+Duchess,confirmed,12,[Pleased] Marvellous.
+Duchess,confirmed,13,"[Warm] All sorted, love."
+Duchess,confirmed,14,[Composed] Very well.
+Duchess,confirmed,15,[Bright] Righto.
+Duchess,confirmed,16,[Polite] As you wish.
+Duchess,confirmed,17,[Dry] Naturally.
+Duchess,confirmed,18,[Cheerful] Off it goes.
+Duchess,confirmed,19,"[Warm] Done, dear."
+Duchess,confirmed,20,[Pleased] Brilliant.
+Duchess,confirmed,21,[Crisp] Handled.
+Duchess,confirmed,22,[Amused] Child's play.
+Duchess,confirmed,23,[Polished] With pleasure.
+Duchess,confirmed,24,[Bright] Lovely stuff.
+Duchess,confirmed,25,[Composed] It's done.
+Duchess,confirmed,26,[Warm] Right you are.
+Duchess,confirmed,27,[Brisk] On it.
+Duchess,confirmed,28,[Dry wit] Done before you'd finished asking.
+Duchess,repeat,1,"[Polite] Sorry, darling?"
+Duchess,repeat,2,[Puzzled] I beg your pardon?
+Duchess,repeat,3,"[Warm] Once more, love?"
+Duchess,repeat,4,[Composed] I didn't quite catch that.
+Duchess,repeat,5,[Dry] Come again?
+Duchess,repeat,6,[Polite] Pardon?
+Duchess,repeat,7,[Bemused] I'm not sure what that was.
+Duchess,repeat,8,[Warm] Say that again for me?
+Duchess,repeat,9,"[Crisp] Not understood, I'm afraid."
+Duchess,repeat,10,[Amused] That went right past me.
+Duchess,repeat,11,[Polished] Would you repeat that?
+Duchess,repeat,12,"[Puzzled] Sorry, what was that?"
+Duchess,repeat,13,"[Gentle] A bit clearer, perhaps?"
+Duchess,repeat,14,"[Dry] I'm sorry, I'm none the wiser."
+Duchess,repeat,15,"[Polite] One more time, please."
+Duchess,repeat,16,[Bemused] Hm? Again?
+Duchess,repeat,17,"[Composed] I missed that, I'm afraid."
+Duchess,repeat,18,"[Warm] Try me again, darling."
+Duchess,unavailable,1,[Apologetic] I'm afraid that hasn't got a key.
+Duchess,unavailable,2,"[Polite] Nothing's bound to that one, love."
+Duchess,unavailable,3,"[Composed] That action isn't bound, I'm afraid."
+Duchess,unavailable,4,"[Dry] There's no key for that, darling."
+Duchess,unavailable,5,"[Crisp] Can't, I'm afraid. No binding."
+Duchess,aborted,1,[Composed] Stopping.
+Duchess,aborted,2,"[Brisk] Right, cancelled."
+Duchess,aborted,3,"[Dry] Never mind, then."
+Duchess,aborted,4,[Polite] Called off.
+Duchess,aborted,5,[Crisp] Halted.
+Tactical,confirmed,1,[Clipped] Copy.
+Tactical,confirmed,2,"[Tactical, terse] Roger."
+Tactical,confirmed,3,[Clipped] Wilco.
+Tactical,confirmed,4,[Flat] Affirm.
+Tactical,confirmed,5,[Terse] Done.
+Tactical,confirmed,6,"[Clipped] Copy, executing."
+Tactical,confirmed,7,[Tactical] Solid copy.
+Tactical,confirmed,8,[Terse] Good copy.
+Tactical,confirmed,9,[Flat] Action complete.
+Tactical,confirmed,10,[Clipped] On it.
+Tactical,confirmed,11,"[Tactical] Roger, done."
+Tactical,confirmed,12,[Terse] Executed.
+Tactical,confirmed,13,[Clipped] Copy all.
+Tactical,confirmed,14,[Flat] Done. Standing by.
+Tactical,confirmed,15,[Tactical] Affirmative.
+Tactical,confirmed,16,[Terse] Moving.
+Tactical,confirmed,17,[Clipped] Lima Charlie.
+Tactical,confirmed,18,"[Tactical] Copy, complete."
+Tactical,confirmed,19,"[Flat] Done, out."
+Tactical,confirmed,20,[Clipped] Roger that.
+Tactical,confirmed,21,[Terse] Acknowledged.
+Tactical,confirmed,22,[Tactical] Order executed.
+Tactical,confirmed,23,[Clipped] Confirmed.
+Tactical,confirmed,24,[Flat] Good to go.
+Tactical,repeat,1,[Clipped] Say again.
+Tactical,repeat,2,"[Terse] Say again, over."
+Tactical,repeat,3,[Tactical] Negative copy.
+Tactical,repeat,4,[Flat] Broken. Repeat.
+Tactical,repeat,5,[Clipped] Didn't copy.
+Tactical,repeat,6,[Terse] Repeat last.
+Tactical,repeat,7,[Tactical] Unreadable. Say again.
+Tactical,repeat,8,[Clipped] Garbled.
+Tactical,repeat,9,[Flat] No copy.
+Tactical,repeat,10,[Terse] Come again.
+Tactical,repeat,11,[Tactical] Comms garbled. Repeat.
+Tactical,repeat,12,[Clipped] Negative. Repeat.
+Tactical,repeat,13,"[Flat] Unclear, over."
+Tactical,repeat,14,[Terse] Request repeat.
+Tactical,repeat,15,[Tactical] Weak copy. Say again.
+Tactical,repeat,16,[Clipped] Not copied.
+Tactical,unavailable,1,[Clipped] No bind on that.
+Tactical,unavailable,2,[Terse] Negative. Unbound.
+Tactical,unavailable,3,[Tactical] Unable. No key assigned.
+Tactical,unavailable,4,[Flat] Can't execute. Not bound.
+Tactical,unavailable,5,[Clipped] Negative. No binding.
+Tactical,aborted,1,"[Clipped] Abort, abort."
+Tactical,aborted,2,[Terse] Scrubbed.
+Tactical,aborted,3,[Tactical] Cancel. Halting.
+Tactical,aborted,4,[Flat] Belay. Stopped.
+Tactical,aborted,5,[Clipped] Knock it off.

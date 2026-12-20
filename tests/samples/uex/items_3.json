@@ -1,0 +1,60 @@
+{
+ "status": "ok",
+ "http_code": 200,
+ "data": [
+  {
+   "id": 170,
+   "id_category": 3,
+   "name": "Venture Helmet White",
+   "slug": "venture-helmet-white",
+   "section": "Armor",
+   "category": "Helmets",
+   "company_name": "Roberts Space Industries"
+  },
+  {
+   "id": 415,
+   "id_category": 3,
+   "name": "ORC-mkX Helmet Arctic",
+   "slug": "orc-mkx-helmet-arctic",
+   "section": "Armor",
+   "category": "Helmets",
+   "company_name": "Clark Defense Systems"
+  },
+  {
+   "id": 416,
+   "id_category": 3,
+   "name": "ORC-mkX Helmet Desert",
+   "slug": "orc-mkx-helmet-desert",
+   "section": "Armor",
+   "category": "Helmets",
+   "company_name": "Clark Defense Systems"
+  },
+  {
+   "id": 417,
+   "id_category": 3,
+   "name": "ORC-mkX Helmet Twilight",
+   "slug": "orc-mkx-helmet-twilight",
+   "section": "Armor",
+   "category": "Helmets",
+   "company_name": "Clark Defense Systems"
+  },
+  {
+   "id": 418,
+   "id_category": 3,
+   "name": "ORC-mkX Helmet Autumn",
+   "slug": "orc-mkx-helmet-autumn",
+   "section": "Armor",
+   "category": "Helmets",
+   "company_name": "Clark Defense Systems"
+  },
+  {
+   "id": 419,
+   "id_category": 3,
+   "name": "ORC-mkX Helmet Singularity",
+   "slug": "orc-mkx-helmet-singularity",
+   "section": "Armor",
+   "category": "Helmets",
+   "company_name": "Clark Defense Systems"
+  }
+ ]
+}

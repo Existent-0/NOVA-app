@@ -1,0 +1,722 @@
+# The Macro Pad key for each Star Citizen keybind, one line each:
+#
+#   keybind id | glyph | chip | caption | look
+#
+# keybind id: the game's action map and action name, as NOVA lists them.
+# glyph:  a Star Citizen icon in cig/ (its file name without .svg), or one of NOVA's
+#          own: "void:<name>" (dudecmd/streamdeck/keyart.py, VOID).
+#         "<icon>@left62" keeps the left 62% of the icon (drops an arrow built into it);
+#         "+up", "+down" or "+toggle" draws that arrow beside it instead.
+# chip:   the badge in the top-right corner: toggle, hold, up, down, plus, minus, next,
+#         prev, max, min, reset, lock, unlock, or a number. Empty for none.
+# caption: under the glyph, in capitals. Short: a key fits about twelve letters a line.
+# look:   ready (purple, the default), on (green, lit status light), off (dimmed, empty
+#         status light), good (green, no light), caution (amber), danger (red).
+#
+# Keybinds missing here get the plain NOVA key with their name on it.
+
+spaceship_movement/v_toggle_landing_system | icon_common_landing_gear@left62+toggle |  | Gear
+spaceship_movement/v_deploy_landing_system | icon_common_landing_gear_down |  | Gear Down | on
+spaceship_movement/v_retract_landing_system | icon_common_landing_gear@left62+up |  | Gear Up
+spaceship_movement/v_atc_request | icon_services_ship_landing |  | Request Landing
+spaceship_movement/v_atc_loading_area_request | derived_atc_cargo |  | Loading
+spaceship_movement/v_vtol_toggle | icon_common_VTOL | toggle | VTOL
+spaceship_movement/v_vtol_on | icon_common_VTOL |  | VTOL On | on
+spaceship_movement/v_vtol_off | icon_common_VTOL |  | VTOL Off | off
+spaceship_movement/v_ifcs_vector_decoupling_toggle | icon_common_gimbal_mode | toggle | Decouple
+spaceship_movement/v_ifcs_vector_decoupling_on | icon_common_gimbal_mode |  | Decoupled | on
+spaceship_movement/v_ifcs_vector_decoupling_off | icon_common_gimbal_mode |  | Coupled | off
+spaceship_movement/v_ifcs_throttle_swap_mode | VelocityCruiseIcon | toggle | Cruise
+spaceship_movement/v_ifcs_throttle_set_sticky | VelocityCruiseIcon |  | Cruise On | on
+spaceship_movement/v_ifcs_throttle_set_normal | VelocityCruiseIcon |  | Cruise Off | off
+spaceship_movement/v_ifcs_speed_limiter_toggle | icon_common_velocity_limiter | toggle | Limiter
+spaceship_movement/v_ifcs_speed_limiter_on | icon_common_velocity_limiter |  | Limiter On | on
+spaceship_movement/v_ifcs_speed_limiter_off | icon_common_velocity_limiter |  | Limiter Off | off
+spaceship_movement/v_ifcs_speed_limiter_increment | icon_common_velocity_limiter | plus | Limit Up
+spaceship_movement/v_ifcs_speed_limiter_decrement | icon_common_velocity_limiter | minus | Limit Down
+spaceship_movement/v_ifcs_toggle_esp | icon_common_ESP | toggle | ESP
+spaceship_movement/v_ifcs_esp_hold | icon_common_ESP | hold | ESP Hold
+spaceship_movement/v_ifcs_toggle_gforce_safety | icon_common_gforce_limiter | toggle | G-Safe
+spaceship_movement/v_ifcs_gsafe_on | icon_common_gforce_limiter |  | G-Safe On | on
+spaceship_movement/v_ifcs_gsafe_off | icon_common_gforce_limiter |  | G-Safe Off | off
+spaceship_movement/v_lock_rotation | icon_common_rotation_lock |  | Rot Lock
+vehicle_driver/v_lock_rotation | icon_common_rotation_lock |  | Rot Lock
+spaceship_movement/v_afterburner | void:boost |  | Boost | caution
+spaceship_movement/v_space_brake | void:brake |  | Brake
+lights_controller/v_lights | icon_common_ship_headlight | toggle | Lights
+lights_controller/v_lights_on | icon_common_ship_headlight |  | Lights On | on
+lights_controller/v_lights_off | icon_common_ship_headlight |  | Lights Off | off
+spaceship_general/v_flightready | icon_common_power_status |  | Flight Ready
+vehicle_general/v_flightready | icon_common_power_status |  | Flight Ready
+seat_general/v_toggle_flight_mode | icon_common_mode_scm |  | Flight
+seat_general/v_toggle_quantum_mode | quantum_navigation |  | Quantum
+seat_general/v_toggle_missile_mode | missile_bomb |  | Missile
+seat_general/v_toggle_scan_mode | icon_common_mode_sca |  | Scan
+seat_general/v_toggle_mining_mode | icon_common_mode_scm_min |  | Mining
+seat_general/v_toggle_salvage_mode | icon_common_mode_scm_sal |  | Salvage
+spaceship_view/v_ads_toggle | void:crosshair | toggle | Precision
+spaceship_view/v_ads_hold | void:crosshair | hold | Aim Hold
+spaceship_quantum/v_toggle_qdrive_engagement | quantum_travel | hold | Jump | caution
+spaceship_hud/v_starmap | icon_common_starmap_navigate |  | Map
+player/v_starmap | icon_common_starmap_navigate |  | Map
+vehicle_general/v_starmap | icon_common_starmap_navigate |  | Map
+spaceship_power/v_power_toggle | icon_common_power_status | toggle | Power
+spaceship_power/v_power_set_on | icon_common_power_status |  | Power On | on
+spaceship_power/v_power_set_off | icon_common_power_status |  | Power Off | off
+spaceship_power/v_power_toggle_thrusters | Engineering_Icon_ItemThrusters | toggle | Thrusters
+spaceship_power/v_power_set_thrusters_on | Engineering_Icon_ItemThrusters |  | Thrust On | on
+spaceship_power/v_power_set_thrusters_off | Engineering_Icon_ItemThrusters |  | Thrust Off | off
+spaceship_power/v_power_toggle_shields | Engineering_Icon_ItemShields | toggle | Shields
+spaceship_power/v_power_set_shields_on | Engineering_Icon_ItemShields |  | Shields On | on
+spaceship_power/v_power_set_shields_off | Engineering_Icon_ItemShields |  | Shields Off | off
+spaceship_power/v_power_toggle_weapons | Engineering_Icon_ItemWeapons | toggle | Weapons
+spaceship_power/v_power_set_weapons_on | Engineering_Icon_ItemWeapons |  | Guns On | on
+spaceship_power/v_power_set_weapons_off | Engineering_Icon_ItemWeapons |  | Guns Off | off
+spaceship_power/v_engineering_assignment_engine_increase | Engineering_Icon_ItemThrusters | plus | Engines Up
+spaceship_power/v_engineering_assignment_engine_decrease | Engineering_Icon_ItemThrusters | minus | Engines Down
+spaceship_power/v_engineering_assignment_engine_max | Engineering_Icon_ItemThrusters | max | Engines Max
+spaceship_power/v_engineering_assignment_shields_increase | Engineering_Icon_ItemShields | plus | Shields Up
+spaceship_power/v_engineering_assignment_shields_decrease | Engineering_Icon_ItemShields | minus | Shields Down
+spaceship_power/v_engineering_assignment_weapons_increase | Engineering_Icon_ItemWeapons | plus | Guns Up
+spaceship_power/v_engineering_assignment_weapons_decrease | Engineering_Icon_ItemWeapons | minus | Guns Down
+spaceship_power/v_engineering_assignment_reset | icon_common_power_status | reset | Power Reset
+spaceship_general/v_cooler_throttle_up | void:cooler | up | Coolers Up
+spaceship_general/v_cooler_throttle_down | void:cooler | down | Coolers Down
+spaceship_defensive/v_shield_raise_level_forward | void:shield-front |  | Front
+spaceship_defensive/v_shield_raise_level_back | void:shield-back |  | Back
+spaceship_defensive/v_shield_raise_level_left | void:shield-left |  | Left
+spaceship_defensive/v_shield_raise_level_right | void:shield-right |  | Right
+spaceship_defensive/v_shield_raise_level_up | void:shield-top |  | Top
+spaceship_defensive/v_shield_raise_level_down | void:shield-bottom |  | Bottom
+spaceship_defensive/v_shield_reset_level | MFD-Icon-Shield | reset | Even Out
+spaceship_weapons/v_weapon_gimbals_state_toggle | icon_common_gimbal_mode | toggle | Gimbals
+spaceship_weapons/v_weapon_gimbals_state_set_locked | icon_common_gimbal_mode |  | Gimbal Lock | on
+spaceship_weapons/v_weapon_gimbals_state_set_unlocked | icon_common_gimbal_mode |  | Gimbal Free | off
+spaceship_weapons/v_weapon_staggered_fire_toggle | icon_weapon_firemode_rapid | toggle | Stagger
+spaceship_weapons/v_weapon_staggered_fire_on | icon_weapon_firemode_rapid |  | Stagger On | on
+spaceship_weapons/v_weapon_staggered_fire_off | icon_weapon_firemode_rapid |  | Stagger Off | off
+spaceship_missiles/v_weapon_toggle_launch_missile | missile_bomb |  | Launch | danger
+spaceship_missiles/v_weapon_increase_max_missiles | missile_bomb | plus | Arm More
+spaceship_missiles/v_weapon_decrease_max_missiles | missile_bomb | minus | Arm Fewer
+spaceship_missiles/v_weapon_reset_max_missiles | missile_bomb | reset | Arm Reset
+spaceship_missiles/v_weapon_cycle_missile_fwd | missile_bomb | next | Next Type
+spaceship_missiles/v_weapon_cycle_missile_back | missile_bomb | prev | Prev Type
+spaceship_defensive/v_weapon_countermeasure_decoy_launch | Engineering_Icon_ItemCountermeasure |  | Decoy
+spaceship_defensive/v_weapon_countermeasure_decoy_burst_increase | Engineering_Icon_ItemCountermeasure | plus | Burst Up
+spaceship_defensive/v_weapon_countermeasure_decoy_burst_decrease | Engineering_Icon_ItemCountermeasure | minus | Burst Down
+spaceship_defensive/v_weapon_countermeasure_decoy_launch_panic | Engineering_Icon_ItemCountermeasure |  | Panic | danger
+spaceship_defensive/v_weapon_countermeasure_noise_launch | icon_common_signal_strength |  | Noise
+spaceship_targeting/v_target_lock_selected | icon_common_starmap_target_lock |  | Lock Target
+spaceship_targeting_advanced/v_target_under_reticle | icon_common_starmap_target_lock |  | Lock Aimed
+spaceship_targeting/v_target_unlock | void:target-open |  | Unlock Target
+spaceship_targeting_advanced/v_target_cycle_all_fwd | icon_common_starmap_target_lock | next | Next Target
+spaceship_targeting_advanced/v_target_cycle_all_back | icon_common_starmap_target_lock | prev | Prev Target
+spaceship_targeting_advanced/v_target_cycle_hostile_fwd | icon_common_starmap_target_lock | next | Next Hostile | danger
+spaceship_targeting/v_target_toggle_pin_index_1 | icon_common_location_pin | 1 | Pin 1
+spaceship_targeting/v_target_toggle_pin_index_2 | icon_common_location_pin | 2 | Pin 2
+spaceship_targeting/v_target_toggle_pin_index_3 | icon_common_location_pin | 3 | Pin 3
+spaceship_targeting/v_target_remove_all_pins | icon_common_location_pin | reset | Clear Pins
+spaceship_target_hailing/v_target_hail | icon_common_comms_audio_call |  | Hail
+spaceship_radar/v_invoke_ping | icon_common_radar |  | Ping
+spaceship_scanning/v_scanning_trigger_scan | icon_common_mfd_scanning |  | Scan
+spaceship_scanning/v_inc_scan_focus_level | icon_mining_focus |  | Wide Scan
+spaceship_scanning/v_dec_scan_focus_level | icon_mining_focus |  | Narrow Scan
+spaceship_mining/v_toggle_mining_laser_fire | icon_common_mining_laser_power | toggle | Laser
+spaceship_mining/v_toggle_mining_laser_type | icon_common_mining_laser_power | next | Swap Laser
+spaceship_mining/v_increase_mining_throttle | icon_common_mining_laser_power | plus | Laser Up
+spaceship_mining/v_decrease_mining_throttle | icon_common_mining_laser_power | minus | Laser Down
+spaceship_mining/v_mining_use_consumable1 | icon_common_full_canister | 1 | Module 1
+spaceship_mining/v_mining_use_consumable2 | icon_common_full_canister | 2 | Module 2
+spaceship_mining/v_mining_use_consumable3 | icon_common_full_canister | 3 | Module 3
+spaceship_mining/v_jettison_volatile_cargo | icon_common_3D_cargo_boxes |  | Jettison | caution
+spaceship_salvage/v_salvage_toggle_fire_focused | salvage | toggle | Salvage Fire
+spaceship_salvage/tractor_beam_vehicle_increase_distance | icon_common_tractor_push |  | Push
+spaceship_salvage/tractor_beam_vehicle_decrease_distance | icon_common_tractor_pull |  | Pull
+spaceship_general/v_toggle_all_doors | icon_common_Doors | toggle | Doors
+vehicle_general/v_toggle_all_doors | icon_common_Doors | toggle | Doors
+spaceship_general/v_open_all_doors | Engineering_Icon_RoomDoor_open |  | Open Doors | on
+vehicle_general/v_open_all_doors | Engineering_Icon_RoomDoor_open |  | Open Doors | on
+spaceship_general/v_close_all_doors | icon_common_door_closed_new |  | Close Doors | off
+vehicle_general/v_close_all_doors | icon_common_door_closed_new |  | Close Doors | off
+spaceship_general/v_toggle_all_doorlocks | icon_common_solid_critical_locked | toggle | Door Locks
+vehicle_general/v_toggle_all_doorlocks | icon_common_solid_critical_locked | toggle | Door Locks
+spaceship_general/v_lock_all_doors | icon_common_door_locked |  | Lock Doors | on
+vehicle_general/v_lock_all_doors | icon_common_door_locked |  | Lock Doors | on
+spaceship_general/v_unlock_all_doors | icon_common_door_unlocked |  | Unlock Doors | off
+vehicle_general/v_unlock_all_doors | icon_common_door_unlocked |  | Unlock Doors | off
+spaceship_general/v_toggle_all_portlocks | icon_common_solid_positive_unlocked | toggle | Port Locks
+vehicle_general/v_toggle_all_portlocks | icon_common_solid_positive_unlocked | toggle | Port Locks
+seat_general/v_enter_remote_turret_1 | icon_common_turret | 1 | Turret 1
+seat_general/v_enter_remote_turret_2 | icon_common_turret | 2 | Turret 2
+turret_movement/turret_remote_exit | icon_common_turret |  | Exit Turret
+turret_advanced/turret_recenter | icon_common_turret | reset | Recenter
+vehicle_mfd/v_mfd_interact_cycle_forwards_short | void:mfd | next | MFD Next
+vehicle_mfd/v_mfd_interact_cycle_backwards_short | void:mfd | prev | MFD Back
+player_input_optical_tracking/headtrack_enabled | icon_common_user_alt | toggle | Head Track
+player_input_optical_tracking/headtrack_recenter_device | icon_common_frame_player | reset | Head Reset
+spaceship_hud/mobiglas | MobiGlas-app-Icon-Home |  | mobiGlas
+player/mobiglas | MobiGlas-app-Icon-Home |  | mobiGlas
+vehicle_general/mobiglas | MobiGlas-app-Icon-Home |  | mobiGlas
+default/notification_accept | void:check |  | Accept | good
+default/notification_decline | void:close |  | Decline | danger
+seat_general/v_eject | marker_icon_escape_pod |  | Eject | danger
+seat_general/v_emergency_exit | marker_icon_area_entrance_exit |  | Emergency Exit | caution
+spaceship_general/v_self_destruct | icon_common_skull_death |  | Self Destruct | danger
+seat_general/v_view_look_behind | icon_eye | prev | Look Back
+seat_general/v_cycle_industrial_mode | icon_common_mode_scm_min | next | Industry Mode
+seat_general/v_toggle_refuel_mode | docking_refuel | toggle | Refuel
+seat_general/v_toggle_guns_mode | icon_common_mode_scm_gun | toggle | Guns
+seat_general/v_set_flight_mode | flight |  | Set Flight
+seat_general/v_set_guns_mode | icon_common_mode_scm_gun |  | Set Guns
+seat_general/v_set_quantum_mode | quantum_navigation |  | Set Quantum
+seat_general/v_set_missile_mode | missile_bomb |  | Set Missile
+seat_general/v_set_scan_mode | icon_common_mode_sca |  | Set Scan
+seat_general/v_set_mining_mode | icon_common_mode_scm_min |  | Set Mining
+seat_general/v_set_salvage_mode | icon_common_mode_scm_sal |  | Set Salvage
+seat_general/v_set_refuel_mode | icon_common_fuel_hydrogen |  | Set Refuel
+seat_general/v_operator_mode_cycle_forward | arrow_encased_carat_right | next | Next Mode
+seat_general/v_operator_mode_cycle_back | arrow_encased_carat_left | prev | Prev Mode
+seat_general/v_light_amplification_toggle | icon_common_infra_red | toggle | Light Amp
+seat_general/v_light_amplification_on | icon_common_infra_red |  | Light Amp On | on
+seat_general/v_light_amplification_off | icon_common_infra_red |  | Light Amp Off | off
+spaceship_general/v_lock_all_ports | icon_common_lock_action |  | Lock Ports
+vehicle_general/v_lock_all_ports | icon_common_lock_action |  | Lock Ports
+spaceship_general/v_unlock_all_ports | icon_common_unlock_action |  | Unlock Ports
+vehicle_general/v_unlock_all_ports | icon_common_unlock_action |  | Unlock Ports
+spaceship_movement/v_ifcs_speed_limiter_up | icon_common_move_up | hold | Limit Up
+spaceship_movement/v_ifcs_speed_limiter_down | icon_common_move_down | hold | Limit Down
+spaceship_movement/v_accel_range_up | VelocityCruiseIcon | hold | Accel Up
+spaceship_movement/v_accel_range_down | VelocityCruiseIcon | hold | Accel Down
+spaceship_movement/v_accel_range_increment | VelocityCruiseIcon | plus | Accel Up
+spaceship_movement/v_accel_range_decrement | VelocityCruiseIcon | minus | Accel Down
+spaceship_movement/v_ifcs_gravity_compensation_toggle | icon_common_gravity | toggle | Grav Comp
+spaceship_movement/v_ifcs_gravity_compensation_on | icon_common_gravity |  | Grav Comp On | on
+spaceship_movement/v_ifcs_gravity_compensation_off | icon_common_gravity |  | Grav Comp Off | off
+spaceship_movement/v_ifcs_wind_compensation_toggle | icon_common_signal_strength | toggle | Wind Comp
+spaceship_movement/v_ifcs_wind_compensation_on | icon_common_signal_strength |  | Wind Comp On | on
+spaceship_movement/v_ifcs_wind_compensation_off | icon_common_signal_strength |  | Wind Comp Off | off
+spaceship_movement/v_auto_precision_mode_toggle | void:crosshair | toggle | Auto Precision
+spaceship_movement/v_auto_precision_mode_on | void:crosshair |  | Auto Precision On | on
+spaceship_movement/v_auto_precision_mode_off | void:crosshair |  | Auto Precision Off | off
+spaceship_movement/v_ifcs_proximity_assist_toggle | icon_common_proximity_assist | toggle | Proximity
+spaceship_movement/v_ifcs_proximity_assist_on | icon_common_radar |  | Proximity On | on
+spaceship_movement/v_ifcs_proximity_assist_off | icon_common_radar |  | Proximity Off | off
+spaceship_movement/v_ifcs_stability_toggle | icon_common_rotation_lock | toggle | Stability
+spaceship_movement/v_ifcs_stability_on | icon_common_rotation_lock |  | Stability On | on
+spaceship_movement/v_ifcs_stability_off | icon_common_rotation_lock |  | Stability Off | off
+spaceship_movement/v_ifcs_command_toggle | icon_common_vehicle_wheel_control | toggle | Command
+spaceship_movement/v_ifcs_command_on | flight |  | Command On | on
+spaceship_movement/v_ifcs_command_off | flight |  | Command Off | off
+spaceship_movement/v_ifcs_core_toggle | icon_common_CPU | toggle | IFCS
+spaceship_movement/v_ifcs_core_on | icon_common_CPU |  | IFCS On | on
+spaceship_movement/v_ifcs_core_off | icon_common_CPU |  | IFCS Off | off
+spaceship_movement/v_ifcs_reset_gmeter_max | icon_common_reset | reset | G-Meter
+spaceship_movement/v_flight_advanced_hud_toggle | icon_hullscraping_brackets | toggle | Adv HUD
+spaceship_movement/v_flight_advanced_hud_on | void:crosshair |  | Adv HUD On | on
+spaceship_movement/v_flight_advanced_hud_off | void:crosshair |  | Adv HUD Off | off
+spaceship_movement/v_master_mode_cycle | icon_common_mode_scm | next | Master Mode
+spaceship_movement/v_master_mode_cycle_long | icon_common_mode_scm | hold | Master Mode
+spaceship_movement/v_master_mode_set_nav | icon_common_mode_qn |  | NAV Mode
+spaceship_movement/v_master_mode_set_scm | icon_common_mode_scm |  | SCM Mode
+spaceship_movement/v_transform_deploy | icon_common_move | up | Expand
+spaceship_movement/v_transform_retract | icon_common_move | down | Retract
+spaceship_movement/v_transform_cycle | icon_common_move | next | Configure
+spaceship_movement/v_autoland | icon_services_ship_landing |  | Autoland
+spaceship_docking/v_toggle_docking_request | icon_common_mode_scm_doc |  | Dock
+spaceship_docking/v_dock_toggle_view | icon_common_comms_video_call | toggle | Dock Cam
+spaceship_movement/v_pitch_up | void:pitch-up |  | Pitch Up
+spaceship_movement/v_pitch_down | void:pitch-down |  | Pitch Down
+spaceship_movement/v_yaw_left | void:yaw-left |  | Yaw Left
+spaceship_movement/v_yaw_right | void:yaw-right |  | Yaw Right
+spaceship_movement/v_roll_left | void:roll-left |  | Roll Left
+spaceship_movement/v_roll_right | void:roll-right |  | Roll Right
+spaceship_movement/v_roll_mouse | void:roll-right |  | Roll
+spaceship_movement/v_toggle_yaw_roll_swap | void:roll-right | toggle | Yaw Roll Swap
+spaceship_movement/v_toggle_relative_mouse_mode | void:mouse | toggle | Mouse Mode
+spaceship_movement/v_strafe_up | void:ship-up |  | Strafe Up
+spaceship_movement/v_strafe_down | void:ship-down |  | Strafe Down
+spaceship_movement/v_strafe_left | void:ship-left |  | Strafe Left
+spaceship_movement/v_strafe_right | void:ship-right |  | Strafe Right
+spaceship_movement/v_strafe_vertical | void:arrows-v |  | Strafe Vertical
+spaceship_movement/v_strafe_forward | void:ship-forward |  | Throttle Up
+spaceship_movement/v_strafe_back | void:ship-back |  | Throttle Down
+spaceship_movement/v_strafe_longitudinal_invert | icon_common_sort |  | Throttle Flip
+spaceship_movement/v_strafe_trim_set_short | void:trim |  | Trim Set
+spaceship_movement/v_strafe_trim_set_long | void:trim | hold | Trim Set
+spaceship_movement/v_strafe_trim_set_100_short | void:trim | max | Trim 100%
+spaceship_movement/v_strafe_trim_set_100_long | void:trim | hold | Trim 100%
+spaceship_movement/v_strafe_trim_set_50_short | void:trim |  | Trim 50%
+spaceship_movement/v_strafe_trim_set_50_long | void:trim | hold | Trim 50%
+spaceship_movement/v_strafe_trim_reset_short | void:trim | reset | Trim Off
+spaceship_movement/v_strafe_trim_reset_long | void:trim | hold | Trim Off
+spaceship_view/v_view_yaw_left | icon_eye | prev | Look Left
+spaceship_view/v_view_yaw_right | icon_eye | next | Look Right
+spaceship_view/v_view_pitch_up | icon_eye | up | Look Up
+spaceship_view/v_view_pitch_down | icon_eye | down | Look Down
+spaceship_view/v_view_cycle_fwd | icon_common_comms_video_call | next | Camera
+vehicle_general/v_view_cycle_fwd | icon_common_comms_video_call | next | Camera
+spaceship_view/v_view_mode | icon_common_comms_video_call | toggle | Orbit Mode
+spaceship_view/v_view_zoom_in | void:zoom | plus | Zoom In
+vehicle_general/v_view_zoom_in | void:zoom | plus | Zoom In
+spaceship_view/v_view_zoom_out | void:zoom | minus | Zoom Out
+vehicle_general/v_view_zoom_out | void:zoom | minus | Zoom Out
+spaceship_view/v_view_freelook_mode | icon_eye | hold | Freelook
+vehicle_general/v_view_freelook_mode | icon_eye | hold | Freelook
+spaceship_view/v_view_dynamic_zoom_rel | void:zoom |  | Zoom
+vehicle_driver/v_view_dynamic_zoom_rel | void:zoom |  | Zoom
+spaceship_view/v_view_dynamic_zoom_rel_in | void:zoom | plus | Zoom In
+vehicle_driver/v_view_dynamic_zoom_rel_in | void:zoom | plus | Zoom In
+spaceship_view/v_view_dynamic_zoom_rel_out | void:zoom | minus | Zoom Out
+vehicle_driver/v_view_dynamic_zoom_rel_out | void:zoom | minus | Zoom Out
+spaceship_view/v_view_dynamic_zoom_abs | void:zoom |  | Zoom
+vehicle_driver/v_view_dynamic_zoom_abs | void:zoom |  | Zoom
+spaceship_view/v_view_dynamic_zoom_abs_toggle | void:zoom | toggle | Zoom
+vehicle_driver/v_view_dynamic_zoom_abs_toggle | void:zoom | toggle | Zoom
+spaceship_view/v_ads_stable_max_zoom_hold | void:zoom | hold | Max Zoom
+spaceship_view/v_ads_cycle_tracking | void:crosshair | toggle | Tracking
+spaceship_hud/v_cycle_pitch_ladder_mode | void:crosshair | next | Pitch Ladder
+spaceship_hud/v_hud_open_scoreboard | void:list |  | Scoreboard
+player/pl_hud_open_scoreboard | void:list |  | Scoreboard
+spaceship_hud/visor_wipe | icon_common_helmet |  | Wipe Visor
+player/visor_wipe | icon_common_helmet |  | Wipe Visor
+vehicle_general/visor_wipe | icon_common_helmet |  | Wipe Visor
+vehicle_mfd/v_mfd_interact_cycle_forwards_long | void:mfd | hold | MFD Next
+vehicle_mfd/v_mfd_interact_cycle_backwards_long | void:mfd | hold | MFD Back
+vehicle_mfd/v_mfd_movement_up_short | icon_common_move_up |  | MFD Up
+vehicle_mfd/v_mfd_movement_up_long | icon_common_move_up | hold | MFD Up
+vehicle_mfd/v_mfd_movement_down_short | icon_common_move_down |  | MFD Down
+vehicle_mfd/v_mfd_movement_down_long | icon_common_move_down | hold | MFD Down
+vehicle_mfd/v_mfd_movement_left_short | arrow_encased_carat_left |  | MFD Left
+vehicle_mfd/v_mfd_movement_left_long | arrow_encased_carat_left | hold | MFD Left
+vehicle_mfd/v_mfd_movement_right_short | arrow_encased_carat_right |  | MFD Right
+vehicle_mfd/v_mfd_movement_right_long | arrow_encased_carat_right | hold | MFD Right
+vehicle_mfd/v_mfd_soft_select_mfd_primary_short | void:mfd |  | Main MFD
+vehicle_mfd/v_mfd_soft_select_mfd_primary_long | void:mfd | hold | Main MFD
+vehicle_mfd/v_mfd_soft_select_cast_left_short | void:mfd | prev | Cast Left
+vehicle_mfd/v_mfd_soft_select_cast_left_long | void:mfd | hold | Cast Left
+vehicle_mfd/v_mfd_soft_select_cast_right_short | void:mfd | next | Cast Right
+vehicle_mfd/v_mfd_soft_select_cast_right_long | void:mfd | hold | Cast Right
+vehicle_mfd/v_mfd_soft_select_mfd_1_short | void:mfd | 1 | MFD 1
+vehicle_mfd/v_mfd_soft_select_mfd_1_long | void:mfd | hold | MFD 1
+vehicle_mfd/v_mfd_soft_select_mfd_2_short | void:mfd | 2 | MFD 2
+vehicle_mfd/v_mfd_soft_select_mfd_2_long | void:mfd | hold | MFD 2
+vehicle_mfd/v_mfd_soft_select_mfd_3_short | void:mfd | 3 | MFD 3
+vehicle_mfd/v_mfd_soft_select_mfd_3_long | void:mfd | hold | MFD 3
+vehicle_mfd/v_mfd_soft_select_mfd_4_short | void:mfd | 4 | MFD 4
+vehicle_mfd/v_mfd_soft_select_mfd_4_long | void:mfd | hold | MFD 4
+vehicle_mfd/v_mfd_soft_select_mfd_5_short | void:mfd | 5 | MFD 5
+vehicle_mfd/v_mfd_soft_select_mfd_5_long | void:mfd | hold | MFD 5
+vehicle_mfd/v_mfd_soft_select_mfd_6_short | void:mfd | 6 | MFD 6
+vehicle_mfd/v_mfd_soft_select_mfd_6_long | void:mfd | hold | MFD 6
+vehicle_mfd/v_mfd_soft_select_mfd_7_short | void:mfd | 7 | MFD 7
+vehicle_mfd/v_mfd_soft_select_mfd_7_long | void:mfd | hold | MFD 7
+vehicle_mfd/v_mfd_soft_select_mfd_8_short | void:mfd | 8 | MFD 8
+vehicle_mfd/v_mfd_soft_select_mfd_8_long | void:mfd | hold | MFD 8
+vehicle_mfd/v_mfd_soft_select_mfd_9_short | void:mfd | 9 | MFD 9
+vehicle_mfd/v_mfd_soft_select_mfd_9_long | void:mfd | hold | MFD 9
+vehicle_mfd/v_mfd_soft_select_mfd_10_short | void:mfd | 10 | MFD 10
+vehicle_mfd/v_mfd_soft_select_mfd_10_long | void:mfd | hold | MFD 10
+vehicle_mfd/v_mfd_quick_action_repair_all | void:wrench |  | Repair All
+vehicle_mfd/v_mfd_select_view_self_status_short | ui_icon_vehicle_ship |  | Ship Status
+vehicle_mfd/v_mfd_select_view_self_status_long | ui_icon_vehicle_ship | hold | Ship Status
+vehicle_mfd/v_mfd_select_view_target_status_short | icon_common_starmap_target_lock |  | Target Status
+vehicle_mfd/v_mfd_select_view_target_status_long | icon_common_starmap_target_lock | hold | Target Status
+vehicle_mfd/v_mfd_select_view_scanning_short | scanning |  | Scan Page
+vehicle_mfd/v_mfd_select_view_scanning_long | scanning | hold | Scan Page
+vehicle_mfd/v_mfd_select_view_configuration_short | icon_common_customize |  | Ship Setup
+vehicle_mfd/v_mfd_select_view_configuration_long | icon_common_customize | hold | Ship Setup
+vehicle_mfd/v_mfd_select_view_comms_short | icon_common_comms_audio |  | Comms
+vehicle_mfd/v_mfd_select_view_comms_long | icon_common_comms_audio | hold | Comms
+vehicle_mfd/v_mfd_select_view_ifcs_short | flight |  | IFCS Page
+vehicle_mfd/v_mfd_select_view_ifcs_long | flight | hold | IFCS Page
+vehicle_mfd/v_mfd_select_view_diagnostics_short | void:diagnostics |  | Diagnostics
+vehicle_mfd/v_mfd_select_view_diagnostics_long | void:diagnostics | hold | Diagnostics
+vehicle_mfd/v_mfd_select_view_resource_network_short | void:resources |  | Resources
+vehicle_mfd/v_mfd_select_view_resource_network_long | void:resources | hold | Resources
+spaceship_targeting/v_auto_targeting_toggle_short | icon_common_starmap_target_lock | toggle | Auto Target
+spaceship_targeting/v_auto_targeting_toggle_long | icon_common_starmap_target_lock | hold | Auto Target
+spaceship_targeting/v_auto_targeting_enable_short | icon_common_starmap_target_lock |  | Auto Target On | on
+spaceship_targeting/v_auto_targeting_enable_long | icon_common_starmap_target_lock | hold | Auto Target On | on
+spaceship_targeting/v_auto_targeting_disable_short | icon_common_starmap_target_lock |  | Auto Target Off | off
+spaceship_targeting/v_auto_targeting_disable_long | icon_common_starmap_target_lock | hold | Auto Target Off | off
+spaceship_targeting/v_target_toggle_lock_index_1 | icon_common_starmap_target_lock | 1 | Lock Pin 1
+spaceship_targeting/v_target_toggle_lock_index_2 | icon_common_starmap_target_lock | 2 | Lock Pin 2
+spaceship_targeting/v_target_toggle_lock_index_3 | icon_common_starmap_target_lock | 3 | Lock Pin 3
+spaceship_targeting/v_target_toggle_pin_index_1_hold | icon_common_location_pin | hold | Pin 1
+spaceship_targeting/v_target_toggle_pin_index_2_hold | icon_common_location_pin | hold | Pin 2
+spaceship_targeting/v_target_toggle_pin_index_3_hold | icon_common_location_pin | hold | Pin 3
+spaceship_targeting/v_target_pin_selected | icon_common_location_pin | plus | Pin
+spaceship_targeting/v_target_unpin_selected | icon_common_location_pin | minus | Unpin
+spaceship_targeting/v_target_pin_selected_hold | icon_common_location_pin | hold | Pin
+spaceship_targeting/v_target_unpin_selected_hold | icon_common_location_pin | hold | Unpin
+spaceship_targeting/v_look_ahead_enable | icon_eye | toggle | Look Ahead
+spaceship_targeting/v_look_ahead_start_target_tracking | icon_common_starmap_target_lock | lock | Padlock
+spaceship_targeting/v_target_tracking_auto_zoom | void:zoom | toggle | Auto Zoom
+spaceship_targeting_advanced/v_target_cycle_in_view_fwd | icon_common_starmap_target_lock | next | Next In View
+spaceship_targeting_advanced/v_target_cycle_in_view_back | icon_common_starmap_target_lock | prev | Prev In View
+spaceship_targeting_advanced/v_target_cycle_in_view_reset | icon_common_starmap_target_lock | reset | Aimed Target
+spaceship_targeting_advanced/v_target_cycle_pinned_fwd | icon_common_location_pin | next | Next Pinned
+spaceship_targeting_advanced/v_target_cycle_pinned_back | icon_common_location_pin | prev | Prev Pinned
+spaceship_targeting_advanced/v_target_cycle_pinned_reset | icon_common_location_pin | reset | First Pinned
+spaceship_targeting_advanced/v_target_cycle_attacker_fwd | icon_common_starmap_target_lock | next | Next Attacker | danger
+spaceship_targeting_advanced/v_target_cycle_attacker_back | icon_common_starmap_target_lock | prev | Prev Attacker | danger
+spaceship_targeting_advanced/v_target_cycle_attacker_reset | icon_common_starmap_target_lock | reset | Near Attacker | danger
+spaceship_targeting_advanced/v_target_cycle_hostile_back | icon_common_starmap_target_lock | prev | Prev Hostile | danger
+spaceship_targeting_advanced/v_target_cycle_hostile_reset | icon_common_starmap_target_lock | reset | Near Hostile | danger
+spaceship_targeting_advanced/v_target_cycle_friendly_fwd | icon_common_starmap_target_lock | next | Next Friendly | good
+spaceship_targeting_advanced/v_target_cycle_friendly_back | icon_common_starmap_target_lock | prev | Prev Friendly | good
+spaceship_targeting_advanced/v_target_cycle_friendly_reset | icon_common_starmap_target_lock | reset | Near Friendly | good
+spaceship_targeting_advanced/v_target_cycle_all_reset | icon_common_starmap_target_lock | reset | Nearest
+spaceship_targeting_advanced/v_target_cycle_subitem_fwd | icon_common_starmap_target_lock | next | Next Part
+spaceship_targeting_advanced/v_target_cycle_subitem_back | icon_common_starmap_target_lock | prev | Prev Part
+spaceship_targeting_advanced/v_target_cycle_subitem_reset | icon_common_starmap_target_lock | reset | Whole Target
+spaceship_weapons/v_weapon_gimbals_unlocked_cycle_source | icon_common_gimbal_mode | next | Gimbal Source
+spaceship_weapons/v_weapon_aim_type_cycle | void:crosshair | next | Aim Mode
+spaceship_weapons/v_weapon_aim_type_set_pip_aiming | void:crosshair |  | PIP Aim
+spaceship_weapons/v_weapon_aim_type_set_painting | void:crosshair |  | Paint Aim
+spaceship_weapons/v_weapon_aim_type_set_auto | void:crosshair |  | Auto Aim
+spaceship_weapons/v_weapon_suppress_aim_assists_hold | void:crosshair | hold | No Assist
+spaceship_weapons/v_weapon_pip_toggle_lead_lag | icon_common_less_and_greater_or_equal | toggle | Lead Lag
+spaceship_weapons/v_weapon_pip_set_lag | icon_hullscraping_converging_endpoint |  | Lag PIP
+spaceship_weapons/v_weapon_pip_set_lead | icon_hullscraping_converging_endpoint |  | Lead PIP
+spaceship_weapons/v_weapon_pip_combination_type_toggle | icon_hullscraping_converging_endpoint | toggle | PIP Combine
+spaceship_weapons/v_weapon_pip_combination_type_set_single | icon_hullscraping_converging_endpoint | 1 | PIP Each Gun
+spaceship_weapons/v_weapon_pip_combination_type_set_combined_weapon_group | icon_hullscraping_converging_endpoint |  | PIP Per Type
+spaceship_weapons/v_weapon_pip_prec_line_toggle | icon_hullscraping_converging_beam | toggle | PIP Lines
+spaceship_weapons/v_weapon_pip_prec_line_on | icon_hullscraping_converging_endpoint |  | PIP Lines On | on
+spaceship_weapons/v_weapon_pip_prec_line_off | icon_hullscraping_converging_endpoint |  | PIP Lines Off | off
+spaceship_weapons/v_weapon_pip_fade_toggle | icon_common_light_low | toggle | PIP Fade
+spaceship_weapons/v_weapon_pip_fade_on | icon_hullscraping_converging_endpoint |  | PIP Fade On | on
+spaceship_weapons/v_weapon_pip_fade_off | icon_hullscraping_converging_endpoint |  | PIP Fade Off | off
+spaceship_weapons/v_weapon_ui_scale_toggle | icon_common_zoom_in | toggle | Gun UI Size
+spaceship_weapons/v_weapon_ui_scale_on | void:zoom |  | Big Gun UI | on
+spaceship_weapons/v_weapon_ui_scale_off | void:zoom |  | Big Gun UI Off | off
+spaceship_weapons/v_weapon_convergence_distance_rel_increase | icon_hullscraping_converging_beam | plus | Converge Far
+spaceship_weapons/v_weapon_convergence_distance_rel_decrease | icon_hullscraping_converging_beam | minus | Converge Near
+spaceship_weapons/v_weapon_convergence_distance_set_default | icon_hullscraping_converging_beam | reset | Converge Reset
+spaceship_weapons/v_weapon_preset_attack | icon_common_customize |  | Fire Preset | danger
+spaceship_weapons/v_weapon_preset_fire_guns0 | guns | 1 | Fire Group 1 | danger
+spaceship_weapons/v_weapon_preset_fire_guns1 | guns | 2 | Fire Group 2 | danger
+spaceship_weapons/v_weapon_preset_fire_guns2 | guns | 3 | Fire Group 3 | danger
+spaceship_weapons/v_weapon_preset_fire_guns3 | guns | 4 | Fire Group 4 | danger
+spaceship_weapons/v_weapon_preset_next | icon_common_customize | next | Next Preset
+spaceship_weapons/v_weapon_preset_prev | icon_common_customize | prev | Prev Preset
+spaceship_weapons/v_weapon_preset_next_overflow | icon_common_customize | next | Next Wrap
+spaceship_weapons/v_weapon_preset_prev_overflow | icon_common_customize | prev | Prev Wrap
+spaceship_weapons/v_weapon_preset_guns0 | guns | 1 | Group 1
+spaceship_weapons/v_weapon_preset_guns1 | guns | 2 | Group 2
+spaceship_weapons/v_weapon_preset_guns2 | guns | 3 | Group 3
+spaceship_weapons/v_weapon_preset_guns3 | guns | 4 | Group 4
+spaceship_weapons/v_weapon_preset_emp | void:emp |  | EMP
+spaceship_weapons/v_weapon_preset_qid_jammer | void:qed |  | Jammer
+spaceship_weapons/v_weapon_preset_qid_pulse | void:qed |  | Snare
+spaceship_weapons/v_weapon_preset_qid | void:qed |  | QID
+spaceship_missiles/v_weapon_launch_missile | missile_bomb | hold | Launch | danger
+spaceship_missiles/v_weapon_bombing_toggle_desired_impact_point | missile_bomb | toggle | Impact Point
+spaceship_missiles/v_weapon_bombing_toggle_desired_impact_point_hold | missile_bomb | hold | Impact Point
+spaceship_missiles/v_weapon_bombing_hud_range_increase | missile_bomb | plus | Range Up
+spaceship_missiles/v_weapon_bombing_hud_range_decrease | missile_bomb | minus | Range Down
+spaceship_missiles/v_weapon_bombing_hud_range_reset | missile_bomb | reset | Range Reset
+spaceship_missiles/v_weapon_launch_missile_cinematic | icon_common_comms_video_call | toggle | Missile Cam
+spaceship_missiles/v_weapon_launch_missile_cinematic_hold | icon_common_comms_video_call | hold | Missile Cam
+spaceship_power/v_power_throttle_up | Engineering_Icon_ItemPowerPlant | plus | Power Up
+spaceship_power/v_power_throttle_down | Engineering_Icon_ItemPowerPlant | minus | Power Down
+spaceship_power/v_power_throttle_max | Engineering_Icon_ItemPowerPlant | max | Power Max
+spaceship_power/v_power_throttle_min | Engineering_Icon_ItemPowerPlant | min | Power Min
+spaceship_power/v_engineering_assignment_engine_min | Engineering_Icon_ItemThrusters | min | Engines Min
+spaceship_power/v_engineering_assignment_shields_max | Engineering_Icon_ItemShields | max | Shields Max
+spaceship_power/v_engineering_assignment_shields_min | Engineering_Icon_ItemShields | min | Shields Min
+spaceship_power/v_engineering_assignment_weapons_max | Engineering_Icon_ItemWeapons | max | Guns Max
+spaceship_power/v_engineering_assignment_weapons_min | Engineering_Icon_ItemWeapons | min | Guns Min
+spaceship_mining/v_mining_throttle | icon_common_mining_laser_power |  | Laser Power
+spaceship_mining/v_mining_use_permanent_modifier | icon_common_customize | toggle | Beam High Low
+spaceship_salvage/v_salvage_toggle_fire_left | salvage | prev | Fire Left
+spaceship_salvage/v_salvage_toggle_fire_right | salvage | next | Fire Right
+spaceship_salvage/v_salvage_toggle_fire_fracture | salvage | toggle | Fracture
+spaceship_salvage/v_salvage_toggle_fire_disintegrate | salvage | toggle | Disintegrate
+spaceship_salvage/v_salvage_toggle_gimbal_mode | icon_common_gimbal_mode | toggle | Head Gimbal
+spaceship_salvage/v_salvage_reset_gimbal | icon_common_reset | reset | Gimbal Reset
+spaceship_salvage/v_salvage_increase_beam_spacing | icon_hullscraping_converging_horizontal | plus | Spacing Up
+spaceship_salvage/v_salvage_decrease_beam_spacing | icon_hullscraping_converging_horizontal | minus | Spacing Down
+spaceship_salvage/v_salvage_beam_spacing_rel | icon_hullscraping_converging_beam |  | Spacing
+spaceship_salvage/v_salvage_beam_spacing_abs | icon_hullscraping_converging_beam |  | Spacing Set
+spaceship_salvage/v_salvage_toggle_beam_spacing_axis | icon_common_sort | toggle | Beam Axis
+spaceship_salvage/v_salvage_cycle_modifiers_focused | icon_common_reset | next | Modifiers
+spaceship_salvage/v_salvage_cycle_modifiers_left | icon_common_reset | prev | Left Mods
+spaceship_salvage/v_salvage_cycle_modifiers_right | icon_common_reset | next | Right Mods
+spaceship_salvage/v_salvage_cycle_modifiers_structural | icon_common_reset | next | Structural
+spaceship_salvage/v_salvage_focus_all_heads | salvage |  | Focus All
+spaceship_salvage/v_salvage_focus_left | salvage | prev | Focus Left
+spaceship_salvage/v_salvage_focus_right | salvage | next | Focus Right
+spaceship_salvage/v_salvage_focus_fracture | salvage |  | Focus Fracture
+spaceship_salvage/v_salvage_focus_disintegrate | salvage |  | Focus Disintegrate
+spaceship_salvage/v_salvage_nudge_up__left | icon_common_move_up |  | Left Head Up
+spaceship_salvage/v_salvage_nudge_down__left | icon_common_move_down |  | Left Head Down
+spaceship_salvage/v_salvage_nudge_left__left | arrow_encased_carat_left |  | Left Head Left
+spaceship_salvage/v_salvage_nudge_right__left | arrow_encased_carat_right |  | Left Head Right
+spaceship_salvage/v_salvage_nudge_up__right | icon_common_move_up |  | Right Head Up
+spaceship_salvage/v_salvage_nudge_down__right | icon_common_move_down |  | Right Head Down
+spaceship_salvage/v_salvage_nudge_left__right | arrow_encased_carat_left |  | Right Head Left
+spaceship_salvage/v_salvage_nudge_right__right | arrow_encased_carat_right |  | Right Head Right
+tractor_beam/tractor_beam_increase_distance | icon_common_tractor_push |  | Beam Push
+tractor_beam/tractor_beam_decrease_distance | icon_common_tractor_pull |  | Beam Pull
+seat_general/v_enter_remote_turret_3 | icon_common_turret | 3 | Turret 3
+turret_movement/turret_remote_cycle_next | icon_common_turret | next | Next Turret
+turret_movement/turret_remote_cycle_prev | icon_common_turret | prev | Prev Turret
+turret_advanced/turret_change_position | icon_common_turret | next | Turret Seat
+turret_movement/turret_pitch_up | void:pitch-up |  | Aim Up
+turret_movement/turret_pitch_down | void:pitch-down |  | Aim Down
+turret_movement/turret_yaw_left | void:yaw-left |  | Aim Left
+turret_movement/turret_yaw_right | void:yaw-right |  | Aim Right
+turret_movement/turret_gyromode | void:gimbal | toggle | Gyro
+turret_advanced/turret_esp_toggle | icon_common_ESP | toggle | Turret ESP
+turret_advanced/turret_esp_hold | icon_common_ESP | hold | Turret ESP
+turret_advanced/turret_limiter_toggle | icon_common_velocity_limiter | toggle | Turret Limit
+turret_advanced/turret_limiter_rel_increase | icon_common_velocity_limiter | plus | Limit Up
+turret_advanced/turret_limiter_rel_decrease | icon_common_velocity_limiter | minus | Limit Down
+turret_movement/turret_toggle_mouse_mode | void:mouse | toggle | Turret Mouse
+turret_movement/turret_mouse_mode_cycle | void:mouse | next | Mouse Mode
+turret_movement/turret_mouse_mode_set_vjoy | void:mouse |  | VJoy Mouse
+turret_movement/turret_mouse_mode_set_1to1 | void:mouse |  | Relative Mouse
+turret_movement/turret_mouse_mode_set_pointer | void:mouse |  | Pointer Mouse
+vehicle_general/v_horn | void:horn |  | Horn
+vehicle_driver/v_move_forward | void:drive |  | Drive
+vehicle_driver/v_move_back | void:reverse |  | Reverse
+vehicle_driver/v_yaw_left | void:yaw-left | prev | Turn Left
+vehicle_driver/v_yaw_right | void:yaw-right | next | Turn Right
+vehicle_driver/v_pitch_up | void:pitch-up |  | Nose Up
+vehicle_driver/v_pitch_down | void:pitch-down |  | Nose Down
+vehicle_driver/v_brake | void:brake |  | Brake
+vehicle_driver/v_boost | void:boost |  | Boost | caution
+vehicle_driver/v_mgv_switch_brake_on_idle | void:brake | toggle | Auto Brake
+player/moveforward | icon_common_move_up |  | Forward
+player/moveback | icon_common_move_down |  | Back
+player/moveleft | arrow_encased_carat_left |  | Left
+player/moveright | arrow_encased_carat_right |  | Right
+player/sprint | void:sprint |  | Sprint
+player/walk | void:walk | hold | Walk
+player/fixed_speed_increment | void:walk | plus | Pace Up
+player/fixed_speed_decrement | void:walk | minus | Pace Down
+player/jump | void:jump |  | Jump
+player/jump_hold | void:boost | hold | Jump Jets
+player/jump_release | void:boost |  | Jets Off | off
+player/crouch | void:crouch |  | Crouch
+player/prone | void:prone | down | Prone
+prone/prone_rollleft | void:roll-left |  | Roll Left
+prone/prone_rollright | void:roll-right |  | Roll Right
+player/leanleft | void:lean-left | hold | Lean Left
+player/leanright | void:lean-right | hold | Lean Right
+player/ledgegrab | icon_common_hand |  | Climb
+player/toggle_flashlight | icon_common_light_normal | toggle | Flashlight
+player/toggleEquipHelmet | icon_common_helmet | toggle | Helmet
+player/toggleAttachHelmet | icon_common_helmet |  | Wear Helmet
+player/toggleHelmetState | icon_common_helmet | next | Helmet Mode
+player/thirdperson | icon_common_comms_video_call | toggle | 3rd Person
+player/free_thirdperson_camera | icon_common_comms_video_call | hold | Free Cam
+player/zoom_in | void:zoom | plus | Zoom In
+player/zoom_out | void:zoom | minus | Zoom Out
+player/ship_recall | ui_icon_vehicle_ship |  | Recall Ship
+player/dismiss_corpse_marker | icon_common_skull_death | minus | Clear Marker
+player/port_modification_select | void:attachment |  | Port Mod
+player/downedRevivalRequest | HealthIcon |  | Call Rescue | caution
+incapacitated/incapacitatedRespawn | icon_common_reset |  | Regen | caution
+player/force_respawn | icon_common_reset |  | Force Respawn | danger
+default/respawn | icon_common_reset |  | Respawn
+default/pl_exit | marker_icon_area_entrance_exit |  | Exit Seat
+player/attack1 | void:rifle |  | Fire | danger
+player/attackSecondary | void:attachment |  | Tool Alt Fire
+player/consume | void:consumable |  | Use Item
+player/zoom | void:crosshair |  | Aim Sight
+player/interact_with_scope | void:crosshair | next | Scope Zoom
+player/stabilize | O2Tank | hold | Hold Breath
+player/weapon_zeroing_increase | void:crosshair | plus | Zero Up
+player/weapon_zeroing_decrease | void:crosshair | minus | Zero Down
+player/weapon_change_firemode | void:fire-mode | next | Fire Mode
+player/weapon_auxiliary_action | void:attachment |  | Underbarrel
+player/reload | void:magazine |  | Reload
+player/reloadSecondary | void:magazine | 2 | Reload Alt
+player/ammoRepool | void:magazine | reset | Repool Ammo
+player/toggle_lowered | void:rifle | toggle | Lower Gun
+player/select_primary_pit | void:rifle | 1 | Primary
+player/select_secondary_pit | void:rifle | 2 | Secondary
+player/select_sidearm_pit | void:pistol | 3 | Sidearm
+player/select_meleeweapon_pit | void:knife |  | Melee Weapon
+player/select_gadget_pit | void:gadget |  | Gadget
+player/selectUnarmedCombat | icon_common_unarmed_combat |  | Unarmed
+player/nextweapon | void:rifle | next | Next Weapon
+player/prevweapon | void:rifle | prev | Prev Weapon
+player/holster | void:pistol | down | Holster
+player/drop | icon_common_3D_cargo_boxes+down |  | Drop
+player/inspect | icon_eye |  | Inspect
+player/customize | icon_common_customize |  | Customize
+player/weapon_melee | icon_common_unarmed_combat |  | Melee
+player/takedown_nonLethal | icon_common_unarmed_combat |  | Takedown
+player/melee_AttackLightLeft | icon_common_unarmed_combat | prev | Jab Left
+player/melee_AttackLightRight | icon_common_unarmed_combat | next | Jab Right
+player/melee_AttackHeavyLeft | icon_common_unarmed_combat | hold | Heavy Left
+player/melee_AttackHeavyRight | icon_common_unarmed_combat | hold | Heavy Right
+player/melee_block | icon_common_hand | hold | Block
+player/melee_dodgeLeft | icon_common_unarmed_combat | prev | Dodge Left
+player/melee_dodgeRight | icon_common_unarmed_combat | next | Dodge Right
+player/melee_dodgeBack | icon_common_unarmed_combat | down | Dodge Back
+player/melee_AttackSyringeStab | HealthIcon |  | Heal Other
+player/throw_overhand | void:grenade | up | Throw Over
+player/throw_underhand | void:grenade | down | Throw Under
+zero_gravity_eva/eva_view_yaw_left | icon_eye | prev | Look Left
+zero_gravity_eva/eva_view_yaw_right | icon_eye | next | Look Right
+zero_gravity_eva/eva_view_pitch_up | icon_eye | up | Look Up
+zero_gravity_eva/eva_view_pitch_down | icon_eye | down | Look Down
+zero_gravity_eva/eva_roll_left | void:roll-left |  | Roll Left
+zero_gravity_eva/eva_roll_right | void:roll-right |  | Roll Right
+zero_gravity_eva/eva_strafe_up | void:rise |  | Rise
+zero_gravity_eva/eva_strafe_down | void:sink |  | Sink
+zero_gravity_eva/eva_strafe_left | arrow_encased_carat_left |  | Strafe Left
+zero_gravity_eva/eva_strafe_right | arrow_encased_carat_right |  | Strafe Right
+zero_gravity_eva/eva_strafe_forward | icon_common_move_up |  | Forward
+zero_gravity_eva/eva_strafe_back | icon_common_move_down |  | Back
+zero_gravity_eva/eva_strafe_vertical | void:arrows-v |  | Up Down
+zero_gravity_eva/eva_strafe_lateral | void:arrows-h |  | Side to Side
+zero_gravity_eva/eva_strafe_longitudinal | icon_common_sort |  | Forward Back
+zero_gravity_eva/eva_brake | void:brake |  | Brake
+zero_gravity_eva/eva_boost | void:boost |  | Boost | caution
+zero_gravity_eva/eva_toggle_headlook_mode | icon_eye | hold | Freelook
+zero_gravity_traversal/zgt_launch | void:push-off |  | Push Off
+zero_gravity_traversal/zgt_detach | void:let-go |  | Let Go
+zero_gravity_traversal/zgt_roll_left | void:roll-left |  | Roll Left
+zero_gravity_traversal/zgt_roll_right | void:roll-right |  | Roll Right
+player_choice/pc_interaction_mode | icon_common_hand |  | Interact
+player_choice/pc_interaction_select | icon_common_hand |  | Activate
+player_choice/pc_select | icon_common_hand |  | Activate
+player_choice/pc_focus | icon_common_comms_video_call |  | Focus
+player_choice/pc_zoom_in | void:zoom | plus | Zoom In
+player_choice/pc_zoom_out | void:zoom | minus | Zoom Out
+player_choice/pc_screen_focus_left | arrow_encased_carat_left |  | Screen Left
+player_choice/pc_screen_focus_right | arrow_encased_carat_right |  | Screen Right
+player_choice/pc_screen_focus_up | icon_common_move_up |  | Screen Up
+player_choice/pc_screen_focus_down | icon_common_move_down |  | Screen Down
+player_choice/pc_personal_thought | icon_common_user_alt |  | Inner Thought
+player_choice/pc_personal_back | arrow_encased_carat_left |  | Exit Menu
+player_choice/pc_pit_inventory | icon_common_backpack_small |  | Inventory
+player_choice/pc_pit_looting | icon_common_3D_cargo_boxes | hold | Loot
+player_choice/pc_pit_looting_toggle_view | icon_common_3D_cargo_boxes | toggle | Loot View
+player_choice/pc_pit_looting_toggle_weapon_attachments | void:attachment | toggle | Attachments
+player_choice/pc_pit_item_drop | icon_common_3D_cargo_boxes+down |  | Drop Item
+player_choice/pc_pit_empty_backpack | icon_common_3D_cargo_boxes |  | Store All
+player_choice/pc_pit_player_actions | icon_common_user_alt |  | Actions
+player_choice/pc_pit_emotes | icon_common_user_alt |  | Emotes
+player_choice/pc_pit_ship_systems | ui_icon_vehicle_ship |  | Ship Systems
+player_choice/pc_pit_flight_systems | flight |  | Flight Systems
+player_choice/pc_pit_vehicle_actions | void:drive |  | Vehicle
+player_choice/pc_pit_weapons_systems | MFD-Icon-Weapons |  | Weapon Systems
+player_choice/pc_pit_remote_turrets | icon_common_turret |  | Turrets
+player_choice/pc_pit_item_actions | icon_common_hand |  | Item Actions
+player_choice/pc_pit_weapon_selection | void:rifle |  | Weapon Pick
+player_choice/pc_pit_mobiglas_actions | MobiGlas-app-Icon-Home |  | mobiGlas Actions
+player_choice/pc_pit_miningmode_actions | mining |  | Mining Actions
+player_choice/pc_qs_weapons_pit_primary | void:rifle |  | Primary Wheel
+player_choice/pc_qs_weapons_pit_secondary | void:rifle |  | Secondary Wheel
+player_choice/pc_qs_weapons_pit_sidearm | void:pistol |  | Sidearm Wheel
+player_choice/pc_qs_grenades | void:grenade |  | Throwables
+player_choice/pc_qs_consumables | void:consumable |  | Consumables
+default/toggle_contact | void:chat |  | CommLink
+default/toggle_chat | void:chat |  | Chat
+default/cycle_chat_lobby | void:chat | next | Chat Lobby
+default/focus_on_chat_textinput | void:chat |  | Type Chat
+ui_notification/ui_notification_accept | void:check |  | Accept Invite | good
+ui_notification/ui_notification_decline | void:close |  | Reject Invite | danger
+ui_notification/ui_notification_ignore | void:close | hold | Ignore Invite
+stopwatch/stopwatch_trigger | void:stopwatch |  | Stopwatch
+stopwatch/stopwatch_reset | void:stopwatch | reset | Timer Reset
+player_input_optical_tracking/foip_pushtotalk | icon_common_comms_audio | hold | Talk
+player_input_optical_tracking/foip_pushtotalk_proximity | icon_common_player_location | hold | Talk Nearby
+player_input_optical_tracking/foip_cyclechannel | icon-ship-comms-shortcut | next | Voice Channel
+player_input_optical_tracking/foip_viewownplayer | icon_eye |  | Selfie Cam
+player_input_optical_tracking/foip_recalibrate | icon_eye | reset | Face Reset
+player_input_optical_tracking/headtrack_hold | icon_eye | hold | Head Track
+player_input_optical_tracking/headtrack_camera_enabled | icon_eye | toggle | Track 3rd Person
+player_input_optical_tracking/hmd_toggle | icon_common_cross_section | toggle | VR
+player_input_optical_tracking/hmd_recenter | icon_common_starmap_target_lock | reset | VR Recenter
+player_input_optical_tracking/hmd_theater_mode_toggle | icon_common_comms_video_call | toggle | VR Theater
+player_input_optical_tracking/hmd_lens_display_toggle | void:vr | toggle | VR Visor
+player_emotes/emote_cs_forward | icon_common_user_alt |  | Go Forward
+player_emotes/emote_cs_left | icon_common_user_alt |  | Go Left
+player_emotes/emote_cs_right | icon_common_user_alt |  | Go Right
+player_emotes/emote_cs_stop | icon_common_user_alt |  | Stop
+player_emotes/emote_cs_yes | icon_common_user_alt |  | Yes
+player_emotes/emote_cs_no | icon_common_user_alt |  | No
+player_emotes/emote_agree | icon_common_hand |  | Agree
+player_emotes/emote_angry | icon_common_unarmed_combat |  | Angry
+player_emotes/emote_atease | icon_common_hand |  | At Ease
+player_emotes/emote_attention | icon_common_hand |  | Attention
+player_emotes/emote_blah | icon_common_unarmed_combat |  | Blah
+player_emotes/emote_bored | icon_common_user |  | Bored
+player_emotes/emote_bow | icon_common_hand |  | Bow
+player_emotes/emote_burp | icon_common_user |  | Burp
+player_emotes/emote_cheer | icon_common_favourite |  | Cheer
+player_emotes/emote_chicken | icon_common_unarmed_combat |  | Chicken
+player_emotes/emote_clap | icon_common_favourite |  | Clap
+player_emotes/emote_come | icon_common_hand |  | Come
+player_emotes/emote_cry | icon_common_user |  | Cry
+player_emotes/emote_dance | icon_common_favourite |  | Dance
+player_emotes/emote_disagree | icon_common_hand |  | Disagree
+player_emotes/emote_failure | icon_common_user |  | Failure
+player_emotes/emote_flex | icon_common_favourite |  | Flex
+player_emotes/emote_flirt | icon_common_favourite |  | Flirt
+player_emotes/emote_gasp | icon_common_user |  | Gasp
+player_emotes/emote_gloat | icon_common_favourite |  | Gloat
+player_emotes/emote_greet | icon_common_hand |  | Greet
+player_emotes/emote_laugh | icon_common_favourite |  | Laugh
+player_emotes/emote_launch | icon_common_favourite |  | Launch OK
+player_emotes/emote_point | icon_common_hand |  | Point
+player_emotes/emote_rude | icon_common_unarmed_combat |  | Rude
+player_emotes/emote_salute | icon_common_hand |  | Salute
+player_emotes/emote_sit | icon_common_user |  | Sit
+player_emotes/emote_sleep | icon_common_user |  | Sleep
+player_emotes/emote_smell | icon_common_user |  | Smell
+player_emotes/emote_taunt | icon_common_unarmed_combat |  | Taunt
+player_emotes/emote_threaten | icon_common_unarmed_combat |  | Threaten
+player_emotes/emote_wait | icon_common_hand |  | Wait
+player_emotes/emote_wave | icon_common_hand |  | Wave
+player_emotes/emote_whistle | icon_common_favourite |  | Whistle
+spectator/spectate_next_target | icon_eye | next | Watch Next
+spectator/spectate_prev_target | icon_eye | prev | Watch Prev
+spectator/spectate_toggle_lock_target | icon_eye | lock | Watch Lock
+spectator/spectate_zoom_in | void:zoom | plus | Zoom In
+spectator/spectate_zoom_out | void:zoom | minus | Zoom Out
+spectator/spectate_rotateyaw | void:yaw-right |  | Turn
+spectator/spectate_rotatepitch | void:pitch-up |  | Tilt
+spectator/spectate_toggle_hud | void:crosshair | toggle | Spectator HUD
+spectator/spectate_gen_nextmode | icon_common_comms_video_call | next | Next View
+spectator/spectate_gen_prevmode | icon_common_comms_video_call | prev | Prev View
+view_director_mode/view_enable_camview_mode | icon_common_comms_video_call | hold | Camera Keys
+view_director_mode/view_switch_to_alternative | icon_common_comms_video_call | hold | Camera Alt
+view_director_mode/view_save_view_1 | void:save | 1 | Save View 1
+view_director_mode/view_save_view_2 | void:save | 2 | Save View 2
+view_director_mode/view_save_view_3 | void:save | 3 | Save View 3
+view_director_mode/view_save_view_4 | void:save | 4 | Save View 4
+view_director_mode/view_save_view_5 | void:save | 5 | Save View 5
+view_director_mode/view_save_view_6 | void:save | 6 | Save View 6
+view_director_mode/view_save_view_7 | void:save | 7 | Save View 7
+view_director_mode/view_save_view_8 | void:save | 8 | Save View 8
+view_director_mode/view_save_view_9 | void:save | 9 | Save View 9
+view_director_mode/view_load_view_1 | icon_common_comms_video_call | 1 | View 1
+view_director_mode/view_load_view_2 | icon_common_comms_video_call | 2 | View 2
+view_director_mode/view_load_view_3 | icon_common_comms_video_call | 3 | View 3
+view_director_mode/view_load_view_4 | icon_common_comms_video_call | 4 | View 4
+view_director_mode/view_load_view_5 | icon_common_comms_video_call | 5 | View 5
+view_director_mode/view_load_view_6 | icon_common_comms_video_call | 6 | View 6
+view_director_mode/view_load_view_7 | icon_common_comms_video_call | 7 | View 7
+view_director_mode/view_load_view_8 | icon_common_comms_video_call | 8 | View 8
+view_director_mode/view_load_view_9 | icon_common_comms_video_call | 9 | View 9
+view_director_mode/view_reset_saved | void:save | reset | Clear Views
+view_director_mode/view_move_target_X_pos | arrow_encased_carat_right |  | Camera Right
+view_director_mode/view_move_target_X_neg | arrow_encased_carat_left |  | Camera Left
+view_director_mode/view_move_target_Y_pos | icon_common_move_up |  | Camera Forward
+view_director_mode/view_move_target_Y_neg | icon_common_move_down |  | Camera Back
+view_director_mode/view_move_target_Z_pos | void:rise |  | Camera Up
+view_director_mode/view_move_target_Z_neg | void:sink |  | Camera Down
+view_director_mode/view_fov_in | void:cone-wide |  | FOV Up
+view_director_mode/view_fov_out | void:cone-narrow |  | FOV Down
+view_director_mode/view_fstop_in | icon_common_comms_video_call | plus | DoF Up
+view_director_mode/view_fstop_out | icon_common_comms_video_call | minus | DoF Down
+view_director_mode/view_restore_defaults | icon_common_comms_video_call | reset | Reset View

@@ -1,0 +1,58 @@
+{
+ "status": "ok",
+ "http_code": 200,
+ "data": [
+  {
+   "id": 1,
+   "id_company": 195,
+   "name": "100i",
+   "name_full": "Origin 100i",
+   "slug": "orig-100i",
+   "scu": 2,
+   "crew": "1",
+   "is_spaceship": 1,
+   "is_ground_vehicle": 0,
+   "company_name": "Origin Jumpworks",
+   "game_version": "4.0"
+  },
+  {
+   "id": 52,
+   "id_company": 75,
+   "name": "Cutlass Black",
+   "name_full": "Drake Cutlass Black",
+   "slug": "drak-cutlass-black",
+   "scu": 46,
+   "crew": "3",
+   "is_spaceship": 1,
+   "is_ground_vehicle": 0,
+   "company_name": "Drake Interplanetary",
+   "game_version": "4.1.1"
+  },
+  {
+   "id": 30,
+   "id_company": 13,
+   "name": "HM6 Ballista",
+   "name_full": "Anvil HM6 Ballista",
+   "slug": "hm6-ballista",
+   "scu": 0,
+   "crew": "2",
+   "is_spaceship": 0,
+   "is_ground_vehicle": 1,
+   "company_name": "Anvil Aerospace",
+   "game_version": "4.10.3"
+  },
+  {
+   "id": 31,
+   "id_company": 13,
+   "name": "Ballista Dunestalker",
+   "name_full": "Anvil Ballista Dunestalker",
+   "slug": "ballista-dunestalker",
+   "scu": 0,
+   "crew": "1,2",
+   "is_spaceship": 0,
+   "is_ground_vehicle": 1,
+   "company_name": "Anvil Aerospace",
+   "game_version": "3.22.0b"
+  }
+ ]
+}

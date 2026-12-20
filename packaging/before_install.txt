@@ -1,0 +1,35 @@
+BEFORE YOU INSTALL
+
+WHAT NOVA DOES
+
+NOVA lets you play Star Citizen with your voice and a macro pad. It reads your keybinds from the game's files and presses them when you say a command ("landing gear") or press a button. Sequences run a few steps you set up, once, each time you start one. Overlays show your hauling contracts, prices from UEX, and what a mining scan's signature means.
+
+ITS LIMITS
+
+- You start every action, with a word or a button press. NOVA never plays for you, never repeats an action on its own, and never acts because of something that happens in the game.
+- Speech recognition can mishear. Test Mode on the Diagnostics page lets you try commands without sending anything to the game.
+- It can only press an action you have a keybind for.
+- The overlays read what the game shows and writes, and can misread it. Check what matters before you act on it.
+- A game patch can change keybinds, the game's log, or the HUD. A feature may stop working until NOVA is updated.
+- NOVA is a free fan project. It isn't affiliated with, endorsed by, or supported by Cloud Imperium Games or Roberts Space Industries.
+
+HOW IT USES YOUR DATA
+
+Everything runs on your PC. There's no account, no analytics, and nothing about you is sent anywhere.
+
+- Microphone: what you say is turned into text in memory and thrown away straight after. It's never saved or sent.
+- Screen: while Star Citizen is the active window, NOVA reads parts of the game's window, about once a second, to find mining scans and contract pages. Each picture is read in memory and thrown away. It never looks at other windows.
+- Game files: it reads your keybinds and the game's log. It changes your keybinds only when you ask it to, with the Keybind Builder or Suggest a Keybind, and saves a backup first. If you turn on Keep StarStrings up to date (off until you do), it puts MrKraken's StarStrings global.ini in your LIVE folder while the game is closed, keeping the copy it replaced. It never changes the log or any other game file.
+- Game Link (Star Citizen 5.0 and later): on, but it reads nothing until you set Game Telemetry to Yes in the game (Options > Comms, FOIP, VR & Head Tracking, near the bottom). It reads what the game reports about your character and ship through the game's own telemetry service on your PC, so NOVA knows things like when you're scanning and which system you're in. Turn it off with Use Telemetry in Settings > General. Nothing is pressed because of it, and nothing it reads is saved or sent.
+- Internet: at start, and every 12 hours while it's open, NOVA asks GitHub whether there's an update. UEX Lookup asks UEX for prices, naming only the commodity, item or vehicle, and the Contract Board asks UEX for the distances between your stops. With StarStrings updates on, it asks GitHub for the newest StarStrings. None of these requests include anything about you, though GitHub and UEX see your IP address, as with any web request.
+
+The full privacy policy:
+https://github.com/Existent-0/NOVA-app/blob/main/docs/PRIVACY_POLICY.md
+
+SUPPORT AND PRIVACY QUESTIONS
+
+The NOVA Discord is the quickest way to get help or report a bug: https://discord.gg/bW486EkgCq
+Or open an issue: https://github.com/Existent-0/NOVA-app/issues
+
+For professional inquiries or formal correspondence with the developer:
+existent.developments.0@gmail.com

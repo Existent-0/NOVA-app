@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "_note": "Which action maps can be active at the same time. Two maps that share a group can clash. 'global' maps clash with everything. 'alone' maps never clash with anything but themselves. A map missing from this file clashes with everything, so a new map from a patch is always treated as taken. Only used when 'Reuse keys from other situations' is on; it's off by default.",
+  "global": ["default", "ui_notification", "stopwatch", "player_input_optical_tracking", "spectator"],
+  "alone": [
+    "ui_textfield",
+    "debug",
+    "flycam",
+    "view_director_mode",
+    "character_customizer",
+    "RemoteRigidEntityController",
+    "server_renderer"
+  ],
+  "groups": {
+    "ship": [
+      "seat_general",
+      "spaceship_*",
+      "vehicle_mfd",
+      "vehicle_mobiglas",
+      "turret_movement",
+      "turret_advanced",
+      "lights_controller",
+      "IFCS_controls",
+      "tractor_beam",
+      "mapui"
+    ],
+    "ground_vehicle": [
+      "seat_general",
+      "vehicle_general",
+      "vehicle_driver",
+      "vehicle_mfd",
+      "vehicle_mobiglas",
+      "turret_movement",
+      "turret_advanced",
+      "lights_controller",
+      "mapui"
+    ],
+    "on_foot": [
+      "player",
+      "prone",
+      "incapacitated",
+      "zero_gravity_eva",
+      "zero_gravity_traversal",
+      "mining",
+      "tractor_beam",
+      "hacking",
+      "player_emotes",
+      "player_choice",
+      "mapui"
+    ]
+  }
+}

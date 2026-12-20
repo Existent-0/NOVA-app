@@ -1,0 +1,45 @@
+# Changelog
+
+What's new in each version of NOVA, newest first.
+
+## 0.16.1 · December 19, 2026
+
+Everything is called NOVA now: the program, its folders, its downloads and its home on GitHub.
+
+### Improvements
+
+- The program is **NOVA.exe**, and NOVA's settings live in **%APPDATA%\NOVA**. Everything moves over the first time NOVA starts: your settings, your command sets (now in **Documents\NOVA**), your Start menu, desktop and pinned shortcuts, and Start with Windows. Nothing is copied or lost, and if something holds a folder open, NOVA keeps using it and moves it next time. Before it moves anything, NOVA saves a copy of your settings and command sets as they were, in **Documents\NOVA\Backups\Before NOVA 0.16.1.zip**.
+- The keybind layout NOVA saves before it first changes your binds is called **Before_NOVA** in Star Citizen's list.
+- The Stream Deck and Stream Dock plug-in is called NOVA, in your macro pad's app and on its buttons. Press **Install** in **Settings › Macro Pad** to update it. Buttons you've placed keep working.
+- Downloads are **NOVA-Setup** for Windows and the **NOVA** AppImage for Linux, and new installs go in **Programs\NOVA**.
+- NOVA's home on GitHub is github.com/Existent-0/NOVA-app. Old links still lead there.
+
+## 0.16.0 · December 19, 2026
+
+NOVA gets its name and a new look. It also starts reading Star Citizen 5.0's own telemetry, the Contract Board plans the order of your stops, and UEX Lookup points out better prices in other systems.
+
+### Highlights
+
+- **Meet NOVA.** Neural Onboard Voice Assistant, with a new look. The black hole in the corner feeds, collapses and goes nova once when NOVA opens, then rests until you point at it. Tabs sit in the middle of the top bar, and what NOVA is doing now, with the last command it heard, moves to the middle of the bottom bar. Your commands, Sequences and settings carry over untouched, and your Start menu and desktop shortcuts are renamed for you.
+- **Game Link: NOVA reads the game.** Star Citizen 5.0 can tell apps on your PC what's happening in the game, and NOVA now listens. Mining Signatures knows the moment you switch to scanning mode and finds scans faster, and UEX Lookup knows which system you're in. **You need to turn it on in the game:** open **Options › Comms, FOIP, VR & Head Tracking**, scroll near the bottom to **Game Telemetry**, and set it to **Yes**. NOVA connects on its own. It only reads, nothing leaves your PC, and the **Game Link** section of the guide (**F1**) has the details.
+- **Plan your hauling run.** The Contract Board's new Plan view puts every stop from every contract on the board in one order, with the time and distance for the whole run. It picks up cargo before it drops it off and keeps the load within your hold. Start From takes a city, a station, or somewhere in space like Crusader or CRU-L1, and plans the run again from there.
+- **Better prices in other systems.** UEX Lookup still shows the best place in your system first. When another system pays more for what you're selling, or sells it for less, a line under the prices names the place: "Sells for more in Stanton: 12,000 at ARC-L4 Faint Glen Station, ArcCorp."
+- **Keep StarStrings up to date.** Turn it on in **Settings › General** and NOVA installs the newest version of MrKraken's StarStrings, with its clearer names for items, missions, and places, after each patch. It only changes the file while Star Citizen is closed, keeps the copy it replaced, and leaves a translation or another language alone. It's off until you turn it on, and only for LIVE.
+
+### Improvements
+
+- Pick **Voice Activated** in **Settings › Voice** and NOVA answers to its name: "NOVA, landing gear." "Hey NOVA" works too. Wake phrases you've already set stay as they are.
+- **Bugs & Feedback** in the menu under the logo opens the NOVA Discord, the quickest way to get help or report a bug. About lists an email for professional inquiries.
+- The Refresh Binds button is gone from the top bar. NOVA notices when you change a keybind in Star Citizen; press **F5**, or pick **Tools › Refresh Binds** in the menu, to read them right away.
+- The bottom bar no longer shows the channel and command set name.
+- Planned times use UEX's measured distances between planets. Taking off, leaving the atmosphere and docking are estimates for now, so a run can take a little more or less time than planned.
+- The installer explains what NOVA does, what it can't do, and how it uses your data before you install.
+- The privacy policy is in the menu under the logo, **Privacy Policy**. It's been checked line by line against what the app does, and now also covers keybind changes, StarStrings, the Contract Board's distance lookups, notes, and the Macro Pad helper.
+- Mining Signatures stays centred where you placed it when a short result shows.
+
+### Fixes
+
+- The Contract Board fills in cargo and SCU from mobiGlas pages again. Star Citizen 5.0 changed how contract titles show there, so reads weren't landing on their contracts.
+- A place the game names two ways, like Sunset Mesa and Sunset Mesa on Pyro II, is one stop on the Contract Board instead of two.
+- A shared Sequence keeps the keys of its plain key steps, like Enter or a number key, instead of arriving with them blank.
+- The Macro Pad helper no longer connects to the game's telemetry. Nothing it does used it.

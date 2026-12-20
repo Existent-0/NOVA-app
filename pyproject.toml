@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dudecmd"
+dynamic = ["version"]
+description = "Free, open-source voice commands for Star Citizen that work from your existing keybinds"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+dependencies = [
+    "PySide6>=6.7",
+    "zstandard>=0.22",
+    "watchdog>=4.0",
+    "faster-whisper>=1.1",
+    "rapidfuzz>=3.0",
+    "sounddevice>=0.4.6",
+    "numpy>=1.26",
+    "miniaudio>=1.59",  # reads sound files for Custom Voices (MIT)
+    "pysdl2>=0.9.16",  # joystick/HOTAS push-to-talk (zlib license)
+    "pysdl2-dll>=2.30",  # bundled SDL2.dll (zlib license)
+    "onnxruntime>=1.14",  # optical character recognition (MIT); faster-whisper needs it too
+    # Star Citizen's game telemetry (Game Link). The generated code in dudecmd/telemetry/schema
+    # needs at least the versions that made it: see tools/update_telemetry_sdk.py.
+    "grpcio>=1.86.1",  # Apache-2.0
+    "protobuf>=7.35.1",  # BSD-3-Clause
+]
+
+[project.urls]
+Homepage = "https://github.com/Existent-0/NOVA-app"
+Changelog = "https://github.com/Existent-0/NOVA-app/blob/main/CHANGELOG.md"
+Issues = "https://github.com/Existent-0/NOVA-app/issues"
+Donate = "https://ko-fi.com/existent_0"
+
+[project.optional-dependencies]
+# av: tests compare the decoder with it. soundfile: writes the voice packs' Ogg files.
+dev = [
+    "pytest>=8", "ruff>=0.5", "pyinstaller>=6.6", "av>=12", "soundfile>=0.12",
+    "grpcio-tools>=1.86.1",  # tools/update_telemetry_sdk.py
+]
+
+[project.scripts]
+dudecmd-import = "dudecmd.importer.cli:main"
+dudecmd-voice = "dudecmd.voice_cli:main"
+
+[project.gui-scripts]
+dudecmd = "dudecmd.app:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "dudecmd.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["dudecmd*"]
+
+[tool.setuptools.package-data]
+dudecmd = ["binds/*.json", "binds/device_maps/*", "gamelog/*.json", "market/*.json",
+           "routes/*.json", "telemetry/schema/*.txt"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["out", "models", "dudecmd/telemetry/schema"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

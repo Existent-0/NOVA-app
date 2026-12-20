@@ -1,0 +1,46 @@
+{
+  "batch": 0,
+  "separator": "\n[long pause]\n",
+  "packs": {
+    "Driftwood": {
+      "description": "A laid-back stoner who's never once been in a hurry.",
+      "look_for": "Male, 40s, slow raspy drawl, mellow and amused. American.",
+      "max_s": 3.0
+    },
+    "Haze": {
+      "description": "A dreamy, giggly stoner who's happy to help, eventually.",
+      "look_for": "Female, late 20s, soft airy voice, slow and sleepy, warm. American.",
+      "max_s": 3.0
+    },
+    "Jeeves": {
+      "description": "A refined English gentleman, polished and quietly witty.",
+      "look_for": "Male, 50s, received pronunciation, smooth, courteous, dry wit.",
+      "max_s": 1.8
+    },
+    "Officer": {
+      "description": "A crisp, composed officer who keeps it short.",
+      "look_for": "Female, late 30s, clear and authoritative, measured pace.",
+      "max_s": 1.6
+    },
+    "Vanguard": {
+      "description": "A deep, heavy warrior's voice with real presence.",
+      "look_for": "Male, very deep bass, slow, gravelly, stern and commanding.",
+      "max_s": 2.2
+    },
+    "Joe": {
+      "description": "An everyday, no-nonsense guy. Says it and moves on.",
+      "look_for": "Male, 30s, plain American accent, matter-of-fact, mid pitch.",
+      "max_s": 1.6
+    },
+    "Duchess": {
+      "description": "A warm, well-spoken English lady with a dry sense of humour.",
+      "look_for": "Female, 40s, upper-class southern English, bright and polished.",
+      "max_s": 2.2
+    },
+    "Tactical": {
+      "description": "Clipped tactical radio talk. Copy, roger, out.",
+      "look_for": "Female (or male), 30s, terse military radio delivery, calm and flat.",
+      "max_s": 1.4
+    }
+  }
+}

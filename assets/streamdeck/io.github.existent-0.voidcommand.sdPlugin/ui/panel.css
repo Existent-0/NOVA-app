@@ -1,0 +1,274 @@
+/* The settings panel Stream Deck shows under a key, in NOVA's own colors
+   (themes/void/theme.json and the shades derived from it in dudecmd/ui/theme.py). */
+
+@font-face { font-family: "Lato"; src: url("fonts/Lato-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Lato"; src: url("fonts/Lato-Bold.ttf"); font-weight: 700; }
+@font-face {
+  font-family: "Saira SemiCondensed";
+  src: url("fonts/SairaSemiCondensed-SemiBold.ttf");
+  font-weight: 600;
+}
+
+:root {
+  --background: #0e0c14;
+  --surface: #17141f;
+  --raised: #221d2e;
+  --border: #2f2840;
+  --field-border: #665f77;
+  --hairline: #221d2e;
+  --accent: #7851a9;
+  --accent-deep: #4b2a73;
+  --accent-light: #b497e0;
+  --accent-tint: rgba(120, 81, 169, 0.3);
+  --text: #ece8f4;
+  --muted: #9d96ae;
+  --success: #3fb68b;
+  --warning: #e0a23a;
+  --error: #e05561;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 13px/1.35 "Lato", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+body { padding: 12px 14px 14px; }
+
+.hidden { display: none !important; }
+
+/* The heading: what this button does, and whether NOVA is there. */
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.title {
+  font-family: "Saira SemiCondensed", "Segoe UI", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.2px;
+}
+.status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+.status[data-status="ready"] .dot { background: var(--success); }
+.status[data-status="not-ready"] .dot,
+.status[data-status="off"] .dot { background: var(--warning); }
+
+/* A soft box of rows, like a settings group in the app. */
+.group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2px 12px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+.row + .row { border-top: 1px solid var(--hairline); }
+.row > label, .row > .name { color: var(--text); }
+.hint { grid-column: 2; margin-top: -4px; color: var(--muted); font-size: 12px; }
+
+/* Drop-downs */
+select {
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  padding: 0 28px 0 8px;
+  appearance: none;
+  background: var(--raised)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23C9C2D9' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 9px center;
+  border: 1px solid var(--field-border);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  text-overflow: ellipsis;
+  outline: none;
+}
+select:hover { border-color: var(--muted); }
+select:focus-visible { border-color: var(--accent); }
+select:disabled { background-color: var(--surface); border-color: var(--border); color: var(--muted); }
+option, optgroup { background: var(--raised); color: var(--text); }
+optgroup { color: var(--accent-light); font-style: normal; font-weight: 700; }
+
+/* A key's own name */
+input[type="text"] {
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  appearance: none;
+  background: var(--raised);
+  border: 1px solid var(--field-border);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  outline: none;
+  user-select: text;
+}
+input[type="text"]::placeholder { color: var(--muted); }
+input[type="text"]:hover { border-color: var(--muted); }
+input[type="text"]:focus-visible { border-color: var(--accent); }
+
+/* Search, and the results under it */
+input[type="search"] {
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px 0 28px;
+  appearance: none;
+  background: var(--raised)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%239D96AE' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E")
+    no-repeat 9px center;
+  border: 1px solid var(--field-border);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  outline: none;
+  user-select: text;
+}
+input[type="search"]::placeholder { color: var(--muted); }
+input[type="search"]::-webkit-search-cancel-button { display: none; }
+input[type="search"]:hover { border-color: var(--muted); }
+input[type="search"]:focus-visible { border-color: var(--accent); }
+input[type="search"]:disabled { background-color: var(--surface); border-color: var(--border); }
+.results {
+  grid-column: 2;
+  margin-top: -4px;
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px;
+}
+.result {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.result > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.result .where {
+  margin-left: auto;
+  flex: none;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 12px;
+}
+.result[aria-selected="true"] { background: var(--accent-tint); }
+.more { padding: 5px 7px; color: var(--muted); font-size: 12px; }
+
+/* Text size: a slider and its value */
+.slider { display: flex; align-items: center; gap: 10px; }
+.slider span { width: 38px; flex: none; text-align: right; color: var(--muted); font-size: 12px; }
+input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  height: 20px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--field-border);
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  border: none;
+}
+input[type="range"]:hover::-webkit-slider-thumb { background: var(--text); }
+input[type="range"]:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
+input[type="range"]:disabled { cursor: default; }
+input[type="range"]:disabled::-webkit-slider-thumb { background: var(--muted); }
+
+/* Segments: Categorized | In-Game */
+.segments { display: flex; }
+.segments button {
+  flex: 1;
+  height: 28px;
+  padding: 0 6px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.segments button:first-child { border-radius: 6px 0 0 6px; border-right: none; }
+.segments button:last-child { border-radius: 0 6px 6px 0; }
+.segments button:hover { background: var(--raised); color: var(--text); }
+.segments button[aria-pressed="true"] {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--text);
+}
+.segments button:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 1px; }
+
+/* Switch: raised track and muted knob when off, accent track and white knob when on. */
+.switch { position: relative; width: 36px; height: 20px; display: inline-block; }
+.switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.switch span {
+  position: absolute;
+  inset: 0;
+  background: var(--raised);
+  border: 1px solid var(--field-border);
+  border-radius: 10px;
+  pointer-events: none;
+  transition: background 0.12s;
+}
+.switch span::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 0.12s;
+}
+.switch:hover span { border-color: var(--accent); }
+.switch input:focus-visible + span { box-shadow: 0 0 0 2px var(--accent-light); }
+.switch input:checked + span { background: var(--accent); border-color: var(--accent); }
+.switch input:checked + span::after { background: #fff; transform: translateX(16px); }
+
+/* Notes under the box */
+.note { margin-top: 10px; color: var(--muted); font-size: 12px; }
+.note.warn { color: var(--warning); }
+.note.error { color: var(--error); }
+.note a { color: var(--accent-light); cursor: pointer; text-decoration: none; }
+.note a:hover { color: var(--text); text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .switch span, .switch span::after { transition: none; }
+}

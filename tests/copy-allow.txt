@@ -1,0 +1,5 @@
+# Strings the copy lint lets through on purpose, one exact string per line.
+# Each one was decided on purpose and is kept as written.
+# When a string is rewritten, delete its line here; a stale line fails the test.
+Donations aren't set up yet. Thanks for thinking of it!
+Click the logo to open, save, and share command sets. Feature Tours shows overlays, keybinds and Sequences for when you're ready. Quick Search (Ctrl+K, under Tools) jumps to anything, and the User Guide (F1) explains every feature. Enjoy the flight!

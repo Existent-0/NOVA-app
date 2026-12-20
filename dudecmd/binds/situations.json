@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "_note": "Spec 6.2, B0. Where you are in the game, mapped to the game's action maps. Every map in defaultProfile.xml is in exactly one situation or in left_out; tools/check_situations.py checks that after each patch.",
+  "situations": [
+    {
+      "id": "ship_flight",
+      "name": "Ship Flight",
+      "about": "Flying, landing, quantum travel, lights.",
+      "maps": [
+        "spaceship_movement",
+        "spaceship_quantum",
+        "spaceship_general",
+        "spaceship_docking",
+        "spaceship_view",
+        "IFCS_controls",
+        "lights_controller",
+        "seat_general"
+      ]
+    },
+    {
+      "id": "ship_combat",
+      "name": "Ship Combat",
+      "about": "Guns, missiles, targets, countermeasures.",
+      "maps": [
+        "spaceship_weapons",
+        "spaceship_missiles",
+        "spaceship_targeting",
+        "spaceship_targeting_advanced",
+        "spaceship_defensive",
+        "spaceship_auto_weapons"
+      ]
+    },
+    {
+      "id": "ship_systems",
+      "name": "Ship Systems",
+      "about": "Power, shields, scanning, the HUD.",
+      "maps": [
+        "spaceship_power",
+        "spaceship_scanning",
+        "spaceship_radar",
+        "spaceship_hud",
+        "spaceship_target_hailing",
+        "vehicle_mfd"
+      ]
+    },
+    {
+      "id": "mining_salvage",
+      "name": "Mining & Salvage",
+      "about": "Mining lasers, modules, salvage heads.",
+      "maps": [
+        "spaceship_mining",
+        "spaceship_salvage",
+        "mining"
+      ]
+    },
+    {
+      "id": "ground_vehicles",
+      "name": "Ground Vehicles",
+      "about": "Driving rovers and bikes.",
+      "maps": [
+        "vehicle_driver",
+        "vehicle_general"
+      ]
+    },
+    {
+      "id": "turrets",
+      "name": "Turrets",
+      "about": "Manned and remote turrets.",
+      "maps": [
+        "turret_movement",
+        "turret_advanced"
+      ]
+    },
+    {
+      "id": "on_foot",
+      "name": "On Foot",
+      "about": "Moving, weapons, gadgets, the tractor beam.",
+      "maps": [
+        "player",
+        "prone",
+        "incapacitated",
+        "hacking",
+        "tractor_beam"
+      ]
+    },
+    {
+      "id": "eva",
+      "name": "EVA",
+      "about": "Floating in zero-g.",
+      "maps": [
+        "zero_gravity_eva",
+        "zero_gravity_traversal"
+      ]
+    },
+    {
+      "id": "social",
+      "name": "Social & Emotes",
+      "about": "Emotes, chat, invites, quick replies.",
+      "maps": [
+        "player_emotes",
+        "default",
+        "player_choice",
+        "ui_notification"
+      ]
+    },
+    {
+      "id": "menus",
+      "name": "mobiGlas & Menus",
+      "about": "mobiGlas, the map, text boxes.",
+      "maps": [
+        "vehicle_mobiglas",
+        "mapui",
+        "ui_textfield"
+      ]
+    }
+  ],
+  "left_out": [
+    "debug",
+    "flycam",
+    "spectator",
+    "character_customizer",
+    "RemoteRigidEntityController",
+    "server_renderer",
+    "view_director_mode",
+    "stopwatch",
+    "player_input_optical_tracking"
+  ],
+  "groups": [
+    {
+      "id": "emotes",
+      "name": "Emotes",
+      "about": "Wave, salute, dance, and the rest.",
+      "maps": [
+        "player_emotes"
+      ]
+    },
+    {
+      "id": "quick_replies",
+      "name": "Quick Replies",
+      "about": "Conversation choices and inner thoughts.",
+      "maps": [
+        "player_choice"
+      ]
+    },
+    {
+      "id": "ship_mfd",
+      "name": "Ship Screens",
+      "about": "The multi-function displays in your seat.",
+      "maps": [
+        "vehicle_mfd"
+      ]
+    }
+  ]
+}

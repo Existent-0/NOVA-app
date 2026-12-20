@@ -1,0 +1,696 @@
+{
+ "status": "ok",
+ "http_code": 200,
+ "data": [
+  {
+   "id": 4,
+   "id_star_system": 68,
+   "name": "ArcCorp",
+   "name_origin": "Stanton III",
+   "is_lagrange": 0,
+   "is_planet": 1,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 59,
+   "id_star_system": 68,
+   "name": "Crusader",
+   "name_origin": "Stanton II",
+   "is_lagrange": 0,
+   "is_planet": 1,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 116,
+   "id_star_system": 68,
+   "name": "Hurston",
+   "name_origin": "Stanton I",
+   "is_lagrange": 0,
+   "is_planet": 1,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 190,
+   "id_star_system": 68,
+   "name": "MicroTech",
+   "name_origin": "Stanton IV",
+   "is_lagrange": 0,
+   "is_planet": 1,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 240,
+   "id_star_system": 64,
+   "name": "Pyro I",
+   "name_origin": "Pyro I",
+   "is_lagrange": 0,
+   "is_planet": 1,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 241,
+   "id_star_system": 64,
+   "name": "Monox",
+   "name_origin": "Pyro II",
+   "is_lagrange": 0,
+   "is_planet": 1,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 242,
+   "id_star_system": 64,
+   "name": "Bloom",
+   "name_origin": "Pyro III",
+   "is_lagrange": 0,
+   "is_planet": 1,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 243,
+   "id_star_system": 64,
+   "name": "Pyro IV",
+   "name_origin": "Pyro IV",
+   "is_lagrange": 0,
+   "is_planet": 1,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 244,
+   "id_star_system": 64,
+   "name": "Pyro V",
+   "name_origin": "Pyro V",
+   "is_lagrange": 0,
+   "is_planet": 1,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 245,
+   "id_star_system": 64,
+   "name": "Terminus",
+   "name_origin": "Pyro VI",
+   "is_lagrange": 0,
+   "is_planet": 1,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 326,
+   "id_star_system": 68,
+   "name": "ArcCorp Lagrange Point 1",
+   "name_origin": "ARC-L1",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 327,
+   "id_star_system": 68,
+   "name": "ArcCorp Lagrange Point 2",
+   "name_origin": "ARC-L2",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 328,
+   "id_star_system": 68,
+   "name": "ArcCorp Lagrange Point 3",
+   "name_origin": "ARC-L3",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 329,
+   "id_star_system": 68,
+   "name": "ArcCorp Lagrange Point 4",
+   "name_origin": "ARC-L4",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 330,
+   "id_star_system": 68,
+   "name": "ArcCorp Lagrange Point 5",
+   "name_origin": "ARC-L5",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 331,
+   "id_star_system": 68,
+   "name": "Crusader Lagrange Point 1",
+   "name_origin": "CRU-L1",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 332,
+   "id_star_system": 68,
+   "name": "Crusader Lagrange Point 4",
+   "name_origin": "CRU-L4",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 333,
+   "id_star_system": 68,
+   "name": "Crusader Lagrange Point 5",
+   "name_origin": "CRU-L5",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 334,
+   "id_star_system": 68,
+   "name": "Hurston Lagrange Point 1",
+   "name_origin": "HUR-L1",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 335,
+   "id_star_system": 68,
+   "name": "Hurston Lagrange Point 2",
+   "name_origin": "HUR-L2",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 336,
+   "id_star_system": 68,
+   "name": "Hurston Lagrange Point 3",
+   "name_origin": "HUR-L3",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 337,
+   "id_star_system": 68,
+   "name": "Hurston Lagrange Point 4",
+   "name_origin": "HUR-L4",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 338,
+   "id_star_system": 68,
+   "name": "Hurston Lagrange Point 5",
+   "name_origin": "HUR-L5",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 339,
+   "id_star_system": 68,
+   "name": "microTech Lagrange Point 1",
+   "name_origin": "MIC-L1",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 340,
+   "id_star_system": 68,
+   "name": "microTech Lagrange Point 2",
+   "name_origin": "MIC-L2",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 341,
+   "id_star_system": 68,
+   "name": "microTech Lagrange Point 3",
+   "name_origin": "MIC-L3",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 342,
+   "id_star_system": 68,
+   "name": "microTech Lagrange Point 4",
+   "name_origin": "MIC-L4",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 343,
+   "id_star_system": 68,
+   "name": "microTech Lagrange Point 5",
+   "name_origin": "MIC-L5",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 345,
+   "id_star_system": 64,
+   "name": "Bloom Lagrange Point 2",
+   "name_origin": "PYR3-L2",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 347,
+   "id_star_system": 64,
+   "name": "Bloom Lagrange Point 4",
+   "name_origin": "PYR3-L4",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 348,
+   "id_star_system": 64,
+   "name": "Bloom Lagrange Point 5",
+   "name_origin": "PYR3-L5",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 349,
+   "id_star_system": 64,
+   "name": "Pyro V Lagrange Point 1",
+   "name_origin": "PYR5-L1",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 351,
+   "id_star_system": 64,
+   "name": "Pyro V Lagrange Point 3",
+   "name_origin": "PYR5-L3",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 354,
+   "id_star_system": 64,
+   "name": "Pyro VI Lagrange Point 1",
+   "name_origin": "PYR6-L1",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 355,
+   "id_star_system": 64,
+   "name": "Pyro VI Lagrange Point 3",
+   "name_origin": "PYR6-L3",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 358,
+   "id_star_system": 64,
+   "name": "Pyro VI Lagrange Point 2",
+   "name_origin": "PYR6-L2",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 360,
+   "id_star_system": 68,
+   "name": "Pyro Gateway (Stanton system)",
+   "name_origin": "Pyro Gateway (Stanton)",
+   "is_lagrange": 0,
+   "is_planet": 0,
+   "is_jump_point": 1,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 361,
+   "id_star_system": 68,
+   "name": "Terra Gateway (Stanton system)",
+   "name_origin": "Terra Gateway (Stanton)",
+   "is_lagrange": 0,
+   "is_planet": 0,
+   "is_jump_point": 1,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 362,
+   "id_star_system": 64,
+   "name": "Monox Lagrange Point 1",
+   "name_origin": "PYR2-L1",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 363,
+   "id_star_system": 64,
+   "name": "Monox Lagrange Point 2",
+   "name_origin": "PYR2-L2",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 364,
+   "id_star_system": 64,
+   "name": "Monox Lagrange Point 3",
+   "name_origin": "PYR2-L3",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 366,
+   "id_star_system": 64,
+   "name": "Monox Lagrange Point 5",
+   "name_origin": "PYR2-L5",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 367,
+   "id_star_system": 64,
+   "name": "Pyro I Lagrange Point 1",
+   "name_origin": "PYR1-L1",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 368,
+   "id_star_system": 64,
+   "name": "Pyro I Lagrange Point 2",
+   "name_origin": "PYR1-L2",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 369,
+   "id_star_system": 64,
+   "name": "Pyro I Lagrange Point 3",
+   "name_origin": "PYR1-L3",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 370,
+   "id_star_system": 64,
+   "name": "Pyro I Lagrange Point 4",
+   "name_origin": "PYR1-L4",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 371,
+   "id_star_system": 64,
+   "name": "Pyro I Lagrange Point 5",
+   "name_origin": "PYR1-L5",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 372,
+   "id_star_system": 68,
+   "name": "Crusader Lagrange Point 2",
+   "name_origin": "CRU L2",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 373,
+   "id_star_system": 68,
+   "name": "Crusader Lagrange Point 3",
+   "name_origin": "CRU L3",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 374,
+   "id_star_system": 64,
+   "name": "Pyro VI Lagrange Point 5",
+   "name_origin": "PYR6-L5",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 375,
+   "id_star_system": 64,
+   "name": "Pyro (Star)",
+   "name_origin": "Pyro (Star)",
+   "is_lagrange": 0,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 376,
+   "id_star_system": 68,
+   "name": "Stanton (Star)",
+   "name_origin": "Stanton (Star)",
+   "is_lagrange": 0,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 387,
+   "id_star_system": 64,
+   "name": "Bloom Lagrange Point 3",
+   "name_origin": "PYR3-L3",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 388,
+   "id_star_system": 64,
+   "name": "Pyro V Lagrange Point 2",
+   "name_origin": "PYR5-L2",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 389,
+   "id_star_system": 64,
+   "name": "Pyro V Lagrange Point 4",
+   "name_origin": "PYR5-L4",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 390,
+   "id_star_system": 64,
+   "name": "Pyro V Lagrange Point 5",
+   "name_origin": "PYR5-L5",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 391,
+   "id_star_system": 64,
+   "name": "Pyro VI Lagrange Point 4",
+   "name_origin": "PYR6-L4",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 392,
+   "id_star_system": 64,
+   "name": "Monox Lagrange Point 4",
+   "name_origin": "PYR2-L4",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 393,
+   "id_star_system": 64,
+   "name": "Bloom Lagrange Point 1",
+   "name_origin": "PYR3-L1",
+   "is_lagrange": 1,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 394,
+   "id_star_system": 68,
+   "name": "Nyx Gateway (Stanton system)",
+   "name_origin": "Nyx Gateway (Stanton)",
+   "is_lagrange": 0,
+   "is_planet": 0,
+   "is_jump_point": 1,
+   "star_system_name": "Stanton"
+  },
+  {
+   "id": 395,
+   "id_star_system": 64,
+   "name": "Nyx Gateway (Pyro system)",
+   "name_origin": "Nyx Gateway (Pyro)",
+   "is_lagrange": 0,
+   "is_planet": 0,
+   "is_jump_point": 1,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 396,
+   "id_star_system": 55,
+   "name": "Pyro Gateway (Nyx system)",
+   "name_origin": "Pyro Gateway (Nyx)",
+   "is_lagrange": 0,
+   "is_planet": 0,
+   "is_jump_point": 1,
+   "star_system_name": "Nyx"
+  },
+  {
+   "id": 397,
+   "id_star_system": 55,
+   "name": "Stanton Gateway (Nyx system)",
+   "name_origin": "Stanton Gateway (Nyx)",
+   "is_lagrange": 0,
+   "is_planet": 0,
+   "is_jump_point": 1,
+   "star_system_name": "Nyx"
+  },
+  {
+   "id": 398,
+   "id_star_system": 64,
+   "name": "Stanton Gateway (Pyro system)",
+   "name_origin": "Stanton Gateway (Pyro)",
+   "is_lagrange": 0,
+   "is_planet": 0,
+   "is_jump_point": 1,
+   "star_system_name": "Pyro"
+  },
+  {
+   "id": 400,
+   "id_star_system": 55,
+   "name": "Nyx (Star)",
+   "name_origin": "Nyx (Star)",
+   "is_lagrange": 0,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Nyx"
+  },
+  {
+   "id": 401,
+   "id_star_system": 55,
+   "name": "People's Service Station Alpha",
+   "name_origin": "People's Service Station Alpha",
+   "is_lagrange": 0,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Nyx"
+  },
+  {
+   "id": 402,
+   "id_star_system": 55,
+   "name": "People's Service Station Delta",
+   "name_origin": "People's Service Station Delta",
+   "is_lagrange": 0,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Nyx"
+  },
+  {
+   "id": 403,
+   "id_star_system": 55,
+   "name": "People's Service Station Lambda",
+   "name_origin": "People's Service Station Lambda",
+   "is_lagrange": 0,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Nyx"
+  },
+  {
+   "id": 404,
+   "id_star_system": 55,
+   "name": "People's Service Station Theta",
+   "name_origin": "People's Service Station Theta",
+   "is_lagrange": 0,
+   "is_planet": 0,
+   "is_jump_point": 0,
+   "star_system_name": "Nyx"
+  }
+ ]
+}

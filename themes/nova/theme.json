@@ -1,0 +1,26 @@
+{
+  "name": "Nova",
+  "font": "Lato",
+  "title_font": "Saira SemiCondensed",
+  "mono_font": "Consolas",
+  "font_size": 10,
+  "backdrop_opacity": 0.15,
+  "palette": {
+    "background": "#0E0C14",
+    "surface": "#17141F",
+    "raised": "#221D2E",
+    "border": "#2F2840",
+    "accent": "#7B4AD6",
+    "accent_deep": "#4A2788",
+    "accent_light": "#BFA2F2",
+    "text": "#ECE8F4",
+    "muted": "#9D96AE",
+    "success": "#3FB68B",
+    "warning": "#E0A23A",
+    "error": "#E05561",
+    "info": "#6FA8E8"
+  },
+  "wordmark": "Neural Onboard Voice Assistant",
+  "pill": true,
+  "wordmark_font": "Saira"
+}

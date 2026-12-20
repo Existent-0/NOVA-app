@@ -1,0 +1,539 @@
+{
+  "version": 1,
+  "_note": "Spec 6.3 step 4, B0. What matters most in each situation, in order: movement first. Keyboard and mouse only for now (B1); axes come with sticks (B3, B4). 'choices' are the actions the game offers both as one toggle and as separate on and off actions, or as a toggle and a hold (step 7). 'everyday' ones are offered by every goal; Total Binding offers them all. Checked by tools/check_situations.py. 'movement' lists the essentials a stick does with its axes (B4); a stick setup binds the rest to buttons and hats. 'sticks' are the seat situations a stick setup ticks to start; the player can tick any other too.",
+  "essentials": {
+    "ship_flight": [
+      "spaceship_movement/v_strafe_forward",
+      "spaceship_movement/v_strafe_back",
+      "spaceship_movement/v_strafe_left",
+      "spaceship_movement/v_strafe_right",
+      "spaceship_movement/v_strafe_up",
+      "spaceship_movement/v_strafe_down",
+      "spaceship_movement/v_roll_left",
+      "spaceship_movement/v_roll_right",
+      "spaceship_movement/v_pitch_up",
+      "spaceship_movement/v_pitch_down",
+      "spaceship_movement/v_yaw_left",
+      "spaceship_movement/v_yaw_right",
+      "spaceship_movement/v_afterburner",
+      "spaceship_movement/v_space_brake",
+      "spaceship_movement/v_toggle_landing_system",
+      "spaceship_quantum/v_toggle_qdrive_engagement",
+      "spaceship_movement/v_ifcs_vector_decoupling_toggle",
+      "spaceship_movement/v_ifcs_throttle_swap_mode",
+      "spaceship_general/v_flightready",
+      "seat_general/v_operator_mode_cycle_forward",
+      "spaceship_movement/v_master_mode_cycle_long",
+      "lights_controller/v_lights"
+    ],
+    "ship_combat": [
+      "spaceship_weapons/v_weapon_preset_attack",
+      "spaceship_weapons/v_weapon_preset_next",
+      "spaceship_weapons/v_weapon_preset_prev",
+      "spaceship_weapons/v_weapon_gimbals_state_toggle",
+      "spaceship_missiles/v_weapon_toggle_launch_missile",
+      "spaceship_missiles/v_weapon_cycle_missile_fwd",
+      "spaceship_targeting/v_target_unlock",
+      "spaceship_defensive/v_weapon_countermeasure_decoy_launch",
+      "spaceship_defensive/v_weapon_countermeasure_noise_launch"
+    ],
+    "ship_systems": [
+      "spaceship_power/v_power_toggle",
+      "spaceship_power/v_power_toggle_shields",
+      "spaceship_power/v_power_toggle_thrusters",
+      "spaceship_power/v_power_toggle_weapons",
+      "seat_general/v_toggle_scan_mode",
+      "spaceship_scanning/v_scanning_trigger_scan",
+      "spaceship_hud/mobiglas",
+      "spaceship_hud/v_starmap"
+    ],
+    "mining_salvage": [
+      "seat_general/v_cycle_industrial_mode",
+      "spaceship_mining/v_toggle_mining_laser_fire",
+      "spaceship_mining/v_toggle_mining_laser_type",
+      "spaceship_mining/v_mining_use_consumable1",
+      "spaceship_mining/v_mining_use_consumable2",
+      "spaceship_mining/v_mining_use_consumable3",
+      "spaceship_mining/v_jettison_volatile_cargo",
+      "spaceship_salvage/v_salvage_toggle_fire_focused",
+      "spaceship_salvage/v_salvage_toggle_gimbal_mode"
+    ],
+    "ground_vehicles": [
+      "vehicle_driver/v_move_forward",
+      "vehicle_driver/v_move_back",
+      "vehicle_driver/v_yaw_left",
+      "vehicle_driver/v_yaw_right",
+      "vehicle_driver/v_brake",
+      "vehicle_driver/v_boost",
+      "vehicle_general/v_horn"
+    ],
+    "turrets": [
+      "turret_movement/turret_toggle_mouse_mode",
+      "turret_movement/turret_gyromode",
+      "turret_advanced/turret_recenter",
+      "turret_movement/turret_remote_exit",
+      "turret_movement/turret_remote_cycle_next",
+      "turret_movement/turret_remote_cycle_prev"
+    ],
+    "on_foot": [
+      "player/moveforward",
+      "player/moveback",
+      "player/moveleft",
+      "player/moveright",
+      "player/jump",
+      "player/sprint",
+      "player/crouch",
+      "player/prone",
+      "player/leanleft",
+      "player/leanright",
+      "player/attack1",
+      "player/zoom",
+      "player/reload",
+      "player/select_primary_pit",
+      "player/select_secondary_pit",
+      "player/select_sidearm_pit",
+      "player/toggle_flashlight",
+      "player/mobiglas",
+      "player/v_starmap"
+    ],
+    "eva": [
+      "zero_gravity_eva/eva_strafe_forward",
+      "zero_gravity_eva/eva_strafe_back",
+      "zero_gravity_eva/eva_strafe_left",
+      "zero_gravity_eva/eva_strafe_right",
+      "zero_gravity_eva/eva_strafe_up",
+      "zero_gravity_eva/eva_strafe_down",
+      "zero_gravity_eva/eva_roll_left",
+      "zero_gravity_eva/eva_roll_right",
+      "zero_gravity_eva/eva_boost",
+      "zero_gravity_eva/eva_brake"
+    ],
+    "social": [],
+    "menus": []
+  },
+  "choices": [
+    {
+      "situation": "ship_flight",
+      "name": "Operator mode",
+      "toggle": "seat_general/v_operator_mode_cycle_forward",
+      "also": [
+        "seat_general/v_operator_mode_cycle_back"
+      ],
+      "each": [
+        "seat_general/v_set_flight_mode",
+        "seat_general/v_set_guns_mode",
+        "seat_general/v_set_missile_mode",
+        "seat_general/v_set_scan_mode",
+        "seat_general/v_set_quantum_mode",
+        "seat_general/v_set_mining_mode",
+        "seat_general/v_set_salvage_mode"
+      ],
+      "everyday": true
+    },
+    {
+      "situation": "ship_flight",
+      "name": "Master mode",
+      "toggle": "spaceship_movement/v_master_mode_cycle_long",
+      "each": [
+        "spaceship_movement/v_master_mode_set_nav",
+        "spaceship_movement/v_master_mode_set_scm"
+      ],
+      "everyday": true
+    },
+    {
+      "situation": "ship_flight",
+      "name": "Landing gear",
+      "toggle": "spaceship_movement/v_toggle_landing_system",
+      "on": "spaceship_movement/v_deploy_landing_system",
+      "off": "spaceship_movement/v_retract_landing_system",
+      "on_word": "Deploy",
+      "off_word": "Retract",
+      "everyday": true
+    },
+    {
+      "situation": "ship_flight",
+      "name": "Decoupled mode",
+      "toggle": "spaceship_movement/v_ifcs_vector_decoupling_toggle",
+      "on": "spaceship_movement/v_ifcs_vector_decoupling_on",
+      "off": "spaceship_movement/v_ifcs_vector_decoupling_off",
+      "on_word": "On",
+      "off_word": "Off",
+      "everyday": true
+    },
+    {
+      "situation": "ship_flight",
+      "name": "VTOL",
+      "toggle": "spaceship_movement/v_vtol_toggle",
+      "on": "spaceship_movement/v_vtol_on",
+      "off": "spaceship_movement/v_vtol_off",
+      "on_word": "On",
+      "off_word": "Off",
+      "everyday": true
+    },
+    {
+      "situation": "ship_flight",
+      "name": "Headlights",
+      "toggle": "lights_controller/v_lights",
+      "on": "lights_controller/v_lights_on",
+      "off": "lights_controller/v_lights_off",
+      "on_word": "On",
+      "off_word": "Off",
+      "everyday": true
+    },
+    {
+      "situation": "ship_flight",
+      "name": "Doors",
+      "toggle": "spaceship_general/v_toggle_all_doors",
+      "on": "spaceship_general/v_open_all_doors",
+      "off": "spaceship_general/v_close_all_doors",
+      "on_word": "Open",
+      "off_word": "Close",
+      "everyday": true
+    },
+    {
+      "situation": "ship_flight",
+      "name": "Door locks",
+      "toggle": "spaceship_general/v_toggle_all_doorlocks",
+      "on": "spaceship_general/v_lock_all_doors",
+      "off": "spaceship_general/v_unlock_all_doors",
+      "on_word": "Lock",
+      "off_word": "Unlock",
+      "everyday": true
+    },
+    {
+      "situation": "ship_combat",
+      "name": "Gimbals",
+      "toggle": "spaceship_weapons/v_weapon_gimbals_state_toggle",
+      "on": "spaceship_weapons/v_weapon_gimbals_state_set_locked",
+      "off": "spaceship_weapons/v_weapon_gimbals_state_set_unlocked",
+      "on_word": "Lock",
+      "off_word": "Unlock",
+      "everyday": true
+    },
+    {
+      "situation": "ship_systems",
+      "name": "Power",
+      "toggle": "spaceship_power/v_power_toggle",
+      "on": "spaceship_power/v_power_set_on",
+      "off": "spaceship_power/v_power_set_off",
+      "on_word": "On",
+      "off_word": "Off",
+      "everyday": true
+    },
+    {
+      "situation": "ship_systems",
+      "name": "Shields",
+      "toggle": "spaceship_power/v_power_toggle_shields",
+      "on": "spaceship_power/v_power_set_shields_on",
+      "off": "spaceship_power/v_power_set_shields_off",
+      "on_word": "On",
+      "off_word": "Off",
+      "everyday": true
+    },
+    {
+      "situation": "ship_systems",
+      "name": "Thrusters",
+      "toggle": "spaceship_power/v_power_toggle_thrusters",
+      "on": "spaceship_power/v_power_set_thrusters_on",
+      "off": "spaceship_power/v_power_set_thrusters_off",
+      "on_word": "On",
+      "off_word": "Off",
+      "everyday": true
+    },
+    {
+      "situation": "ship_systems",
+      "name": "Weapons power",
+      "toggle": "spaceship_power/v_power_toggle_weapons",
+      "on": "spaceship_power/v_power_set_weapons_on",
+      "off": "spaceship_power/v_power_set_weapons_off",
+      "on_word": "On",
+      "off_word": "Off",
+      "everyday": true
+    },
+    {
+      "situation": "ship_flight",
+      "name": "Night vision",
+      "toggle": "seat_general/v_light_amplification_toggle",
+      "on": "seat_general/v_light_amplification_on",
+      "off": "seat_general/v_light_amplification_off",
+      "on_word": "On",
+      "off_word": "Off"
+    },
+    {
+      "situation": "ship_flight",
+      "name": "Speed limiter",
+      "toggle": "spaceship_movement/v_ifcs_speed_limiter_toggle",
+      "on": "spaceship_movement/v_ifcs_speed_limiter_on",
+      "off": "spaceship_movement/v_ifcs_speed_limiter_off",
+      "on_word": "Enable",
+      "off_word": "Disable"
+    },
+    {
+      "situation": "ship_flight",
+      "name": "Gravity compensation",
+      "toggle": "spaceship_movement/v_ifcs_gravity_compensation_toggle",
+      "on": "spaceship_movement/v_ifcs_gravity_compensation_on",
+      "off": "spaceship_movement/v_ifcs_gravity_compensation_off",
+      "on_word": "On",
+      "off_word": "Off"
+    },
+    {
+      "situation": "ship_flight",
+      "name": "Wind compensation",
+      "toggle": "spaceship_movement/v_ifcs_wind_compensation_toggle",
+      "on": "spaceship_movement/v_ifcs_wind_compensation_on",
+      "off": "spaceship_movement/v_ifcs_wind_compensation_off",
+      "on_word": "On",
+      "off_word": "Off"
+    },
+    {
+      "situation": "ship_flight",
+      "name": "Proximity assist",
+      "toggle": "spaceship_movement/v_ifcs_proximity_assist_toggle",
+      "on": "spaceship_movement/v_ifcs_proximity_assist_on",
+      "off": "spaceship_movement/v_ifcs_proximity_assist_off",
+      "on_word": "On",
+      "off_word": "Off"
+    },
+    {
+      "situation": "ship_flight",
+      "name": "Stability",
+      "toggle": "spaceship_movement/v_ifcs_stability_toggle",
+      "on": "spaceship_movement/v_ifcs_stability_on",
+      "off": "spaceship_movement/v_ifcs_stability_off",
+      "on_word": "On",
+      "off_word": "Off"
+    },
+    {
+      "situation": "ship_flight",
+      "name": "IFCS core",
+      "toggle": "spaceship_movement/v_ifcs_core_toggle",
+      "on": "spaceship_movement/v_ifcs_core_on",
+      "off": "spaceship_movement/v_ifcs_core_off",
+      "on_word": "On",
+      "off_word": "Off"
+    },
+    {
+      "situation": "ship_flight",
+      "name": "Automatic precision mode",
+      "toggle": "spaceship_movement/v_auto_precision_mode_toggle",
+      "on": "spaceship_movement/v_auto_precision_mode_on",
+      "off": "spaceship_movement/v_auto_precision_mode_off",
+      "on_word": "On",
+      "off_word": "Off"
+    },
+    {
+      "situation": "ship_flight",
+      "name": "Advanced HUD",
+      "toggle": "spaceship_movement/v_flight_advanced_hud_toggle",
+      "on": "spaceship_movement/v_flight_advanced_hud_on",
+      "off": "spaceship_movement/v_flight_advanced_hud_off",
+      "on_word": "On",
+      "off_word": "Off"
+    },
+    {
+      "situation": "ship_flight",
+      "name": "E.S.P.",
+      "toggle": "spaceship_movement/v_ifcs_toggle_esp",
+      "hold": "spaceship_movement/v_ifcs_esp_hold"
+    },
+    {
+      "situation": "ship_flight",
+      "name": "Precision targeting",
+      "toggle": "spaceship_view/v_ads_toggle",
+      "hold": "spaceship_view/v_ads_hold"
+    },
+    {
+      "situation": "ship_combat",
+      "name": "Staggered fire",
+      "toggle": "spaceship_weapons/v_weapon_staggered_fire_toggle",
+      "on": "spaceship_weapons/v_weapon_staggered_fire_on",
+      "off": "spaceship_weapons/v_weapon_staggered_fire_off",
+      "on_word": "On",
+      "off_word": "Off"
+    },
+    {
+      "situation": "ship_combat",
+      "name": "PIP precision lines",
+      "toggle": "spaceship_weapons/v_weapon_pip_prec_line_toggle",
+      "on": "spaceship_weapons/v_weapon_pip_prec_line_on",
+      "off": "spaceship_weapons/v_weapon_pip_prec_line_off",
+      "on_word": "On",
+      "off_word": "Off"
+    },
+    {
+      "situation": "ship_combat",
+      "name": "PIP fading",
+      "toggle": "spaceship_weapons/v_weapon_pip_fade_toggle",
+      "on": "spaceship_weapons/v_weapon_pip_fade_on",
+      "off": "spaceship_weapons/v_weapon_pip_fade_off",
+      "on_word": "On",
+      "off_word": "Off"
+    },
+    {
+      "situation": "ship_combat",
+      "name": "Gunnery UI magnification",
+      "toggle": "spaceship_weapons/v_weapon_ui_scale_toggle",
+      "on": "spaceship_weapons/v_weapon_ui_scale_on",
+      "off": "spaceship_weapons/v_weapon_ui_scale_off",
+      "on_word": "On",
+      "off_word": "Off"
+    },
+    {
+      "situation": "ground_vehicles",
+      "name": "Doors",
+      "toggle": "vehicle_general/v_toggle_all_doors",
+      "on": "vehicle_general/v_open_all_doors",
+      "off": "vehicle_general/v_close_all_doors",
+      "on_word": "Open",
+      "off_word": "Close"
+    },
+    {
+      "situation": "ground_vehicles",
+      "name": "Door locks",
+      "toggle": "vehicle_general/v_toggle_all_doorlocks",
+      "on": "vehicle_general/v_lock_all_doors",
+      "off": "vehicle_general/v_unlock_all_doors",
+      "on_word": "Lock",
+      "off_word": "Unlock"
+    },
+    {
+      "situation": "turrets",
+      "name": "Turret E.S.P.",
+      "toggle": "turret_advanced/turret_esp_toggle",
+      "hold": "turret_advanced/turret_esp_hold"
+    }
+  ],
+  "movement": {
+    "ship_flight": [
+      "spaceship_movement/v_strafe_forward",
+      "spaceship_movement/v_strafe_back",
+      "spaceship_movement/v_strafe_left",
+      "spaceship_movement/v_strafe_right",
+      "spaceship_movement/v_strafe_up",
+      "spaceship_movement/v_strafe_down",
+      "spaceship_movement/v_roll_left",
+      "spaceship_movement/v_roll_right",
+      "spaceship_movement/v_pitch_up",
+      "spaceship_movement/v_pitch_down",
+      "spaceship_movement/v_yaw_left",
+      "spaceship_movement/v_yaw_right"
+    ],
+    "ground_vehicles": [
+      "vehicle_driver/v_move_forward",
+      "vehicle_driver/v_move_back",
+      "vehicle_driver/v_yaw_left",
+      "vehicle_driver/v_yaw_right"
+    ]
+  },
+  "sticks": [
+    "ship_flight",
+    "ship_combat",
+    "ship_systems",
+    "mining_salvage",
+    "ground_vehicles",
+    "turrets"
+  ],
+  "axes": {
+    "ship_flight": [
+      {
+        "action": "spaceship_movement/v_pitch",
+        "name": "Pitch",
+        "toward": "raise the nose",
+        "buttons": [
+          "spaceship_movement/v_pitch_up",
+          "spaceship_movement/v_pitch_down"
+        ]
+      },
+      {
+        "action": "spaceship_movement/v_yaw",
+        "name": "Yaw",
+        "toward": "turn the nose right",
+        "buttons": [
+          "spaceship_movement/v_yaw_right",
+          "spaceship_movement/v_yaw_left"
+        ]
+      },
+      {
+        "action": "spaceship_movement/v_roll",
+        "name": "Roll",
+        "toward": "roll right",
+        "buttons": [
+          "spaceship_movement/v_roll_right",
+          "spaceship_movement/v_roll_left"
+        ]
+      },
+      {
+        "action": "spaceship_movement/v_strafe_longitudinal",
+        "name": "Throttle",
+        "toward": "go forward",
+        "buttons": [
+          "spaceship_movement/v_strafe_forward",
+          "spaceship_movement/v_strafe_back"
+        ]
+      },
+      {
+        "action": "spaceship_movement/v_strafe_lateral",
+        "name": "Strafe left / right",
+        "toward": "slide right",
+        "buttons": [
+          "spaceship_movement/v_strafe_right",
+          "spaceship_movement/v_strafe_left"
+        ]
+      },
+      {
+        "action": "spaceship_movement/v_strafe_vertical",
+        "name": "Strafe up / down",
+        "toward": "rise",
+        "buttons": [
+          "spaceship_movement/v_strafe_up",
+          "spaceship_movement/v_strafe_down"
+        ]
+      },
+      {
+        "action": "spaceship_movement/v_ifcs_speed_limiter_abs",
+        "name": "Speed limit",
+        "toward": "raise the speed limit",
+        "relative": "spaceship_movement/v_ifcs_speed_limiter_rel"
+      },
+      {
+        "action": "spaceship_movement/v_accel_range_abs",
+        "name": "Acceleration limit",
+        "toward": "raise the acceleration limit",
+        "relative": "spaceship_movement/v_accel_range_rel"
+      }
+    ],
+    "ground_vehicles": [
+      {
+        "action": "vehicle_driver/v_move",
+        "name": "Drive",
+        "toward": "drive forward",
+        "buttons": [
+          "vehicle_driver/v_move_forward",
+          "vehicle_driver/v_move_back"
+        ]
+      },
+      {
+        "action": "vehicle_driver/v_yaw",
+        "name": "Steer",
+        "toward": "turn right",
+        "buttons": [
+          "vehicle_driver/v_yaw_right",
+          "vehicle_driver/v_yaw_left"
+        ]
+      }
+    ],
+    "turrets": [
+      {
+        "action": "turret_movement/turret_pitch",
+        "name": "Aim up / down",
+        "toward": "aim up"
+      },
+      {
+        "action": "turret_movement/turret_yaw",
+        "name": "Aim left / right",
+        "toward": "aim right"
+      }
+    ]
+  }
+}
