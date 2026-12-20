@@ -40,6 +40,8 @@ Releases are built by GitHub Actions (`.github/workflows/release.yml`) when a ve
    - publishes the version's release with the installer and AppImage, and notes made of a Download section, the version's `CHANGELOG.md` entry and SHA-256 checksums
    - replaces `update.json` on **Update files**, which is what tells installed copies the new version is out
 
+Once it's published, upload both downloads at [virustotal.com](https://www.virustotal.com) (no account needed) and add a line above the Windows SmartScreen note in the release notes linking each report. A report's address is `https://www.virustotal.com/gui/file/<sha256>`, using the checksums from the notes.
+
 Each version's release page has only:
 
 | File | For |
