@@ -120,9 +120,9 @@ class PanelOverlay(QWidget):
         return self.fit(QRect(self.DEFAULT))
 
     def fit(self, r: QRect) -> QRect:
-        from dudecmd.ui.overlay import fit_on_screen
+        from dudecmd.ui.overlay import on_a_screen
 
-        if fit_on_screen(r, height=r.height()) == r:
+        if on_a_screen(r):
             return r
         return QRect(self.DEFAULT.x(), self.DEFAULT.y(), r.width(), r.height())
 

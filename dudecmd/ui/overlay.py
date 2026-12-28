@@ -161,12 +161,9 @@ def default_geometry(below: int = 0, height: int = DEFAULT_H, right: bool = Fals
     return QRect(x, top, DEFAULT_W, height)
 
 
-def fit_on_screen(r: QRect, below: int = 0, height: int = DEFAULT_H, right: bool = False) -> QRect:
-    """Keep a saved box on a screen that still exists (monitors come and go)."""
-    for screen in QGuiApplication.screens():
-        if screen.availableGeometry().intersects(r):
-            return r
-    return default_geometry(below, height, right)
+def on_a_screen(r: QRect) -> bool:
+    """Whether a saved box is on a screen that still exists (monitors come and go)."""
+    return any(s.availableGeometry().intersects(r) for s in QGuiApplication.screens())
 
 
 class ColorButton(QPushButton):
@@ -244,12 +241,12 @@ class ArrangeBar(QFrame):
         self.color.changed.connect(lambda c: overlay.set_style(color=c))
         lay.addWidget(self.color)
         lay.addSpacing(6)
-        lay.addWidget(QLabel("Background"))
+        lay.addWidget(QLabel(overlay.opacity_label))
         self.opacity = QSlider(Qt.Orientation.Horizontal)
         self.opacity.setRange(0, 100)
         self.opacity.setFixedWidth(110)
         self.opacity.setValue(round(float(cfg["opacity"]) * 100))
-        self.opacity.setToolTip("How solid the background is")
+        self.opacity.setToolTip(overlay.opacity_tip)
         self.opacity.valueChanged.connect(lambda v: overlay.set_style(opacity=v / 100))
         lay.addWidget(self.opacity)
         lay.addSpacing(6)
@@ -264,7 +261,7 @@ class ArrangeBar(QFrame):
             lay.addWidget(self.linger)
             lay.addSpacing(6)
         reset = QPushButton("Reset")
-        reset.setToolTip("Put the overlay back at the top of your main screen")
+        reset.setToolTip("Put the overlay back where it started")
         reset.clicked.connect(overlay.reset_geometry)
         lay.addWidget(reset)
         ok = QPushButton("Done")
@@ -297,6 +294,8 @@ class Overlay(QWidget):
     straight away."""
 
     arranged = Signal()  # arrange mode ended and the layout was saved
+    opacity_label = "Background"  # what the Arrange bar's slider changes
+    opacity_tip = "How solid the background is"
 
     def __init__(
         self,
@@ -426,11 +425,15 @@ class Overlay(QWidget):
         if isinstance(g, (list, tuple)) and len(g) == 4:
             r = QRect(int(g[0]), int(g[1]), max(MIN_W, int(g[2])), max(MIN_H, int(g[3])))
             return self.fit(r)
+        return self.default_spot()
+
+    def default_spot(self) -> QRect:
+        """Where it sits until it's moved."""
         return default_geometry(self._below, self._height, self.scan_mode)
 
     def fit(self, r: QRect) -> QRect:
         """r if it's still on a screen, else this box's own default spot."""
-        return fit_on_screen(r, self._below, self._height, self.scan_mode)
+        return r if on_a_screen(r) else self.default_spot()
 
     def set_style(self, **values) -> None:
         self.cfg.update(values)
@@ -438,7 +441,7 @@ class Overlay(QWidget):
         self.update()
 
     def reset_geometry(self) -> None:
-        self.setGeometry(default_geometry(self._below, self._height, self.scan_mode))
+        self.setGeometry(self.default_spot())
         if self.bar is not None:
             self.bar.follow(self.geometry())
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import copy
 import logging
+import time
 from collections.abc import Callable
 from pathlib import Path
 
@@ -40,7 +41,7 @@ from dudecmd.store.commands import CommandSet, load_commands
 from dudecmd.ui.commands_tab import CommandsTab
 from dudecmd.ui.sequences_tab import SequencesTab
 from dudecmd.ui.sets import FILE_FILTER, NewSetDialog, as_set_path, safe_filename, sets_dir
-from dudecmd.ui.settings import SettingsDialog
+from dudecmd.ui.settings import OWN_LOOK, SettingsDialog
 from dudecmd.ui.test_tab import TestTab, fmt_ms
 from dudecmd.ui.tray import STATE_COLORS, Tray
 from dudecmd.ui.widgets import metrics
@@ -48,6 +49,7 @@ from dudecmd.ui.widgets.common import PALETTE, Dot
 from dudecmd.ui.widgets.logo_menu import LogoMenuButton
 from dudecmd.ui.widgets.rows import set_icon, size_icon
 
+PLACE_CHECK_MS = 250  # how often Location Titles looks at the newest report
 PAGES = ("Commands", "Sequences", "Diagnostics")
 LOGO_SIZE = 64  # the black hole, top left: big enough to notice, not so big it shouts
 
@@ -381,6 +383,19 @@ class MainWindow(QMainWindow):
         self.scan_overlay.arranged.connect(
             lambda: self._message("Mining Signatures position saved.")
         )
+        from dudecmd.telemetry.arrivals import Arrivals
+        from dudecmd.ui.overlays.location import LocationTitle
+
+        self.location_title = LocationTitle(
+            service,
+            save=lambda: save_config(service.config),
+            title_font=theme.title_font if theme else "",
+            body_font=theme.font if theme else "",
+        )
+        self.location_title.arranged.connect(
+            lambda: self._message("Location Titles position saved.")
+        )
+        self.arrivals = Arrivals()
         bridge.scan.connect(self._scan)
         bridge.contract_page.connect(self._contract_page)
         # Every overlay goes through one manager: Hide All, Arrange All, screens, and the
@@ -391,6 +406,7 @@ class MainWindow(QMainWindow):
         self.overlays.register(self.overlay, "Command Overlay")
         self.overlays.register(self.message_overlay, "Custom Messages")
         self.overlays.register(self.scan_overlay, "Mining Signatures")
+        self.overlays.register(self.location_title, "Location Titles")
         self.overlays.arranged.connect(lambda: self._message("Overlay positions saved."))
         from dudecmd.ui.overlays.notes import Notes
 
@@ -424,6 +440,10 @@ class MainWindow(QMainWindow):
         QTimer.singleShot(0, self.price_card.show_pinned)  # what's stored: no call
         # Pinned overlays show over Star Citizen only: they go when you alt-tab away.
         self.overlays.watch_game()
+        self.place_timer = QTimer(self)  # Location Titles: a look at the newest report
+        self.place_timer.setInterval(PLACE_CHECK_MS)
+        self.place_timer.timeout.connect(self._check_place)
+        self.place_timer.start()
         from dudecmd.ui.starstrings_watch import StarStringsWatch
 
         self.starstrings = StarStringsWatch(service, self)  # does nothing until turned on
@@ -960,6 +980,25 @@ class MainWindow(QMainWindow):
             if now.system:
                 self.price_data.here = now.system
 
+    def _check_place(self) -> None:
+        """Location Titles: show a place's name as the player gets there."""
+        if not self.location_title.enabled:
+            return
+        try:
+            frame = self.service.game_frame()
+            seen = not (self.overlays.away or self.overlays.hidden) and not (
+                frame is not None and frame.game.menu_open
+            )
+            place = self.arrivals.update(frame, time.monotonic(), ready=seen)
+        except Exception:  # a report that reads oddly never takes the app down
+            logging.getLogger(__name__).exception("Location Titles")
+            self.place_timer.stop()
+            return
+        if self.overlays.away and self.location_title.status != "idle":
+            self.location_title.clear()  # alt-tabbed: don't leave it over another window
+        if place is not None:
+            self.location_title.show_place(place)
+
     def _game_data(self):
         from dudecmd.contracts.gamedata import GameData
 
@@ -1238,6 +1277,7 @@ class MainWindow(QMainWindow):
             self.notes.set_enabled(self.notes.on)
         if not (self.service.config.get("message_overlay") or {}).get("enabled", True):
             self.message_overlay.hide()
+        self.location_title.settings_changed()
         s = self.service.config.get("screen", {})
         if not (s.get("enabled") and s.get("scan")) and not self.scan_overlay.arranging:
             self.scan_overlay.clear()  # turned off: take any results down too
@@ -1306,12 +1346,13 @@ class MainWindow(QMainWindow):
             box = {
                 "message_overlay": self.message_overlay,
                 "scan_overlay": self.scan_overlay,
+                "location_overlay": self.location_title,
             }.get(key, self.overlay)
             start = box.arrange
 
         def back() -> None:
             box.arranged.disconnect(back)
-            for k in ("overlay", "message_overlay", "scan_overlay"):  # place, and the look
+            for k in OWN_LOOK:  # place, and the look
                 if k in self.service.config:
                     draft[k] = copy.deepcopy(self.service.config[k])
             QTimer.singleShot(0, lambda: self.open_settings("Overlays", draft))
@@ -1580,7 +1621,12 @@ class MainWindow(QMainWindow):
         if self.service is not None:
             from dudecmd.store.config import save_config
 
-            for box in (self.overlay, self.message_overlay, self.scan_overlay):
+            for box in (
+                self.overlay,
+                self.message_overlay,
+                self.scan_overlay,
+                self.location_title,
+            ):
                 box.end_arrange()
                 box.close()
                 if box.bar is not None:

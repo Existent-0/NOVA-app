@@ -314,6 +314,15 @@ class VoiceService:
 
         return situation.live(self.game_link)
 
+    def game_frame(self):
+        """The newest telemetry frame, menus and loading included, or None when the game
+        isn't telling. Only ever read, like game_now."""
+        if self.game_link is None:
+            return None
+        from dudecmd.telemetry import situation
+
+        return situation.fresh(self.game_link)
+
     def apply_game_link(self) -> None:
         """Open or close the connection to the game's telemetry service. It only reads:
         nothing it receives presses anything (see dudecmd/telemetry)."""

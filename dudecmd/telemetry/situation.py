@@ -30,6 +30,15 @@ def game_state(frame) -> str:
     return _enum(frame.game, "state", "GAME_STATE_")
 
 
+def quantum_traveling(frame) -> bool:
+    """The ship is in quantum travel right now."""
+    if not frame.HasField("vehicle") or not frame.vehicle.state.HasField("quantum_travel"):
+        return False
+    return _enum(frame.vehicle.state.quantum_travel, "state", "QUANTUM_TRAVEL_STATE_") == (
+        "traveling"
+    )
+
+
 def summary(frame) -> list[tuple[str, str]]:
     """(name, value) lines for Diagnostics. The player's handle and balance are left out."""
     if frame is None:
@@ -206,7 +215,9 @@ class Live:
     menu_open: bool
 
 
-def live(link, now: float | None = None) -> Live | None:
+def fresh(link, now: float | None = None):
+    """The newest frame while the game is telling, whatever it's doing (menu, loading, in
+    the game), or None."""
     from dudecmd.telemetry import client
 
     if link is None or link.status != client.CONNECTED or link.frame is None:
@@ -214,7 +225,13 @@ def live(link, now: float | None = None) -> Live | None:
     now = time.monotonic() if now is None else now
     if now - link.last_frame_at > client.STALE_S:
         return None
-    f = link.frame
+    return link.frame
+
+
+def live(link, now: float | None = None) -> Live | None:
+    f = fresh(link, now)
+    if f is None:
+        return None
     if game_state(f) != "in_game" or not f.HasField("actor"):
         return None
     a = f.actor.state

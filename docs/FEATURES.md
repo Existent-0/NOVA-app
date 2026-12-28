@@ -50,6 +50,7 @@ Every feature in one place. For how to use each one, press **F1** in the app for
 - **Contract Board** lists the contracts you've accepted, read from the game's log: stops in order with pick-ups and drop-offs, routes, contracts and cargo totals. Drag stops to plan your route and tick off legs as you go.
 - **Mining Signatures** reads a scan's signature from the screen and says what it is, like *Quantainium × 2*.
 - **UEX Lookup** shows where to buy and sell commodities, items and ships, from UEX. Ask out loud ("price check quantainium") for a small card, or press its key for the full list.
+- **Location Titles** show where you are as you arrive, load in, or wake up, with the stardate and time, then fade away.
 - **Notes** sit over the game for routes, prices and checklists.
 - Overlays never take focus. Each has adjustable opacity, and you can save overlay layouts.
 

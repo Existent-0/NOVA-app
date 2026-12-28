@@ -126,6 +126,7 @@ SUB_PAGES = {
     "Default Timings": "Commands",
     "Risky Commands": "Commands",
     "Command Overlay": "Overlays",
+    "Location Titles": "Overlays",
     "Contract Board": "Overlays",
     "UEX Lookup": "Overlays",
     "Notes": "Overlays",
@@ -198,7 +199,9 @@ RESET = {
         ("screen", "scan"),
         ("prices", "enabled"),
         ("contracts", "enabled"),
+        ("location_overlay", "enabled"),
     ],
+    "Location Titles": [("location_overlay", "stardate")],
     "Command Overlay": [
         *(
             ("overlay", k)
@@ -244,6 +247,8 @@ RESET = {
 }
 
 KEY_LIST_HEIGHT = 70
+# The overlays whose place and look are set in their own Arrange bar.
+OWN_LOOK = ("overlay", "message_overlay", "scan_overlay", "location_overlay")
 HOTKEY_LIST_HEIGHT = 50  # most hotkeys have one key or two
 FIELD_W = 200  # text boxes and drop-downs on the right of a row
 NUMBER_W = 130  # number boxes
@@ -1998,6 +2003,18 @@ class SettingsDialog(QDialog):
             "rocks, it means"
         )
         self._mining_row(g, self.scr_scan)
+        loc = self.cfg.get("location_overlay") or {}
+        self.location_on = Switch("Location Titles", bool(loc.get("enabled", True)))
+        g.row(
+            "Location Titles",
+            "Where you are, as you get there.",
+            self._arrange_button(
+                "Location Titles", lambda: self._arrange("location_overlay"), self.location_on
+            ),
+            self.location_on,
+            opens=lambda: self.open_sub("Location Titles"),
+            keywords="location place name title stardate date time clock telemetry",
+        )
         self.prices_on = Switch("UEX Lookup", bool(pr.get("enabled", True)))
         g.row(
             "UEX Lookup",
@@ -2161,10 +2178,33 @@ class SettingsDialog(QDialog):
         g.row("Easier to read", "", clear, keywords="large clear")
         ol.addStretch(1)
         self._sub("Command Overlay", ow)
+        self._location_page()
         self._contracts_page()
         self._prices_page()
         self._notes_page()
         return w
+
+    def _location_page(self) -> None:
+        lw, ll = page(
+            "Location Titles",
+            "Shows the name of a place when you arrive, load in, or wake up there, then fades "
+            "away. Set Game Telemetry to Yes in Star Citizen and leave Use Telemetry on in "
+            "Settings › General.",
+            back=("Overlays", lambda: self.nav_to("Overlays")),
+        )
+        lg = self._group(ll, "Location Titles")
+        self.location_date = Switch(
+            "Stardate and time",
+            bool((self.cfg.get("location_overlay") or {}).get("stardate", True)),
+        )
+        lg.row(
+            "Stardate and time",
+            "Today in the game's year, with your PC's time.",
+            self.location_date,
+            keywords="date clock military 24 hour year 2956",
+        )
+        ll.addStretch(1)
+        self._sub("Location Titles", lw)
 
     def _contracts_page(self) -> None:
         """The Contract Board (spec Epic D). Saved with the rest of Settings."""
@@ -2765,7 +2805,7 @@ class SettingsDialog(QDialog):
             return
         live = self.service.config.get("overlay") or {}
         self.ov_enabled.setChecked(bool(live.get("enabled")))
-        for k in ("overlay", "message_overlay", "scan_overlay"):  # where they sit now
+        for k in OWN_LOOK:  # where they sit now
             if "geometry" in (self.service.config.get(k) or {}):
                 self.cfg.setdefault(k, {})["geometry"] = self.service.config[k]["geometry"]
 
@@ -2800,7 +2840,7 @@ class SettingsDialog(QDialog):
         (the main window opens Settings again on this page when you're done), and let the
         overlay show its new look while you move it. Nothing else is saved yet."""
         self.draft = self.result_config()
-        for k in ("overlay", "message_overlay", "scan_overlay") if key == "all" else (key,):
+        for k in OWN_LOOK if key == "all" else (key,):
             live = self.service.config.setdefault(k, {})
             live.update({n: v for n, v in self.draft.get(k, {}).items() if n != "geometry"})
         self.arrange_target = key
@@ -3000,6 +3040,9 @@ class SettingsDialog(QDialog):
         pr["card"] = self.price_card_on.isChecked()
         c.setdefault("notes", {})["enabled"] = self.notes_on.isChecked()
         c.setdefault("message_overlay", {})["enabled"] = self.msg_on.isChecked()
+        loc = c.setdefault("location_overlay", {})
+        loc["enabled"] = self.location_on.isChecked()
+        loc["stardate"] = self.location_date.isChecked()
         for key, field in self.note_phrase_fields.items():
             c["notes"][f"{key}_phrases"] = clean_wake_phrases(field.values())
         if hasattr(self, "notes_opacity"):

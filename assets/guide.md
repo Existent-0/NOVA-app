@@ -291,6 +291,7 @@ What it changes:
 
 - **Mining Signatures** knows the moment you switch to scanning mode, without reading the HUD label, and looks for the scan a few times a second while you scan.
 - **UEX Lookup** knows which star system you're in, so prices start there.
+- **Location Titles** shows the name of a place as you get there.
 
 It only reads. Nothing in the game is pressed because of it, and what it reads stays in memory on your PC. Without it, or if a game patch changes what the game reports, NOVA goes back to reading the screen and the log. Turn it off in **Settings › General › Use Telemetry**.
 
@@ -400,6 +401,8 @@ To move it, open **Command Overlay** in **Settings › Overlays** and click **Ar
 **Custom Messages** are the lines your sequences show with **Message** steps. They show on the Command Overlay, even with it turned off, or pick **Custom Messages** for a step to use a second box with its own place, size, header and body text sizes, background, and stay time. Open **Custom Messages** in **Settings › Overlays** and click **Arrange** to set it up. Settings opens again when you press **Done**. On the main overlay, a message stays up its full time, even when the sequence finishes first.
 
 **Mining Signatures** is the third box: what a mining scan means (see **Reading the Screen**, below). Its switch is in the list on **Settings › Overlays**; open it for **Arrange**.
+
+**Location Titles** shows where you are in the bottom left, with no background: the place, the planet, moon, or system it's in, and the stardate with the time on your PC, like *Stardate 2956.12.28 · 17:30*. It fades in when you arrive somewhere with a name, when you load into the game, and when you wake up after dying, then fades away. Nothing shows in deep space or during quantum travel. It needs **Game Telemetry** set to **Yes** in the game (see **Game Link**). In **Settings › Overlays**, click **Arrange** to move it and set its text sizes, color, strength, and how long it stays, or open **Location Titles** to turn off the stardate.
 
 Star Citizen needs to be in Borderless or Windowed mode for the overlay to show on top. In exclusive Fullscreen the game hides it.
 
