@@ -67,6 +67,26 @@ def test_overlay_shows_listening_then_result_and_stays_click_through(service, qa
     o.close()
 
 
+def test_the_assistant_has_a_name_on_its_replies(service, qapp):  # noqa: F811
+    from dudecmd.ui.overlay import NAME_MAX
+
+    cfg = service.config["overlay"]
+    cfg["enabled"] = True
+    o = Overlay(service)
+    assert o.speaker == "NOVA"
+    named = o._card_height(1)
+    cfg["name"] = "  C-H4L  "
+    assert o.speaker == "C-H4L" and o._card_height(1) == named
+    o.show_entry(_e("landing gear", ok=True, accepted=True))
+    o.grab()
+    cfg["name"] = "x" * 80
+    assert len(o.speaker) == NAME_MAX
+    cfg["name"] = ""  # no name: no empty line in its place
+    assert o.speaker == "" and o._card_height(1) < named
+    o.grab()
+    o.close()
+
+
 def test_arranging_takes_the_mouse_and_saves_the_box(service, qapp):  # noqa: F811
     service.config["overlay"]["enabled"] = True
     saved = []

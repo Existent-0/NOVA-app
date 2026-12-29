@@ -364,7 +364,7 @@ Some voices speak up on their own as you play. The reply voice needs lines for i
 | CrimeStat | When it goes up, and when it's cleared |
 | Greetings | When you take the controls of a ship, by the time of day on your PC, and after you die. It leaves you alone if you were in a ship within the last 15 minutes |
 
-Danger cuts in on anything else that's playing. The rest wait until you've finished talking.
+Danger cuts in on anything else that's playing. The rest wait until you've finished talking. When damage comes fast, you hear the worst of it: losing your shields skips "shields are holding", and hull at 25% cuts off anything milder.
 
 #### Custom Voices
 
@@ -411,6 +411,7 @@ The **Command Overlay** is a small box over the game showing what you said and w
 
 - It appears the moment you hold push-to-talk, with a live microphone level so you can see it hearing you. The words show up as you talk, updated about twice a second. Turn that off with **Show words as you talk**. The command itself always comes from everything you said once you let go.
 - Then it shows the result like a notification: a headline, with what was heard underneath. **✓** in green means the command ran, and the headline is the command. **?** in amber means it didn't catch what you said; underneath, it shows the closest command and how close it got. **!** in red means it heard you but couldn't run it, for example because the action has no keybind.
+- Your assistant's name sits above each reply. Call it whatever you like in **Assistant name**, or leave that empty for no name.
 - **Header size** and **Body size** set the two text sizes.
 - It stays up for as long as you choose (four seconds to start with), then fades out in under a second.
 - Clicks go straight through it to the game, and it never takes focus, so your keys keep reaching Star Citizen.

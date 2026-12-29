@@ -1471,7 +1471,9 @@ class MainWindow(QMainWindow):
             from dudecmd.contracts.board import summary
 
             text = summary(self.contracts.board(), self.contracts.stop_order)
-            self.overlay.show_message(text or "No contracts on the board.")
+            self.overlay.show_message(
+                text or "No contracts on the board.", name=self.overlay.speaker or "Next stop"
+            )
         elif name in ("prices", "show_prices", "hide_prices"):
             if name == "hide_prices":
                 self.prices.stop_editing()

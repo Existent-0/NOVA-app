@@ -72,6 +72,7 @@ SHOW_CHOICES = {
     "command": "Only the command",
 }
 FONT_RANGE = (9, 48)
+NAME_MAX = 24  # letters in the assistant's name
 BODY_RANGE = (7, 48)  # the small lines can go a little smaller
 
 # What a result looks like: (status, caption)
@@ -877,12 +878,29 @@ class Overlay(QWidget):
         body = QFont(self.body_font, int(self.cfg.get("body_size", BODY_SIZE)))
         return head, body
 
+    @property
+    def speaker(self) -> str:
+        """What the assistant is called, shown over what it says. Empty: not shown."""
+        return " ".join(str(self.cfg.get("name") or "").split())[:NAME_MAX]
+
+    def _name_font(self) -> QFont:
+        f = QFont(
+            self.title_font, max(BODY_RANGE[0], round(self._card_fonts()[1].pointSize() * 0.85))
+        )
+        f.setWeight(QFont.Weight.DemiBold)
+        f.setLetterSpacing(QFont.SpacingType.PercentageSpacing, 108)
+        return f
+
+    def _name_height(self) -> int:
+        return QFontMetrics(self._name_font()).height() if self.speaker else 0
+
     def _card_height(self, body_lines: int) -> int:
         head, body = self._card_fonts()
         hm, bm = QFontMetrics(head), QFontMetrics(body)
         reply = 1 if self.reply and not self.arranging else 0
         bars = 26 if self.status in ("listening", "working") else 0  # the mic level
-        return int(PAD_Y * 2 + hm.height() + (body_lines + reply) * (bm.height() + 1) + 2 + bars)
+        lines = (body_lines + reply) * (bm.height() + 1)
+        return int(PAD_Y * 2 + self._name_height() + hm.height() + lines + 2 + bars)
 
     def _paint_card(self, p: QPainter, r: QRectF, status: str, accent: QColor) -> float:
         """Draw the card; returns where the text ends (the levels go under it)."""
@@ -897,7 +915,8 @@ class Overlay(QWidget):
         hm, bm = QFontMetrics(head), QFontMetrics(body_font)
         # The badge: a tinted circle with the result's symbol, as tall as the headline.
         d = max(18.0, hm.height() * 0.92)
-        bx, by = r.left() + 14, r.top() + PAD_Y + (hm.height() - d) / 2
+        top = r.top() + PAD_Y + self._name_height()
+        bx, by = r.left() + 14, top + (hm.height() - d) / 2
         fill = QColor(accent)
         fill.setAlphaF(fill.alphaF() * 0.24)
         p.setPen(Qt.PenStyle.NoPen)
@@ -915,7 +934,17 @@ class Overlay(QWidget):
             p.drawEllipse(QRectF(bx + d * 0.32, by + d * 0.32, d * 0.36, d * 0.36))
         left = bx + d + 12
         width = r.right() - 12 - left
-        y = r.top() + PAD_Y
+        if self.speaker:  # who's talking, over what it says
+            nf = self._name_font()
+            nm = QFontMetrics(nf)
+            p.setFont(nf)
+            p.setPen(QColor(PALETTE["accent_light"]))
+            p.drawText(
+                QRectF(left, r.top() + PAD_Y, width, nm.height()),
+                Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter,
+                nm.elidedText(self.speaker, Qt.TextElideMode.ElideRight, int(width)),
+            )
+        y = top
         p.setFont(head)
         p.setPen(head_color)
         p.drawText(

@@ -366,6 +366,82 @@ def test_newer_news_replaces_older_and_switches_work():
     assert s.tick(10.0) is None and not s.waiting
 
 
+class Talking(Player):
+    """Every line takes three seconds to say."""
+
+    now = 0.0
+
+    def callout(self, clip, danger=False):
+        super().callout(clip, danger)
+        self.ends = self.now + 3.0
+        self.danger = self.ends if danger else 0.0
+
+
+def fight(*hits, until=20.0):
+    """What's said, and when, as damage comes in: (seconds, clip)."""
+    p = Talking()
+    s = Speaker(p)
+    said = []
+    for i in range(int(until * 20)):
+        p.now = now = 10.0 + i / 20
+        s.add([Callout(c) for at, c in hits if round(at * 20) == i], {}, now)
+        c = s.tick(now)
+        if c:
+            said.append((round(now - 10.0, 2), c.clip))
+    return said
+
+
+def test_fast_damage_skips_to_the_worst_of_it():
+    # The loss of the shields goes first, and "shields are holding" is never said.
+    burst = ((0, "shieldhit"), (0.2, "shielddown"), (0.3, "hullthreequarters"))
+    said = fight(*burst)
+    assert said[0] == (0.2, "shielddown") and [c for _t, c in said[1:]] == ["hullthreequarters"]
+    # Full hull to 25% in under half a second: one line, straight away.
+    said = fight((0, "hullthreequarters"), (0.2, "hullhalf"), (0.4, "hullquarter"))
+    assert said == [(0.4, "hullquarter")]
+    # Worse news cuts off the line it replaces...
+    said = fight((0, "shieldhit"), (1.5, "shielddown"), (2.5, "hullquarter"))
+    assert said == [(0.8, "shieldhit"), (1.5, "shielddown"), (2.5, "hullquarter")]
+    # ...unless that line is nearly done, and lesser news never does.
+    assert fight((0, "shielddown"), (2.8, "hullquarter"))[1][0] >= 3.0
+    assert fight((0, "hullquarter"), (1.0, "shielddown"))[1][0] >= 3.0
+    # A missile isn't damage: neither cuts off the other.
+    said = fight((0, "missile"), (1.0, "hullquarter"))
+    assert said[0] == (0.0, "missile") and said[1][0] >= 3.0
+
+
+def test_slow_damage_still_gets_every_line():
+    hits = ((0, "shieldhit"), (5, "shielddown"), (10, "hullhit"), (15, "hullhalf"))
+    assert [c for _t, c in fight(*hits)] == [c for _t, c in hits]
+
+
+def test_a_take_with_long_pauses_inside_lines_is_cut_by_its_words(monkeypatch):
+    import sys
+
+    import numpy as np
+    from test_voice import _voice
+
+    monkeypatch.syspath_prepend(str(ROOT / "tools"))
+    sys.modules.pop("voice_lines", None)
+    import voice_lines as vl
+
+    from dudecmd.feedback import postprocess as pp
+
+    assert vl.spoken("At 25%, Captain.") == vl.spoken("at twenty-five percent captain")
+    # "Landed. Nothing fell off." pauses longer inside the line than after it.
+    pieces, words, at = [], [], 0.0
+    for word, pause in (("landed", 0.9), ("nothing fell off", 0.4), ("missile", 0.0)):
+        for w in word.split():
+            words.append((w, at, at + 0.3))
+        pieces += [_voice(0.3), np.zeros(int(pause * pp.RATE), np.float32)]
+        at += 0.3 + pause
+    parts = vl.split_on_words(
+        np.concatenate(pieces), ["Landed. Nothing fell off.", "Missile."], words, pp.RATE
+    )
+    lengths = [len(p) / pp.RATE for p in parts]
+    assert abs(lengths[0] - 1.5) < 0.12 and abs(lengths[1] - 0.3) < 0.12
+
+
 def test_a_reply_never_cuts_off_a_danger_callout(monkeypatch):
     import sys
     from types import SimpleNamespace

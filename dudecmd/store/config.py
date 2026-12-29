@@ -115,6 +115,7 @@ DEFAULTS: dict = {
         "opacity": 0.8,  # background, 0-1
         "linger_s": 4,  # how long a result stays before it fades
         "show": "both",  # both | heard | command
+        "name": "NOVA",  # what the assistant is called, over its replies; "" hides it
         "show_listening": True,  # appear while you hold push-to-talk
         "live_words": True,  # ...with the words so far as you talk
         "geometry": None,  # [x, y, w, h] on the desktop; None = top center

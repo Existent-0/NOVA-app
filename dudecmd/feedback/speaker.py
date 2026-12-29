@@ -3,6 +3,10 @@
 Danger cuts in on anything else. Warnings and routine lines wait for whatever is playing and
 for you to finish talking, and are dropped if they'd come too late to be true. The voice says
 only what it has lines for: any other voice stays quiet.
+
+A fight can take the shields and most of the hull in a second or two. Then only the worst of
+it is worth saying: worse damage replaces a lesser line that's waiting, and cuts off one
+that's playing.
 """
 
 from __future__ import annotations
@@ -12,13 +16,24 @@ from dudecmd.telemetry.callouts import DANGER, ROUTINE, Callout
 LATE_S = {0: 10.0, 1: 8.0, DANGER: 3.0}  # not said by then: leave it out
 GAP_S = 6.0  # quiet before a routine line
 # Newer news about these replaces the old: "hull at half", not "hull hit".
-LATEST = {"quantum", "shields", "hull", "missile", "oxygen", "crime"}
+LATEST = {"quantum", "missile", "oxygen", "crime"}
+# Damage to the ship, from least to worst.
+DAMAGE = {
+    clip: rank
+    for rank, clip in enumerate(
+        ("shieldhit", "hullhit", "hullthreequarters", "shielddown", "hullhalf", "hullquarter"), 1
+    )
+}
+# Said after a moment, in case worse follows. Shields down and hull at 25% never wait.
+SETTLE_S = {"shieldhit": 0.8, "hullhit": 0.8, "hullthreequarters": 0.5, "hullhalf": 0.5}
+ALMOST_DONE_S = 0.4  # a line this close to its end gets to finish
 
 
 class Speaker:
     def __init__(self, player) -> None:
         self.player = player
         self.waiting: list[tuple[float, Callout]] = []  # (when it happened, what)
+        self.saying: str | None = None  # the last danger callout said
 
     def add(self, callouts: list[Callout], switches: dict, now: float) -> None:
         for c in callouts:
@@ -26,22 +41,34 @@ class Speaker:
                 continue
             if c.kind in LATEST:
                 self.waiting = [(t, w) for t, w in self.waiting if w.kind != c.kind]
+            rank = DAMAGE.get(c.clip)
+            if rank:
+                ranks = [DAMAGE.get(w.clip, 0) for _t, w in self.waiting]
+                if max(ranks, default=0) > rank:
+                    continue  # worse is about to be said
+                self.waiting = [x for x, r in zip(self.waiting, ranks, strict=True) if r == 0]
             self.waiting.append((now, c))
 
     def tick(self, now: float, listening: bool = False) -> Callout | None:
         """Say the next line if it's time to. Returns what was said."""
         self.waiting = [(t, c) for t, c in self.waiting if now - t <= LATE_S[c.urgency]]
-        if not self.waiting:
+        settled = [w for w in self.waiting if now - w[0] >= SETTLE_S.get(w[1].clip, 0.0)]
+        if not settled:
             return None
-        item = max(self.waiting, key=lambda w: (w[1].urgency, -w[0]))
+        item = max(settled, key=lambda w: (w[1].urgency, -w[0]))
         c = item[1]
         quiet = self.player.quiet_for(now)
         if c.urgency == DANGER:
-            ready = quiet > 0 or not self.player.in_danger(now)
+            worse = 0 < DAMAGE.get(self.saying, 0) < DAMAGE.get(c.clip, 0)
+            ready = (
+                quiet > 0 or not self.player.in_danger(now) or (worse and quiet < -ALMOST_DONE_S)
+            )
         else:
             ready = not listening and quiet > (GAP_S if c.urgency == ROUTINE else 0.3)
         if not ready:
             return None
         self.waiting.remove(item)
         self.player.callout(c.clip, danger=c.urgency == DANGER)
+        if c.urgency == DANGER:
+            self.saying = c.clip
         return c

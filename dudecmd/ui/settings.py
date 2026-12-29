@@ -1986,7 +1986,7 @@ class SettingsDialog(QDialog):
 
     # -- Overlay --
     def _overlay(self) -> QWidget:
-        from dudecmd.ui.overlay import FONT_RANGE, SHOW_CHOICES, ColorButton
+        from dudecmd.ui.overlay import FONT_RANGE, NAME_MAX, SHOW_CHOICES, ColorButton
 
         w, lay = page(
             "Overlays",
@@ -2146,6 +2146,15 @@ class SettingsDialog(QDialog):
             self.ov_show.addItem(text, key)
         self.ov_show.setCurrentIndex(max(0, self.ov_show.findData(o.get("show", "both"))))
         g.row("Results shown", "", self.ov_show)
+        self.ov_name = QLineEdit(str(o.get("name", "NOVA")))
+        self.ov_name.setMaxLength(NAME_MAX)
+        self.ov_name.setPlaceholderText("No name")
+        g.row(
+            "Assistant name",
+            "Shown over its replies. Leave it empty for no name.",
+            _width(self.ov_name, FIELD_W),
+            keywords="rename call companion c-h4l voice nova",
+        )
         g = self._group(ol, "Look")
         arrange = QPushButton("Arrange")
         arrange.setAccessibleName("Arrange Command Overlay")
@@ -3077,6 +3086,7 @@ class SettingsDialog(QDialog):
         o["show_listening"] = self.ov_listening.isChecked()
         o["live_words"] = self.ov_live.isChecked()
         o["show"] = self.ov_show.currentData()
+        o["name"] = " ".join(self.ov_name.text().split())
         o["font_size"] = self.ov_size.value()
         o["body_size"] = self.ov_body.value()
         o["color"] = self.ov_color.color

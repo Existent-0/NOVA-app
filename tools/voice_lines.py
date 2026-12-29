@@ -222,6 +222,85 @@ def cmd_generate(args) -> None:
 # -- split ------------------------------------------------------------------------------
 
 
+NUMBERS = {
+    "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "10": "ten",
+    "25": "twenty five", "50": "fifty", "75": "seventy five", "900": "nine hundred",
+    "%": "percent",
+}  # fmt: skip
+
+
+def spoken(text: str) -> list[str]:
+    """The words as they sound, so "25%" and "twenty-five percent" match."""
+    out = []
+    for w in re.findall(r"\d+|%|[a-z']+", text.lower().replace("’", "'")):
+        out += NUMBERS.get(w, w).replace("'", "").split()
+    return out
+
+
+def listen(audio, rate: int) -> list[tuple[str, float, float]]:
+    """Every word heard in a recording, with when it starts and ends."""
+    from faster_whisper import WhisperModel
+
+    step = rate // 16_000
+    n = len(audio) // step
+    mono = audio[: n * step].reshape(-1, step).mean(1).astype("float32")
+    model = WhisperModel(str(ROOT / "models" / "small.en"), device="cpu", compute_type="int8")
+    segments, _ = model.transcribe(
+        mono, language="en", word_timestamps=True, condition_on_previous_text=False
+    )
+    return [
+        (w, float(x.start), float(x.end)) for s in segments for x in s.words for w in spoken(x.word)
+    ]
+
+
+def match_words(script: list[str], heard: list[str]) -> list[int | None]:
+    """For each word of the script, which heard word it is (None: it wasn't heard)."""
+    rows, cols = len(script), len(heard)
+    best = [[0] * (cols + 1) for _ in range(rows + 1)]
+    for i in range(rows - 1, -1, -1):
+        for j in range(cols - 1, -1, -1):
+            same = 1 + best[i + 1][j + 1] if script[i] == heard[j] else 0
+            best[i][j] = max(same, best[i + 1][j], best[i][j + 1])
+    out: list[int | None] = [None] * rows
+    i = j = 0
+    while i < rows and j < cols:
+        if script[i] == heard[j] and best[i][j] == 1 + best[i + 1][j + 1]:
+            out[i] = j
+            i, j = i + 1, j + 1
+        elif best[i + 1][j] >= best[i][j + 1]:
+            i += 1
+        else:
+            j += 1
+    return out
+
+
+def split_on_words(audio, texts: list[str], words, rate: int) -> list:
+    """Cut a take at the pause between each line's last word and the next line's first.
+    Unlike the longest pauses, this holds up when a voice lingers inside a line."""
+    from dudecmd.feedback import postprocess as pp
+
+    lines = [spoken(t) for t in texts]
+    found = match_words([w for line in lines for w in line], [w for w, _s, _e in words])
+    spans, at = [], 0
+    for text, line in zip(texts, lines, strict=True):
+        hits = [k for k in found[at : at + len(line)] if k is not None]
+        at += len(line)
+        if len(hits) < max(1, len(line) * 0.6):
+            sys.exit(f"Couldn't hear this line, so nothing was written: {text}")
+        spans.append((hits[0], hits[-1]))
+    middle = [(s + e) / 2 for _w, s, e in words]
+    gaps = [(a * pp.FRAME_S, b * pp.FRAME_S) for a, b in pp._gaps(audio, rate)]
+    cuts = []
+    for (_a, last), (first, _b), text in zip(spans, spans[1:], texts, strict=False):
+        between = [g for g in gaps if g[0] < middle[first] and g[1] > middle[last]]
+        if not between:
+            sys.exit(f"There's no pause after this line, so nothing was written: {text}")
+        a, b = max(between, key=lambda g: g[1] - g[0])
+        cuts.append(int((a + b) / 2 * rate))
+    bounds = [0, *cuts, len(audio)]
+    return [pp.trim(audio[a:b], rate) for a, b in zip(bounds, bounds[1:], strict=False)]
+
+
 def cmd_split(args) -> None:
     """Cut one recording of all.txt into confirmed_1.wav, repeat_1.wav and so on."""
     from dudecmd.feedback import postprocess as pp
@@ -237,7 +316,12 @@ def cmd_split(args) -> None:
             sys.exit(f"There are {len(parts)} callout files, not {part}.")
         order = parts[part - 1]
     audio = pp.decode(Path(args.file))
-    parts = pp.split_on_silence(audio, expected=len(order))
+    by_ear = pp.split_margin(audio, len(order)) < 1.5
+    if by_ear:  # the pauses alone don't tell the lines apart: go by the words
+        texts = [caption(text) for _clip, _n, text in order]
+        parts = split_on_words(audio, texts, listen(audio, pp.RATE), pp.RATE)
+    else:
+        parts = pp.split_on_silence(audio, expected=len(order))
     if len(parts) != len(order):
         # One missing break would put every later line under the wrong name.
         sys.exit(f"Found {len(parts)} lines, expected {len(order)}. Nothing was written.")
@@ -246,11 +330,8 @@ def cmd_split(args) -> None:
         pp.write_wav(dest / f"{clip}_{n}.wav", part)
         print(f"{clip:12} {n:>2}  {part.size / pp.RATE:4.1f} s  {caption(text)}")
     print(f"{len(parts)} clips -> {dest}")
-    if pp.split_margin(audio, len(order)) < 1.3:
-        print(
-            "  ! The breaks between lines are barely longer than pauses inside lines; "
-            "listen to check the split."
-        )
+    if by_ear:
+        print("  Cut by the words heard, because the pauses between lines were short.")
 
 
 # -- import -----------------------------------------------------------------------------

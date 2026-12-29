@@ -63,6 +63,8 @@ Save each download as `recordings/C-H4L/callouts_1.mp3` and so on, and cut it wi
 .venv\Scripts\python.exe tools\voice_lines.py --cast cast3 split voice-lines\cast3\recordings\C-H4L\callouts_1.mp3 --pack C-H4L --callouts 1
 ```
 
+When the pauses between lines aren't clearly longer than the ones inside them, `split` listens to the recording and cuts by the words instead. It takes about half a minute and needs the small.en speech model (`tools/fetch_models.py`).
+
 Then run `import` once, which writes the `.ogg` files into the app. A callout with no recording yet stays quiet.
 
 After editing `lines.csv`, run `scripts` to rebuild the paste files.
