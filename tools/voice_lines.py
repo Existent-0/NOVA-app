@@ -28,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from dudecmd.telemetry.callouts import MOMENTS  # noqa: E402
+from dudecmd.telemetry.callouts import MOMENTS, UNDOCK  # noqa: E402
 
 DEFAULT_CAST = "cast2"
 LINES_DIR = ROOT / "voice-lines" / DEFAULT_CAST
@@ -41,7 +41,8 @@ BATCH = 0  # lines per paste file; 0 = one file per clip (set by a cast's cast.j
 TAG = re.compile(r"\[[^\]]*\]\s*")
 REPLIES = ("confirmed", "repeat", "unavailable", "aborted")
 CALLOUTS = tuple(MOMENTS)  # what the voice says about the game on its own
-CLIPS = REPLIES + CALLOUTS
+SPECIAL = (UNDOCK,)  # replies to one command, for the guide voice only
+CLIPS = REPLIES + CALLOUTS + SPECIAL
 AUDIO_EXT = (".mp3", ".wav", ".ogg", ".flac")
 BREAK = '<break time="1.5s" />'
 SEPARATOR = BREAK  # between lines in a paste file (a cast can choose its own)
@@ -503,7 +504,7 @@ def cmd_import(args) -> None:
                 secs = audio.size / pp.RATE
                 # "Unavailable" explains something, so it may run a little longer.
                 limit = meta["max_s"] + {"unavailable": 0.8}.get(
-                    clip, 2.0 if clip in CALLOUTS else 0
+                    clip, 4.0 if clip in SPECIAL else 2.0 if clip in CALLOUTS else 0
                 )
                 if secs > limit:
                     problems.append(f"{pack}/{name}: {secs:.1f} s (aim for {limit:.1f} s)")
@@ -562,6 +563,9 @@ WHEN = {
     "landed": "Down for 3 seconds after a flight, anywhere",
     "landedport": "The same, at a station or city (mixed with `landed`)",
     "landedwild": "The same, out on a planet or moon (mixed with `landed`)",
+    "needrepair": "Down at a station or city with the hull under 95%",
+    "needfuel": "Down at a station or city with hydrogen or quantum under 50%",
+    "needboth": "Down at a station or city needing both",
     "backport": "Back after 15 minutes, still at a station or city (mixed with `welcomeback`)",
     "backwild": "Back after 15 minutes, still out in the wild (mixed with `welcomeback`)",
     "shieldhit": "First shield hit of a fight",
@@ -583,12 +587,16 @@ WHEN = {
     "oxygenfalling": "Oxygen is still falling, every 4 seconds",
     "oxygencritical": "Oxygen is falling, under 25%",
     "oxygenstable": "Oxygen has held steady for 1.5 seconds",
+    "toohot": "On foot in 60 °C or more for 3 seconds",
+    "toocold": "On foot in -50 °C or less for 3 seconds",
+    "radiation": "On foot in radiation for 3 seconds",
     "crimeone": "CrimeStat goes up to 1",
     "crimetwo": "CrimeStat goes up to 2",
     "crimethree": "CrimeStat goes up to 3: a bounty",
     "crimefour": "CrimeStat goes up to 4",
     "crimefive": "CrimeStat goes up to 5",
     "crimeclear": "CrimeStat is cleared",
+    "undock": 'You say "undock" while docked, instead of `confirmed`',
 }
 
 
@@ -636,13 +644,16 @@ def record_text(ideas: str = "") -> str:
         "when a second voice has them. Three lines or more of each keeps them fresh.\n\n"
     )
     out += head + "".join(row(c) for c in CALLOUTS)
+    out += "\n## Special Replies\n\nSaid to one command, by the guide voice only. "
+    out += "One line is enough.\n\n"
+    out += head + "".join(row(c) for c in SPECIAL)
     out += "\n## Still to Record\n\n"
     for v in voices:
         missing = [c for c in CLIPS if not counts[v][c]]
         if missing:
             names = ", ".join(f"`{c}`" for c in missing)
-            if missing == list(CALLOUTS):
-                names = "every callout"
+            if missing == [*CALLOUTS, *SPECIAL]:
+                names = "every callout and special reply"
             out += f"- **{v}:** {names}\n"
     return out + "\n" + IDEAS + (ideas or "\nTypes of line to consider next.\n")
 

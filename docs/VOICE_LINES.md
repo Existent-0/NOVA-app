@@ -42,6 +42,9 @@ What a voice says on its own as you play. Only the guide voice (`GUIDE_VOICE` in
 | `landed` | Down for 3 seconds after a flight, anywhere | We have landed, Captain. | 6 | – | – | – | – | – | – | – | – | – |
 | `landedport` | The same, at a station or city (mixed with `landed`) | Not recorded yet | – | – | – | – | – | – | – | – | – | – |
 | `landedwild` | The same, out on a planet or moon (mixed with `landed`) | We're on the ground, Captain. That was nicely done. | 2 | – | – | – | – | – | – | – | – | – |
+| `needrepair` | Down at a station or city with the hull under 95% | Not recorded yet | – | – | – | – | – | – | – | – | – | – |
+| `needfuel` | Down at a station or city with hydrogen or quantum under 50% | Not recorded yet | – | – | – | – | – | – | – | – | – | – |
+| `needboth` | Down at a station or city needing both | Not recorded yet | – | – | – | – | – | – | – | – | – | – |
 | `backport` | Back after 15 minutes, still at a station or city (mixed with `welcomeback`) | Not recorded yet | – | – | – | – | – | – | – | – | – | – |
 | `backwild` | Back after 15 minutes, still out in the wild (mixed with `welcomeback`) | Not recorded yet | – | – | – | – | – | – | – | – | – | – |
 | `shieldhit` | First shield hit of a fight | Shields are taking damage, Captain. | 6 | – | – | – | – | – | – | – | – | – |
@@ -63,6 +66,9 @@ What a voice says on its own as you play. Only the guide voice (`GUIDE_VOICE` in
 | `oxygenfalling` | Oxygen is still falling, every 4 seconds | Your helmet, Captain. | 10 | – | – | – | – | – | – | – | – | – |
 | `oxygencritical` | Oxygen is falling, under 25% | Oxygen is critical, Captain. | 5 | – | – | – | – | – | – | – | – | – |
 | `oxygenstable` | Oxygen has held steady for 1.5 seconds | Your oxygen is stable, Captain. | 5 | – | – | – | – | – | – | – | – | – |
+| `toohot` | On foot in 60 °C or more for 3 seconds | Not recorded yet | – | – | – | – | – | – | – | – | – | – |
+| `toocold` | On foot in -50 °C or less for 3 seconds | Not recorded yet | – | – | – | – | – | – | – | – | – | – |
+| `radiation` | On foot in radiation for 3 seconds | Not recorded yet | – | – | – | – | – | – | – | – | – | – |
 | `crimeone` | CrimeStat goes up to 1 | CrimeStat one. I saw nothing, Captain. | 3 | – | – | – | – | – | – | – | – | – |
 | `crimetwo` | CrimeStat goes up to 2 | CrimeStat two. They're beginning to notice you. | 3 | – | – | – | – | – | – | – | – | – |
 | `crimethree` | CrimeStat goes up to 3: a bounty | They've put out a bounty for your arrest, Captain. | 4 | – | – | – | – | – | – | – | – | – |
@@ -70,28 +76,33 @@ What a voice says on its own as you play. Only the guide voice (`GUIDE_VOICE` in
 | `crimefive` | CrimeStat goes up to 5 | CrimeStat five. Everyone is looking for you, Captain. | 4 | – | – | – | – | – | – | – | – | – |
 | `crimeclear` | CrimeStat is cleared | Your CrimeStat has been cleared, Captain. | 4 | – | – | – | – | – | – | – | – | – |
 
+## Special Replies
+
+Said to one command, by the guide voice only. One line is enough.
+
+| Clip | When it plays | Example | C-H4L | Burnout | Driftwood | Haze | Joe | Duchess | Vanguard | Jeeves | Officer | Tactical |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| `undock` | You say "undock" while docked, instead of `confirmed` | Not recorded yet | – | – | – | – | – | – | – | – | – | – |
+
 ## Still to Record
 
-- **C-H4L:** `qtundertwo`, `qtunderthree`, `qtunderfour`, `qtundersix`, `qtfive`, `landedport`, `backport`, `backwild`
-- **Burnout:** every callout
-- **Driftwood:** every callout
-- **Haze:** every callout
-- **Joe:** every callout
-- **Duchess:** every callout
-- **Vanguard:** every callout
-- **Jeeves:** every callout
-- **Officer:** every callout
-- **Tactical:** every callout
+- **C-H4L:** `qtundertwo`, `qtunderthree`, `qtunderfour`, `qtundersix`, `qtfive`, `landedport`, `needrepair`, `needfuel`, `needboth`, `backport`, `backwild`, `toohot`, `toocold`, `radiation`, `undock`
+- **Burnout:** every callout and special reply
+- **Driftwood:** every callout and special reply
+- **Haze:** every callout and special reply
+- **Joe:** every callout and special reply
+- **Duchess:** every callout and special reply
+- **Vanguard:** every callout and special reply
+- **Jeeves:** every callout and special reply
+- **Officer:** every callout and special reply
+- **Tactical:** every callout and special reply
 
 ## Ideas
 
 Types of line to consider next. None of these are built.
 
-- **Landed low on fuel:** at a station with hydrogen or quantum under half: "You could refuel while we're here."
-- **Landed damaged:** at a station with the hull under 75%: "There are people here who can repair me."
 - **Made it out:** once, a minute after a fight that took the shields down or the hull under 50%.
 - **New system:** the first time you come through a jump point into Stanton, Pyro, or Nyx.
 - **Lawless space:** the first time you leave UEE space on a trip.
 - **Safe with a full contract:** when the contract you're tracking is finished.
 - **Long session:** after three hours in the pilot's seat, once: "You've been flying for three hours, Captain."
-- **Hot or cold outside:** landing in the wild when the temperature outside is dangerous.

@@ -314,10 +314,138 @@ def test_landing_and_coming_back_depend_on_the_place():
     assert land(s) == ["landed"]  # wanted: nobody's freshening up
 
 
+def _place(s, *ids):
+    del s.f.actor.state.location.hierarchy[:]
+    for i in ids:
+        s.f.actor.state.location.hierarchy.add(id=i, display_name=i)
+
+
+@pytest.mark.parametrize(
+    "hull, hydrogen, quantum, clip",
+    [
+        (1.0, 1.0, 1.0, "landedport"),
+        (0.97, 0.5, 0.5, "landedport"),
+        (0.9, 1.0, 1.0, "needrepair"),
+        (1.0, 0.49, 1.0, "needfuel"),
+        (1.0, 1.0, 0.4, "needfuel"),
+        (0.6, 0.4, 1.0, "needboth"),
+    ],
+)
+def test_a_port_is_the_place_to_repair_and_refuel(hull, hydrogen, quantum, clip):
+    s = Flight()
+    _place(s, "PyroStar", "RR_P2_L4")
+    s.v.health = hull
+    i = s.v.flight.instruments
+    i.hydrogen_fuel, i.quantum_fuel = hydrogen, quantum
+    s.go(5)
+    s.v.flight.state.is_landed = False
+    s.go(12)
+    s.v.flight.state.is_landed = True
+    s.go(1)
+    i.hydrogen_fuel = i.quantum_fuel = 0  # switched off straight away: not an empty tank
+    assert s.go(5) == [clip]
+
+
+def test_no_repairs_are_offered_out_in_the_wild():
+    s = Flight()
+    _place(s, "Stanton2", "Stanton2b")
+    s.v.health = 0.6
+    s.v.flight.instruments.hydrogen_fuel = 0.4
+    s.go(5)
+    s.v.flight.state.is_landed = False
+    s.go(12)
+    s.v.flight.state.is_landed = True
+    assert s.go(5) == ["landedwild"]
+
+
+def test_extreme_conditions_are_said_on_foot_and_not_again_for_a_while():
+    s = Flight(aboard=False)
+    a = s.f.actor
+    a.state.locomotion = t.ACTOR_LOCOMOTION_STATE_ON_FOOT
+    a.vitals.pressure, a.environment.external_temperature = 1.0, 21.0
+    assert s.go(5) == []
+    a.environment.external_temperature = 85.0
+    assert s.go(2) == [] and s.go(3) == ["toohot"]
+    a.environment.external_temperature = 21.0
+    s.go(60)
+    a.environment.external_temperature = 85.0
+    assert s.go(10) == []
+    a.environment.external_temperature = -90.0
+    assert s.go(5) == ["toocold"]
+    s.go(16 * 60)
+    a.vitals.pressure, a.environment.external_temperature = 0.0, -273.15  # space, or loading
+    assert s.go(10) == []
+    a.environment.ambient_radiation_rate = 5.0
+    assert s.go(5) == ["radiation"]
+    s = Flight()
+    s.f.actor.vitals.pressure, s.f.actor.environment.external_temperature = 1.0, 85.0
+    assert s.go(10) == ["evening"]  # in the seat
+
+
+def test_docked_is_a_ship_holding_still():
+    s = Flight()
+    speed = s.v.flight.instruments
+    _place(s, "PyroStar", "RR_P2_L4")
+    s.go(1)
+    assert not s.c.docked
+    s.go(4)
+    assert s.c.docked  # parked at a station
+    _place(s, "Stanton2", "Stanton2b")
+    s.go(1)
+    assert not s.c.docked  # landed on a moon
+    s.v.flight.state.is_landed = False
+    speed.speed = 80
+    s.go(5)
+    assert not s.c.docked
+    speed.speed = 0.1
+    s.go(5)
+    assert s.c.docked
+    s.v.quantum_travel.state = t.QUANTUM_TRAVEL_STATE_TRAVELING
+    s.go(1)
+    assert not s.c.docked
+    s.leave()
+    s.go(1)
+    assert not s.c.docked
+
+
+def test_undock_has_its_own_answer_only_while_docked():
+    from types import SimpleNamespace
+
+    from dudecmd.feedback.packs import VoicePack
+    from dudecmd.feedback.player import FeedbackPlayer, FeedbackSettings
+    from dudecmd.pipeline import VoicePipeline
+    from dudecmd.telemetry.callouts import GUIDE_VOICE
+
+    said = []
+
+    def ask(phrase, *, docked=True, voice=GUIDE_VOICE, recorded=True, on=True, reply=None):
+        clips = {"undock": [Path("undock.ogg")]} if recorded else {}
+        p = FeedbackPlayer(FeedbackSettings(VoicePack(Path("."), voice, clips=clips)))
+        p.settings.confirmed_on, p.docked = on, docked
+        p.callout = said.append
+        p.acknowledge = lambda r=None: said.append(r or "confirmed")
+        said.clear()
+        decision = SimpleNamespace(
+            match=SimpleNamespace(phrase=phrase),
+            sequence=None,
+            command=SimpleNamespace(reply=reply),
+        )
+        VoicePipeline._acknowledge(SimpleNamespace(feedback=p), decision)
+        return list(said)
+
+    assert ask("undock") == ask("Un-dock the ship") == ["undock"]
+    assert ask("request docking") == ["confirmed"]  # the same key, but not what was asked
+    assert ask("undock", docked=False) == ["confirmed"]
+    assert ask("undock", voice="Someone Else") == ["confirmed"]
+    assert ask("undock", recorded=False) == ["confirmed"]
+    assert ask("undock", on=False) == ["confirmed"]  # which stays quiet by itself
+    assert ask("undock", reply="silent") == ["silent"]  # your own choice comes first
+
+
 def test_place_lines_mix_with_the_ordinary_ones():
     from dudecmd.feedback.packs import VoicePack
     from dudecmd.feedback.player import FeedbackPlayer, FeedbackSettings
-    from dudecmd.telemetry.callouts import ALSO, GUIDE_VOICE
+    from dudecmd.telemetry.callouts import ALSO, GUIDE_VOICE, lines_for
 
     a, b, c = Path("landed.ogg"), Path("landedwild.ogg"), Path("landedwild_2.ogg")
     pack = VoicePack(Path("."), GUIDE_VOICE, clips={"landed": [a], "landedwild": [b, c]})
@@ -327,6 +455,10 @@ def test_place_lines_mix_with_the_ordinary_ones():
     heard = [pack.pick_from("landedwild", "landed") for _ in range(60)]
     assert set(heard) == {a, b, c}
     assert all(x != y for x, y in zip(heard, heard[1:], strict=False))
+    pack.clips["landedport"] = [d := Path("landedport.ogg")]
+    assert lines_for("needfuel", pack.clips.get) == ("landedport", "landed")
+    pack.clips["needfuel"] = [d]
+    assert lines_for("needfuel", pack.clips.get) == ("needfuel",)  # not mixed with the rest
     assert all(also in MOMENTS and clip in MOMENTS for clip, also in ALSO.items())
 
 

@@ -1025,10 +1025,12 @@ class MainWindow(QMainWindow):
                 now,
                 respawns=link.respawns if link is not None else 0,
             )
+            player.docked = self.callouts.docked
             self.speaker.add(found, self.service.config["feedback"].get("callouts") or {}, now)
             self.speaker.tick(now, listening=self.service.state == LISTENING)
         except Exception:  # a report that reads oddly never takes the app down
             logging.getLogger(__name__).exception("Callouts")
+            player.docked = False
             self.callout_timer.stop()
 
     def _game_data(self):

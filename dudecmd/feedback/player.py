@@ -106,6 +106,7 @@ class FeedbackPlayer:
         self._packs: dict[str, VoicePack] = {}  # by name, for per-command voices
         self.on_played: Callable[[str], None] = lambda text: None  # captions
         self._ends = 0.0  # when what's playing now is over
+        self.docked = False  # kept current from the game's reports, for "undock"
         self._danger_ends = 0.0  # the same, for a danger callout: nothing cuts it off
 
     def pack_named(self, name: str) -> VoicePack | None:
@@ -164,12 +165,12 @@ class FeedbackPlayer:
 
     def has(self, clip: str) -> bool:
         """C-H4L is the reply voice and has a line for this. No other voice makes callouts."""
-        from dudecmd.telemetry.callouts import ALSO, GUIDE_VOICE
+        from dudecmd.telemetry.callouts import GUIDE_VOICE, lines_for
 
         pack = self.settings.pack
         if pack is None or pack.name != GUIDE_VOICE:
             return False
-        return bool(pack.clips.get(clip) or pack.clips.get(ALSO.get(clip, "")))
+        return bool(lines_for(clip, pack.clips.get))
 
     def quiet_for(self, now: float) -> float:
         """Seconds since the last clip ended; negative while one plays."""
@@ -179,10 +180,10 @@ class FeedbackPlayer:
         return now < self._danger_ends
 
     def callout(self, clip: str, danger: bool = False) -> None:
-        from dudecmd.telemetry.callouts import ALSO
+        from dudecmd.telemetry.callouts import lines_for
 
         pack = self.settings.pack
-        path = pack.pick_from(clip, ALSO.get(clip)) if self.has(clip) else None
+        path = pack.pick_from(*lines_for(clip, pack.clips.get)) if self.has(clip) else None
         if path is None:
             return
         self._caption(pack, path, clip)
@@ -229,6 +230,15 @@ class FeedbackPlayer:
                 except Exception as exc:  # unreadable file: fall back to the pack
                     log.warning("Couldn't read %s: %s", path, exc)
         self.play(CONFIRMED)
+
+    def acknowledge_undock(self) -> bool:
+        """C-H4L's own answer to "undock" while docked. False: reply as usual."""
+        from dudecmd.telemetry.callouts import UNDOCK
+
+        if not (self.docked and self.settings.confirmed_on and self.has(UNDOCK)):
+            return False
+        self.callout(UNDOCK)
+        return True
 
     def play_file(self, path: Path) -> None:
         """Play one specific clip file (the Settings sample buttons). Non-blocking."""

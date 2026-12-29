@@ -354,15 +354,18 @@ Here you choose how you talk to NOVA and how closely it listens. Under **How You
 | Callout | When it speaks |
 | --- | --- |
 | Quantum travel | Three minutes left, one minute left, and when you arrive. A time that comes within a minute of leaving is skipped, so a 3:30 trip goes straight to one minute |
-| Landing | Once you've been down for about three seconds. What he says fits the place: a station or city, or out on a planet or moon |
+| Landing | Once you've been down for about three seconds. What he says fits the place: a station or city, or out on a planet or moon. At a station or city he also says if the hull is damaged or either fuel is under half |
 | Shields | The first hit of a fight, and when they're down |
 | Hull damage | The first hit, then at 75%, 50%, and 25% |
 | Incoming missile | When your ship warns of one, and again while the warning lasts |
 | Low fuel | Hydrogen and quantum fuel, at 25% and 10% |
 | Low food and water | At 25% and 10% |
 | Oxygen dropping | As soon as it falls, then every few seconds until it holds steady |
+| Extreme conditions | When you've stepped out into dangerous heat, cold, or radiation, at most every 15 minutes for each |
 | CrimeStat | When it goes up, and when it's cleared |
 | Greetings | When you take the controls of a ship, by the time of day on your PC, and after you die. It leaves you alone if you were in a ship within the last 15 minutes |
+
+He also has his own answer when you say "undock" while docked. The command still runs.
 
 Danger cuts in on anything else that's playing. The rest wait until you've finished talking. When damage comes fast, you hear the worst of it: losing your shields skips "shields are holding", and hull at 25% cuts off anything milder.
 

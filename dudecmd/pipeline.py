@@ -188,6 +188,11 @@ def reply_for(decision) -> str | None:
     return getattr(decision.command, "reply", None)
 
 
+def is_undock(decision) -> bool:
+    """Asked to undock, not to dock: the game has one key for both, so go by the phrase."""
+    return bool(re.search(r"\bun-?dock", decision.match.phrase or "", re.IGNORECASE))
+
+
 @dataclass
 class Decision:
     kind: str
@@ -780,7 +785,7 @@ class VoicePipeline:
                 self._submit(Job(decision, t_release, transcript, recognized_ms))
                 self.last_decision = decision
                 # Acknowledge as soon as it's recognized, not after the keys are sent.
-                self.feedback.acknowledge(reply_for(decision))
+                self._acknowledge(decision)
             except queue.Full:
                 busy = "dropped: still busy with the previous command"
                 if not quiet:
@@ -926,6 +931,12 @@ class VoicePipeline:
             recognized_ms=job.recognized_ms,
         )
 
+    def _acknowledge(self, decision: Decision) -> None:
+        reply = reply_for(decision)
+        if reply is None and is_undock(decision) and self.feedback.acknowledge_undock():
+            return
+        self.feedback.acknowledge(reply)
+
     def _app(
         self, match, pending, t_release, transcript, recognized_ms, confirmed=False
     ) -> Decision:
@@ -946,7 +957,7 @@ class VoicePipeline:
                 try:
                     self._submit(job)
                     self.last_decision = job.decision
-                    self.feedback.acknowledge(reply_for(job.decision))
+                    self._acknowledge(job.decision)
                     self._log_app(match, label, f"confirmed {job.decision.label}", **info)
                 except queue.Full:
                     self.feedback.play(REPEAT)

@@ -58,7 +58,7 @@ CURATED: dict[str, list[str]] = {
     "v_master_mode_set_scm": ["scm mode", "combat mode"],
     "v_master_mode_cycle_long": ["master mode"],
     "v_toggle_jump_request": ["request jump"],
-    "v_toggle_docking_request": ["request docking", "initiate docking"],
+    "v_toggle_docking_request": ["request docking", "initiate docking", "undock"],
     "v_atc_request": ["request landing", "request hangar"],
     "v_atc_loading_area_request": ["request cargo", "request loading"],
     "v_power_throttle_max": ["throttle max"],

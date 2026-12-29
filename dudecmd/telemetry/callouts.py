@@ -25,13 +25,14 @@ ROUTINE, WARNING, DANGER = 0, 1, 2
 # The switches in Settings › Sound › Callouts: (key, name, hint).
 KINDS = (
     ("quantum", "Quantum travel", "Time left, and arrival. Fewer on short trips."),
-    ("landed", "Landing", ""),
+    ("landed", "Landing", "At a station or city, also if you need repairs or fuel."),
     ("shields", "Shields", "When they're hit, and when they're down."),
     ("hull", "Hull damage", "The first hit, then 75%, 50%, and 25%."),
     ("missile", "Incoming missile", ""),
     ("fuel", "Low fuel", "Hydrogen and quantum, at 25% and 10%."),
     ("vitals", "Low food and water", "At 25% and 10%."),
     ("oxygen", "Oxygen dropping", "Repeats until your oxygen holds steady."),
+    ("outside", "Extreme conditions", "Dangerous heat, cold, or radiation when you step out."),
     ("crime", "CrimeStat", "When it goes up, and when it's cleared."),
     ("greeting", "Greetings", "When you board a ship, and after you die."),
 )
@@ -56,6 +57,9 @@ MOMENTS: dict[str, tuple[str, int]] = {
     "landed": ("landed", ROUTINE),
     "landedport": ("landed", ROUTINE),
     "landedwild": ("landed", ROUTINE),
+    "needrepair": ("landed", ROUTINE),
+    "needfuel": ("landed", ROUTINE),
+    "needboth": ("landed", ROUTINE),
     "backport": ("greeting", ROUTINE),
     "backwild": ("greeting", ROUTINE),
     "shieldhit": ("shields", WARNING),
@@ -77,6 +81,9 @@ MOMENTS: dict[str, tuple[str, int]] = {
     "oxygenfalling": ("oxygen", DANGER),
     "oxygencritical": ("oxygen", DANGER),
     "oxygenstable": ("oxygen", WARNING),
+    "toohot": ("outside", WARNING),
+    "toocold": ("outside", WARNING),
+    "radiation": ("outside", WARNING),
     "crimeone": ("crime", WARNING),
     "crimetwo": ("crime", WARNING),
     "crimethree": ("crime", WARNING),
@@ -93,8 +100,22 @@ ALSO = {
     "backwild": "welcomeback",
 }
 
+# Said on its own, or as this other line until it has been recorded.
+OR_ELSE = {"needrepair": "landedport", "needfuel": "landedport", "needboth": "landedport"}
+
+UNDOCK = "undock"  # not a callout: his reply to that command, when the ship is docked
+
 GUIDE_VOICE = "C-H4L"  # the one voice that makes callouts
 
+NEEDS_REPAIR = 0.95  # hull under this at a port: more than a scratch
+NEEDS_FUEL = 0.50  # either fuel under this at a port
+TOO_HOT_C, TOO_COLD_C = 60.0, -50.0
+RADIATION = 1.0
+OUTSIDE_S = 3.0  # out in it this long: a door opening doesn't count
+OUTSIDE_AGAIN_S = 15 * 60.0  # before the same warning again
+VACUUM_ATM = 0.05  # with no air, the temperature reads absolute zero
+STILL_MPS = 1.0  # a docked ship holds this still
+STILL_S = 3.0
 LOW, CRITICAL = 0.25, 0.10
 REARM = 0.10  # a low warning can come again once the level is this far back above it
 SETTLE_S = 1.0  # a level or a landing counts once it's held this long
@@ -176,6 +197,13 @@ def kind_of_place(location) -> str:
     return ""
 
 
+def lines_for(clip: str, recorded) -> tuple[str, ...]:
+    """The clips to pick a line for this moment from. recorded(clip): the voice has it."""
+    if not recorded(clip) and clip in OR_ELSE:
+        clip = OR_ELSE[clip]
+    return tuple(c for c in (clip, ALSO.get(clip)) if c and recorded(c))
+
+
 class _Low:
     """One level running down: a warning at 25% and another at 10%, once each."""
 
@@ -225,10 +253,16 @@ class _Ship:
         self.traveling = False
         self.trip_said_at = 0.0  # when it left, or the last line about it
         self.eta: float | None = None
+        self.levels: dict[str, float] = {}  # each fuel, as last reported with the power on
+        self.still_since: float | None = None
 
 
 class Callouts:
     def __init__(self) -> None:
+        self.docked = False  # as near as the game tells: there's no report for it
+        self._at_port = False
+        self._outside: tuple[str, float] | None = None  # (warning due, since when)
+        self._outside_said: dict[str, float] = {}
         self.ship: _Ship | None = None
         self.food = _Low("foodlow", "foodcritical")
         self.water = _Low("waterlow", "watercritical")
@@ -270,12 +304,15 @@ class Callouts:
                 self._add(out, low.update(_ratio(gauge), now))
         self._crimestat(actor.state, now, out)
         self._place = kind_of_place(actor.state.location)
+        self._at_port = self._place == PORT
         if self._place == PORT and actor.state.crime_stat:
             self._place = ""  # wanted here: no time to freshen up
         if frame.HasField("vehicle"):
             self._vehicle(frame.vehicle.state, now, wall, out)
         else:
             self._leave()
+        if alive:
+            self._conditions(actor, frame.HasField("vehicle"), now, out)
         return [Callout(c) for c in out]
 
     @staticmethod
@@ -288,8 +325,32 @@ class Callouts:
         self._leave()
         self._air = self._air_said_at = None
         self._crime_now = None
+        self._outside = None
 
     # -- you --
+
+    def _conditions(self, actor, aboard: bool, now: float, out: list[str]) -> None:
+        """In a seat the game reports the air in the cockpit, so this waits until you're out."""
+        clip = None
+        if not aboard and _enum(actor.state, "locomotion", "ACTOR_LOCOMOTION_STATE_") != "seated":
+            e = actor.environment
+            if e.ambient_radiation_rate >= RADIATION:
+                clip = "radiation"
+            elif actor.vitals.pressure > VACUUM_ATM:
+                if e.external_temperature >= TOO_HOT_C:
+                    clip = "toohot"
+                elif e.external_temperature <= TOO_COLD_C:
+                    clip = "toocold"
+        if clip is None:
+            self._outside = None
+            return
+        if self._outside is None or self._outside[0] != clip:
+            self._outside = (clip, now)
+        if now - self._outside[1] < OUTSIDE_S:
+            return
+        if now - self._outside_said.get(clip, float("-inf")) >= OUTSIDE_AGAIN_S:
+            self._outside_said[clip] = now
+            out.append(clip)
 
     def _life(self, vitals, respawns: int, now: float, out: list[str]) -> bool:
         if self._respawns is None:
@@ -357,8 +418,10 @@ class Callouts:
     def _leave(self) -> None:
         self._aboard_since = None
         self._greeted = False
+        self.docked = False
         if self.ship is not None:
             s = self.ship
+            s.still_since = None
             s.shields, s.down_since, s.shield_up = [], None, False
             s.traveling, s.air_since, s.down_at = False, None, None
             s.hull = None
@@ -373,9 +436,13 @@ class Callouts:
             self._greet(now, wall, traveling, out)
         if v.HasField("flight"):
             down = v.flight.state.is_landed
-            self._landing(s, down, now, out)
-            self._parked = self._place if down else ""
             i = v.flight.instruments
+            for fuel in ("hydrogen_fuel", "quantum_fuel"):
+                if getattr(i, fuel) > 0:
+                    s.levels[fuel] = getattr(i, fuel)
+            self._landing(s, v, down, now, out)
+            self._parked = self._place if down else ""
+            self._dock(s, i.speed, down, traveling, now)
             # Exactly zero is a ship without power, not an empty tank.
             self._add(out, s.fuel.update(i.hydrogen_fuel or None, now))
             quantum = i.quantum_fuel if i.HasField("quantum_fuel") else 0
@@ -429,7 +496,25 @@ class Callouts:
             s.eta = eta
         return True
 
-    def _landing(self, s: _Ship, landed: bool, now: float, out: list[str]) -> None:
+    def _dock(self, s: _Ship, speed: float, down: bool, traveling: bool, now: float) -> None:
+        """Docked, or parked at a port: the ship sits still. Hovering in place looks the same,
+        so this only decides how to answer "undock", never whether to run it."""
+        if traveling or abs(speed) > STILL_MPS:
+            s.still_since = None
+        elif s.still_since is None:
+            s.still_since = now
+        still = s.still_since is not None and now - s.still_since >= STILL_S
+        self.docked = still and (self._at_port if down else True)
+
+    def _needs(self, s: _Ship, v) -> str | None:
+        """What the ship could use while it's at a port."""
+        repair = v.HasField("health") and v.health < NEEDS_REPAIR
+        fuel = any(level < NEEDS_FUEL for level in s.levels.values())
+        if repair and fuel:
+            return "needboth"
+        return "needrepair" if repair else "needfuel" if fuel else None
+
+    def _landing(self, s: _Ship, v, landed: bool, now: float, out: list[str]) -> None:
         if not landed:
             s.down_at = None
             if s.air_since is None:
@@ -441,7 +526,8 @@ class Callouts:
             s.down_at = now
         if s.flown and now - s.down_at >= LANDED_S:
             s.flown = False
-            out.append({PORT: "landedport", WILD: "landedwild"}.get(self._place, "landed"))
+            clip = {PORT: "landedport", WILD: "landedwild"}.get(self._place, "landed")
+            out.append(self._needs(s, v) or clip if self._place == PORT else clip)
 
     @staticmethod
     def _shields(s: _Ship, v, now: float, out: list[str]) -> None:

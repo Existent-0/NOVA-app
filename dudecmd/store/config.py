@@ -48,6 +48,7 @@ DEFAULTS: dict = {
             "fuel": True,
             "vitals": True,
             "oxygen": True,
+            "outside": True,
             "crime": True,
             "greeting": True,
         },
