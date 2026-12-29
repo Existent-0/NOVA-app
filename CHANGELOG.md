@@ -2,6 +2,23 @@
 
 What's new in each version of NOVA, newest first.
 
+## 0.16.4 · December 29, 2026
+
+C-H4L now knows where you are, and what he says fits the place.
+
+### Highlights
+
+- **C-H4L fits his lines to where you are (Experimental).** Land at a station or city and he'll suggest you freshen up. Land out on a planet or moon and he'll tell you to be careful. He also knows when you're back from a station stop. He now has 328 lines. **Only C-H4L does this right now**, and it needs Game Telemetry on in the game. To choose him, open **Settings › Sound › Callouts (Experimental)** and click **Use C-H4L**.
+- **C-H4L reminds you to repair and refuel.** Land at a station or city with a damaged hull, or with hydrogen or quantum fuel under half, and he says so.
+- **C-H4L warns you about extreme conditions.** Step out into dangerous heat, cold, or radiation and he tells you.
+- **Say "undock" while you're docked.** C-H4L has his own answer. Add "undock" as a phrase on **Docking (Initiate)** to try it.
+
+### Improvements
+
+- **C-H4L, quantum travel:** he follows the length of the trip. As you leave, he can tell you about how long it will take, and long trips get a five-minute call. A time that comes within a minute of leaving is skipped, so a 3:30 trip goes from "less than four minutes" straight to one minute.
+- **C-H4L, safe places:** stations, Area18, New Babbage, Orison, Lorville, Levski, and GrimHEX, as long as you don't have a CrimeStat there.
+- **C-H4L, extreme conditions:** each warning plays at most every 15 minutes, and has its own switch in **Settings › Sound › Callouts (Experimental)**.
+
 ## 0.16.3 · December 29, 2026
 
 C-H4L now watches your ship and speaks up as you play, and your macro pad can show live readings from the game.
