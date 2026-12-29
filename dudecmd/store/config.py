@@ -159,7 +159,7 @@ DEFAULTS: dict = {
         "opacity": 0.85,
         "geometry": None,  # None = top right of the main screen
     },
-    # Location Titles: the place, what it's in, and the stardate, as you get there. Needs
+    # Location: the place, what it's in, and the stardate, as you get there. Needs
     # Game Link (dudecmd/telemetry/arrivals.py).
     "location_overlay": {
         "enabled": True,
@@ -170,6 +170,7 @@ DEFAULTS: dict = {
         "opacity": 0.85,  # the text's: there's no background
         "linger_s": 4,
         "geometry": None,  # None = bottom left of the main screen
+        "screen": None,  # [geometry, the screen it was placed on]: keeps its corner distance
     },
     # The command-set file in use; None means commands.json in the data folder.
     "command_set": None,

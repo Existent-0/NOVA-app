@@ -1,4 +1,4 @@
-"""Location Titles: where you are, for a few seconds, as you get there.
+"""Location: where you are, for a few seconds, as you get there.
 
 Plain text over the game with no box behind it: the place, what it's in, and the stardate
 and time. A soft dark edge around the letters keeps them readable over a bright sky. It
@@ -22,18 +22,41 @@ from PySide6.QtGui import (
 )
 
 from dudecmd.telemetry.arrivals import Place, stardate
-from dudecmd.ui.overlay import RADIUS, Overlay, _side
+from dudecmd.ui.overlay import MIN_H, MIN_W, RADIUS, Overlay
 from dudecmd.ui.widgets.common import PALETTE
 
 KEY = "location_overlay"
 PLACE = "place"
 WIDTH = 720
+MARGIN = 56  # px from the left and the bottom of the screen, whatever its size
 FADE_IN_MS, FADE_OUT_MS = 350, 500
 PAD = 8  # px: room for the letters' dark edge
 SMALLEST = 0.5  # a long name shrinks this far before it's cut short
 # The dark edge: (how far it reaches, as a part of the letter size; how dark)
 EDGE = ((0.24, 0.14), (0.15, 0.24), (0.08, 0.55))
 LINE = 1.32  # a line's height, as a part of the letter size
+
+
+def _area(screen) -> QRect:
+    return screen.geometry() if screen else QRect(0, 0, 1920, 1080)
+
+
+def from_corner(area: QRect, left: int, up: int, w: int, h: int) -> QRect:
+    """A box this far from the screen's bottom-left corner, kept whole on the screen."""
+    w = max(MIN_W, min(w, area.width()))
+    h = max(MIN_H, min(h, area.height()))
+    x = max(0, min(left, area.width() - w))
+    y = max(0, min(area.height() - up - h, area.height() - h))
+    return QRect(area.left() + x, area.top() + y, w, h)
+
+
+def _side(g: QRect) -> str:
+    """Which way the lines line up: toward the nearer side, or centered in the middle."""
+    area = _area(QGuiApplication.screenAt(g.center()) or QGuiApplication.primaryScreen())
+    off = g.center().x() - area.center().x()
+    if abs(off) <= area.width() / 20:
+        return "middle"
+    return "right" if off > 0 else "left"
 
 
 def _line(font: QFont) -> float:
@@ -60,12 +83,30 @@ class LocationTitle(Overlay):
     # -- where it sits --
     def default_spot(self) -> QRect:
         """Bottom left of the main screen, measured on the whole screen like the game."""
-        screen = QGuiApplication.primaryScreen()
-        area = screen.geometry() if screen else QRect(0, 0, 1920, 1080)
-        h = self._need()
-        x = area.left() + round(area.width() * 0.03)
-        y = area.bottom() + 1 - round(area.height() * 0.06) - h
-        return QRect(x, y, min(WIDTH, area.width() * 2 // 5), h)
+        area = _area(QGuiApplication.primaryScreen())
+        return from_corner(area, MARGIN, MARGIN, min(WIDTH, area.width() * 3 // 5), self._need())
+
+    def saved_geometry(self) -> QRect:
+        """Where it was put, as far from the bottom-left corner as it was then: a new
+        resolution or another monitor doesn't move it or push it off the screen."""
+        g, saved = self.cfg.get("geometry"), self.cfg.get("screen")
+        if not g or not saved or list(saved[0]) != list(g):  # a layout keeps its own place
+            return super().saved_geometry()
+        box, was = QRect(*g), QRect(*saved[1])
+        area = next(
+            (a for a in map(_area, QGuiApplication.screens()) if a.topLeft() == was.topLeft()),
+            _area(QGuiApplication.primaryScreen()),
+        )
+        return from_corner(
+            area, box.left() - was.left(), was.bottom() - box.bottom(), box.width(), box.height()
+        )
+
+    def end_arrange(self, quiet: bool = False) -> None:
+        if self.arranging:
+            g = self.geometry()
+            on = QGuiApplication.screenAt(g.center()) or QGuiApplication.primaryScreen()
+            self.cfg["screen"] = [list(g.getRect()), list(_area(on).getRect())]
+        super().end_arrange(quiet)
 
     def _need(self) -> int:
         head, body = self._fonts()

@@ -181,7 +181,7 @@ def test_settings_pages_hold_the_right_settings(service, qapp):  # noqa: F811
         "Note Phrases",
         "Contract Board",
         "UEX Lookup",
-        "Location Titles",
+        "Location",
     }
 
     rows = [r for r, _w in d._rows["Overlays"] if r.group.title == "Your Overlays"]

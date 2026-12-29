@@ -1,4 +1,4 @@
-"""Location Titles: when a place is said, what it says, and the text over the game."""
+"""Location: when a place is said, what it says, and the text over the game."""
 
 from __future__ import annotations
 
@@ -186,12 +186,49 @@ def test_long_names_and_big_text_fit(service, qapp):  # noqa: F811
     assert box.height() >= box._need() and box.geometry().bottom() == bottom
 
 
+def test_same_distance_from_the_corner_on_every_screen(service, qapp, monkeypatch):  # noqa: F811
+    from PySide6.QtCore import QRect
+
+    from dudecmd.ui.overlays import location
+
+    box = _title(service)
+    size = {"now": QRect(0, 0, 1920, 1080)}
+    monkeypatch.setattr(location, "_area", lambda _screen: size["now"])
+    sizes = [(1280, 720), (1920, 1080), (2560, 1440), (3440, 1440), (3840, 2160), (5120, 1440)]
+
+    def places():
+        for w, h in sizes:
+            size["now"] = QRect(0, 0, w, h)
+            g = box.saved_geometry()
+            assert size["now"].contains(g), (w, h)
+            assert location._side(g) == "left", (w, h)
+            yield g.left(), h - 1 - g.bottom()
+
+    assert set(places()) == {(location.MARGIN, location.MARGIN)}
+    # Moved by hand: that distance is kept too.
+    size["now"] = QRect(0, 0, 1920, 1080)
+    box.arrange(bar=False)
+    box.setGeometry(QRect(100, 1080 - 30 - 150, 500, 150))
+    box.end_arrange(quiet=True)
+    assert set(places()) == {(100, 30)}
+    # Put at the right of a big screen, it still fits on a small one.
+    size["now"] = QRect(0, 0, 3840, 2160)
+    box.arrange(bar=False)
+    box.setGeometry(QRect(3000, 100, 700, 150))
+    box.end_arrange(quiet=True)
+    size["now"] = QRect(0, 0, 1280, 720)
+    assert size["now"].contains(box.saved_geometry())
+    # A saved layout's own place wins.
+    service.config["location_overlay"]["geometry"] = [10, 20, 400, 150]
+    assert box.saved_geometry().topLeft().toTuple() == (10, 20)
+
+
 def test_hide_all_and_arrange(service, qapp):  # noqa: F811
     from dudecmd.ui.overlays.manager import OverlayManager
 
     box = _title(service)
     m = OverlayManager(service)
-    m.register(box, "Location Titles")
+    m.register(box, "Location")
     m.set_hidden(True)
     box.show_place(Place("Lorville", "Hurston"))
     assert not box.isVisible()
@@ -205,8 +242,8 @@ def test_hide_all_and_arrange(service, qapp):  # noqa: F811
 def test_settings_switches_save(service, qapp):  # noqa: F811
     from dudecmd.ui.settings import SettingsDialog
 
-    d = SettingsDialog(service, None, "Location Titles")
-    assert d.stack.currentWidget() is d.subs["Location Titles"]
+    d = SettingsDialog(service, None, "Location")
+    assert d.stack.currentWidget() is d.subs["Location"]
     d.ensure_all()
     assert d.location_on.isChecked() and d.location_date.isChecked()
     d.location_date.setChecked(False)

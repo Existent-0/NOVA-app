@@ -187,7 +187,7 @@ and later. You can turn Game Link off in **Settings › General › Use Telemetr
   statistics; NOVA does not show or use the handle, balance, or CrimeStat rating.
 - **Purpose.** To make NOVA's own features more accurate: Mining Signatures uses it
   to know when your ship is in scanning mode and when you are in an armistice zone, UEX
-  Lookup to know which star system you are in, and Location Titles to show the name of the
+  Lookup to know which star system you are in, and the Location overlay to show the name of the
   place you are in when you arrive, load in, or wake up after dying. The Diagnostics page shows what the game
   reports.
 - **What it sends.** NOVA asks the game only for its reports and for the list of

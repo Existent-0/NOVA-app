@@ -126,7 +126,7 @@ SUB_PAGES = {
     "Default Timings": "Commands",
     "Risky Commands": "Commands",
     "Command Overlay": "Overlays",
-    "Location Titles": "Overlays",
+    "Location": "Overlays",
     "Contract Board": "Overlays",
     "UEX Lookup": "Overlays",
     "Notes": "Overlays",
@@ -201,7 +201,7 @@ RESET = {
         ("contracts", "enabled"),
         ("location_overlay", "enabled"),
     ],
-    "Location Titles": [("location_overlay", "stardate")],
+    "Location": [("location_overlay", "stardate")],
     "Command Overlay": [
         *(
             ("overlay", k)
@@ -2004,15 +2004,15 @@ class SettingsDialog(QDialog):
         )
         self._mining_row(g, self.scr_scan)
         loc = self.cfg.get("location_overlay") or {}
-        self.location_on = Switch("Location Titles", bool(loc.get("enabled", True)))
+        self.location_on = Switch("Location", bool(loc.get("enabled", True)))
         g.row(
-            "Location Titles",
+            "Location",
             "Where you are, as you get there.",
             self._arrange_button(
-                "Location Titles", lambda: self._arrange("location_overlay"), self.location_on
+                "Location", lambda: self._arrange("location_overlay"), self.location_on
             ),
             self.location_on,
-            opens=lambda: self.open_sub("Location Titles"),
+            opens=lambda: self.open_sub("Location"),
             keywords="location place name title stardate date time clock telemetry",
         )
         self.prices_on = Switch("UEX Lookup", bool(pr.get("enabled", True)))
@@ -2186,13 +2186,13 @@ class SettingsDialog(QDialog):
 
     def _location_page(self) -> None:
         lw, ll = page(
-            "Location Titles",
+            "Location",
             "Shows the name of a place when you arrive, load in, or wake up there, then fades "
             "away. Set Game Telemetry to Yes in Star Citizen and leave Use Telemetry on in "
             "Settings › General.",
             back=("Overlays", lambda: self.nav_to("Overlays")),
         )
-        lg = self._group(ll, "Location Titles")
+        lg = self._group(ll, "Location")
         self.location_date = Switch(
             "Stardate and time",
             bool((self.cfg.get("location_overlay") or {}).get("stardate", True)),
@@ -2204,7 +2204,7 @@ class SettingsDialog(QDialog):
             keywords="date clock military 24 hour year 2956",
         )
         ll.addStretch(1)
-        self._sub("Location Titles", lw)
+        self._sub("Location", lw)
 
     def _contracts_page(self) -> None:
         """The Contract Board (spec Epic D). Saved with the rest of Settings."""

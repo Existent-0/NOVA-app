@@ -1,4 +1,4 @@
-"""When the player gets somewhere with a name, for Location Titles.
+"""When the player gets somewhere with a name, for the Location overlay.
 
 Fed the newest telemetry frame a few times a second, Arrivals says a place once: on entering
 it, on loading in, and on waking up after dying. Leaving a city for the planet it's on isn't
