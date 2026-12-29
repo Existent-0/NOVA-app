@@ -185,14 +185,14 @@ def kind_of_place(location) -> str:
     """PORT: a station or a safe city. WILD: out on a planet or moon with nothing named around.
     Empty when it could be either, like an outpost.
 
-    An armistice zone is no sign of a port: Checkmate's pads are outside it. But one out on a
-    planet hints at a port the game leaves unnamed, so that isn't called the wild."""
+    Armistice zones say nothing either way: Checkmate's pads are outside one, and there's one
+    out on Nyx I, which isn't safe."""
     nodes = list(location.hierarchy)
     for n in nodes:
         names = {re.sub(r"[^a-z0-9]", "", x.lower()) for x in (n.id, n.display_name)}
         if n.id.startswith(_REST_STOP) or names & _SAFE_CITIES:
             return PORT
-    if nodes and _PLANET.match(nodes[-1].id) and not location.armistice_zone:
+    if nodes and _PLANET.match(nodes[-1].id):
         return WILD
     return ""
 
