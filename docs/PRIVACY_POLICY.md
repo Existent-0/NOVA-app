@@ -1,6 +1,6 @@
 # NOVA Privacy Policy
 
-Last updated: December 19, 2026
+Last updated: December 28, 2026
 
 NOVA runs on your PC. It has no accounts, advertising, analytics, or usage
 tracking, and it does not collect or send what you say, what appears on your screen, what

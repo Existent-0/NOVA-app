@@ -2,6 +2,15 @@
 
 What's new in each version of NOVA, newest first.
 
+## 0.16.2 · December 28, 2026
+
+NOVA shows where you are as you get there, and a new voice joins the crew.
+
+### Highlights
+
+- **See where you've arrived.** The new Location overlay fades in the name of a place when you arrive or load into the game, with the planet, moon, or system it's in and the stardate and time, like "Stardate 2956.12.28 · 17:30". It has no background, stays for 6 seconds, and never shows in deep space or during quantum travel. **You need Game Telemetry on in the game:** open **Options › Comms, FOIP, VR & Head Tracking**, scroll near the bottom to **Game Telemetry**, and set it to **Yes**. Move it, change how it looks, or turn it off in **Settings › Overlays**.
+- **A new voice: C-H4L.** A serene ship's computer, cold, courteous, and oddly fond of you, with 95 lines. Pick it in **Settings › Sound**.
+
 ## 0.16.1 · December 19, 2026
 
 Everything is called NOVA now: the program, its folders, its downloads and its home on GitHub.
