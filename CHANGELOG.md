@@ -2,6 +2,34 @@
 
 What's new in each version of NOVA, newest first.
 
+## 0.16.3 · December 29, 2026
+
+C-H4L now watches your ship and speaks up as you play, and your macro pad can show live readings from the game.
+
+### Highlights
+
+- **C-H4L speaks up on his own (Experimental).** He has an extensive list of audio files, now covering 267 possible lines, with deep telemetry integration for further immersion. **Only C-H4L does this right now.** Every other voice answers your commands the same as before. To choose him, open **Settings › Sound › Callouts (Experimental)**, press **Play** to hear one, then **Use C-H4L**. **You need Game Telemetry on in the game:** open **Options › Comms, FOIP, VR & Head Tracking**, scroll near the bottom to **Game Telemetry**, and set it to **Yes**.
+- **Live readings on your macro pad.** The new **Live Status** keys show quantum time left and where you're headed, shields, hull, hydrogen or quantum fuel, decoys, noise, oxygen, food, water, or the time left on your tracked contract. They need Game Telemetry on too, and work with any voice.
+- **Update your Stream Deck or Stream Dock plug-in.** Live Status comes with the new version. After NOVA updates, open **Settings › Macro Pad** and click **Update Plug-in**. Buttons you've placed keep working.
+- **Name your assistant.** The Command Overlay shows a name over each reply. It starts as NOVA; change it, or clear it for no name, in **Settings › Overlays › Command Overlay**.
+
+### Improvements
+
+When C-H4L speaks up. These need C-H4L as your reply voice; no other voice has them yet.
+
+- **C-H4L, quantum travel:** three minutes left, one minute left, and when you arrive.
+- **C-H4L, landing:** once you're down.
+- **C-H4L, shields:** when they're first hit in a fight, and when they're down.
+- **C-H4L, hull damage:** the first hit, then at 75%, 50%, and 25%.
+- **C-H4L, incoming missile:** when your ship warns of one.
+- **C-H4L, low fuel:** hydrogen and quantum, at 25% and 10%.
+- **C-H4L, low food and water:** at 25% and 10%.
+- **C-H4L, oxygen:** as it falls, repeating until it holds steady, then once more when it has.
+- **C-H4L, CrimeStat:** at each level from 1 to 5, and when it's cleared.
+- **C-H4L, greetings:** morning, afternoon, evening, or late night when you take the controls, and a welcome back after more than 15 minutes away.
+- **C-H4L, respawning:** when you wake up after dying.
+- Each of these has its own switch, and Greetings covers respawning too. When damage comes fast, C-H4L skips to the worst of it.
+
 ## 0.16.2 · December 28, 2026
 
 NOVA shows where you are as you get there, and a new voice joins the crew.
