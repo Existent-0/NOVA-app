@@ -362,7 +362,6 @@ Some voices speak up on their own as you play. The reply voice needs lines for i
 | Low food and water | At 25% and 10% |
 | Oxygen dropping | As soon as it falls, then every few seconds until it holds steady |
 | CrimeStat | When it goes up, and when it's cleared |
-| Contract running out | Five minutes before the contract you're tracking ends |
 | Greetings | When you take the controls of a ship, by the time of day on your PC, and after you die. It leaves you alone if you were in a ship within the last 15 minutes |
 
 Danger cuts in on anything else that's playing. The rest wait until you've finished talking.

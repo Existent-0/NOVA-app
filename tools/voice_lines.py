@@ -96,7 +96,7 @@ def in_order(
     return [(clip, n, text) for clip in which for n, text in clips.get(clip, [])]
 
 
-PART_CHARS = 3000  # one generation: the callouts are too many for a single take
+PART_CHARS = 4700  # one generation: the callouts are too many for a single take
 
 
 def callout_parts(clips: dict[str, list[tuple[int, str]]]) -> list[list[tuple[str, int, str]]]:

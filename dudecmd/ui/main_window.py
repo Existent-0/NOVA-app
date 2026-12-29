@@ -1023,7 +1023,6 @@ class MainWindow(QMainWindow):
             found = self.callouts.update(
                 self.service.game_frame(),
                 now,
-                contract=link.contract if link is not None else None,
                 respawns=link.respawns if link is not None else 0,
             )
             self.speaker.add(found, self.service.config["feedback"].get("callouts") or {}, now)

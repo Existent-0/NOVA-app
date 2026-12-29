@@ -189,8 +189,8 @@ and later. You can turn Game Link off in **Settings › General › Use Telemetr
   to know when your ship is in scanning mode and when you are in an armistice zone, UEX
   Lookup to know which star system you are in, and the Location overlay to show the name of the
   place you are in when you arrive, load in, or wake up after dying. Callouts use it to speak
-  up about your ship, vital signs, CrimeStat, and tracked contract, and Live Status keys on a
-  macro pad show the same kind of readings. The Diagnostics page shows what the game reports.
+  up about your ship, vital signs, and CrimeStat, and Live Status keys on a macro pad show
+  those and the time left on your tracked contract. The Diagnostics page shows what the game reports.
 - **What it sends.** NOVA asks the game only for its reports and for the list of
   actions the game supports. It never asks the game to perform an action. Every game action
   starts with a command you say or a button you press.

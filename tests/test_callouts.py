@@ -33,7 +33,6 @@ class Flight:
         self.c = Callouts()
         self.now = 1000.0
         self.said = []
-        self.contract = None
         self.respawns = 0
         f = self.f = api_pb2.TelemetryStreamResponse()
         f.game.state = t.GAME_STATE_IN_GAME
@@ -75,7 +74,6 @@ class Flight:
                 for c in self.c.update(
                     self.f,
                     self.now,
-                    contract=self.contract,
                     respawns=self.respawns,
                     wall=WALL + self.now,
                 )
@@ -226,7 +224,8 @@ def test_oxygen_repeats_while_it_falls_and_stops_once_it_steadies():
     got = s.go(10, fall)
     assert got[0] == "oxygen" and got[1:] == ["oxygenfalling"] * 2
     level = o.current
-    assert s.go(20) == ["oxygenstable"]  # helmet on: it never climbs back, it stops
+    assert s.go(1.25) == [] and s.go(0.5) == ["oxygenstable"]
+    assert s.go(20) == []  # helmet on: it never climbs back, it stops
     assert o.current == level
     assert s.go(60) == []
     assert s.go(3, fall)[0] == "oxygen"  # off again
@@ -242,7 +241,7 @@ def test_oxygen_that_ticks_down_slowly_still_counts_as_falling():
 
     def fall():
         ticks.append(1)
-        if len(ticks) % 8 == 0:  # once every two seconds
+        if len(ticks) % 4 == 0:  # once a second
             o.current -= 0.02
 
     got = s.go(20, fall)
@@ -304,15 +303,6 @@ def test_crimestat_is_kept_per_jurisdiction():
     assert s.go(5) == []
     s.law("UEE", 0)
     assert s.go(5) == ["crimeclear"]
-
-
-def test_a_contract_with_five_minutes_left():
-    s = Flight(aboard=False)
-    s.contract = t.ContractDetails(title="Haul", ends_at_unix_ms=int((WALL + s.now + 310) * 1000))
-    assert s.go(5) == []
-    assert s.go(10) == ["contract"]
-    s.contract = t.ContractDetails(title="Late", ends_at_unix_ms=int((WALL + s.now + 60) * 1000))
-    assert s.go(10) == []  # picked up with a minute left: "five minutes" would be wrong
 
 
 def test_nothing_is_said_from_the_menu():
@@ -409,8 +399,14 @@ def test_every_callout_has_a_switch_and_lines():
         assert [int(r["n"]) for r in mine] == list(range(1, len(mine) + 1)), clip
 
 
-def test_callouts_are_recorded_in_takes_of_their_own(monkeypatch):
+def test_callouts_are_recorded_in_takes_of_their_own(monkeypatch, tmp_path):
     import sys
+    from types import SimpleNamespace
+
+    import numpy as np
+    from test_voice import _voice
+
+    from dudecmd.feedback import postprocess as pp
 
     monkeypatch.syspath_prepend("tools")
     import voice_lines as vl
@@ -423,6 +419,19 @@ def test_callouts_are_recorded_in_takes_of_their_own(monkeypatch):
         flat = [line for part in parts for line in part]
         assert flat == vl.in_order(clips, vl.CALLOUTS)
         assert not {c for c, *_ in vl.in_order(clips)} & set(MOMENTS)  # all.txt stays the same
+        # Every take cuts into its own lines, pauses inside a line and all.
+        monkeypatch.setattr(vl, "REC_DIR", tmp_path / "rec")
+        for i, part in enumerate(parts, 1):
+            pieces = []
+            for _clip, n, _text in part:
+                half = _voice(0.3 + 0.01 * n)
+                pieces += [half, np.zeros(int(0.45 * 48_000), np.float32), half]
+                pieces.append(np.zeros(int(0.8 * 48_000), np.float32))
+            take = tmp_path / f"callouts_{i}.wav"
+            pp.write_wav(take, np.concatenate(pieces[:-1]))
+            vl.cmd_split(SimpleNamespace(file=str(take), pack="C-H4L", callouts=i))
+        made = {p.stem for p in (tmp_path / "rec" / "C-H4L").iterdir()}
+        assert made == {f"{clip}_{n}" for clip, n, _t in flat}
     finally:
         sys.modules.pop("voice_lines", None)
 

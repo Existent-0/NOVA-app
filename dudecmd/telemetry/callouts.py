@@ -32,7 +32,6 @@ KINDS = (
     ("vitals", "Low food and water", "At 25% and 10%."),
     ("oxygen", "Oxygen dropping", "Repeats until your oxygen holds steady."),
     ("crime", "CrimeStat", "When it goes up, and when it's cleared."),
-    ("contract", "Contract running out", "Five minutes before it ends."),
     ("greeting", "Greetings", "When you board a ship, and after you die."),
 )
 
@@ -74,7 +73,6 @@ MOMENTS: dict[str, tuple[str, int]] = {
     "crimefour": ("crime", WARNING),
     "crimefive": ("crime", WARNING),
     "crimeclear": ("crime", ROUTINE),
-    "contract": ("contract", WARNING),
 }
 
 LOW, CRITICAL = 0.25, 0.10
@@ -90,7 +88,7 @@ HULL_HIT = 0.005
 QUIET_S = 30.0  # no damage this long: the next hit is a new fight
 OXYGEN_DROP = 0.01
 OXYGEN_AGAIN_S = 4.0  # between repeats while it falls
-OXYGEN_HOLD_S = 5.0  # no fall this long: it has steadied
+OXYGEN_HOLD_S = 1.5  # no fall this long: it has steadied
 OXYGEN_CRITICAL = 0.25
 MISSILE_AGAIN_S = 6.0
 CRIME_SETTLE_S = 2.0  # crossing a border, the level can lag behind the name
@@ -98,7 +96,6 @@ AWAY_S = 15 * 60.0  # out of a ship this long before another greeting
 DAY_AWAY_S = 4 * 3600.0  # and this long before it's a "good morning" again
 GREET_S = 2.0  # sat down this long
 RESPAWN_S = 3.0
-CONTRACT_S = 300.0
 
 CRIMES = ("crimeone", "crimetwo", "crimethree", "crimefour", "crimefive")
 _QUIET_LIGHTS = ("unspecified", "nominal", "off")
@@ -194,19 +191,16 @@ class Callouts:
         self._dead = False
         self._respawns: int | None = None
         self._woke_at: float | None = None
-        self._contract: tuple[int, bool] | None = None  # (when it ends, over 5 minutes left)
 
     def update(
         self,
         frame,
         now: float,
         *,
-        contract=None,
         respawns: int = 0,
         wall: float | None = None,
     ) -> list[Callout]:
-        """The moments to speak about now. contract: the tracked contract's details, which
-        the game sends once. respawns: how many the game has reported so far."""
+        """The moments to speak about now. respawns: how many the game has reported so far."""
         if frame is None or game_state(frame) != "in_game" or not frame.HasField("actor"):
             self._pause(now)
             return []
@@ -219,7 +213,6 @@ class Callouts:
             for low, gauge in ((self.food, actor.vitals.hunger), (self.water, actor.vitals.thirst)):
                 self._add(out, low.update(_ratio(gauge), now))
         self._crimestat(actor.state, now, out)
-        self._contract_time(contract, wall, out)
         if frame.HasField("vehicle"):
             self._vehicle(frame.vehicle.state, now, wall, out)
         else:
@@ -298,16 +291,6 @@ class Callouts:
             out.append(CRIMES[min(level, len(CRIMES)) - 1])
         elif level == 0:
             out.append("crimeclear")
-
-    def _contract_time(self, contract, wall: float, out: list[str]) -> None:
-        if contract is None or not contract.HasField("ends_at_unix_ms"):
-            self._contract = None
-            return
-        ends = contract.ends_at_unix_ms
-        early = ends / 1000 - wall > CONTRACT_S
-        if self._contract == (ends, True) and not early:
-            out.append("contract")
-        self._contract = (ends, early)
 
     # -- the ship --
 

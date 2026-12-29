@@ -49,7 +49,6 @@ DEFAULTS: dict = {
             "vitals": True,
             "oxygen": True,
             "crime": True,
-            "contract": True,
             "greeting": True,
         },
     },
