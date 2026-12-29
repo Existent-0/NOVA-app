@@ -104,11 +104,15 @@ def test_quantum_travel_counts_down_and_arrives():
         q.ClearField("eta_seconds")
         return got + s.go(2)
 
-    assert travel(240) == ["qtthree", "qtone", "arrived"]
-    assert travel(150) == ["qtone", "arrived"]
-    assert travel(190) == ["qtone", "arrived"]  # ten seconds in is too soon for "three"
-    assert travel(30) == ["arrived"]
-    assert travel(150, stop_at=70) == []  # pulled out early: that's not arriving
+    assert travel(30) == travel(70) == ["arrived"]
+    assert travel(100) == ["qtundertwo", "arrived"]
+    assert travel(150) == ["qtunderthree", "qtone", "arrived"]
+    # A marker right after you leave is left out: 3:05, and 3:30 too.
+    assert travel(185) == travel(210.5) == ["qtunderfour", "qtone", "arrived"]
+    assert travel(245) == travel(290) == ["qtthree", "qtone", "arrived"]
+    assert travel(330) == ["qtundersix", "qtthree", "qtone", "arrived"]
+    assert travel(420) == travel(900) == ["qtfive", "qtthree", "qtone", "arrived"]
+    assert travel(150, stop_at=70) == ["qtunderthree"]  # pulled out early: not arriving
 
 
 def test_a_landing_is_said_once_even_if_it_bounces():
@@ -467,6 +471,41 @@ def test_a_reply_never_cuts_off_a_danger_callout(monkeypatch):
     assert played == [500, 2000]
     now = time.monotonic()
     assert p.in_danger(now) and p.quiet_for(now) < 0
+
+
+def test_the_voice_line_record_is_up_to_date(monkeypatch):
+    """docs/VOICE_LINES.md lists every line type. Update it: tools/voice_lines.py record."""
+    import sys
+
+    monkeypatch.syspath_prepend(str(ROOT / "tools"))
+    sys.modules.pop("voice_lines", None)
+    import voice_lines as vl
+
+    try:
+        assert list(vl.WHEN) == list(vl.CLIPS)  # a new type needs its "when it plays"
+        text = vl.RECORD_PATH.read_text("utf-8")
+        assert text == vl.record_text(text.partition(vl.IDEAS)[2])
+        assert "kept by hand" in vl.record_text("kept by hand")
+    finally:
+        sys.modules.pop("voice_lines", None)
+
+
+def test_new_lines_are_the_ones_without_a_clip(monkeypatch, tmp_path):
+    import sys
+
+    monkeypatch.syspath_prepend(str(ROOT / "tools"))
+    sys.modules.pop("voice_lines", None)
+    import voice_lines as vl
+
+    try:
+        monkeypatch.setattr(vl, "PACKS_DIR", tmp_path)
+        (tmp_path / "c-h4l").mkdir()
+        (tmp_path / "c-h4l" / "landed.ogg").touch()
+        clips = {"landed": [(1, "Down."), (2, "Landed.")], "qtfive": [(1, "Five minutes.")]}
+        fresh = vl.not_recorded("C-H4L", clips)
+        assert sorted(fresh) == [("landed", 2, "Landed."), ("qtfive", 1, "Five minutes.")]
+    finally:
+        sys.modules.pop("voice_lines", None)
 
 
 def test_only_the_guide_voice_makes_callouts():

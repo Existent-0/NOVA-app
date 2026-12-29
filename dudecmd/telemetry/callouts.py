@@ -23,7 +23,7 @@ ROUTINE, WARNING, DANGER = 0, 1, 2
 
 # The switches in Settings › Sound › Callouts: (key, name, hint).
 KINDS = (
-    ("quantum", "Quantum travel", "Three minutes left, one minute left, and arrival."),
+    ("quantum", "Quantum travel", "Time left, and arrival. Fewer on short trips."),
     ("landed", "Landing", ""),
     ("shields", "Shields", "When they're hit, and when they're down."),
     ("hull", "Hull damage", "The first hit, then 75%, 50%, and 25%."),
@@ -44,6 +44,11 @@ MOMENTS: dict[str, tuple[str, int]] = {
     "night": ("greeting", ROUTINE),
     "welcomeback": ("greeting", ROUTINE),
     "respawn": ("greeting", ROUTINE),
+    "qtundertwo": ("quantum", WARNING),
+    "qtunderthree": ("quantum", WARNING),
+    "qtunderfour": ("quantum", WARNING),
+    "qtundersix": ("quantum", WARNING),
+    "qtfive": ("quantum", WARNING),
     "qtthree": ("quantum", WARNING),
     "qtone": ("quantum", WARNING),
     "arrived": ("quantum", WARNING),
@@ -82,7 +87,18 @@ REARM = 0.10  # a low warning can come again once the level is this far back abo
 SETTLE_S = 1.0  # a level or a landing counts once it's held this long
 LANDED_S = 3.0  # a landing can bounce
 FLOWN_S = 10.0  # in the air this long before a touchdown is a landing
-TRIP_SPARE_S = 30.0  # "one minute left" needs a trip at least this much longer than that
+# Quantum travel. Nothing is said within a minute of leaving or of the last line, so a 3:30
+# trip skips "three minutes". It gets a line as it leaves instead: "less than four minutes".
+QT_MARKS = ((60.0, "qtone"), (180.0, "qtthree"), (300.0, "qtfive"))
+QT_APART_S = 59.0  # a minute, less the time between two reports
+# As you leave: (from, up to, line). In the gaps the first mark is soon enough, and under
+# 1:15 there's only the arrival.
+QT_LEAVING = (
+    (75.0, 120.0, "qtundertwo"),
+    (120.0, 180.0, "qtunderthree"),
+    (180.0, 240.0, "qtunderfour"),
+    (300.0, 360.0, "qtundersix"),
+)
 AT_STOP_S = 3.0  # travel that ends with more than this to go was cut short
 SHIELD_HIT = 0.03  # a drop this big within a second is a hit
 SHIELD_BACK = 0.5  # back up this far: they can go down again
@@ -172,7 +188,7 @@ class _Ship:
         self.flown = False
         self.down_at: float | None = None
         self.traveling = False
-        self.trip = 0.0
+        self.trip_said_at = 0.0  # when it left, or the last line about it
         self.eta: float | None = None
 
 
@@ -310,7 +326,7 @@ class Callouts:
         if self.ship is None or self.ship.name != name:
             self.ship = _Ship(name)
         s = self.ship
-        traveling = self._quantum(s, v, out)
+        traveling = self._quantum(s, v, now, out)
         if _enum(v, "type", "VEHICLE_TYPE_") in ("spaceship", "unspecified"):
             self._greet(now, wall, traveling, out)
         if v.HasField("flight"):
@@ -341,7 +357,7 @@ class Callouts:
             out.append("welcomeback")
 
     @staticmethod
-    def _quantum(s: _Ship, v, out: list[str]) -> bool:
+    def _quantum(s: _Ship, v, now: float, out: list[str]) -> bool:
         q = v.quantum_travel
         traveling = v.HasField("quantum_travel") and (
             _enum(q, "state", "QUANTUM_TRAVEL_STATE_") == "traveling"
@@ -352,15 +368,18 @@ class Callouts:
             s.traveling, s.eta = False, None
             return False
         if not s.traveling:
-            s.traveling, s.eta, s.trip = True, None, 0.0
+            s.traveling, s.eta, s.trip_said_at = True, None, now
         if q.HasField("eta_seconds"):
             eta = q.eta_seconds
-            s.trip = max(s.trip, eta)
-            for mark, clip in ((60.0, "qtone"), (180.0, "qtthree")):
-                long_enough = s.trip >= mark + TRIP_SPARE_S
-                if s.eta is not None and s.eta > mark >= eta and long_enough:
+            if s.eta is None:  # just left: the game knows the whole trip at once
+                clip = next((c for low, up, c in QT_LEAVING if low <= eta < up), None)
+                if clip:
                     out.append(clip)
-                    break
+            elif now - s.trip_said_at >= QT_APART_S:
+                clip = next((c for mark, c in QT_MARKS if s.eta > mark >= eta), None)
+                if clip:
+                    out.append(clip)
+                    s.trip_said_at = now
             s.eta = eta
         return True
 

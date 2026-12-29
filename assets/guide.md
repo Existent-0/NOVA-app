@@ -353,7 +353,7 @@ Here you choose how you talk to NOVA and how closely it listens. Under **How You
 
 | Callout | When it speaks |
 | --- | --- |
-| Quantum travel | Three minutes left, one minute left, and when you arrive. Short trips skip the warnings |
+| Quantum travel | Three minutes left, one minute left, and when you arrive. A time that comes within a minute of leaving is skipped, so a 3:30 trip goes straight to one minute |
 | Landing | Once you've been down for about three seconds |
 | Shields | The first hit of a fight, and when they're down |
 | Hull damage | The first hit, then at 75%, 50%, and 25% |

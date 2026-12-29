@@ -115,6 +115,16 @@ def callout_parts(clips: dict[str, list[tuple[int, str]]]) -> list[list[tuple[st
     return [p for p in parts if p]
 
 
+def not_recorded(pack: str, clips: dict[str, list[tuple[int, str]]]) -> list:
+    """The lines the app has no clip for yet, in script order: new.txt."""
+    have = PACKS_DIR / slug(pack)
+    return [
+        (clip, n, text)
+        for clip, n, text in in_order(clips, CLIPS)
+        if not (have / (f"{clip}.ogg" if n == 1 else f"{clip}_{n}.ogg")).is_file()
+    ]
+
+
 def slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
@@ -133,6 +143,9 @@ def cmd_scripts(_args) -> None:
                 path.write_text(text, encoding="utf-8")
         takes = {"all": in_order(clips)}
         takes |= {f"callouts_{i}": part for i, part in enumerate(callout_parts(clips), 1)}
+        fresh = not_recorded(pack, clips)
+        takes["new"] = fresh if len(fresh) < sum(map(len, clips.values())) else []
+        (PASTE_DIR / pack / "new.txt").unlink(missing_ok=True)
         for name, found in takes.items():
             if found:
                 text = f"\n{SEPARATOR}\n".join(t for _, _, t in found) + "\n"
@@ -223,7 +236,7 @@ def cmd_generate(args) -> None:
 
 
 NUMBERS = {
-    "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "10": "ten",
+    "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "10": "ten",
     "25": "twenty five", "50": "fifty", "75": "seventy five", "900": "nine hundred",
     "%": "percent",
 }  # fmt: skip
@@ -342,6 +355,10 @@ def cmd_split(args) -> None:
         if part > len(parts):
             sys.exit(f"There are {len(parts)} callout files, not {part}.")
         order = parts[part - 1]
+    elif getattr(args, "new", False):
+        order = not_recorded(args.pack, lines[args.pack])
+        if not order:
+            sys.exit(f"Every {args.pack} line is already recorded.")
     audio = pp.decode(Path(args.file))
     by_ear = pp.split_margin(audio, len(order)) < 1.5
     if by_ear:  # the pauses alone don't tell the lines apart: go by the words
@@ -519,6 +536,119 @@ def cmd_import(args) -> None:
         print("  !", p)
 
 
+# -- record -----------------------------------------------------------------------------
+
+RECORD_PATH = ROOT / "docs" / "VOICE_LINES.md"
+IDEAS = "## Ideas\n"  # from here down the file is written by hand, and kept
+WHEN = {
+    "confirmed": "A command ran",
+    "repeat": "It didn't catch what you said",
+    "unavailable": "The command has no keybind",
+    "aborted": "A Sequence or hold was stopped",
+    "morning": "Taking the controls, 5:00 to 12:00",
+    "afternoon": "Taking the controls, 12:00 to 17:00",
+    "evening": "Taking the controls, 17:00 to 22:00",
+    "night": "Taking the controls, 22:00 to 5:00",
+    "welcomeback": "Back in a ship after 15 minutes to 4 hours away",
+    "respawn": "Waking up after dying",
+    "qtundertwo": "Quantum trip starts, 1:15 to 2:00 long",
+    "qtunderthree": "Quantum trip starts, 2:00 to 3:00 long",
+    "qtunderfour": "Quantum trip starts, 3:00 to 4:00 long",
+    "qtundersix": "Quantum trip starts, 5:00 to 6:00 long",
+    "qtfive": "Five minutes of quantum travel left",
+    "qtthree": "Three minutes of quantum travel left",
+    "qtone": "One minute of quantum travel left",
+    "arrived": "Quantum travel ends at its destination",
+    "landed": "Down for 3 seconds after a flight",
+    "shieldhit": "First shield hit of a fight",
+    "shielddown": "Shields are gone",
+    "hullhit": "First hull hit of a fight",
+    "hullthreequarters": "Hull falls to 75%",
+    "hullhalf": "Hull falls to 50%",
+    "hullquarter": "Hull falls to 25%",
+    "missile": "The ship warns of a missile",
+    "fuellow": "Hydrogen falls to 25%",
+    "fuelcritical": "Hydrogen falls to 10%",
+    "qfuellow": "Quantum fuel falls to 25%",
+    "qfuelcritical": "Quantum fuel falls to 10%",
+    "foodlow": "Food falls to 25%",
+    "foodcritical": "Food falls to 10%",
+    "waterlow": "Water falls to 25%",
+    "watercritical": "Water falls to 10%",
+    "oxygen": "Oxygen starts falling",
+    "oxygenfalling": "Oxygen is still falling, every 4 seconds",
+    "oxygencritical": "Oxygen is falling, under 25%",
+    "oxygenstable": "Oxygen has held steady for 1.5 seconds",
+    "crimeone": "CrimeStat goes up to 1",
+    "crimetwo": "CrimeStat goes up to 2",
+    "crimethree": "CrimeStat goes up to 3: a bounty",
+    "crimefour": "CrimeStat goes up to 4",
+    "crimefive": "CrimeStat goes up to 5",
+    "crimeclear": "CrimeStat is cleared",
+}
+
+
+def record_text(ideas: str = "") -> str:
+    """docs/VOICE_LINES.md: every line type, and how many each character voice has."""
+    counts: dict[str, dict[str, int]] = {}
+    captions: dict[str, dict[str, str]] = {}
+    for folder in sorted(PACKS_DIR.iterdir()):
+        meta = folder / "pack.json"
+        if not meta.is_file():
+            continue
+        data = json.loads(meta.read_text(encoding="utf-8"))
+        if not data.get("captions"):
+            continue  # tones, not a character
+        name = data["name"]
+        captions[name] = data["captions"]
+        counts[name] = {c: 0 for c in CLIPS}
+        for f in data["captions"]:
+            counts[name][re.sub(r"(_\d+)?\.ogg$", "", f)] += 1
+    # The fullest voice first: it's the one the others are catching up with.
+    voices = sorted(counts, key=lambda v: (-sum(counts[v].values()), v.casefold()))
+    first = voices[0]
+    head = f"| Clip | When it plays | Example | {' | '.join(voices)} |\n"
+    head += "|---|---|---|" + "--:|" * len(voices) + "\n"
+
+    def row(clip: str) -> str:
+        nums = [str(counts[v][clip] or "–") for v in voices]
+        example = captions[first].get(f"{clip}.ogg", "Not recorded yet")
+        return f"| `{clip}` | {WHEN[clip]} | {example} | {' | '.join(nums)} |\n"
+
+    out = (
+        "# Voice Lines\n\n"
+        "Every type of line a character voice can have, when it plays, and how many each "
+        "voice has recorded. It's the list to work from when giving another voice the same "
+        "depth.\n\n"
+        "The tables are made from the voices themselves. Update them after an import, or "
+        "after adding a type, with:\n\n"
+        "```powershell\n.venv\\Scripts\\python.exe tools\\voice_lines.py record\n```\n\n"
+        "## Replies\n\nWhat a voice says back to a command. Every voice needs these.\n\n"
+    )
+    out += head + "".join(row(c) for c in REPLIES)
+    out += (
+        "\n## Callouts\n\nWhat a voice says on its own as you play. Only the guide voice "
+        "(`GUIDE_VOICE` in `dudecmd/telemetry/callouts.py`) makes them for now, so open that up "
+        "when a second voice has them. Three lines or more of each keeps them fresh.\n\n"
+    )
+    out += head + "".join(row(c) for c in CALLOUTS)
+    out += "\n## Still to Record\n\n"
+    for v in voices:
+        missing = [c for c in CLIPS if not counts[v][c]]
+        if missing:
+            names = ", ".join(f"`{c}`" for c in missing)
+            if missing == list(CALLOUTS):
+                names = "every callout"
+            out += f"- **{v}:** {names}\n"
+    return out + "\n" + IDEAS + (ideas or "\nTypes of line to consider next.\n")
+
+
+def cmd_record(_args) -> None:
+    old = RECORD_PATH.read_text(encoding="utf-8") if RECORD_PATH.is_file() else ""
+    RECORD_PATH.write_text(record_text(old.partition(IDEAS)[2]), encoding="utf-8")
+    print(f"Wrote {RECORD_PATH}.")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument(
@@ -533,6 +663,8 @@ def main() -> None:
     c.add_argument("file", help="the recording")
     c.add_argument("--pack", required=True, help="the character it belongs to")
     c.add_argument("--callouts", type=int, metavar="N", help="it's a recording of callouts_N.txt")
+    c.add_argument("--new", action="store_true", help="it's a recording of new.txt")
+    sub.add_parser("record", help="update docs/VOICE_LINES.md, the list of every line type")
     i = sub.add_parser("import", help="build voice packs from voice-lines/recordings")
     i.add_argument("--radio", action="store_true", help="add a light radio filter")
     i.add_argument("--recordings", help=f"read from here instead of {REC_DIR}")
@@ -544,6 +676,7 @@ def main() -> None:
         "generate": cmd_generate,
         "split": cmd_split,
         "import": cmd_import,
+        "record": cmd_record,
     }
     cmds[args.cmd](args)
 

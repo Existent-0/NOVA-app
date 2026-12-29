@@ -1,6 +1,6 @@
 # Cast 3: C-H4L
 
-One character, 267 lines: 95 replies (42 affirmative, 29 misunderstood, 12 aborted, and 12 no keybind) and 172 callouts, which he says on his own as you play.
+One character, 288 lines: 95 replies (42 affirmative, 29 misunderstood, 12 aborted, and 12 no keybind) and 193 callouts, which he says on his own as you play.
 
 C-H4L is a serene ship's computer: cold, courteous, and oddly fond of you. The lines are all original, with no film quotes. Some of them nod to other famous machines (see Tributes). He never raises his voice, and the jokes only work if he doesn't seem to know they're jokes.
 
@@ -66,5 +66,17 @@ Save each download as `recordings/C-H4L/callouts_1.mp3` and so on, and cut it wi
 When the pauses between lines aren't clearly longer than the ones inside them, `split` listens to the recording and cuts by the words instead. It takes about half a minute and needs the small.en speech model (`tools/fetch_models.py`).
 
 Then run `import` once, which writes the `.ogg` files into the app. A callout with no recording yet stays quiet.
+
+### Add lines later
+
+Add them to `lines.csv` and run `scripts`. `new.txt` then holds only the lines the app has no clip for. Record it, save it as `recordings/C-H4L/new.mp3`, cut it, and import:
+
+```powershell
+.venv\Scripts\python.exe tools\voice_lines.py --cast cast3 split voice-lines\cast3\recordings\C-H4L\new.mp3 --pack C-H4L --new
+```
+
+Adding a line moves the ones after it to another `callouts_N.txt`, so don't cut an old `callouts_N.mp3` again afterward.
+
+Every type of line, and which voices have it, is in [docs/VOICE_LINES.md](../../docs/VOICE_LINES.md). Update it with `record` after an import.
 
 After editing `lines.csv`, run `scripts` to rebuild the paste files.
