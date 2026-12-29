@@ -5,10 +5,22 @@
 // and answers with a "state" message. Every pick is saved straight away with setSettings.
 "use strict";
 
-const kind = document.body.dataset.kind; // "keybind" | "sequence" | "app" | "overlay"
-const LISTS = { keybind: "keybinds", sequence: "sequences", app: "controls", overlay: "overlays" };
+const kind = document.body.dataset.kind; // "keybind" | "sequence" | "app" | "overlay" | "live"
+const LISTS = {
+  keybind: "keybinds",
+  sequence: "sequences",
+  app: "controls",
+  overlay: "overlays",
+  live: "live",
+};
 // What one of this kind is called in the panel's text.
-const NOUN = { keybind: "keybind", sequence: "Sequence", app: "control", overlay: "overlay button" }[kind];
+const NOUN = {
+  keybind: "keybind",
+  sequence: "Sequence",
+  app: "control",
+  overlay: "overlay button",
+  live: "reading",
+}[kind];
 const $ = (id) => document.getElementById(id);
 
 const STATUS_TEXT = {
@@ -138,6 +150,9 @@ function render() {
           : kind === "overlay" && String(settings.id).startsWith("layout:")
             ? "That overlay layout is gone. Pick another, or save it again in NOVA."
             : "NOVA doesn't have this control any more. Pick another.";
+  }
+  if (kind === "live" && item) {
+    hint.textContent = helper ? "Open NOVA to see it" : "Needs Game Telemetry on in Star Citizen";
   }
   hint.classList.toggle("hidden", !hint.textContent);
 

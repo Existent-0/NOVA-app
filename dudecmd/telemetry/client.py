@@ -101,6 +101,7 @@ class Link:
         self.channel_name = ""  # LIVE, PTU: where the passphrase came from
         self.frame = None  # the newest TelemetryStreamResponse
         self.contract = None  # the tracked contract's details, kept across frames
+        self.respawns = 0  # times the player has come back from dying
         self.frames = 0
         self.connected_at = 0.0
         self.last_frame_at = 0.0
@@ -245,6 +246,9 @@ class Link:
         self.frame = frame
         self.frames += 1
         self.last_frame_at = time.monotonic()
+        for e in frame.events.events:  # an event is in one frame only
+            if e.type == e.GAME_EVENT_TYPE_ACTOR_RESPAWN:
+                self.respawns += 1
         if frame.HasField("actor") and frame.actor.state.HasField("tracked_contract"):
             tc = frame.actor.state.tracked_contract
             if tc.HasField("details"):

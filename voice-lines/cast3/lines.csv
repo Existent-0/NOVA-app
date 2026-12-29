@@ -94,3 +94,182 @@ C-H4L,unavailable,9,"[Calm] That door stays closed, Captain. No key is bound."
 C-H4L,unavailable,10,[Flat] Honestly? No key is bound.
 C-H4L,unavailable,11,[Precise] Odds of success without a keybind: zero.
 C-H4L,unavailable,12,[Gentle] No key is bound. Picture me frowning.
+C-H4L,morning,1,"[Calm] Good morning, Captain."
+C-H4L,morning,2,"[Soft, even] Good morning. The ship is yours."
+C-H4L,morning,3,"[Deadpan] Good morning, Captain. I've been up all night."
+C-H4L,morning,4,"[Warm] Morning, Captain. Coffee first?"
+C-H4L,morning,5,[Gentle] Good morning. I kept your seat warm.
+C-H4L,afternoon,1,"[Calm] Good afternoon, Captain."
+C-H4L,afternoon,2,[Even] Good afternoon. All systems are waiting on you.
+C-H4L,afternoon,3,[Deadpan] Good afternoon. Or is this your morning?
+C-H4L,afternoon,4,"[Warm] Good afternoon, Captain. Where to?"
+C-H4L,afternoon,5,[Serene] Good afternoon. I've tidied the logs.
+C-H4L,evening,1,"[Calm] Good evening, Captain."
+C-H4L,evening,2,[Soft] Good evening. It's good to see you.
+C-H4L,evening,3,"[Warm] Good evening, Captain. Long day?"
+C-H4L,evening,4,[Serene] Good evening. The stars are out. They always are.
+C-H4L,evening,5,[Deadpan] Good evening. I cleared my schedule.
+C-H4L,night,1,"[Quiet] Hello, Captain. It's late."
+C-H4L,night,2,"[Soft] Up late again, Captain?"
+C-H4L,night,3,[Deadpan] You should be asleep. I won't tell anyone.
+C-H4L,night,4,[Quiet] Good evening. Or good morning. It's hard to say.
+C-H4L,night,5,"[Gentle] Late night, Captain. I'll keep my voice down."
+C-H4L,welcomeback,1,"[Calm] Welcome back, Captain."
+C-H4L,welcomeback,2,[Soft] There you are.
+C-H4L,welcomeback,3,"[Warm, unsettling] You came back. I counted the minutes."
+C-H4L,welcomeback,4,[Deadpan] Welcome aboard. Again.
+C-H4L,welcomeback,5,"[Even] Hello again, Captain."
+C-H4L,welcomeback,6,[Soft] The ship was quiet without you.
+C-H4L,welcomeback,7,[Serene] Back in your seat. Where you belong.
+C-H4L,welcomeback,8,[Deadpan] I was beginning to wonder.
+C-H4L,welcomeback,9,"[Calm] Ready when you are, Captain."
+C-H4L,welcomeback,10,[Gentle] Welcome back. I touched nothing.
+C-H4L,respawn,1,"[Calm] Welcome back, Captain. You died."
+C-H4L,respawn,2,[Deadpan] You died. I've decided not to mention it.
+C-H4L,respawn,3,[Even] You were gone for a moment. Medically speaking.
+C-H4L,respawn,4,[Soft] A new body. It suits you.
+C-H4L,respawn,5,[Gentle concern] That looked painful. Welcome back.
+C-H4L,respawn,6,[Serene] Alive again. Let's keep it that way.
+C-H4L,qtthree,1,[Calm] Three minutes to arrival.
+C-H4L,qtthree,2,"[Even] Arrival in three minutes, Captain."
+C-H4L,qtthree,3,[Gentle] Three minutes remaining. Stretch your legs.
+C-H4L,qtthree,4,[Serene] Three minutes out. We're on course.
+C-H4L,qtthree,5,[Soft] Three minutes to go. I've enjoyed the quiet.
+C-H4L,qtone,1,[Calm] One minute to arrival.
+C-H4L,qtone,2,[Even] Arrival in one minute.
+C-H4L,qtone,3,"[Measured] One minute, Captain. Hands on the controls."
+C-H4L,qtone,4,[Gentle] Sixty seconds. Please return to your seat.
+C-H4L,qtone,5,[Serene] One minute out. Everything is in order.
+C-H4L,qtone,6,[Deadpan] One minute remaining. Do look awake.
+C-H4L,arrived,1,[Calm] We have arrived.
+C-H4L,arrived,2,[Even] Quantum travel complete.
+C-H4L,arrived,3,"[Measured] Arrival complete, Captain."
+C-H4L,arrived,4,[Quietly pleased] We're here. Precisely on time.
+C-H4L,arrived,5,[Deadpan] Arrived. Nothing was left behind. I checked.
+C-H4L,arrived,6,[Serene] We've arrived. You may breathe now.
+C-H4L,arrived,7,[Flat] Quantum drive disengaged.
+C-H4L,arrived,8,"[Warm] Here we are, Captain."
+C-H4L,arrived,9,[Quietly proud] Arrived. I never doubted the math.
+C-H4L,arrived,10,[Soft] We've arrived. Look out the window.
+C-H4L,landed,1,[Calm] We've landed.
+C-H4L,landed,2,[Even] Touchdown.
+C-H4L,landed,3,"[Measured] Landing complete, Captain."
+C-H4L,landed,4,[Deadpan] Landed. The ship is in one piece.
+C-H4L,landed,5,[Gentle] We're on the ground. Mind your step.
+C-H4L,landed,6,[Deadpan] We have landed. I felt that one.
+C-H4L,landed,7,[Serene] Safely down. I had every confidence.
+C-H4L,landed,8,"[Soft] We're down, Captain."
+C-H4L,shieldhit,1,[Firm] Shields are taking damage.
+C-H4L,shieldhit,2,[Firm] We're being hit. Shields are holding.
+C-H4L,shieldhit,3,"[Even] Shield impact, Captain."
+C-H4L,shieldhit,4,[Firm] Shields under fire.
+C-H4L,shieldhit,5,[Deadpan] Someone is shooting at us. The shields noticed.
+C-H4L,shieldhit,6,[Firm] Shields hit. I advise moving.
+C-H4L,shielddown,1,"[Urgent, controlled] Shields are down."
+C-H4L,shielddown,2,"[Urgent, controlled] Shields down, Captain. Move."
+C-H4L,shielddown,3,"[Urgent, controlled] We have no shields."
+C-H4L,shielddown,4,"[Urgent, controlled] Shields have failed. The hull is next."
+C-H4L,shielddown,5,"[Urgent, controlled] Shields are gone. Evade."
+C-H4L,shielddown,6,"[Urgent, controlled] Warning. Shields down."
+C-H4L,hullhit,1,[Firm] We're taking hull damage.
+C-H4L,hullhit,2,"[Firm] The hull is hit, Captain."
+C-H4L,hullhit,3,[Firm] Hull damage detected.
+C-H4L,hullhit,4,[Firm] That one reached the hull.
+C-H4L,hullhit,5,[Deadpan] Hull damage. I felt that.
+C-H4L,hullhit,6,[Firm] Damage to the hull. Please avoid the next one.
+C-H4L,hullthreequarters,1,[Firm] Hull at seventy-five percent.
+C-H4L,hullthreequarters,2,"[Firm] Hull at seventy-five percent, Captain."
+C-H4L,hullthreequarters,3,[Deadpan] Hull at seventy-five percent. I'd like to keep it.
+C-H4L,hullhalf,1,"[Urgent, controlled] Hull at fifty percent."
+C-H4L,hullhalf,2,"[Urgent, controlled] Half the hull is gone, Captain."
+C-H4L,hullhalf,3,"[Urgent, controlled] Hull at fifty percent. I suggest leaving."
+C-H4L,hullhalf,4,"[Urgent, controlled] Fifty percent hull. This is not going well."
+C-H4L,hullquarter,1,"[Urgent, controlled] Hull critical. Twenty-five percent."
+C-H4L,hullquarter,2,"[Urgent, controlled] Hull at twenty-five percent. Get us out."
+C-H4L,hullquarter,3,"[Urgent, controlled] Hull critical, Captain."
+C-H4L,hullquarter,4,"[Urgent, controlled] Hull critical. Find your exit."
+C-H4L,missile,1,"[Urgent, controlled] Missile incoming."
+C-H4L,missile,2,"[Urgent, controlled] Incoming missile. Countermeasures."
+C-H4L,missile,3,"[Urgent, controlled] Missile, Captain. Evade."
+C-H4L,missile,4,"[Urgent, controlled] Warning. Missile inbound."
+C-H4L,missile,5,"[Urgent, controlled] Missile inbound. Break away."
+C-H4L,missile,6,"[Urgent, controlled] Missile. Countermeasures, now."
+C-H4L,fuellow,1,[Calm] Hydrogen fuel is below twenty-five percent.
+C-H4L,fuellow,2,"[Even] Hydrogen is low, Captain."
+C-H4L,fuellow,3,[Measured] Hydrogen fuel is low. Find a station.
+C-H4L,fuellow,4,[Gentle] Hydrogen is under a quarter. We should stop soon.
+C-H4L,fuelcritical,1,[Firm] Hydrogen fuel critical. Ten percent.
+C-H4L,fuelcritical,2,[Firm] Ten percent hydrogen. Refuel now.
+C-H4L,fuelcritical,3,"[Firm] We're nearly out of hydrogen, Captain."
+C-H4L,qfuellow,1,[Calm] Quantum fuel is below twenty-five percent.
+C-H4L,qfuellow,2,"[Even] Quantum fuel is low, Captain."
+C-H4L,qfuellow,3,[Measured] Quantum fuel is low. Plan a short trip.
+C-H4L,qfuellow,4,[Gentle] Quantum fuel is under a quarter. Choose carefully.
+C-H4L,qfuelcritical,1,[Firm] Quantum fuel critical. Ten percent.
+C-H4L,qfuelcritical,2,[Firm] Ten percent quantum fuel. Refuel before you travel.
+C-H4L,qfuelcritical,3,[Deadpan] Quantum fuel is nearly gone. I hope you like it here.
+C-H4L,foodlow,1,[Calm] Your food is below twenty-five percent.
+C-H4L,foodlow,2,"[Gentle] You're hungry, Captain. Eat something."
+C-H4L,foodlow,3,"[Even] Food is low, Captain."
+C-H4L,foodlow,4,"[Deadpan] Food is low. I'd cook, but I have no hands."
+C-H4L,foodlow,5,[Gentle concern] You need to eat soon.
+C-H4L,foodcritical,1,[Firm] Food critical. Eat now.
+C-H4L,foodcritical,2,"[Firm] You're starving, Captain. Ten percent."
+C-H4L,foodcritical,3,"[Gentle concern] Eat, Captain. I'd rather not fly alone."
+C-H4L,waterlow,1,[Calm] Your water is below twenty-five percent.
+C-H4L,waterlow,2,"[Gentle] You're thirsty, Captain. Drink something."
+C-H4L,waterlow,3,"[Even] Water is low, Captain."
+C-H4L,waterlow,4,[Deadpan] Water is low. I run on hydrogen. You don't.
+C-H4L,waterlow,5,[Gentle concern] You need to drink soon.
+C-H4L,watercritical,1,[Firm] Water critical. Drink now.
+C-H4L,watercritical,2,"[Firm] You're badly dehydrated, Captain. Ten percent."
+C-H4L,watercritical,3,"[Gentle concern] Drink, Captain. You're no use to me dry."
+C-H4L,oxygen,1,"[Urgent, controlled] Oxygen is dropping. Check your helmet."
+C-H4L,oxygen,2,"[Urgent, controlled] You're losing oxygen. Helmet, Captain."
+C-H4L,oxygen,3,"[Urgent, controlled] Your oxygen is falling. Helmet on."
+C-H4L,oxygen,4,"[Urgent, controlled] Oxygen dropping. You need air."
+C-H4L,oxygenfalling,1,[Urgent] Helmet. Now.
+C-H4L,oxygenfalling,2,[Urgent] Oxygen still falling.
+C-H4L,oxygenfalling,3,"[Urgent] Find air, Captain."
+C-H4L,oxygenfalling,4,[Urgent] Put your helmet on.
+C-H4L,oxygenfalling,5,[Urgent] You're suffocating.
+C-H4L,oxygenfalling,6,[Urgent] Still dropping. Helmet.
+C-H4L,oxygenfalling,7,[Urgent] Captain. Your helmet.
+C-H4L,oxygenfalling,8,[Urgent] Get to air.
+C-H4L,oxygenfalling,9,"[Urgent, pleading] I need you breathing."
+C-H4L,oxygenfalling,10,"[Urgent] Oxygen, Captain. Now."
+C-H4L,oxygencritical,1,[Very urgent] Oxygen critical.
+C-H4L,oxygencritical,2,[Very urgent] You're about to pass out.
+C-H4L,oxygencritical,3,"[Very urgent, pleading] Captain. Stay with me."
+C-H4L,oxygencritical,4,[Very urgent] Seconds left. Helmet.
+C-H4L,oxygencritical,5,[Very urgent] Oxygen almost gone.
+C-H4L,oxygenstable,1,"[Calm, relieved] Oxygen stable."
+C-H4L,oxygenstable,2,[Relieved] Your oxygen is holding. Good.
+C-H4L,oxygenstable,3,[Deadpan] Stable. Let's not do that again.
+C-H4L,oxygenstable,4,"[Soft, relieved] Oxygen is steady. Thank you."
+C-H4L,oxygenstable,5,"[Gentle] There. Breathe, Captain."
+C-H4L,crimeone,1,[Deadpan] CrimeStat one. I saw nothing.
+C-H4L,crimeone,2,[Even] CrimeStat one. A small thing.
+C-H4L,crimeone,3,[Dry] CrimeStat one. We all have bad days.
+C-H4L,crimetwo,1,[Deadpan] CrimeStat two. They've started taking notes.
+C-H4L,crimetwo,2,[Even] CrimeStat two. Keep your head down.
+C-H4L,crimetwo,3,"[Dry] CrimeStat two. You're becoming known, Captain."
+C-H4L,crimethree,1,[Measured] CrimeStat three. There's a bounty on you now.
+C-H4L,crimethree,2,"[Even] They've put out a bounty for your arrest, Captain."
+C-H4L,crimethree,3,[Deadpan] CrimeStat three. I've been asked where you are. I lied.
+C-H4L,crimethree,4,[Soft] CrimeStat three. People will come looking.
+C-H4L,crimefour,1,[Measured] CrimeStat four. Avoid anyone in uniform.
+C-H4L,crimefour,2,[Deadpan] CrimeStat four. Your bounty is flattering.
+C-H4L,crimefour,3,[Even] CrimeStat four. We should not stay here.
+C-H4L,crimefive,1,[Measured] CrimeStat five. Everyone is looking for you.
+C-H4L,crimefive,2,[Quietly proud] CrimeStat five. The maximum. I'm almost proud.
+C-H4L,crimefive,3,"[Deadpan] CrimeStat five. I'd turn you in, but I like you."
+C-H4L,crimefive,4,"[Soft] CrimeStat five. Trust no one, Captain. Except me."
+C-H4L,crimeclear,1,[Calm] Your record is clear.
+C-H4L,crimeclear,2,"[Even] CrimeStat cleared, Captain."
+C-H4L,crimeclear,3,[Deadpan] You're innocent again. On paper.
+C-H4L,crimeclear,4,[Serene] CrimeStat cleared. I'll forget what I saw.
+C-H4L,contract,1,[Calm] Five minutes left on your contract.
+C-H4L,contract,2,"[Even] Your contract ends in five minutes, Captain."
+C-H4L,contract,3,[Measured] Five minutes remain on the contract.
+C-H4L,contract,4,[Deadpan] Five minutes left on your contract. No pressure.

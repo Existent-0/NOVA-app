@@ -86,12 +86,14 @@ def test_packed_plugin_has_everything_its_manifest_names(tmp_path):
         KEYBIND_ACTION,
         SEQUENCE_ACTION,
         OVERLAY_ACTION,
+        f"{PLUGIN_UUID}.live",
         APP_ACTION,
     ]
     assert [a["Name"] for a in m["Actions"]] == [
         "Keybinds",
         "Sequences",
         "Overlays",
+        "Live Status",
         "NOVA",
     ]
     assert root + m["CodePath"] in names

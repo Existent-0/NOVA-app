@@ -23,9 +23,16 @@ const KINDS = {
   [`${PLUGIN}.sequence`]: "sequence",
   [`${PLUGIN}.app`]: "app",
   [`${PLUGIN}.overlay`]: "overlay",
+  [`${PLUGIN}.live`]: "live",
 };
 // Where each kind's list sits in the catalog.
-const LISTS = { keybind: "keybinds", sequence: "sequences", app: "controls", overlay: "overlays" };
+const LISTS = {
+  keybind: "keybinds",
+  sequence: "sequences",
+  app: "controls",
+  overlay: "overlays",
+  live: "live",
+};
 const LINK_FILE = path.join(
   process.env.LOCALAPPDATA || path.join(os.homedir(), "AppData", "Local"),
   "NOVA",
@@ -38,6 +45,7 @@ const HELPERS = ["nova.exe", "pythonw.exe", "python.exe", "nova"];
 const WAKE_MS = 30000; // start the helper at most this often
 const START_MS = 20000; // how long a press waits for the helper to start
 const POLL_MS = 4000; // how often to look for renamed, added or turned-off items
+const LIVE_MS = 1000; // how often a live key looks for a new reading
 const TIMEOUT_MS = 3000;
 const IMAGES = path.join(__dirname, "..", "imgs", "actions");
 const OFF_NOTE =
@@ -267,6 +275,7 @@ class Link {
           sequences: reply.sequences,
           controls: reply.controls || { items: {}, groups: [] }, // older NOVA: none
           overlays: reply.overlays || null, // older NOVA: none, and the panel says so
+          live: reply.live || null,
           view: reply.view,
           textSize: reply.textSize || 100,
           art: reply.art || "",
@@ -292,6 +301,16 @@ class Link {
     const reply = await this.request("GET", `/v1/art?${q}`);
     if (!reply) return undefined;
     return reply.image || null;
+  }
+
+  // A live key as it reads now: {rev, image}, {rev, same} if it looks the same as rev, {}
+  // if NOVA doesn't have it, or null if NOVA can't be reached.
+  async live(id, caption, text, name, rev) {
+    const q =
+      `id=${encodeURIComponent(id)}&caption=${caption ? 1 : 0}&text=${text || 100}` +
+      (name ? `&name=${encodeURIComponent(name)}` : "") +
+      (rev ? `&rev=${rev}` : "");
+    return this.request("GET", `/v1/live?${q}`);
   }
 
   // The text size for keys without one of their own, in percent.
@@ -382,6 +401,7 @@ class Plugin {
     this.panel = null; // context whose settings panel is open
     this.socket = null;
     this.timer = null;
+    this.liveTimer = null;
   }
 
   start() {
@@ -390,6 +410,7 @@ class Plugin {
     ws.addEventListener("open", () => {
       this.send({ event: this.args.registerEvent, uuid: this.args.pluginUUID });
       this.poll();
+      this.tick();
     });
     ws.addEventListener("message", (e) => {
       let msg;
@@ -422,6 +443,7 @@ class Plugin {
         if (!KINDS[action]) return;
         const key = this.keys.get(context) || { action, kind: KINDS[action], error: "" };
         key.settings = payload.settings || {};
+        key.live = null; // another reading, or another name: draw it afresh
         this.keys.set(context, key);
         this.paint(context);
         if (event === "willAppear" && !this.link.catalog) await this.poll();
@@ -463,6 +485,7 @@ class Plugin {
     const key = this.keys.get(context);
     const kind = KINDS[action];
     if (!kind) return;
+    if (kind === "live" && settings.id) return; // it only shows
     if (!settings.id) {
       this.fail(context, key, "Pick what this button does in its settings below.");
       return;
@@ -496,7 +519,11 @@ class Plugin {
     const ready = this.link.status === "ready";
     const usable = ready && item && (key.kind !== "sequence" || item.on !== false);
     const showName = s.showName !== false;
-    const drawn = key.kind !== "keybind" ? showName : item ? item.art : s.art;
+    if (key.kind === "live" && key.live && ready) {
+      this.show(context, key, `live:${key.live.rev}`, key.live.image, null);
+      return;
+    }
+    const drawn = key.kind === "live" ? false : key.kind !== "keybind" ? showName : item ? item.art : s.art;
     let url = null;
     if (s.id && drawn) {
       const dim = !(ready && item);
@@ -572,6 +599,35 @@ class Plugin {
         catalog: withCatalog ? this.link.catalog : undefined,
       },
     });
+  }
+
+  // Live keys: ask for each one's reading, and draw the ones that changed.
+  async tick() {
+    clearTimeout(this.liveTimer);
+    try {
+      if (this.link.status === "ready") {
+        const live = [...this.keys].filter(([, k]) => k.kind === "live" && k.settings.id);
+        await Promise.all(live.map(([context, key]) => this.read(context, key)));
+      }
+    } finally {
+      this.liveTimer = setTimeout(() => this.tick(), LIVE_MS);
+    }
+  }
+
+  async read(context, key) {
+    const s = key.settings;
+    const reply = await this.link.live(
+      s.id,
+      s.showName !== false,
+      s.textSize || this.link.textSize(),
+      String(s.customName || "").trim().slice(0, 40),
+      key.live ? key.live.rev : "",
+    );
+    if (this.keys.get(context) !== key || key.settings !== s) return; // changed meanwhile
+    if (reply && reply.same) return;
+    // No reading: the plain key, not a countdown that has stopped.
+    key.live = reply && reply.image ? { rev: reply.rev, image: reply.image } : null;
+    this.paint(context);
   }
 
   async poll() {

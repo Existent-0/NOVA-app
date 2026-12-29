@@ -292,6 +292,8 @@ What it changes:
 - **Mining Signatures** knows the moment you switch to scanning mode, without reading the HUD label, and looks for the scan a few times a second while you scan.
 - **UEX Lookup** knows which star system you're in, so prices start there.
 - **Location** shows the name of a place as you get there.
+- **Callouts** speak up as you play: arrivals, damage, low fuel, falling oxygen, and more. See [Sound](#sound).
+- **Live Status** keys on a macro pad show readings like quantum time left. See [Macro Pad](#macro-pad).
 
 It only reads. Nothing in the game is pressed because of it, and what it reads stays in memory on your PC. Without it, or if a game patch changes what the game reports, NOVA goes back to reading the screen and the log. Turn it off in **Settings › General › Use Telemetry**.
 
@@ -344,6 +346,26 @@ Here you choose how you talk to NOVA and how closely it listens. Under **How You
 - **Reply voice:** the voice that answers you. **Play** plays a random line from it. Hover over a voice in the list to read what it sounds like.
 - **Volume**, and **Miss volume** for the "didn't catch that" and "no keybind" lines, so a miss can stand out. Miss volume follows Volume until you move it.
 - **When to Speak:** one switch per moment: when a command is recognized, when a sequence or hold is aborted, when a command isn't understood, and when a command has no keybind.
+
+#### Callouts
+
+Some voices speak up on their own as you play. The reply voice needs lines for it; any other voice stays quiet. Callouts also need **Game Telemetry** on in the game (see [Game Link](#game-link)). Each one has its own switch:
+
+| Callout | When it speaks |
+| --- | --- |
+| Quantum travel | Three minutes left, one minute left, and when you arrive. Short trips skip the warnings |
+| Landing | Once you've been down for about three seconds |
+| Shields | The first hit of a fight, and when they're down |
+| Hull damage | The first hit, then at 75%, 50%, and 25% |
+| Incoming missile | When your ship warns of one, and again while the warning lasts |
+| Low fuel | Hydrogen and quantum fuel, at 25% and 10% |
+| Low food and water | At 25% and 10% |
+| Oxygen dropping | As soon as it falls, then every few seconds until it holds steady |
+| CrimeStat | When it goes up, and when it's cleared |
+| Contract running out | Five minutes before the contract you're tracking ends |
+| Greetings | When you take the controls of a ship, by the time of day on your PC, and after you die. It leaves you alone if you were in a ship within the last 15 minutes |
+
+Danger cuts in on anything else that's playing. The rest wait until you've finished talking.
 
 #### Custom Voices
 
@@ -419,12 +441,13 @@ Gem deposits show as **ROC Mineable** or **FPS Mineable**, since every gem of a 
 Put your keybinds, Sequences, and NOVA's own controls on macro pad buttons. NOVA has plug-ins for two: **Elgato Stream Deck** and **VSD Stream Dock**. Use either one, or both. This works with NOVA on Windows.
 
 1. Open **Settings › Macro Pad** (or **Macro Pad…** in the menu) and click **Install Plug-in** under your macro pad. Its app installs it; Stream Deck asks first, so click **Install**. This also turns on **Allow Macro Pad buttons**.
-2. In the macro pad's app (Stream Deck, or VSD Craft for Stream Dock), find **NOVA** in the actions list. Drag **Keybinds**, **Sequences**, **Overlays** or **NOVA** onto a key.
+2. In the macro pad's app (Stream Deck, or VSD Craft for Stream Dock), find **NOVA** in the actions list. Drag **Keybinds**, **Sequences**, **Overlays**, **Live Status**, or **NOVA** onto a key.
 3. Pick what the key does in the panel under it:
    - **Search**: type part of a name, like "gear" or "shields", and pick it from the list with the mouse, or with the arrow keys and Enter.
    - **Keybinds**: or choose **Categorized** or **In-Game** (the same two views as the Commands page), then a category and a keybind. The line under it shows the key it presses.
    - **Sequences**: or choose a Sequence. They're listed under the same folders as the Sequences page.
    - **Overlays**: choose what the button does to your overlays: open or close the Contract Board, show or hide it, next stop, open or close UEX Lookup, show or hide notes with one button, edit, show or hide notes, Overlay Focus, hide or show all overlays, or switch to one of your saved overlay layouts.
+   - **Live Status**: choose a reading, and the key shows it as it changes: quantum time left and where you're headed, shields, hull, hydrogen or quantum fuel, decoys, noise, oxygen, food, water, or the time left on your tracked contract. These need NOVA open and **Game Telemetry** on in the game, and show a dash when there's nothing to read. Pressing one does nothing.
    - **NOVA**: mute or unmute, show NOVA, open Settings, or open a page.
    - A button does the same as saying it. Overlays and NOVA buttons need NOVA open.
    - Button presses don't show on the Command Overlay. To see them there, turn on **Show presses on the Command Overlay** in Settings › Macro Pad.

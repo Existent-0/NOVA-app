@@ -1,0 +1,557 @@
+"""Callouts: what the voice says about the game on its own, and the Macro Pad's live keys."""
+
+from __future__ import annotations
+
+import csv
+import json
+import subprocess
+import time
+import urllib.request
+from datetime import datetime
+from pathlib import Path
+
+import pytest
+from test_streamdeck import _node
+from test_ui import index, qapp, service  # noqa: F401
+
+from dudecmd.feedback.speaker import Speaker
+from dudecmd.store.config import DEFAULTS
+from dudecmd.streamdeck import link, plugin
+from dudecmd.telemetry import gauges
+from dudecmd.telemetry.callouts import KINDS, MOMENTS, Callout, Callouts, time_of_day
+from dudecmd.telemetry.schema import api_pb2
+from dudecmd.telemetry.schema import types_pb2 as t
+
+WALL = datetime(2026, 12, 28, 19, 0).timestamp()
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Flight:
+    """A made-up session: change the frame, let time pass, and see what's said."""
+
+    def __init__(self, aboard=True):
+        self.c = Callouts()
+        self.now = 1000.0
+        self.said = []
+        self.contract = None
+        self.respawns = 0
+        f = self.f = api_pb2.TelemetryStreamResponse()
+        f.game.state = t.GAME_STATE_IN_GAME
+        v = f.actor.vitals
+        for g, most in ((v.health, 100), (v.oxygen, 1), (v.hunger, 100), (v.thirst, 100)):
+            g.current = g.max = most
+        self.law("UEE")
+        if aboard:
+            self.board()
+
+    def law(self, name, stat=0):
+        j = self.f.actor.state.location.jurisdiction
+        j.id = j.display_name = name
+        self.f.actor.state.crime_stat = stat
+
+    def board(self, name="SHIP_A"):
+        v = self.v = self.f.vehicle.state
+        v.class_name, v.type = name, t.VEHICLE_TYPE_SPACESHIP
+        v.flight.state.is_landed = True
+        v.flight.instruments.hydrogen_fuel = v.flight.instruments.quantum_fuel = 1.0
+        v.power.shield_generators = True
+        v.shields.level = v.health = 1.0
+        v.annunciators.shld = v.annunciators.misl = v.annunciators.ANNUNCIATOR_STATE_NOMINAL
+        v.master_mode.mode = t.VEHICLE_MASTER_MODE_SCM
+        v.quantum_travel.state = t.QUANTUM_TRAVEL_STATE_IDLE
+
+    def leave(self):
+        self.f.ClearField("vehicle")
+
+    def go(self, seconds=1.0, each=None):
+        """Let time pass; returns the clips said meanwhile."""
+        got = []
+        for _ in range(round(seconds / 0.25)):
+            self.now += 0.25
+            if each:
+                each()
+            got += [
+                c.clip
+                for c in self.c.update(
+                    self.f,
+                    self.now,
+                    contract=self.contract,
+                    respawns=self.respawns,
+                    wall=WALL + self.now,
+                )
+            ]
+        return got
+
+
+def flying():
+    s = Flight()
+    s.v.flight.state.is_landed = False
+    assert s.go(15) == ["evening"]
+    return s
+
+
+def test_quantum_travel_counts_down_and_arrives():
+    s = flying()
+    q = s.v.quantum_travel
+
+    def travel(seconds, stop_at=0.0):
+        q.state = t.QUANTUM_TRAVEL_STATE_TRAVELING
+        q.eta_seconds = seconds
+
+        def tick():
+            q.eta_seconds = max(0.0, q.eta_seconds - 0.25)
+
+        got = s.go(seconds - stop_at, tick)
+        q.state = t.QUANTUM_TRAVEL_STATE_COOLDOWN
+        q.ClearField("eta_seconds")
+        return got + s.go(2)
+
+    assert travel(240) == ["qtthree", "qtone", "arrived"]
+    assert travel(150) == ["qtone", "arrived"]
+    assert travel(190) == ["qtone", "arrived"]  # ten seconds in is too soon for "three"
+    assert travel(30) == ["arrived"]
+    assert travel(150, stop_at=70) == []  # pulled out early: that's not arriving
+
+
+def test_a_landing_is_said_once_even_if_it_bounces():
+    s = Flight()
+    assert s.go(10) == ["evening"]  # sitting down in a landed ship isn't landing
+    s.v.flight.state.is_landed = False
+    assert s.go(12) == []
+    for down, secs in ((True, 2), (False, 1), (True, 2.5)):
+        s.v.flight.state.is_landed = down
+        assert s.go(secs) == []
+    assert s.go(5) == ["landed"]
+    s.v.flight.state.is_landed = False  # a hop along the pad
+    s.go(4)
+    s.v.flight.state.is_landed = True
+    assert s.go(6) == []
+
+
+def test_shields_draining_for_nav_is_not_an_attack():
+    s = flying()
+    s.v.annunciators.shld = s.v.annunciators.ANNUNCIATOR_STATE_OFF
+
+    def drain():
+        s.v.shields.level = max(0.0, s.v.shields.level - 0.07)
+
+    assert s.go(8, drain) == []
+    s.v.annunciators.shld = s.v.annunciators.ANNUNCIATOR_STATE_NOMINAL
+    s.v.master_mode.mode = t.VEHICLE_MASTER_MODE_NAVIGATION
+    s.v.shields.level = 1.0
+    assert s.go(8, drain) == []
+
+
+def test_shields_speak_at_the_first_hit_and_when_they_fall():
+    s = flying()
+    s.v.shields.level = 0.9
+    assert s.go(1) == ["shieldhit"]
+    s.v.shields.level = 0.6
+    assert s.go(5) == []  # the same fight
+    s.v.shields.level = 0.0
+    assert s.go(2) == ["shielddown"]
+    s.v.shields.level = 0.3
+    s.go(1)
+    s.v.shields.level = 0.0
+    assert s.go(2) == []  # barely back up
+    s.v.shields.level = 1.0
+    s.go(40)
+    s.v.shields.level = 0.9
+    assert s.go(1) == ["shieldhit"]  # a new fight
+
+
+def test_hull_damage_speaks_at_each_quarter():
+    s = flying()
+    said = []
+    for level in (0.95, 0.9, 0.7, 0.45, 0.2, 0.15):
+        s.v.health = level
+        said += s.go(2)
+    assert said == ["hullhit", "hullthreequarters", "hullhalf", "hullquarter"]
+    s.v.health = 1.0  # repaired
+    s.go(60)
+    s.v.health = 0.7
+    assert s.go(1) == ["hullthreequarters"]
+    s.leave()
+    s.go(5)
+    s.board("SHIP_B")
+    s.v.health = 0.4  # already damaged when you sat down
+    assert s.go(5) == []
+
+
+def test_a_missile_repeats_while_its_light_is_on():
+    s = flying()
+    a = s.v.annunciators
+    a.misl = a.ANNUNCIATOR_STATE_MAJOR_FLASHING
+    assert s.go(5) == ["missile"]
+    assert s.go(2) == ["missile"]
+    a.misl = a.ANNUNCIATOR_STATE_NOMINAL
+    assert s.go(10) == []
+
+
+def test_fuel_waits_for_power_and_warns_twice():
+    s = Flight()
+    i = s.v.flight.instruments
+    i.hydrogen_fuel = i.quantum_fuel = 0.0  # a cold ship reads zero
+    assert s.go(12) == ["evening"]
+    i.hydrogen_fuel, i.quantum_fuel = 0.24, 0.8
+    assert s.go(5) == ["fuellow"]
+    i.hydrogen_fuel = 0.26
+    s.go(5)
+    i.hydrogen_fuel = 0.24
+    assert s.go(5) == []  # hovering at the mark
+    i.hydrogen_fuel, i.quantum_fuel = 0.09, 0.08  # straight past 25%
+    assert s.go(5) == ["fuelcritical", "qfuelcritical"]
+    i.hydrogen_fuel = 1.0  # refueled
+    s.go(2)
+    i.hydrogen_fuel = 0.2
+    assert s.go(5) == ["fuellow"]
+
+
+def test_food_and_water():
+    s = Flight(aboard=False)
+    s.f.actor.vitals.hunger.current = 25
+    s.f.actor.vitals.thirst.current = 9
+    assert sorted(s.go(5)) == ["foodlow", "watercritical"]
+    assert s.go(60) == []
+
+
+def test_oxygen_repeats_while_it_falls_and_stops_once_it_steadies():
+    s = Flight(aboard=False)
+    o = s.f.actor.vitals.oxygen
+    assert s.go(5) == []
+
+    def fall():
+        o.current = max(0.0, o.current - 0.0125)  # 5% a second
+
+    got = s.go(10, fall)
+    assert got[0] == "oxygen" and got[1:] == ["oxygenfalling"] * 2
+    level = o.current
+    assert s.go(20) == ["oxygenstable"]  # helmet on: it never climbs back, it stops
+    assert o.current == level
+    assert s.go(60) == []
+    assert s.go(3, fall)[0] == "oxygen"  # off again
+    assert "oxygencritical" in s.go(8, fall)
+    s.f.actor.vitals.health.current = 0  # died: no "stable"
+    assert s.go(20) == []
+
+
+def test_oxygen_that_ticks_down_slowly_still_counts_as_falling():
+    s = Flight(aboard=False)
+    o = s.f.actor.vitals.oxygen
+    ticks = []
+
+    def fall():
+        ticks.append(1)
+        if len(ticks) % 8 == 0:  # once every two seconds
+            o.current -= 0.02
+
+    got = s.go(20, fall)
+    assert got[0] == "oxygen" and "oxygenstable" not in got and len(got) >= 4
+
+
+@pytest.mark.parametrize(
+    ("hour", "clip"),
+    [(4, "night"), (5, "morning"), (12, "afternoon"), (17, "evening"), (22, "night")],
+)
+def test_time_of_day(hour, clip):
+    assert time_of_day(datetime(2026, 12, 28, hour)) == clip
+
+
+def test_greetings_leave_you_alone_for_fifteen_minutes():
+    s = Flight()
+    assert s.go(5) == ["evening"]
+    s.leave()
+    s.go(14 * 60)
+    s.board()
+    assert s.go(5) == []
+    s.leave()
+    s.go(16 * 60)
+    s.board()
+    assert s.go(5) == ["welcomeback"]
+    s.go(30 * 60)  # a long sit counts from when you got up
+    s.leave()
+    s.go(60)
+    s.board()
+    assert s.go(5) == []
+    s.leave()
+    s.go(5 * 3600)
+    s.board()
+    assert s.go(5)[0] in ("night", "morning")  # another part of the day
+
+
+def test_dying_and_waking_up():
+    s = Flight(aboard=False)
+    s.go(2)
+    s.f.actor.vitals.health.current = 0
+    assert s.go(5) == []
+    s.f.actor.vitals.health.current = 100
+    s.respawns = 1  # the game's own event, for the same death
+    assert s.go(20) == ["respawn"]
+    s.respawns = 2  # dying between two looks
+    assert s.go(20) == ["respawn"]
+
+
+def test_crimestat_is_kept_per_jurisdiction():
+    s = Flight(aboard=False)
+    assert s.go(5) == []
+    s.law("UEE", 1)
+    assert s.go(5) == ["crimeone"]
+    s.law("UEE", 3)
+    assert s.go(5) == ["crimethree"]
+    s.law("Ungoverned", 0)  # over the border it's gone, and back it's not news
+    assert s.go(5) == []
+    s.law("UEE", 3)
+    assert s.go(5) == []
+    s.law("UEE", 0)
+    assert s.go(5) == ["crimeclear"]
+
+
+def test_a_contract_with_five_minutes_left():
+    s = Flight(aboard=False)
+    s.contract = t.ContractDetails(title="Haul", ends_at_unix_ms=int((WALL + s.now + 310) * 1000))
+    assert s.go(5) == []
+    assert s.go(10) == ["contract"]
+    s.contract = t.ContractDetails(title="Late", ends_at_unix_ms=int((WALL + s.now + 60) * 1000))
+    assert s.go(10) == []  # picked up with a minute left: "five minutes" would be wrong
+
+
+def test_nothing_is_said_from_the_menu():
+    s = flying()
+    s.f.game.state = t.GAME_STATE_FRONT_END
+    s.v.shields.level = 0.0
+    s.v.health = 0.1
+    assert s.go(10) == []
+    assert s.c.update(None, s.now) == []
+
+
+# -- saying them ---------------------------------------------------------------------------
+
+
+class Player:
+    def __init__(self, clips=tuple(MOMENTS)):
+        self.clips, self.ends, self.danger, self.said = clips, 0.0, 0.0, []
+
+    def has(self, clip):
+        return clip in self.clips
+
+    def quiet_for(self, now):
+        return now - self.ends
+
+    def in_danger(self, now):
+        return now < self.danger
+
+    def callout(self, clip, danger=False):
+        self.said.append(clip)
+
+
+def test_danger_cuts_in_and_the_rest_waits():
+    p = Player()
+    s = Speaker(p)
+    p.ends = 12.0  # something is playing
+    s.add([Callout("landed"), Callout("shielddown")], {}, 10.0)
+    s.tick(10.0, listening=True)
+    assert p.said == ["shielddown"]
+    p.ends = 13.0
+    s.tick(14.0)
+    assert p.said == ["shielddown"]  # a routine line keeps its distance
+    s.tick(19.5)
+    assert p.said == ["shielddown", "landed"]
+    s.add([Callout("fuellow")], {}, 30.0)
+    s.tick(31.0, listening=True)  # you're talking
+    s.tick(39.0)  # and by now it's old news
+    assert p.said == ["shielddown", "landed"]
+
+
+def test_newer_news_replaces_older_and_switches_work():
+    p = Player()
+    s = Speaker(p)
+    s.add([Callout("hullhit"), Callout("hullhalf")], {}, 10.0)
+    s.add([Callout("fuellow")], {"fuel": False}, 10.0)
+    for i in range(20):
+        s.tick(10.0 + i)
+    assert p.said == ["hullhalf"]
+    p = Player(clips=("confirmed",))  # any other voice stays quiet
+    s = Speaker(p)
+    s.add([Callout("missile")], {}, 10.0)
+    assert s.tick(10.0) is None and not s.waiting
+
+
+def test_a_reply_never_cuts_off_a_danger_callout(monkeypatch):
+    import sys
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    from dudecmd.feedback.packs import Clip
+    from dudecmd.feedback.player import FeedbackPlayer, FeedbackSettings
+
+    played = []
+    fake = SimpleNamespace(play=lambda samples, *a, **k: played.append(len(samples)))
+    monkeypatch.setitem(sys.modules, "sounddevice", fake)
+    p = FeedbackPlayer(FeedbackSettings(None))
+    p._play_clip(Clip(np.zeros(500, np.float32), 1000), "landed")
+    p._play_clip(Clip(np.zeros(2000, np.float32), 1000), "missile", danger=True)
+    p._play_clip(Clip(np.zeros(300, np.float32), 1000), "confirmed")
+    assert played == [500, 2000]
+    now = time.monotonic()
+    assert p.in_danger(now) and p.quiet_for(now) < 0
+
+
+def test_every_callout_has_a_switch_and_lines():
+    kinds = [k for k, _n, _h in KINDS]
+    assert list(DEFAULTS["feedback"]["callouts"]) == kinds
+    assert {k for k, _u in MOMENTS.values()} == set(kinds)
+    with open(ROOT / "voice-lines" / "cast3" / "lines.csv", encoding="utf-8", newline="") as f:
+        lines = [r for r in csv.DictReader(f) if r["clip"] in MOMENTS]
+    for clip in MOMENTS:
+        mine = [r for r in lines if r["clip"] == clip]
+        assert len(mine) >= 3, clip
+        assert [int(r["n"]) for r in mine] == list(range(1, len(mine) + 1)), clip
+
+
+def test_callouts_are_recorded_in_takes_of_their_own(monkeypatch):
+    import sys
+
+    monkeypatch.syspath_prepend("tools")
+    import voice_lines as vl
+
+    try:
+        vl.use_cast("cast3")
+        clips = vl.read_lines()["C-H4L"]
+        parts = vl.callout_parts(clips)
+        assert len(parts) > 1
+        flat = [line for part in parts for line in part]
+        assert flat == vl.in_order(clips, vl.CALLOUTS)
+        assert not {c for c, *_ in vl.in_order(clips)} & set(MOMENTS)  # all.txt stays the same
+    finally:
+        sys.modules.pop("voice_lines", None)
+
+
+def test_settings_switches(service, qapp):  # noqa: F811
+    from dudecmd.ui.settings import SettingsDialog
+
+    d = SettingsDialog(service)
+    assert set(d.callout_switches) == {k for k, *_ in KINDS}
+    assert all(s.isChecked() for s in d.callout_switches.values())
+
+
+# -- live keys -----------------------------------------------------------------------------
+
+
+def test_readings():
+    s = Flight()
+    f, v = s.f, s.v
+
+    def read(i, **k):
+        g = gauges.read(i, f, **k)
+        return g.value, g.look
+
+    assert read("quantum") == ("Ready", "good")
+    v.quantum_travel.state = t.QUANTUM_TRAVEL_STATE_TRAVELING
+    v.quantum_travel.eta_seconds = 150.2
+    v.quantum_travel.destination.display_name = "Nyx I"
+    assert gauges.read("quantum", f) == gauges.Gauge("2:31", "Nyx I")
+    v.quantum_travel.eta_seconds = 48
+    assert read("quantum") == ("0:48", "caution")
+    assert read("shields") == ("100%", "good")
+    v.shields.level = 0.996
+    assert read("shields") == ("99%", "good")
+    v.annunciators.shld = v.annunciators.ANNUNCIATOR_STATE_OFF
+    assert read("shields") == ("Off", "off")
+    v.flight.instruments.hydrogen_fuel = 0.2
+    v.flight.instruments.quantum_fuel = 0.0
+    assert read("fuel") == ("20%", "caution") and read("qfuel") == ("–", "off")
+    f.actor.vitals.oxygen.current = 0.08
+    assert read("oxygen") == ("8%", "danger")
+    assert read("decoys") == ("–", "off")
+    for kind, n in ((1, 40), (1, 8), (2, 0)):
+        f.weapons.countermeasures.add(type=kind, amount=n)
+    assert read("decoys") == ("48", "ready") and read("noise") == ("0", "danger")
+    c = t.ContractDetails(title="x")
+    assert read("contract", contract=c)[0] == "No limit"
+    c.ends_at_unix_ms = 3_864_000
+    assert read("contract", contract=c, wall=0) == ("1:04:24", "ready")
+    s.leave()
+    assert read("hull") == ("–", "off")
+    assert all(gauges.read(i, None) == gauges.NONE for i in gauges.NAMES)
+
+
+def test_a_live_key_is_served_and_only_sent_when_it_changes(
+    service,  # noqa: F811
+    qapp,  # noqa: F811
+    tmp_path,
+    monkeypatch,
+):
+    s = Flight()
+    monkeypatch.setattr(service, "game_frame", lambda: s.f)
+    lk = link.StreamDeckLink(service, path=tmp_path / "link.json")
+    assert lk.start() is None
+    try:
+
+        def get(q):
+            r = urllib.request.Request(  # noqa: S310
+                f"http://127.0.0.1:{lk.port}/v1/live?{q}",
+                headers={"Authorization": f"Bearer {lk.token}"},
+            )
+            with urllib.request.urlopen(r, timeout=5) as a:  # noqa: S310
+                return json.loads(a.read())
+
+        first = get("id=hull")
+        assert first["image"].startswith("data:image/png;base64,")
+        assert get(f"id=hull&rev={first['rev']}") == {"rev": first["rev"], "same": True}
+        s.v.health = 0.5
+        assert get(f"id=hull&rev={first['rev']}")["image"] != first["image"]
+        with pytest.raises(urllib.error.HTTPError):
+            get("id=nope")
+    finally:
+        lk.stop()
+    listed = link.catalog(service)["live"]
+    assert set(listed["items"]) == {i for g in listed["groups"] for i in g["ids"]}
+
+
+LIVE_JS = r"""
+const { Plugin } = require(process.argv[1]);
+const sent = [], asked = [];
+const p = new Plugin({});
+p.send = (m) => sent.push(m);
+p.link.status = "ready";
+p.link.catalog = { live: { items: { quantum: { name: "Quantum Time Left" } } }, art: "" };
+let reply = { rev: "a", image: "data:one" };
+p.link.live = async (id, _c, _t, _n, rev) => {
+  asked.push([id, rev]);
+  return reply && reply.rev === rev ? { rev, same: true } : reply;
+};
+p.link.run = async () => { throw new Error("a live key was pressed"); };
+const last = () => sent.filter((m) => m.event === "setImage").pop().payload.image || "";
+(async () => {
+  const action = "io.github.existent-0.voidcommand.live";
+  const payload = { settings: { id: "quantum", name: "Quantum Time Left" } };
+  await p.handle({ event: "willAppear", context: "c", action, payload });
+  const out = [];
+  await p.tick(); out.push(last());
+  const n = sent.length;
+  await p.tick(); out.push(sent.length - n);
+  reply = { rev: "b", image: "data:two" };
+  await p.tick(); out.push(last());
+  await p.handle({ event: "keyDown", context: "c", action, payload });
+  out.push(sent.filter((m) => m.event === "showAlert").length);
+  reply = null;
+  await p.tick(); out.push(last().slice(0, 14));
+  out.push(asked);
+  console.log(JSON.stringify(out));
+  process.exit(0);
+})();
+"""
+
+
+def test_the_plug_in_keeps_a_live_key_up_to_date():
+    out = subprocess.run(  # noqa: S603
+        [_node(), "-e", LIVE_JS, str(plugin.source_dir() / "bin" / "plugin.js")],
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )
+    one, sends, two, alerts, gone, asked = json.loads(out.stdout or out.stderr)
+    assert (one, sends, two, alerts) == ("data:one", 0, "data:two", 0)
+    assert gone == "data:image/svg"  # NOVA closed: not a countdown that has stopped
+    assert asked[:3] == [["quantum", ""], ["quantum", "a"], ["quantum", "a"]]

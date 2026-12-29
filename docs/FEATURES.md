@@ -40,6 +40,7 @@ Every feature in one place. For how to use each one, press **F1** in the app for
 ## Voices and Sound
 
 - A cast of character voices that answer when a command lands.
+- **Callouts** for quantum arrivals, damage, missiles, low fuel, falling oxygen, CrimeStat, and more, each with its own switch.
 - Tone packs, if you'd rather hear a sound.
 - Make a voice from your own recordings or sound clips.
 - A different voice, or one exact line, for any single command.
@@ -69,7 +70,7 @@ Every feature in one place. For how to use each one, press **F1** in the app for
 - **Diagnostics** shows what it heard, which command it matched, how sure it was, and how long each step took.
 - A **phrase coach** flags commands that are easy to mix up, with ideas for better ones.
 - **Command sets** you can keep, swap and share. They refer to game actions rather than keys, so they work with everyone's own binds.
-- Plug-ins for **Elgato Stream Deck** and **VSD Stream Dock** (Windows), to use with CIG's StarDeck or in place of it.
+- Plug-ins for **Elgato Stream Deck** and **VSD Stream Dock** (Windows), to use with CIG's StarDeck or in place of it. **Live Status** keys show quantum time left, shields, fuel, and other readings from the game.
 
 ## Accessibility
 

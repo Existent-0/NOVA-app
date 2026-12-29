@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import re
 import threading
+import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -104,6 +105,8 @@ class FeedbackPlayer:
         self._lock = threading.Lock()
         self._packs: dict[str, VoicePack] = {}  # by name, for per-command voices
         self.on_played: Callable[[str], None] = lambda text: None  # captions
+        self._ends = 0.0  # when what's playing now is over
+        self._danger_ends = 0.0  # the same, for a danger callout: nothing cuts it off
 
     def pack_named(self, name: str) -> VoicePack | None:
         """A voice by name; rescans the folders once if it's new (just created). A voice
@@ -157,6 +160,31 @@ class FeedbackPlayer:
         except Exception as exc:
             log.warning("Couldn't read %s: %s", path, exc)
 
+    # -- callouts (telemetry.callouts, said by feedback.speaker) --
+
+    def has(self, clip: str) -> bool:
+        """The reply voice has a line for this. There's no falling back to another one."""
+        pack = self.settings.pack
+        return pack is not None and bool(pack.clips.get(clip))
+
+    def quiet_for(self, now: float) -> float:
+        """Seconds since the last clip ended; negative while one plays."""
+        return now - self._ends
+
+    def in_danger(self, now: float) -> bool:
+        return now < self._danger_ends
+
+    def callout(self, clip: str, danger: bool = False) -> None:
+        pack = self.settings.pack
+        path = pack.pick(clip) if self.has(clip) else None
+        if path is None:
+            return
+        self._caption(pack, path, clip)
+        try:
+            self._play_clip(self._load(path), clip, danger=danger)
+        except Exception as exc:
+            log.warning("Couldn't read %s: %s", path, exc)
+
     def prompt(self) -> None:
         """A risky command is waiting for "confirm"."""
         self._play_clip(_prompt_tone(), "prompt")
@@ -200,7 +228,14 @@ class FeedbackPlayer:
         """Play one specific clip file (the Settings sample buttons). Non-blocking."""
         self._play_clip(self._load(path), path.name)
 
-    def _play_clip(self, clip: Clip, name: str, volume: float | None = None) -> None:
+    def _play_clip(
+        self, clip: Clip, name: str, volume: float | None = None, danger: bool = False
+    ) -> None:
+        now = time.monotonic()
+        if not danger and self.in_danger(now):
+            return  # "Done." doesn't cut off "Missile incoming."
+        self._ends = now + len(clip.samples) / clip.rate
+        self._danger_ends = self._ends if danger else 0.0
         if self.settings.silent:
             return
         if volume is None:

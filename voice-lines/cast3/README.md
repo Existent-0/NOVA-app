@@ -1,6 +1,6 @@
 # Cast 3: C-H4L
 
-One character, 95 lines: 42 affirmative, 29 misunderstood, 12 aborted, and 12 no keybind.
+One character, 274 lines: 95 replies (42 affirmative, 29 misunderstood, 12 aborted, and 12 no keybind) and 179 callouts, which he says on his own as you play.
 
 C-H4L is a serene ship's computer: cold, courteous, and oddly fond of you. The lines are all original, with no film quotes. Some of them nod to other famous machines (see Tributes). He never raises his voice, and the jokes only work if he doesn't seem to know they're jokes.
 
@@ -41,5 +41,15 @@ These lines hint at a character without quoting them.
 ```
 
 `split` writes nothing if it can't find all the lines. To redo one line, generate it alone and replace its file, e.g. `recordings/C-H4L/confirmed_7.wav`.
+
+## Record the callouts
+
+The callouts are too long for one take, so `scripts` writes them as `callouts_1.txt` to `callouts_4.txt`. For each one, generate it, save it as `recordings/C-H4L/callouts_1.mp3` and so on, and cut it with its number:
+
+```powershell
+.venv\Scripts\python.exe tools\voice_lines.py --cast cast3 split voice-lines\cast3\recordings\C-H4L\callouts_1.mp3 --pack C-H4L --callouts 1
+```
+
+Then run `import` once. A callout with no recording yet stays quiet.
 
 After editing `lines.csv`, run `scripts` to rebuild the paste files.

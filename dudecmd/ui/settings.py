@@ -179,6 +179,7 @@ RESET = {
         ("feedback", "aborted_on"),
         ("feedback", "repeat_on"),
         ("feedback", "unavailable_on"),
+        ("feedback", "callouts"),
     ],
     "Commands": [
         ("behavior", "only_when_game_focused"),
@@ -1722,6 +1723,20 @@ class SettingsDialog(QDialog):
         g.row("A command isn't understood", "", self.repeat_on)
         self.unavailable_on = Switch("A command has no keybind", fb["unavailable_on"])
         g.row("A command has no keybind", "", self.unavailable_on)
+
+        from dudecmd.telemetry.callouts import KINDS
+
+        g = self._group(lay, "Callouts")
+        g.row(
+            "What the voice tells you as you play",
+            "Needs Use Telemetry on, and a voice with callout lines.",
+            keywords="callouts announcements alerts companion C-H4L",
+        )
+        on = fb.get("callouts") or {}
+        self.callout_switches = {}
+        for key, name, hint in KINDS:
+            s = self.callout_switches[key] = Switch(name, bool(on.get(key, True)))
+            g.row(name, hint, s, keywords="callout warning alert voice")
         lay.addStretch(1)
 
         self.pack.changed.connect(self._pack_changed)
@@ -1777,7 +1792,7 @@ class SettingsDialog(QDialog):
         if pk is None:
             self.reply_row.set_hint("")
             return
-        n = sum(len(v) for v in pk.clips.values())
+        n = sum(len(pk.clips.get(c) or []) for c, _t in SAMPLE_CLIPS)
         what = "lines" if pk.captions else "sounds"
         self.reply_row.set_hint(
             f"Plays one of its {n} {what} at random." if n > 1 else f"Has one {what[:-1]}."
@@ -2999,6 +3014,7 @@ class SettingsDialog(QDialog):
         f["repeat_on"] = self.repeat_on.isChecked()
         f["aborted_on"] = self.aborted_on.isChecked()
         f["unavailable_on"] = self.unavailable_on.isChecked()
+        f["callouts"] = {k: s.isChecked() for k, s in self.callout_switches.items()}
         f["repeat_volume"] = (
             None
             if self.repeat_volume.value() == self.volume.value()

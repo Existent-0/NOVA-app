@@ -869,6 +869,56 @@ def draw_sequence(name: str, on: bool = True, text_size: int = 100):
     return img
 
 
+def draw_live(g, label: str, text_size: int = 100):
+    """A live key as a QImage, N x N: the reading as big as fits, what it's about under it,
+    a bar for how full it is, and the key's name at the bottom. g is a gauges.Gauge."""
+    from PySide6.QtCore import QRectF, Qt
+    from PySide6.QtGui import QColor, QFontMetricsF, QImage, QPainter
+
+    _fonts()
+    glow, strength, color, _light = LOOKS[g.look]
+    img = QImage(N, N, QImage.Format.Format_ARGB32_Premultiplied)
+    p = QPainter(img)
+    p.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.TextAntialiasing)
+    _tile(p, glow, strength)
+    center = Qt.AlignmentFlag.AlignCenter
+    top, bottom = 24.0, N - 24.0
+    if label:
+        font, lines = _caption_lines(label.upper(), N - 32, text_size / 100)
+        lh = QFontMetricsF(font).height() * 0.92
+        p.setFont(font)
+        p.setPen(QColor(MUTED if g.look == "off" else TEXT))
+        bottom = N - 22 - lh * len(lines)
+        for i, t in enumerate(lines):
+            p.drawText(QRectF(12, bottom + i * lh, N - 24, lh), center, t)
+        bottom -= 6
+    if g.level is not None:
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(QColor(RAISED))
+        p.drawRoundedRect(QRectF(28, bottom - 18, N - 56, 12), 6, 6)
+        if g.level > 0:
+            p.setBrush(QColor(glow or MUTED))
+            p.drawRoundedRect(QRectF(28, bottom - 18, max(12.0, (N - 56) * g.level), 12), 6, 6)
+        bottom -= 26
+    if g.sub:
+        font = _font(30)
+        words = QFontMetricsF(font).elidedText(g.sub, Qt.TextElideMode.ElideRight, N - 32)
+        p.setFont(font)
+        p.setPen(QColor(LIGHT))
+        p.drawText(QRectF(12, bottom - 38, N - 24, 38), center, words)
+        bottom -= 42
+    for px in range(112, 23, -2):
+        font = _font(px, bold=True)
+        fm = QFontMetricsF(font)
+        if fm.horizontalAdvance(g.value) <= N - 36 and fm.capHeight() <= bottom - top:
+            break
+    p.setFont(font)
+    p.setPen(QColor(color))
+    p.drawText(QRectF(0, top - 40, N, bottom - top + 80), center, g.value)
+    p.end()
+    return img
+
+
 TEXT_SIZES = range(50, 251)  # percent
 
 
@@ -918,3 +968,9 @@ def sequence_png(
             img = draw_sequence(name, on, text_size=text)
             _cache[ck] = _png(_dimmed(img) if dim else img, size)
         return _cache[ck]
+
+
+def live_png(g, label: str, text: int = 100, size: int = SIZE) -> bytes:
+    """A live key's picture as PNG bytes. Not kept: it changes every second."""
+    with _lock:
+        return _png(draw_live(g, label, text), size)

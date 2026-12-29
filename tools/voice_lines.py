@@ -28,6 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from dudecmd.telemetry.callouts import MOMENTS  # noqa: E402
+
 DEFAULT_CAST = "cast2"
 LINES_DIR = ROOT / "voice-lines" / DEFAULT_CAST
 CSV_PATH = LINES_DIR / "lines.csv"
@@ -37,7 +39,9 @@ VOICES_JSON = LINES_DIR / "voices.json"
 PACKS_DIR = ROOT / "assets" / "voices"
 BATCH = 0  # lines per paste file; 0 = one file per clip (set by a cast's cast.json)
 TAG = re.compile(r"\[[^\]]*\]\s*")
-CLIPS = ("confirmed", "repeat", "unavailable", "aborted")
+REPLIES = ("confirmed", "repeat", "unavailable", "aborted")
+CALLOUTS = tuple(MOMENTS)  # what the voice says about the game on its own
+CLIPS = REPLIES + CALLOUTS
 AUDIO_EXT = (".mp3", ".wav", ".ogg", ".flac")
 BREAK = '<break time="1.5s" />'
 SEPARATOR = BREAK  # between lines in a paste file (a cast can choose its own)
@@ -85,9 +89,30 @@ def read_lines() -> dict[str, dict[str, list[tuple[int, str]]]]:
     return out
 
 
-def in_order(clips: dict[str, list[tuple[int, str]]]) -> list[tuple[str, int, str]]:
-    """Every line of a character as (clip, n, text), in the order all.txt has them."""
-    return [(clip, n, text) for clip in CLIPS for n, text in clips.get(clip, [])]
+def in_order(
+    clips: dict[str, list[tuple[int, str]]], which: tuple[str, ...] = REPLIES
+) -> list[tuple[str, int, str]]:
+    """A character's lines as (clip, n, text), in the order all.txt has them."""
+    return [(clip, n, text) for clip in which for n, text in clips.get(clip, [])]
+
+
+PART_CHARS = 3000  # one generation: the callouts are too many for a single take
+
+
+def callout_parts(clips: dict[str, list[tuple[int, str]]]) -> list[list[tuple[str, int, str]]]:
+    """The callouts, in the order they're listed, as takes short enough to generate at
+    once. A clip's lines stay together."""
+    parts: list[list[tuple[str, int, str]]] = [[]]
+    size = 0
+    for clip in CALLOUTS:
+        lines = in_order(clips, (clip,))
+        n = sum(len(t) + len(SEPARATOR) + 2 for _c, _n, t in lines)
+        if parts[-1] and size + n > PART_CHARS:
+            parts.append([])
+            size = 0
+        parts[-1] += lines
+        size += n
+    return [p for p in parts if p]
 
 
 def slug(name: str) -> str:
@@ -106,8 +131,12 @@ def cmd_scripts(_args) -> None:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 text = f"\n{SEPARATOR}\n".join(t for _, t in part) + "\n"
                 path.write_text(text, encoding="utf-8")
-        text = f"\n{SEPARATOR}\n".join(t for _, _, t in in_order(clips)) + "\n"
-        (PASTE_DIR / pack / "all.txt").write_text(text, encoding="utf-8")
+        takes = {"all": in_order(clips)}
+        takes |= {f"callouts_{i}": part for i, part in enumerate(callout_parts(clips), 1)}
+        for name, found in takes.items():
+            if found:
+                text = f"\n{SEPARATOR}\n".join(t for _, _, t in found) + "\n"
+                (PASTE_DIR / pack / f"{name}.txt").write_text(text, encoding="utf-8")
     if not VOICES_JSON.exists():
         VOICES_JSON.write_text(
             json.dumps(
@@ -201,6 +230,12 @@ def cmd_split(args) -> None:
     if args.pack not in lines:
         sys.exit(f"No character called {args.pack} in {CSV_PATH}.")
     order = in_order(lines[args.pack])
+    part = getattr(args, "callouts", None)
+    if part:
+        parts = callout_parts(lines[args.pack])
+        if part > len(parts):
+            sys.exit(f"There are {len(parts)} callout files, not {part}.")
+        order = parts[part - 1]
     audio = pp.decode(Path(args.file))
     parts = pp.split_on_silence(audio, expected=len(order))
     if len(parts) != len(order):
@@ -342,7 +377,9 @@ def cmd_import(args) -> None:
                 write_ogg(dest / name, audio)
                 secs = audio.size / pp.RATE
                 # "Unavailable" explains something, so it may run a little longer.
-                limit = meta["max_s"] + (0.8 if clip == "unavailable" else 0)
+                limit = meta["max_s"] + {"unavailable": 0.8}.get(
+                    clip, 2.0 if clip in CALLOUTS else 0
+                )
                 if secs > limit:
                     problems.append(f"{pack}/{name}: {secs:.1f} s (aim for {limit:.1f} s)")
                 made += 1
@@ -387,6 +424,7 @@ def main() -> None:
     c = sub.add_parser("split", help="cut one recording of all.txt into separate clips")
     c.add_argument("file", help="the recording")
     c.add_argument("--pack", required=True, help="the character it belongs to")
+    c.add_argument("--callouts", type=int, metavar="N", help="it's a recording of callouts_N.txt")
     i = sub.add_parser("import", help="build voice packs from voice-lines/recordings")
     i.add_argument("--radio", action="store_true", help="add a light radio filter")
     i.add_argument("--recordings", help=f"read from here instead of {REC_DIR}")

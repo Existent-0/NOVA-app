@@ -5,6 +5,9 @@
                               unchanged)
     GET  /v1/art?kind=K&id=I[&caption=0][&dim=1][&text=125]
                               a key picture: {"image": "data:image/png;base64,..."}
+    GET  /v1/live?id=I[&caption=0][&text=125][&name=N][&rev=R]
+                              a live key as it reads now: {"rev": R, "image": ...}, or
+                              {"rev": R, "same": true} if it looks the same
     POST /v1/run              {"kind": "keybind" | "sequence" | "app" | "overlay", "id": ...}
                               -> {"ok": ...}
     POST /v1/text-size        {"size": 125}: the keys' text size, in percent
@@ -35,6 +38,7 @@ from urllib.parse import parse_qs, urlsplit
 from dudecmd import system
 from dudecmd.importer.groups import CATEGORIZED, IN_GAME, OTHER, common_category
 from dudecmd.streamdeck import keyart
+from dudecmd.telemetry import gauges
 
 log = logging.getLogger(__name__)
 
@@ -212,6 +216,10 @@ def catalog(service) -> dict:
             "groups": [{"name": g, "ids": [i for i, _n in items]} for g, items in APP_BUTTONS],
         },
         "overlays": overlay_list(service),
+        "live": {
+            "items": {i: {"name": n} for i, n in gauges.NAMES.items()},
+            "groups": [{"name": g, "ids": [i for i, *_ in items]} for g, items in gauges.LIVE],
+        },
         "textSize": text_size(service),
         "art": keyart.fingerprint(),
         "view": ui.get("category_view")
@@ -274,6 +282,27 @@ def art(
         usual = overlay_names(service).get(item_id)
         return keyart.sequence_png(own or usual, dim=dim, text=text) if usual else None
     return None
+
+
+def live(
+    service, item_id: str, caption: bool = True, text: int = 100, name: str = "", rev: str = ""
+) -> dict | None:
+    """A live key: what the game says now, drawn. None for one NOVA doesn't have. It only
+    shows: pressing the key does nothing. The helper has no Game Link, so it's a dash."""
+    if item_id not in gauges.NAMES:
+        return None
+    game = getattr(service, "game_link", None)
+    g = gauges.read(item_id, service.game_frame(), game.contract if game is not None else None)
+    own = " ".join(str(name or "").split())[:MAX_KEY_NAME]
+    label = (own or gauges.SHORT[item_id]) if caption else ""
+    now = hashlib.sha1(repr((g, label, text)).encode(), usedforsecurity=False).hexdigest()[:12]
+    if now == rev:
+        return {"rev": now, "same": True}
+    return {"rev": now, "image": _data_url(keyart.live_png(g, label, text))}
+
+
+def _data_url(png: bytes) -> str:
+    return "data:image/png;base64," + base64.b64encode(png).decode()
 
 
 def text_size(service) -> int:
@@ -367,6 +396,9 @@ class _Handler(BaseHTTPRequestHandler):
         if url.path == "/v1/art":
             self._art(parse_qs(url.query))
             return
+        if url.path == "/v1/live":
+            self._live(parse_qs(url.query))
+            return
         if url.path != "/v1/catalog":
             self._reply(404, {"error": "not found"})
             return
@@ -380,6 +412,28 @@ class _Handler(BaseHTTPRequestHandler):
         rev = parse_qs(url.query).get("rev", [""])[0]
         if rev and rev == data["rev"]:
             data = {"rev": rev, "same": True, "ready": data["ready"], "note": data["note"]}
+        self._reply(200, data)
+
+    def _live(self, q: dict) -> None:
+        def one(name: str, default: str = "") -> str:
+            return q.get(name, [default])[0]
+
+        self.link.seen()
+        try:
+            data = live(
+                self.link.service,
+                one("id"),
+                one("caption", "1") != "0",
+                keyart.text_size(one("text", "100")),
+                one("name"),
+                one("rev"),
+            )
+        except Exception:
+            log.exception("Stream Deck: couldn't draw the live key %s", one("id"))
+            data = None
+        if data is None:
+            self._reply(404, {"error": "no picture"})
+            return
         self._reply(200, data)
 
     def _art(self, q: dict) -> None:
@@ -401,7 +455,7 @@ class _Handler(BaseHTTPRequestHandler):
         if png is None:
             self._reply(404, {"error": "no picture"})
             return
-        self._reply(200, {"image": "data:image/png;base64," + base64.b64encode(png).decode()})
+        self._reply(200, {"image": _data_url(png)})
 
     def do_POST(self) -> None:  # noqa: N802 - http.server's name
         if not self._allowed():

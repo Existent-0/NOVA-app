@@ -4,7 +4,7 @@
   "Name": "NOVA",
   "Version": "0.13.0.0",
   "Author": "NOVA",
-  "Description": "Press your Star Citizen keybinds, run your NOVA Sequences, and control its overlays from Stream Deck buttons.",
+  "Description": "Press your Star Citizen keybinds, run your NOVA Sequences, control its overlays, and see live readings from the game on Stream Deck buttons.",
   "URL": "https://github.com/Existent-0/NOVA-app",
   "Icon": "imgs/plugin/icon",
   "Category": "NOVA",
@@ -41,6 +41,15 @@
       "PropertyInspectorPath": "ui/overlay.html",
       "Controllers": ["Keypad"],
       "States": [{ "Image": "imgs/actions/overlay/key", "TitleAlignment": "bottom", "FontSize": 10 }]
+    },
+    {
+      "UUID": "io.github.existent-0.voidcommand.live",
+      "Name": "Live Status",
+      "Tooltip": "See your quantum time left, shields, fuel, oxygen, and more, straight from the game.",
+      "Icon": "imgs/actions/live/icon",
+      "PropertyInspectorPath": "ui/live.html",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/actions/live/key", "TitleAlignment": "bottom", "FontSize": 10 }]
     },
     {
       "UUID": "io.github.existent-0.voidcommand.app",

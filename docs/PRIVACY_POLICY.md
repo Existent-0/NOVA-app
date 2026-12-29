@@ -183,13 +183,14 @@ and later. You can turn Game Link off in **Settings › General › Use Telemetr
   your location in the star map, your seat and role in a ship, your ship's name and systems
   (such as lights, landing gear, power, shields, and quantum drive), weapon settings, your
   character's vital signs, and the contract you are tracking. The game's reports also
-  include your player handle, your aUEC balance and CrimeStat rating, and performance
-  statistics; NOVA does not show or use the handle, balance, or CrimeStat rating.
+  include your CrimeStat rating, your player handle, your aUEC balance, and performance
+  statistics; NOVA does not show or use the handle or balance.
 - **Purpose.** To make NOVA's own features more accurate: Mining Signatures uses it
   to know when your ship is in scanning mode and when you are in an armistice zone, UEX
   Lookup to know which star system you are in, and the Location overlay to show the name of the
-  place you are in when you arrive, load in, or wake up after dying. The Diagnostics page shows what the game
-  reports.
+  place you are in when you arrive, load in, or wake up after dying. Callouts use it to speak
+  up about your ship, vital signs, CrimeStat, and tracked contract, and Live Status keys on a
+  macro pad show the same kind of readings. The Diagnostics page shows what the game reports.
 - **What it sends.** NOVA asks the game only for its reports and for the list of
   actions the game supports. It never asks the game to perform an action. Every game action
   starts with a command you say or a button you press.

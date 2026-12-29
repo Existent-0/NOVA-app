@@ -49,7 +49,7 @@ from dudecmd.ui.widgets.common import PALETTE, Dot
 from dudecmd.ui.widgets.logo_menu import LogoMenuButton
 from dudecmd.ui.widgets.rows import set_icon, size_icon
 
-PLACE_CHECK_MS = 250  # how often the Location overlay looks at the newest report
+PLACE_CHECK_MS = 250  # how often Location and the callouts look at the newest report
 PAGES = ("Commands", "Sequences", "Diagnostics")
 LOGO_SIZE = 64  # the black hole, top left: big enough to notice, not so big it shouts
 
@@ -442,6 +442,15 @@ class MainWindow(QMainWindow):
         self.place_timer.setInterval(PLACE_CHECK_MS)
         self.place_timer.timeout.connect(self._check_place)
         self.place_timer.start()
+        from dudecmd.feedback.speaker import Speaker
+        from dudecmd.telemetry.callouts import Callouts
+
+        self.callouts = Callouts()
+        self.speaker = Speaker(service.feedback) if service.feedback is not None else None
+        self.callout_timer = QTimer(self)  # what the voice speaks up about on its own
+        self.callout_timer.setInterval(PLACE_CHECK_MS)
+        self.callout_timer.timeout.connect(self._check_callouts)
+        self.callout_timer.start()
         from dudecmd.ui.starstrings_watch import StarStringsWatch
 
         self.starstrings = StarStringsWatch(service, self)  # does nothing until turned on
@@ -996,6 +1005,32 @@ class MainWindow(QMainWindow):
             self.location_title.clear()  # alt-tabbed: don't leave it over another window
         if place is not None:
             self.location_title.show_place(place)
+
+    def _check_callouts(self) -> None:
+        """Callouts: the voice says what the game reports, over any window."""
+        player = self.service.feedback
+        if player is None:
+            return
+        if self.speaker is None or self.speaker.player is not player:
+            from dudecmd.feedback.speaker import Speaker
+
+            self.speaker = Speaker(player)
+        from dudecmd.pipeline import LISTENING
+
+        try:
+            now = time.monotonic()
+            link = self.service.game_link
+            found = self.callouts.update(
+                self.service.game_frame(),
+                now,
+                contract=link.contract if link is not None else None,
+                respawns=link.respawns if link is not None else 0,
+            )
+            self.speaker.add(found, self.service.config["feedback"].get("callouts") or {}, now)
+            self.speaker.tick(now, listening=self.service.state == LISTENING)
+        except Exception:  # a report that reads oddly never takes the app down
+            logging.getLogger(__name__).exception("Callouts")
+            self.callout_timer.stop()
 
     def _game_data(self):
         from dudecmd.contracts.gamedata import GameData

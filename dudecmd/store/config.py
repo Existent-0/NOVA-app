@@ -38,6 +38,20 @@ DEFAULTS: dict = {
         "aborted_on": True,  # a sequence or hold was aborted
         "repeat_on": True,  # didn't catch that
         "unavailable_on": True,  # the action has no keybind
+        # What the voice speaks up about on its own (telemetry.callouts.KINDS).
+        "callouts": {
+            "quantum": True,
+            "landed": True,
+            "shields": True,
+            "hull": True,
+            "missile": True,
+            "fuel": True,
+            "vitals": True,
+            "oxygen": True,
+            "crime": True,
+            "contract": True,
+            "greeting": True,
+        },
     },
     "behavior": {
         "only_when_game_focused": True,
