@@ -239,12 +239,19 @@ def spoken(text: str) -> list[str]:
 
 def listen(audio, rate: int) -> list[tuple[str, float, float]]:
     """Every word heard in a recording, with when it starts and ends."""
+    folder = ROOT / "models" / "small.en"
+    if not (folder / "model.bin").is_file():
+        sys.exit(
+            "The pauses alone don't tell the lines apart, and cutting by the words needs the "
+            "small.en speech model. Nothing was written. Get it with: "
+            "python tools/fetch_models.py small.en"
+        )
     from faster_whisper import WhisperModel
 
     step = rate // 16_000
     n = len(audio) // step
     mono = audio[: n * step].reshape(-1, step).mean(1).astype("float32")
-    model = WhisperModel(str(ROOT / "models" / "small.en"), device="cpu", compute_type="int8")
+    model = WhisperModel(str(folder), device="cpu", compute_type="int8")
     segments, _ = model.transcribe(
         mono, language="en", word_timestamps=True, condition_on_previous_text=False
     )
