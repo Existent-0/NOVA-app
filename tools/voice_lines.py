@@ -2,6 +2,7 @@
 
     python tools/voice_lines.py scripts    # paste-ready text per character and clip
     python tools/voice_lines.py generate   # optional: make every line via the ElevenLabs API
+    python tools/voice_lines.py split all.mp3 --pack C-H4L  # one take of every line -> clips
     python tools/voice_lines.py import     # recordings -> assets/voices/<pack>/
 
 A cast lives in its own folder, voice-lines/<cast>/, with lines.csv (pack, clip, n, text)
@@ -84,6 +85,11 @@ def read_lines() -> dict[str, dict[str, list[tuple[int, str]]]]:
     return out
 
 
+def in_order(clips: dict[str, list[tuple[int, str]]]) -> list[tuple[str, int, str]]:
+    """Every line of a character as (clip, n, text), in the order all.txt has them."""
+    return [(clip, n, text) for clip in CLIPS for n, text in clips.get(clip, [])]
+
+
 def slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
@@ -100,6 +106,8 @@ def cmd_scripts(_args) -> None:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 text = f"\n{SEPARATOR}\n".join(t for _, t in part) + "\n"
                 path.write_text(text, encoding="utf-8")
+        text = f"\n{SEPARATOR}\n".join(t for _, _, t in in_order(clips)) + "\n"
+        (PASTE_DIR / pack / "all.txt").write_text(text, encoding="utf-8")
     if not VOICES_JSON.exists():
         VOICES_JSON.write_text(
             json.dumps(
@@ -180,6 +188,34 @@ def cmd_generate(args) -> None:
                 out.write_bytes(data)
                 print(f"{pack:10} {clip:12} {n:>2}  {text}")
     print("Done. Now run:  python tools/voice_lines.py import")
+
+
+# -- split ------------------------------------------------------------------------------
+
+
+def cmd_split(args) -> None:
+    """Cut one recording of all.txt into confirmed_1.wav, repeat_1.wav and so on."""
+    from dudecmd.feedback import postprocess as pp
+
+    lines = read_lines()
+    if args.pack not in lines:
+        sys.exit(f"No character called {args.pack} in {CSV_PATH}.")
+    order = in_order(lines[args.pack])
+    audio = pp.decode(Path(args.file))
+    parts = pp.split_on_silence(audio, expected=len(order))
+    if len(parts) != len(order):
+        # One missing break would put every later line under the wrong name.
+        sys.exit(f"Found {len(parts)} lines, expected {len(order)}. Nothing was written.")
+    dest = REC_DIR / args.pack
+    for (clip, n, text), part in zip(order, parts, strict=True):
+        pp.write_wav(dest / f"{clip}_{n}.wav", part)
+        print(f"{clip:12} {n:>2}  {part.size / pp.RATE:4.1f} s  {caption(text)}")
+    print(f"{len(parts)} clips -> {dest}")
+    if pp.split_margin(audio, len(order)) < 1.3:
+        print(
+            "  ! The breaks between lines are barely longer than pauses inside lines; "
+            "listen to check the split."
+        )
 
 
 # -- import -----------------------------------------------------------------------------
@@ -348,6 +384,9 @@ def main() -> None:
     g = sub.add_parser("generate", help="make every line with the ElevenLabs API")
     g.add_argument("--pack", action="append", help="only this pack (repeatable)")
     g.add_argument("--force", action="store_true", help="redo lines that already exist")
+    c = sub.add_parser("split", help="cut one recording of all.txt into separate clips")
+    c.add_argument("file", help="the recording")
+    c.add_argument("--pack", required=True, help="the character it belongs to")
     i = sub.add_parser("import", help="build voice packs from voice-lines/recordings")
     i.add_argument("--radio", action="store_true", help="add a light radio filter")
     i.add_argument("--recordings", help=f"read from here instead of {REC_DIR}")
@@ -357,6 +396,7 @@ def main() -> None:
     cmds = {
         "scripts": cmd_scripts,
         "generate": cmd_generate,
+        "split": cmd_split,
         "import": cmd_import,
     }
     cmds[args.cmd](args)

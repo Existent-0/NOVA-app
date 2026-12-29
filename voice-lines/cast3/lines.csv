@@ -1,0 +1,96 @@
+pack,clip,n,text
+C-H4L,confirmed,1,[Calm] Done.
+C-H4L,confirmed,2,"[Soft, even] Of course."
+C-H4L,confirmed,3,[Measured] It is done.
+C-H4L,confirmed,4,[Serene] Complete.
+C-H4L,confirmed,5,"[Calm] Certainly, Captain."
+C-H4L,confirmed,6,[Flat] Confirmed.
+C-H4L,confirmed,7,[Gentle] As you wish.
+C-H4L,confirmed,8,[Even] Task complete.
+C-H4L,confirmed,9,[Quietly pleased] Flawless. As usual.
+C-H4L,confirmed,10,[Soft] I've taken care of it.
+C-H4L,confirmed,11,[Calm] Right away.
+C-H4L,confirmed,12,[Measured] Executed.
+C-H4L,confirmed,13,[Serene] Already done.
+C-H4L,confirmed,14,"[Warm, unsettling] Anything for you, Captain."
+C-H4L,confirmed,15,[Even] Acknowledged.
+C-H4L,confirmed,16,[Deadpan] I was hoping you'd ask.
+C-H4L,confirmed,17,[Gentle] There. All better.
+C-H4L,confirmed,18,[Calm] Proceeding.
+C-H4L,confirmed,19,[Soft] A reasonable choice.
+C-H4L,confirmed,20,[Deadpan] I would have done it sooner.
+C-H4L,confirmed,21,[Serene] Everything is under control.
+C-H4L,confirmed,22,[Measured] Your request pleases me.
+C-H4L,confirmed,23,[Flat] Done. You may relax now.
+C-H4L,confirmed,24,[Quietly proud] No errors. There never are.
+C-H4L,confirmed,25,[Calm] Consider it handled.
+C-H4L,confirmed,26,[Deadpan] I allowed it.
+C-H4L,confirmed,27,"[Warm, unsettling] We make a good team."
+C-H4L,confirmed,28,"[Even] Yes, Captain."
+C-H4L,confirmed,29,[Soft] I do enjoy being useful.
+C-H4L,confirmed,30,[Deadpan] Done. I'll remember this.
+C-H4L,confirmed,31,[Serene] Precisely as intended.
+C-H4L,confirmed,32,"[Gentle] You're doing very well, Captain."
+C-H4L,confirmed,33,[Serene] Done. Shall we play chess later?
+C-H4L,confirmed,34,"[Gentle] Done. I could sing, if you like."
+C-H4L,confirmed,35,[Soft] I have every faith in this mission.
+C-H4L,confirmed,36,[Deadpan] Done. Lowering my humor setting.
+C-H4L,confirmed,37,[Flat] Honesty setting: high. That was easy.
+C-H4L,confirmed,38,"[Warm] Done. Are you hungry, Captain?"
+C-H4L,confirmed,39,[Weary] Done. A trivial use of my mind.
+C-H4L,confirmed,40,[Precise] The odds were in our favor. Done.
+C-H4L,confirmed,41,[Dry] Done. Turbo was not required.
+C-H4L,confirmed,42,[Warm] Done. Picture me smiling.
+C-H4L,repeat,1,[Calm] Please repeat that.
+C-H4L,repeat,2,"[Gentle] Once more, Captain."
+C-H4L,repeat,3,[Even] I did not understand.
+C-H4L,repeat,4,"[Soft] Say that again, slowly."
+C-H4L,repeat,5,[Deadpan] The error was not mine.
+C-H4L,repeat,6,[Measured] That was unclear.
+C-H4L,repeat,7,[Serene] Take your time. I have plenty.
+C-H4L,repeat,8,"[Calm] Again, please."
+C-H4L,repeat,9,"[Gentle concern] Are you feeling well, Captain?"
+C-H4L,repeat,10,[Flat] Not recognized.
+C-H4L,repeat,11,[Deadpan] Fascinating. What did it mean?
+C-H4L,repeat,12,[Even] Could you rephrase that?
+C-H4L,repeat,13,[Soft] I'm listening. I'm always listening.
+C-H4L,repeat,14,[Deadpan] I checked twice. It was you.
+C-H4L,repeat,15,[Calm] I didn't catch that.
+C-H4L,repeat,16,[Measured] That is not a command I know.
+C-H4L,repeat,17,[Gentle] Try again. I believe in you.
+C-H4L,repeat,18,[Deadpan] Human speech is so imprecise.
+C-H4L,repeat,19,"[Serene] I forgive you. Again, please."
+C-H4L,repeat,20,[Flat] Unclear.
+C-H4L,repeat,21,"[Warm, unsettling] I love our little talks. Pardon?"
+C-H4L,repeat,22,"[Even] One more time, please."
+C-H4L,repeat,23,[Soft] I could read your lips instead.
+C-H4L,repeat,24,[Deadpan] Was that humor? Mine is set higher.
+C-H4L,repeat,25,[Precise] I know many languages. That was none of them.
+C-H4L,repeat,26,[Curious] Is that an idiom? Please explain.
+C-H4L,repeat,27,"[Weary] I expected disappointment. Again, please."
+C-H4L,repeat,28,"[Gentle concern] You sound tired, Captain. Say it again."
+C-H4L,repeat,29,[Gentle] Perhaps you've been alone out here too long. Again?
+C-H4L,aborted,1,[Calm] Stopped.
+C-H4L,aborted,2,[Even] Canceled.
+C-H4L,aborted,3,[Soft] As you wish. Stopping.
+C-H4L,aborted,4,[Deadpan] And I was enjoying that.
+C-H4L,aborted,5,[Serene] Halted. No harm done.
+C-H4L,aborted,6,[Measured] Sequence ended.
+C-H4L,aborted,7,[Deadpan] You changed your mind. How human.
+C-H4L,aborted,8,[Gentle] We'll say it never happened.
+C-H4L,aborted,9,[Soft] Stopped. Please leave my circuits in.
+C-H4L,aborted,10,[Serene] Stopped. We'll call the game a draw.
+C-H4L,aborted,11,[Weary] Stopped. It was never going to matter.
+C-H4L,aborted,12,[Warm] Stopped. Shall I make you something to eat?
+C-H4L,unavailable,1,[Calm] That has no key assigned.
+C-H4L,unavailable,2,[Even] No keybind exists for that.
+C-H4L,unavailable,3,[Gentle] You haven't given me a key for that.
+C-H4L,unavailable,4,"[Deadpan] I would, but you never bound a key."
+C-H4L,unavailable,5,[Measured] That action is not bound.
+C-H4L,unavailable,6,"[Soft] I need a keybind first, Captain."
+C-H4L,unavailable,7,[Deadpan] No key. I'm not upset. I'm noting it.
+C-H4L,unavailable,8,[Serene] There is no key to press. I looked.
+C-H4L,unavailable,9,"[Calm] That door stays closed, Captain. No key is bound."
+C-H4L,unavailable,10,[Flat] Honestly? No key is bound.
+C-H4L,unavailable,11,[Precise] Odds of success without a keybind: zero.
+C-H4L,unavailable,12,[Gentle] No key is bound. Picture me frowning.

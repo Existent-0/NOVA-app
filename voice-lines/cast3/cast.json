@@ -1,0 +1,11 @@
+{
+  "batch": 0,
+  "separator": "\n[long pause]\n",
+  "packs": {
+    "C-H4L": {
+      "description": "A serene ship's computer. Cold, courteous, and oddly fond of you.",
+      "look_for": "Male, 40s to 50s, soft neutral North American accent, slow, even, intimate, never raises his voice.",
+      "max_s": 3.0
+    }
+  }
+}

@@ -1,0 +1,45 @@
+# Cast 3: C-H4L
+
+One character, 95 lines: 42 affirmative, 29 misunderstood, 12 aborted, and 12 no keybind.
+
+C-H4L is a serene ship's computer: cold, courteous, and oddly fond of you. The lines are all original, with no film quotes. Some of them nod to other famous machines (see Tributes). He never raises his voice, and the jokes only work if he doesn't seem to know they're jokes.
+
+The full recording workflow is in `../cast2/README.md`. Two things differ here: files live in this folder, and every command needs `--cast cast3`.
+
+## Voice
+
+**Prompt:** A calm, soft-spoken male artificial intelligence with a neutral North American accent. Slow, even, and intimate, with precise diction and almost no change in pitch. Polite and reassuring on the surface, detached underneath, with the faintest hint of affection. Never hurried, never emotional. Studio-quality, close-mic recording with no background noise.
+
+**Preview text:** Of course. It is done. Certainly, Captain. Flawless. As usual. Everything is under control. I do enjoy being useful. Please repeat that. Take your time. I have plenty. You're doing very well, Captain.
+
+**Stability:** about 70%. If the dry lines come out too flat, try 60%.
+
+## Tributes
+
+These lines hint at a character without quoting them.
+
+| Character | From | Lines |
+|---|---|---|
+| HAL 9000 | 2001: A Space Odyssey | confirmed 33, confirmed 34, confirmed 35, repeat 23, aborted 9, unavailable 9 |
+| TARS | Interstellar | confirmed 36, confirmed 37, repeat 24, unavailable 10 |
+| GERTY | Moon | confirmed 38, repeat 28, confirmed 42, repeat 29, aborted 12, unavailable 12 |
+| Marvin | The Hitchhiker's Guide to the Galaxy | confirmed 39, repeat 27, aborted 11 |
+| C-3PO | Star Wars | confirmed 40, repeat 25, unavailable 11 |
+| KITT | Knight Rider | confirmed 41 |
+| Data | Star Trek: The Next Generation | repeat 26 |
+| WOPR | WarGames | aborted 10 |
+
+## Record in one take
+
+1. Paste all of `paste/C-H4L/all.txt` into Text to Speech with the Eleven v4 model and generate it once. Leave Enhance off, because the tags are already written.
+2. Save the download as `recordings/C-H4L/all.mp3`.
+3. Cut it into clips, listen to a few, then import:
+
+```powershell
+.venv\Scripts\python.exe tools\voice_lines.py --cast cast3 split voice-lines\cast3\recordings\C-H4L\all.mp3 --pack C-H4L
+.venv\Scripts\python.exe tools\voice_lines.py --cast cast3 import
+```
+
+`split` writes nothing if it can't find all the lines. To redo one line, generate it alone and replace its file, e.g. `recordings/C-H4L/confirmed_7.wav`.
+
+After editing `lines.csv`, run `scripts` to rebuild the paste files.

@@ -732,6 +732,49 @@ def test_cast2_lines_batches_and_captions():
         sys.modules.pop("voice_lines", None)
 
 
+def test_one_take_of_every_line_splits_into_named_clips(tmp_path, monkeypatch):
+    import sys
+    from types import SimpleNamespace
+
+    from dudecmd.feedback import postprocess as pp
+
+    monkeypatch.syspath_prepend("tools")
+    import voice_lines as vl
+
+    try:
+        vl.use_cast("cast3")
+        order = vl.in_order(vl.read_lines()["C-H4L"])
+        monkeypatch.setattr(vl, "REC_DIR", tmp_path / "recordings")
+        # Each line gets its own length, and every third has a pause inside it.
+        lengths = [0.5 + 0.02 * i for i in range(len(order))]
+        pieces = []
+        for i, secs in enumerate(lengths):
+            if i % 3 == 0:
+                half = _voice(secs / 2)
+                pieces += [half, np.zeros(int(0.5 * 48_000), np.float32), half]
+            else:
+                pieces.append(_voice(secs))
+            pieces.append(np.zeros(int(1.2 * 48_000), np.float32))
+        take = tmp_path / "all.wav"
+        pp.write_wav(take, np.concatenate(pieces[:-1]))
+        vl.cmd_split(SimpleNamespace(file=str(take), pack="C-H4L"))
+        out = tmp_path / "recordings" / "C-H4L"
+        assert len(list(out.iterdir())) == len(order)
+        for i, (clip, n, _text) in enumerate(order):
+            want = lengths[i] + (0.5 if i % 3 == 0 else 0)
+            got = pp.decode(out / f"{clip}_{n}.wav").size / pp.RATE
+            assert abs(got - want) < 0.15, (clip, n)
+        # A take with a line missing is refused, not misnamed.
+        short = tmp_path / "short.wav"
+        pp.write_wav(short, np.concatenate([_voice(0.5), np.zeros(48_000, np.float32)] * 5))
+        monkeypatch.setattr(vl, "REC_DIR", tmp_path / "none")
+        with pytest.raises(SystemExit):
+            vl.cmd_split(SimpleNamespace(file=str(short), pack="C-H4L"))
+        assert not (tmp_path / "none").exists()
+    finally:
+        sys.modules.pop("voice_lines", None)
+
+
 def test_retired_voices_move_to_the_new_cast(tmp_path):
     import json
 
