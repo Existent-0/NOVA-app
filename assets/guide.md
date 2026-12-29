@@ -292,7 +292,7 @@ What it changes:
 - **Mining Signatures** knows the moment you switch to scanning mode, without reading the HUD label, and looks for the scan a few times a second while you scan.
 - **UEX Lookup** knows which star system you're in, so prices start there.
 - **Location** shows the name of a place as you get there.
-- **Callouts** speak up as you play: arrivals, damage, low fuel, falling oxygen, and more. See [Sound](#sound).
+- **Callouts** (experimental) speak up as you play when C-H4L is your reply voice: arrivals, damage, low fuel, falling oxygen, and more. See [Sound](#sound).
 - **Live Status** keys on a macro pad show readings like quantum time left. See [Macro Pad](#macro-pad).
 
 It only reads. Nothing in the game is pressed because of it, and what it reads stays in memory on your PC. Without it, or if a game patch changes what the game reports, NOVA goes back to reading the screen and the log. Turn it off in **Settings › General › Use Telemetry**.
@@ -349,7 +349,7 @@ Here you choose how you talk to NOVA and how closely it listens. Under **How You
 
 #### Callouts
 
-Some voices speak up on their own as you play. The reply voice needs lines for it; any other voice stays quiet. Callouts also need **Game Telemetry** on in the game (see [Game Link](#game-link)). Each one has its own switch:
+**C-H4L** watches your ship and speaks up on his own as you play. Callouts are experimental, and only he makes them: choose him under **Reply voice**, or open **Callouts (Experimental)** on the Sound page to hear one and switch. With any other voice, nothing speaks up. Callouts also need **Game Telemetry** on in the game (see [Game Link](#game-link)). Each one has its own switch:
 
 | Callout | When it speaks |
 | --- | --- |

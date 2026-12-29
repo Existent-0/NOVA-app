@@ -163,9 +163,11 @@ class FeedbackPlayer:
     # -- callouts (telemetry.callouts, said by feedback.speaker) --
 
     def has(self, clip: str) -> bool:
-        """The reply voice has a line for this. There's no falling back to another one."""
+        """C-H4L is the reply voice and has a line for this. No other voice makes callouts."""
+        from dudecmd.telemetry.callouts import GUIDE_VOICE
+
         pack = self.settings.pack
-        return pack is not None and bool(pack.clips.get(clip))
+        return pack is not None and pack.name == GUIDE_VOICE and bool(pack.clips.get(clip))
 
     def quiet_for(self, now: float) -> float:
         """Seconds since the last clip ended; negative while one plays."""

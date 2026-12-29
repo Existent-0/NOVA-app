@@ -314,11 +314,26 @@ class SettingsGroup(QWidget):
         """Grayed out and switched off: the current choice doesn't use these. With
         `folded`, the box also folds down to a banner with that short caption ("Not
         available with Open Mic mode") and an arrow on the right to open it and look."""
+        self.set_fold(folded if dim else "", dim)
+
+    def set_fold(self, caption: str, dim: bool = False) -> None:
+        """Fold the box down to a banner with this caption and an arrow that opens it.
+        Not grayed out unless `dim`: a long group can start folded and still be in use."""
         self.setProperty("dim", dim)
-        self._folded = folded if dim else ""
+        self._folded = caption
         self.banner.setVisible(bool(self._folded))
         self.caption.setText(self._folded)
         self._show_fold()
+
+    def open_up(self) -> None:
+        """Unfold it, if it's folded."""
+        if not self.is_open():
+            self._toggle_open()
+
+    def add_action(self, button: QWidget) -> None:
+        """A button on the banner, before the arrow. It works while the rows are grayed."""
+        lay = self.banner.layout()
+        lay.insertWidget(lay.count() - 1, button, 0, Qt.AlignmentFlag.AlignVCenter)
 
     def _toggle_open(self) -> None:
         self._open = not self._open

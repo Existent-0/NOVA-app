@@ -75,6 +75,8 @@ MOMENTS: dict[str, tuple[str, int]] = {
     "crimeclear": ("crime", ROUTINE),
 }
 
+GUIDE_VOICE = "C-H4L"  # the one voice that makes callouts
+
 LOW, CRITICAL = 0.25, 0.10
 REARM = 0.10  # a low warning can come again once the level is this far back above it
 SETTLE_S = 1.0  # a level or a landing counts once it's held this long

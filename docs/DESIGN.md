@@ -129,7 +129,9 @@ Accessibility › Text size scales them all.
   setting's name, an optional one-line hint under it, and its control on the right. On/off
   settings are a `Switch`, never a tick box. A list or tip goes full width under the row
   (`below=`). Anything bigger gets its own page, opened from a row with › (`opens=`).
-  A group the current choice doesn't use is grayed out (`set_dim`), never hidden.
+  A group the current choice doesn't use is grayed out (`set_dim`), never hidden. A long
+  group can start folded under a banner that says what's inside (`set_fold`), with a button
+  or two on it (`add_action`).
 - **Keep your place, always.** Any list, tree, or scrolling page that is rebuilt while
   someone is using it keeps its scroll position and selection. That covers every refresh:
   a drag and drop (a sequence into a folder), a rename, Undo, removing a row, Set All

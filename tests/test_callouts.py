@@ -463,6 +463,41 @@ def test_a_reply_never_cuts_off_a_danger_callout(monkeypatch):
     assert p.in_danger(now) and p.quiet_for(now) < 0
 
 
+def test_only_the_guide_voice_makes_callouts():
+    from types import SimpleNamespace
+
+    from dudecmd.feedback.player import FeedbackPlayer, FeedbackSettings
+    from dudecmd.telemetry.callouts import GUIDE_VOICE
+
+    clips = {"arrived": [Path("arrived.ogg")]}
+    him = FeedbackPlayer(FeedbackSettings(SimpleNamespace(name=GUIDE_VOICE, clips=clips)))
+    assert him.has("arrived") and not him.has("missile")
+    other = FeedbackPlayer(FeedbackSettings(SimpleNamespace(name="My Voice", clips=clips)))
+    assert not other.has("arrived")  # even with a clip of that name
+
+
+def test_callout_settings_unlock_with_the_guide_voice(service, qapp):  # noqa: F811
+    from dudecmd.telemetry.callouts import GUIDE_VOICE
+    from dudecmd.ui.settings import SettingsDialog
+
+    service.config["feedback"]["pack"] = "Beeps"
+    d = SettingsDialog(service)
+    d.nav_to("Sound")
+    g = d.callouts_group
+    assert g.title == "Callouts (Experimental)"
+    assert g.is_dim() and not g.is_open() and not d.guide_use.isHidden()
+    d.show_row(g.rows[1])  # found by searching: it opens to look, still grayed out
+    assert g.is_open() and not g.body.isEnabled()
+    d.guide_use.click()
+    assert d.pack.current() == GUIDE_VOICE
+    assert g.is_open() and not g.is_dim() and g.body.isEnabled() and d.guide_use.isHidden()
+    assert d.result_config()["feedback"]["pack"] == GUIDE_VOICE
+    d.pack.set_current("Beeps")
+    assert g.is_dim() and not g.body.isEnabled()
+    assert all(d.result_config()["feedback"]["callouts"].values())  # your switches are kept
+    d.close()
+
+
 def test_every_callout_has_a_switch_and_lines():
     kinds = [k for k, _n, _h in KINDS]
     assert list(DEFAULTS["feedback"]["callouts"]) == kinds

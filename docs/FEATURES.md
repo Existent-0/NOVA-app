@@ -40,7 +40,7 @@ Every feature in one place. For how to use each one, press **F1** in the app for
 ## Voices and Sound
 
 - A cast of character voices that answer when a command lands.
-- **Callouts** for quantum arrivals, damage, missiles, low fuel, falling oxygen, CrimeStat, and more, each with its own switch.
+- **Callouts** (experimental) for quantum arrivals, damage, missiles, low fuel, falling oxygen, CrimeStat, and more, each with its own switch. They come with the C-H4L voice.
 - Tone packs, if you'd rather hear a sound.
 - Make a voice from your own recordings or sound clips.
 - A different voice, or one exact line, for any single command.

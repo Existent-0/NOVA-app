@@ -15,6 +15,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QSize, Qt, QTimer, Signal
 from PySide6.QtWidgets import (
+    QApplication,
     QCheckBox,
     QComboBox,
     QDialog,
@@ -794,6 +795,10 @@ class SettingsDialog(QDialog):
                         self.nav.setCurrentRow(i)
                     self.stack.setCurrentIndex(i)
                     break
+        group = getattr(r, "group", None)
+        if group is not None and not group.is_open():
+            group.open_up()
+            QApplication.processEvents()  # laid out first, so it scrolls to the right place
         area = self.stack.currentWidget()
         if isinstance(area, QScrollArea):
             area.ensureWidgetVisible(r, 0, 60)
@@ -1724,12 +1729,20 @@ class SettingsDialog(QDialog):
         self.unavailable_on = Switch("A command has no keybind", fb["unavailable_on"])
         g.row("A command has no keybind", "", self.unavailable_on)
 
-        from dudecmd.telemetry.callouts import KINDS
+        from dudecmd.telemetry.callouts import GUIDE_VOICE, KINDS
 
-        g = self._group(lay, "Callouts")
+        g = self.callouts_group = self._group(lay, "Callouts (Experimental)")
+        self.guide_play = LinkButton("Play", "Plays a random callout")
+        set_icon(self.guide_play, "play")
+        self.guide_play.clicked.connect(self._sample_callout)
+        g.add_action(self.guide_play)
+        self.guide_use = QPushButton(f"Use {GUIDE_VOICE}")
+        self.guide_use.setToolTip(f"Makes {GUIDE_VOICE} your reply voice and turns callouts on")
+        self.guide_use.clicked.connect(self._use_guide)
+        g.add_action(self.guide_use)
         g.row(
-            "What the voice tells you as you play",
-            "Needs Use Telemetry on, and a voice with callout lines.",
+            f"What {GUIDE_VOICE} tells you as you play",
+            "Needs Use Telemetry on here, and Game Telemetry set to Yes in the game.",
             keywords="callouts announcements alerts companion C-H4L",
         )
         on = fb.get("callouts") or {}
@@ -1788,6 +1801,7 @@ class SettingsDialog(QDialog):
             if mine
             else "Pick one of your voices under Reply voice to edit it"
         )
+        self._fold_callouts()
         pk = self._packs.get(self.pack.current() or "")
         if pk is None:
             self.reply_row.set_hint("")
@@ -1798,11 +1812,46 @@ class SettingsDialog(QDialog):
             f"Plays one of its {n} {what} at random." if n > 1 else f"Has one {what[:-1]}."
         )
 
+    def _fold_callouts(self) -> None:
+        """Callouts come with one voice. With any other, they're folded and grayed out."""
+        from dudecmd.telemetry.callouts import GUIDE_VOICE
+
+        chosen = self.pack.current() == GUIDE_VOICE
+        self.guide_use.setVisible(not chosen and GUIDE_VOICE in self._packs)
+        self.guide_play.setVisible(GUIDE_VOICE in self._packs)
+        if chosen:
+            text = f"{GUIDE_VOICE} watches your ship and speaks up as you play."
+        else:
+            text = f"Choose {GUIDE_VOICE} and he'll watch your ship and speak up as you play."
+        self.callouts_group.set_fold(text, dim=not chosen)
+
+    def _use_guide(self) -> None:
+        from dudecmd.telemetry.callouts import GUIDE_VOICE
+
+        self.pack.set_current(GUIDE_VOICE)
+        self._pack_changed()
+        self.callouts_group.open_up()
+
+    def _sample_callout(self) -> None:
+        from dudecmd.telemetry.callouts import GUIDE_VOICE, MOMENTS
+
+        pk = self._packs.get(GUIDE_VOICE)
+        have = [c for c in MOMENTS if pk is not None and pk.clips.get(c)]
+        if have:
+            self._play_sample(pk.pick(self._rng.choice(have), self._rng))
+
+    def _play_sample(self, path) -> None:
+        from dudecmd.feedback.player import FeedbackPlayer, FeedbackSettings
+
+        if self._player is None:
+            self._player = FeedbackPlayer(FeedbackSettings(None))
+        self._player.settings.output_device = self.speaker.currentData()
+        self._player.settings.volume = self.volume.value() / 100
+        self._player.play_file(path)
+
     def _sample(self, clip: str | None, voice: str | None = None) -> None:
         """Play a random line from one group (any group when clip is None), of the picked
         voice or `voice`. Uses the OS random source."""
-        from dudecmd.feedback.player import FeedbackPlayer, FeedbackSettings
-
         pk = self._packs.get(voice or self.pack.current() or "")
         if pk is None:
             return
@@ -1816,11 +1865,7 @@ class SettingsDialog(QDialog):
             self.reply_row.set_hint("This voice doesn't have a line for that moment.")
             return
         path = pk.pick(clip, self._rng)
-        if self._player is None:
-            self._player = FeedbackPlayer(FeedbackSettings(None))
-        self._player.settings.output_device = self.speaker.currentData()
-        self._player.settings.volume = self.volume.value() / 100
-        self._player.play_file(path)
+        self._play_sample(path)
         text = dict(SAMPLE_CLIPS)[clip]
         who = f"{pk.name}: " if voice else ""
         self.reply_row.set_hint(f"{who}{text}, line {files.index(path) + 1} of {len(files)}")
