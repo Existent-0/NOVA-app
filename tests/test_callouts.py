@@ -440,6 +440,12 @@ def test_a_take_with_long_pauses_inside_lines_is_cut_by_its_words(monkeypatch):
     )
     lengths = [len(p) / pp.RATE for p in parts]
     assert abs(lengths[0] - 1.5) < 0.12 and abs(lengths[1] - 0.3) < 0.12
+    # A faint crackle before the voice goes; a short first word at full volume stays.
+    voice, gap = _voice(1.0), np.zeros(int(0.3 * pp.RATE), np.float32)
+    crackle = np.concatenate([_voice(0.1) * 0.03, gap, voice])
+    assert abs(len(vl.drop_lead_noise(crackle, pp.RATE)) / pp.RATE - 1.05) < 0.1
+    word = np.concatenate([_voice(0.1), gap, voice])
+    assert len(vl.drop_lead_noise(word, pp.RATE)) == len(word)
 
 
 def test_a_reply_never_cuts_off_a_danger_callout(monkeypatch):

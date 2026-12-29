@@ -274,6 +274,25 @@ def match_words(script: list[str], heard: list[str]) -> list[int | None]:
     return out
 
 
+def drop_lead_noise(audio, rate: int):
+    """Start at the voice, not at a faint crackle a radio filter left just before it."""
+    import numpy as np
+
+    from dudecmd.feedback import postprocess as pp
+
+    gaps = pp._gaps(audio, rate)
+    if not gaps:
+        return audio
+    start, end = (int(f * pp.FRAME_S * rate) for f in gaps[0])
+    lead, voice = audio[:start], audio[end:]
+    if start > 0.25 * rate or not lead.size or not voice.size:
+        return audio
+    level = [float(np.sqrt((x**2).mean())) for x in (lead, voice)]
+    if level[0] > level[1] * 0.1:  # less than 20 dB apart: it could be a word
+        return audio
+    return pp.trim(audio[end - int(0.02 * rate) :], rate)
+
+
 def split_on_words(audio, texts: list[str], words, rate: int) -> list:
     """Cut a take at the pause between each line's last word and the next line's first.
     Unlike the longest pauses, this holds up when a voice lingers inside a line."""
@@ -298,7 +317,8 @@ def split_on_words(audio, texts: list[str], words, rate: int) -> list:
         a, b = max(between, key=lambda g: g[1] - g[0])
         cuts.append(int((a + b) / 2 * rate))
     bounds = [0, *cuts, len(audio)]
-    return [pp.trim(audio[a:b], rate) for a, b in zip(bounds, bounds[1:], strict=False)]
+    pieces = [audio[a:b] for a, b in zip(bounds, bounds[1:], strict=False)]
+    return [drop_lead_noise(pp.trim(p, rate), rate) for p in pieces]
 
 
 def cmd_split(args) -> None:
