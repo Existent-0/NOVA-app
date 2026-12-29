@@ -164,10 +164,12 @@ class FeedbackPlayer:
 
     def has(self, clip: str) -> bool:
         """C-H4L is the reply voice and has a line for this. No other voice makes callouts."""
-        from dudecmd.telemetry.callouts import GUIDE_VOICE
+        from dudecmd.telemetry.callouts import ALSO, GUIDE_VOICE
 
         pack = self.settings.pack
-        return pack is not None and pack.name == GUIDE_VOICE and bool(pack.clips.get(clip))
+        if pack is None or pack.name != GUIDE_VOICE:
+            return False
+        return bool(pack.clips.get(clip) or pack.clips.get(ALSO.get(clip, "")))
 
     def quiet_for(self, now: float) -> float:
         """Seconds since the last clip ended; negative while one plays."""
@@ -177,8 +179,10 @@ class FeedbackPlayer:
         return now < self._danger_ends
 
     def callout(self, clip: str, danger: bool = False) -> None:
+        from dudecmd.telemetry.callouts import ALSO
+
         pack = self.settings.pack
-        path = pack.pick(clip) if self.has(clip) else None
+        path = pack.pick_from(clip, ALSO.get(clip)) if self.has(clip) else None
         if path is None:
             return
         self._caption(pack, path, clip)

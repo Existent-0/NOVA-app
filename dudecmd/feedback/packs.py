@@ -122,6 +122,18 @@ class VoicePack:
                 return f
         return self.pick(clip)
 
+    def pick_from(self, *clips: str | None) -> Path | None:
+        """A random line from several clips taken together, never the last one again."""
+        names = [c for c in clips if c]
+        files = [f for c in names for f in self.clips.get(c) or []]
+        heard = [self._last.get(c) for c in names]
+        choices = [f for f in files if f not in heard] or files
+        if not choices:
+            return None
+        chosen = random.choice(choices)
+        self._last.update(dict.fromkeys(names, chosen))
+        return chosen
+
     def pick(self, clip: str, rng: random.Random | None = None) -> Path | None:
         """A random variant of the clip, following the fallbacks; None means silence."""
         name: str | None = clip

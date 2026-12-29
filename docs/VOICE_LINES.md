@@ -29,7 +29,7 @@ What a voice says on its own as you play. Only the guide voice (`GUIDE_VOICE` in
 | `afternoon` | Taking the controls, 12:00 to 17:00 | Good afternoon, Captain. Everything is running smoothly. | 5 | – | – | – | – | – | – | – | – | – |
 | `evening` | Taking the controls, 17:00 to 22:00 | Good evening, Captain. The ship is yours. | 5 | – | – | – | – | – | – | – | – | – |
 | `night` | Taking the controls, 22:00 to 5:00 | Hello, Captain. It's very late. I'm always awake. | 5 | – | – | – | – | – | – | – | – | – |
-| `welcomeback` | Back in a ship after 15 minutes to 4 hours away | Welcome back, Captain. | 10 | – | – | – | – | – | – | – | – | – |
+| `welcomeback` | Back in a ship after 15 minutes to 4 hours away, anywhere | Welcome back, Captain. | 10 | – | – | – | – | – | – | – | – | – |
 | `respawn` | Waking up after dying | Hello, Captain. You died. You're all right now. | 6 | – | – | – | – | – | – | – | – | – |
 | `qtundertwo` | Quantum trip starts, 1:15 to 2:00 long | Not recorded yet | – | – | – | – | – | – | – | – | – | – |
 | `qtunderthree` | Quantum trip starts, 2:00 to 3:00 long | Not recorded yet | – | – | – | – | – | – | – | – | – | – |
@@ -39,7 +39,11 @@ What a voice says on its own as you play. Only the guide voice (`GUIDE_VOICE` in
 | `qtthree` | Three minutes of quantum travel left | Three minutes to arrival, Captain. | 5 | – | – | – | – | – | – | – | – | – |
 | `qtone` | One minute of quantum travel left | One minute to arrival, Captain. | 5 | – | – | – | – | – | – | – | – | – |
 | `arrived` | Quantum travel ends at its destination | We have arrived, Captain. | 8 | – | – | – | – | – | – | – | – | – |
-| `landed` | Down for 3 seconds after a flight | We have landed, Captain. | 8 | – | – | – | – | – | – | – | – | – |
+| `landed` | Down for 3 seconds after a flight, anywhere | We have landed, Captain. | 6 | – | – | – | – | – | – | – | – | – |
+| `landedport` | The same, at a station or city (mixed with `landed`) | Not recorded yet | – | – | – | – | – | – | – | – | – | – |
+| `landedwild` | The same, out on a planet or moon (mixed with `landed`) | We're on the ground, Captain. That was nicely done. | 2 | – | – | – | – | – | – | – | – | – |
+| `backport` | Back after 15 minutes, still at a station or city (mixed with `welcomeback`) | Not recorded yet | – | – | – | – | – | – | – | – | – | – |
+| `backwild` | Back after 15 minutes, still out in the wild (mixed with `welcomeback`) | Not recorded yet | – | – | – | – | – | – | – | – | – | – |
 | `shieldhit` | First shield hit of a fight | Shields are taking damage, Captain. | 6 | – | – | – | – | – | – | – | – | – |
 | `shielddown` | Shields are gone | The shields are down, Captain. | 6 | – | – | – | – | – | – | – | – | – |
 | `hullhit` | First hull hit of a fight | The hull is damaged, Captain. | 6 | – | – | – | – | – | – | – | – | – |
@@ -68,7 +72,7 @@ What a voice says on its own as you play. Only the guide voice (`GUIDE_VOICE` in
 
 ## Still to Record
 
-- **C-H4L:** `qtundertwo`, `qtunderthree`, `qtunderfour`, `qtundersix`, `qtfive`
+- **C-H4L:** `qtundertwo`, `qtunderthree`, `qtunderfour`, `qtundersix`, `qtfive`, `landedport`, `backport`, `backwild`
 - **Burnout:** every callout
 - **Driftwood:** every callout
 - **Haze:** every callout
@@ -81,4 +85,13 @@ What a voice says on its own as you play. Only the guide voice (`GUIDE_VOICE` in
 
 ## Ideas
 
-Types of line to consider next.
+Types of line to consider next. None of these are built.
+
+- **Landed low on fuel:** at a station with hydrogen or quantum under half: "You could refuel while we're here."
+- **Landed damaged:** at a station with the hull under 75%: "There are people here who can repair me."
+- **Made it out:** once, a minute after a fight that took the shields down or the hull under 50%.
+- **New system:** the first time you come through a jump point into Stanton, Pyro, or Nyx.
+- **Lawless space:** the first time you leave UEE space on a trip.
+- **Safe with a full contract:** when the contract you're tracking is finished.
+- **Long session:** after three hours in the pilot's seat, once: "You've been flying for three hours, Captain."
+- **Hot or cold outside:** landing in the wild when the temperature outside is dangerous.

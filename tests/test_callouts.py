@@ -260,6 +260,76 @@ def test_time_of_day(hour, clip):
     assert time_of_day(datetime(2026, 12, 28, hour)) == clip
 
 
+def test_places_are_known_by_name_and_not_by_armistice():
+    from dudecmd.telemetry.callouts import PORT, WILD, kind_of_place
+
+    def kind(*ids, armistice=False):
+        loc = t.ActorLocation(armistice_zone=armistice)
+        for i in ids:
+            loc.hierarchy.add(id=i, display_name=i)
+        return kind_of_place(loc)
+
+    assert kind("PyroSolarSystem", "PyroStar", "RR_P2_L4") == PORT  # no armistice on its pads
+    assert kind("StantonSolarSystem", "StantonStar", "Stanton1", "Lorville") == PORT
+    assert kind("StantonSolarSystem", "StantonStar", "Stanton4", "New Babbage") == PORT
+    assert kind("StantonSolarSystem", "StantonStar", "Stanton2", "Stanton2b") == WILD
+    assert kind("NyxSolarSystem", "NyxStar", "Nyx1", armistice=True) == ""  # an unnamed port?
+    assert kind("StantonSolarSystem", "StantonStar", "Stanton1", "SomeOutpost") == ""
+    assert kind("PyroSolarSystem") == kind() == ""
+
+
+def test_landing_and_coming_back_depend_on_the_place():
+    def at(s, *ids):
+        del s.f.actor.state.location.hierarchy[:]
+        for i in ids:
+            s.f.actor.state.location.hierarchy.add(id=i, display_name=i)
+
+    def land(s):
+        s.v.flight.state.is_landed = False
+        s.go(12)
+        s.v.flight.state.is_landed = True
+        return s.go(5)
+
+    def back(s, minutes=16):
+        s.leave()
+        s.go(minutes * 60)
+        s.board()
+        return s.go(5)
+
+    station, moon = ("PyroStar", "RR_P2_L4"), ("Stanton2", "Stanton2b")
+    s = Flight()
+    s.go(5)
+    at(s, *station)
+    assert land(s) == ["landedport"] and back(s) == ["backport"]
+    assert back(s, 10) == []  # the same fifteen minutes as before
+    at(s, *moon)
+    assert land(s) == ["landedwild"] and back(s) == ["backwild"]
+    s.leave()  # got out on the moon, and back in at the station: neither
+    s.go(16 * 60)
+    at(s, *station)
+    s.board()
+    assert s.go(5) == ["welcomeback"]
+    s.law("UEE", 2)
+    s.go(5)
+    assert land(s) == ["landed"]  # wanted: nobody's freshening up
+
+
+def test_place_lines_mix_with_the_ordinary_ones():
+    from dudecmd.feedback.packs import VoicePack
+    from dudecmd.feedback.player import FeedbackPlayer, FeedbackSettings
+    from dudecmd.telemetry.callouts import ALSO, GUIDE_VOICE
+
+    a, b, c = Path("landed.ogg"), Path("landedwild.ogg"), Path("landedwild_2.ogg")
+    pack = VoicePack(Path("."), GUIDE_VOICE, clips={"landed": [a], "landedwild": [b, c]})
+    p = FeedbackPlayer(FeedbackSettings(pack))
+    assert p.has("landedwild") and p.has("landedport")  # not recorded yet: the ordinary line
+    assert pack.pick_from("landedport", ALSO["landedport"]) == a
+    heard = [pack.pick_from("landedwild", "landed") for _ in range(60)]
+    assert set(heard) == {a, b, c}
+    assert all(x != y for x, y in zip(heard, heard[1:], strict=False))
+    assert all(also in MOMENTS and clip in MOMENTS for clip, also in ALSO.items())
+
+
 def test_greetings_leave_you_alone_for_fifteen_minutes():
     s = Flight()
     assert s.go(5) == ["evening"]

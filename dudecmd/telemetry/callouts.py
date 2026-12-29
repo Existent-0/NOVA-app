@@ -13,6 +13,7 @@ The game's numbers need some care, and the recordings show where:
 
 from __future__ import annotations
 
+import re
 import time
 from dataclasses import dataclass
 from datetime import datetime
@@ -53,6 +54,10 @@ MOMENTS: dict[str, tuple[str, int]] = {
     "qtone": ("quantum", WARNING),
     "arrived": ("quantum", WARNING),
     "landed": ("landed", ROUTINE),
+    "landedport": ("landed", ROUTINE),
+    "landedwild": ("landed", ROUTINE),
+    "backport": ("greeting", ROUTINE),
+    "backwild": ("greeting", ROUTINE),
     "shieldhit": ("shields", WARNING),
     "shielddown": ("shields", DANGER),
     "hullhit": ("hull", WARNING),
@@ -78,6 +83,14 @@ MOMENTS: dict[str, tuple[str, int]] = {
     "crimefour": ("crime", WARNING),
     "crimefive": ("crime", WARNING),
     "crimeclear": ("crime", ROUTINE),
+}
+
+# Lines for one kind of place are mixed with the ordinary ones, which are true anywhere.
+ALSO = {
+    "landedport": "landed",
+    "landedwild": "landed",
+    "backport": "welcomeback",
+    "backwild": "welcomeback",
 }
 
 GUIDE_VOICE = "C-H4L"  # the one voice that makes callouts
@@ -141,6 +154,28 @@ def time_of_day(when: datetime) -> str:
     return "evening" if 17 <= h < 22 else "night"
 
 
+PORT, WILD = "port", "wild"
+_PORTS = {"lorville", "area18", "newbabbage", "orison", "levski", "grimhex"}
+_REST_STOP = "RR_"  # how the game names every station and gateway: RR_P2_L4, RR_JP_PyroNyx
+_PLANET = re.compile(r"^(Stanton|Pyro|Nyx)\d+[a-z]?$")  # a planet or moon: Nyx1, Stanton2b
+
+
+def kind_of_place(location) -> str:
+    """PORT: a station or a city. WILD: out on a planet or moon with nothing named around.
+    Empty when it could be either, like an outpost.
+
+    An armistice zone is no sign of a port: Checkmate's pads are outside it. But one out on a
+    planet hints at a port the game leaves unnamed, so that isn't called the wild."""
+    nodes = list(location.hierarchy)
+    for n in nodes:
+        names = {re.sub(r"[^a-z0-9]", "", x.lower()) for x in (n.id, n.display_name)}
+        if n.id.startswith(_REST_STOP) or names & _PORTS:
+            return PORT
+    if nodes and _PLANET.match(nodes[-1].id) and not location.armistice_zone:
+        return WILD
+    return ""
+
+
 class _Low:
     """One level running down: a warning at 25% and another at 10%, once each."""
 
@@ -200,6 +235,9 @@ class Callouts:
         self._aboard_since: float | None = None
         self._last_aboard: float | None = None
         self._greeted = False
+        self._place = ""  # where you are: PORT, WILD, or not sure
+        self._parked = ""  # the same, where you last sat in a landed ship
+        self._left = ""  # and where that was when you got out
         self._air: float | None = None  # the level the next fall is measured from
         self._air_fell_at = -1e9
         self._air_said_at: float | None = None  # None: no warning is running
@@ -231,6 +269,9 @@ class Callouts:
             for low, gauge in ((self.food, actor.vitals.hunger), (self.water, actor.vitals.thirst)):
                 self._add(out, low.update(_ratio(gauge), now))
         self._crimestat(actor.state, now, out)
+        self._place = kind_of_place(actor.state.location)
+        if self._place == PORT and actor.state.crime_stat:
+            self._place = ""  # wanted here: no time to freshen up
         if frame.HasField("vehicle"):
             self._vehicle(frame.vehicle.state, now, wall, out)
         else:
@@ -256,6 +297,7 @@ class Callouts:
         alive = not (vitals.health.max > 0 and vitals.health.current <= 0)
         if not alive:
             self._dead = True
+            self._parked = self._left = ""  # you'll wake up somewhere else
             self._woke_at = None
             self._air = self._air_said_at = None
         elif self._dead or respawns > self._respawns:
@@ -330,7 +372,9 @@ class Callouts:
         if _enum(v, "type", "VEHICLE_TYPE_") in ("spaceship", "unspecified"):
             self._greet(now, wall, traveling, out)
         if v.HasField("flight"):
-            self._landing(s, v.flight.state.is_landed, now, out)
+            down = v.flight.state.is_landed
+            self._landing(s, down, now, out)
+            self._parked = self._place if down else ""
             i = v.flight.instruments
             # Exactly zero is a ship without power, not an empty tank.
             self._add(out, s.fuel.update(i.hydrogen_fuel or None, now))
@@ -345,6 +389,7 @@ class Callouts:
             self._aboard_since = now
             last = self._last_aboard
             self._away = None if last is None else now - last
+            self._left = self._parked  # still from before you got out
         self._last_aboard = now
         if self._greeted or now - self._aboard_since < GREET_S:
             return
@@ -354,7 +399,8 @@ class Callouts:
         if self._away is None or self._away >= DAY_AWAY_S:
             out.append(time_of_day(datetime.fromtimestamp(wall)))
         elif self._away >= AWAY_S:
-            out.append("welcomeback")
+            same = self._left if self._left == self._place else ""
+            out.append({PORT: "backport", WILD: "backwild"}.get(same, "welcomeback"))
 
     @staticmethod
     def _quantum(s: _Ship, v, now: float, out: list[str]) -> bool:
@@ -383,8 +429,7 @@ class Callouts:
             s.eta = eta
         return True
 
-    @staticmethod
-    def _landing(s: _Ship, landed: bool, now: float, out: list[str]) -> None:
+    def _landing(self, s: _Ship, landed: bool, now: float, out: list[str]) -> None:
         if not landed:
             s.down_at = None
             if s.air_since is None:
@@ -396,7 +441,7 @@ class Callouts:
             s.down_at = now
         if s.flown and now - s.down_at >= LANDED_S:
             s.flown = False
-            out.append("landed")
+            out.append({PORT: "landedport", WILD: "landedwild"}.get(self._place, "landed"))
 
     @staticmethod
     def _shields(s: _Ship, v, now: float, out: list[str]) -> None:

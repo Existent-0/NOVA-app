@@ -1,6 +1,6 @@
 # Cast 3: C-H4L
 
-One character, 288 lines: 95 replies (42 affirmative, 29 misunderstood, 12 aborted, and 12 no keybind) and 193 callouts, which he says on his own as you play.
+One character, 307 lines: 95 replies (42 affirmative, 29 misunderstood, 12 aborted, and 12 no keybind) and 212 callouts, which he says on his own as you play.
 
 C-H4L is a serene ship's computer: cold, courteous, and oddly fond of you. The lines are all original, with no film quotes. Some of them nod to other famous machines (see Tributes). He never raises his voice, and the jokes only work if he doesn't seem to know they're jokes.
 
