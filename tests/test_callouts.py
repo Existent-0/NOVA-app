@@ -270,10 +270,8 @@ def test_places_are_known_by_name_and_not_by_armistice():
         return kind_of_place(loc)
 
     assert kind("PyroSolarSystem", "PyroStar", "RR_P2_L4") == PORT  # no armistice on its pads
-    for city in ("Area18", "Area 18", "New Babbage", "Orison"):
+    for city in ("Area18", "Area 18", "New Babbage", "Orison", "Lorville", "Levski", "GrimHEX"):
         assert kind("StantonSolarSystem", "StantonStar", "Stanton1", city) == PORT
-    for town in ("Lorville", "Levski", "GrimHEX"):  # not known to be safe
-        assert kind("StantonSolarSystem", "StantonStar", "Stanton1", town) == ""
     assert kind("StantonSolarSystem", "StantonStar", "Stanton2", "Stanton2b") == WILD
     assert kind("NyxSolarSystem", "NyxStar", "Nyx1", armistice=True) == ""  # an unnamed port?
     assert kind("StantonSolarSystem", "StantonStar", "Stanton1", "SomeOutpost") == ""
@@ -345,6 +343,19 @@ def test_a_port_is_the_place_to_repair_and_refuel(hull, hydrogen, quantum, clip)
     s.v.flight.state.is_landed = True
     s.go(1)
     i.hydrogen_fuel = i.quantum_fuel = 0  # switched off straight away: not an empty tank
+    assert s.go(5) == [clip]
+
+
+@pytest.mark.parametrize("town", ["Lorville", "Levski", "GrimHEX", "Orison"])
+@pytest.mark.parametrize("stat, clip", [(0, "landedport"), (1, "landed")])
+def test_a_town_is_safe_once_landed_and_not_wanted(town, stat, clip):
+    s = Flight()
+    _place(s, "Stanton1", town)
+    s.law("UEE", stat)
+    s.go(5)
+    s.v.flight.state.is_landed = False
+    assert s.go(12) == []
+    s.v.flight.state.is_landed = True
     assert s.go(5) == [clip]
 
 

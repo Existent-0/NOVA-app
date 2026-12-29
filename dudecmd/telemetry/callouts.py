@@ -25,7 +25,7 @@ ROUTINE, WARNING, DANGER = 0, 1, 2
 # The switches in Settings › Sound › Callouts: (key, name, hint).
 KINDS = (
     ("quantum", "Quantum travel", "Time left, and arrival. Fewer on short trips."),
-    ("landed", "Landing", "At a station or safe city, also if you need repairs or fuel."),
+    ("landed", "Landing", "At a station or city, also if you need repairs or fuel."),
     ("shields", "Shields", "When they're hit, and when they're down."),
     ("hull", "Hull damage", "The first hit, then 75%, 50%, and 25%."),
     ("missile", "Incoming missile", ""),
@@ -176,14 +176,14 @@ def time_of_day(when: datetime) -> str:
 
 
 PORT, WILD = "port", "wild"
-_SAFE_CITIES = {"area18", "newbabbage", "orison"}  # any other town gets the ordinary lines
+_SAFE_CITIES = {"area18", "newbabbage", "orison", "lorville", "levski", "grimhex"}
 _REST_STOP = "RR_"  # how the game names every station and gateway: RR_P2_L4, RR_JP_PyroNyx
 _PLANET = re.compile(r"^(Stanton|Pyro|Nyx)\d+[a-z]?$")  # a planet or moon: Nyx1, Stanton2b
 
 
 def kind_of_place(location) -> str:
     """PORT: a station or a safe city. WILD: out on a planet or moon with nothing named around.
-    Empty when it could be either, like an outpost or Lorville.
+    Empty when it could be either, like an outpost.
 
     An armistice zone is no sign of a port: Checkmate's pads are outside it. But one out on a
     planet hints at a port the game leaves unnamed, so that isn't called the wild."""

@@ -354,7 +354,7 @@ Here you choose how you talk to NOVA and how closely it listens. Under **How You
 | Callout | When it speaks |
 | --- | --- |
 | Quantum travel | About how long is left as you leave, then five, three, and one minute to go, and when you arrive. A time that comes within a minute of leaving is skipped, so a 3:30 trip goes from "less than four minutes" straight to one minute |
-| Landing | Once you've been down for about three seconds. What he says fits the place: a station or safe city (Area18, New Babbage, or Orison), or out on a planet or moon. At a station or safe city he also says if the hull is damaged or either fuel is under half |
+| Landing | Once you've been down for about three seconds. What he says fits the place: a station or city, or out on a planet or moon. At a station or city he also says if the hull is damaged or either fuel is under half, unless you have a CrimeStat there |
 | Shields | The first hit of a fight, and when they're down |
 | Hull damage | The first hit, then at 75%, 50%, and 25% |
 | Incoming missile | When your ship warns of one, and again while the warning lasts |
