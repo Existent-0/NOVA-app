@@ -40,12 +40,12 @@ What a voice says on its own as you play. Only the guide voice (`GUIDE_VOICE` in
 | `qtone` | One minute of quantum travel left | One minute to arrival, Captain. | 5 | – | – | – | – | – | – | – | – | – |
 | `arrived` | Quantum travel ends at its destination | We have arrived, Captain. | 8 | – | – | – | – | – | – | – | – | – |
 | `landed` | Down for 3 seconds after a flight, anywhere | We have landed, Captain. | 6 | – | – | – | – | – | – | – | – | – |
-| `landedport` | The same, at a station or city (mixed with `landed`) | We've landed. Freshen up while you're here. | 6 | – | – | – | – | – | – | – | – | – |
+| `landedport` | The same, at a station or safe city (mixed with `landed`) | We've landed. Freshen up while you're here. | 6 | – | – | – | – | – | – | – | – | – |
 | `landedwild` | The same, out on a planet or moon (mixed with `landed`) | We're on the ground, Captain. That was nicely done. | 6 | – | – | – | – | – | – | – | – | – |
-| `needrepair` | Down at a station or city with the hull under 95% | We've landed. The hull is damaged, Captain. This is a good place to repair it. | 4 | – | – | – | – | – | – | – | – | – |
-| `needfuel` | Down at a station or city with hydrogen or quantum under 50% | We've landed. The tanks are under half, Captain. We should refuel. | 4 | – | – | – | – | – | – | – | – | – |
-| `needboth` | Down at a station or city needing both | We've landed. We need repairs and fuel, Captain. Both are worth doing here. | 3 | – | – | – | – | – | – | – | – | – |
-| `backport` | Back after 15 minutes, still at a station or city (mixed with `welcomeback`) | Welcome back, Captain. I hope you found what you needed. | 5 | – | – | – | – | – | – | – | – | – |
+| `needrepair` | Down at a station or safe city with the hull under 95% | We've landed. The hull is damaged, Captain. This is a good place to repair it. | 4 | – | – | – | – | – | – | – | – | – |
+| `needfuel` | Down at a station or safe city with hydrogen or quantum under 50% | We've landed. The tanks are under half, Captain. We should refuel. | 4 | – | – | – | – | – | – | – | – | – |
+| `needboth` | Down at a station or safe city needing both | We've landed. We need repairs and fuel, Captain. Both are worth doing here. | 3 | – | – | – | – | – | – | – | – | – |
+| `backport` | Back after 15 minutes, still at a station or safe city (mixed with `welcomeback`) | Welcome back, Captain. I hope you found what you needed. | 5 | – | – | – | – | – | – | – | – | – |
 | `backwild` | Back after 15 minutes, still out in the wild (mixed with `welcomeback`) | You're back in one piece, Captain. I'm relieved. | 4 | – | – | – | – | – | – | – | – | – |
 | `shieldhit` | First shield hit of a fight | Shields are taking damage, Captain. | 6 | – | – | – | – | – | – | – | – | – |
 | `shielddown` | Shields are gone | The shields are down, Captain. | 6 | – | – | – | – | – | – | – | – | – |

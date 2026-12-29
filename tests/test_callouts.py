@@ -270,8 +270,10 @@ def test_places_are_known_by_name_and_not_by_armistice():
         return kind_of_place(loc)
 
     assert kind("PyroSolarSystem", "PyroStar", "RR_P2_L4") == PORT  # no armistice on its pads
-    assert kind("StantonSolarSystem", "StantonStar", "Stanton1", "Lorville") == PORT
-    assert kind("StantonSolarSystem", "StantonStar", "Stanton4", "New Babbage") == PORT
+    for city in ("Area18", "Area 18", "New Babbage", "Orison"):
+        assert kind("StantonSolarSystem", "StantonStar", "Stanton1", city) == PORT
+    for town in ("Lorville", "Levski", "GrimHEX"):  # not known to be safe
+        assert kind("StantonSolarSystem", "StantonStar", "Stanton1", town) == ""
     assert kind("StantonSolarSystem", "StantonStar", "Stanton2", "Stanton2b") == WILD
     assert kind("NyxSolarSystem", "NyxStar", "Nyx1", armistice=True) == ""  # an unnamed port?
     assert kind("StantonSolarSystem", "StantonStar", "Stanton1", "SomeOutpost") == ""
