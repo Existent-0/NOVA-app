@@ -164,7 +164,7 @@ def test_title_fades_in_and_out(service, qapp):  # noqa: F811
 def test_title_has_no_background_and_sits_bottom_left(service, qapp):  # noqa: F811
     box = _title(service)
     screen = qapp.primaryScreen().geometry()
-    assert box.x() < screen.width() / 4 and box.geometry().center().y() > screen.height() / 2
+    assert box.x() < screen.width() / 2 and box.geometry().center().y() > screen.height() / 2
     assert screen.contains(box.geometry())
     box.show_place(Place("Lorville", "Hurston"))
     img = box.grab().toImage()
@@ -204,7 +204,7 @@ def test_same_distance_from_the_corner_on_every_screen(service, qapp, monkeypatc
             assert location._side(g) == "left", (w, h)
             yield g.left(), h - 1 - g.bottom()
 
-    assert set(places()) == {(location.MARGIN, location.MARGIN)}
+    assert set(places()) == {(location.LEFT, location.UP)}
     # Moved by hand: that distance is kept too.
     size["now"] = QRect(0, 0, 1920, 1080)
     box.arrange(bar=False)

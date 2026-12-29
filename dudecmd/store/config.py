@@ -168,7 +168,7 @@ DEFAULTS: dict = {
         "body_size": 19,
         "color": "#FFFFFF",
         "opacity": 0.85,  # the text's: there's no background
-        "linger_s": 4,
+        "linger_s": 6,
         "geometry": None,  # None = bottom left of the main screen
         "screen": None,  # [geometry, the screen it was placed on]: keeps its corner distance
     },

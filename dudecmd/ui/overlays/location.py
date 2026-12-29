@@ -28,7 +28,7 @@ from dudecmd.ui.widgets.common import PALETTE
 KEY = "location_overlay"
 PLACE = "place"
 WIDTH = 720
-MARGIN = 56  # px from the left and the bottom of the screen, whatever its size
+LEFT, UP = 314, 196  # px in from the screen's bottom-left corner, whatever its size
 FADE_IN_MS, FADE_OUT_MS = 350, 500
 PAD = 8  # px: room for the letters' dark edge
 SMALLEST = 0.5  # a long name shrinks this far before it's cut short
@@ -84,7 +84,9 @@ class LocationTitle(Overlay):
     def default_spot(self) -> QRect:
         """Bottom left of the main screen, measured on the whole screen like the game."""
         area = _area(QGuiApplication.primaryScreen())
-        return from_corner(area, MARGIN, MARGIN, min(WIDTH, area.width() * 3 // 5), self._need())
+        # Narrower on a small screen, so it stays on the left and its lines line up left.
+        w = min(WIDTH, (area.width() - LEFT) // 2)
+        return from_corner(area, LEFT, UP, w, self._need())
 
     def saved_geometry(self) -> QRect:
         """Where it was put, as far from the bottom-left corner as it was then: a new
@@ -155,7 +157,7 @@ class LocationTitle(Overlay):
             self.fade.setStartValue(self.windowOpacity())
             self.fade.setEndValue(1.0)
             self.fade.start()
-        self.linger.start(int(float(self.cfg.get("linger_s", 4)) * 1000) + FADE_IN_MS)
+        self.linger.start(int(float(self.cfg.get("linger_s", 6)) * 1000) + FADE_IN_MS)
 
     def _fade_out(self) -> None:
         self.fade.setDuration(FADE_OUT_MS)
