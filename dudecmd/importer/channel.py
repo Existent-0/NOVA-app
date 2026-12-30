@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import xml.etree.ElementTree as ET
@@ -127,6 +128,44 @@ def extract_game_data(channel: Path, language: str, cache_dir: Path) -> ExtractR
     return ExtractResult(profile_xml, global_ini, False, warnings)
 
 
+BEFORE_FILE = "before_update.json"  # the last import before a game update (binds.moved)
+
+
+def keep_before(index_file: Path, prev: dict, profile_id: str) -> None:
+    """The game was updated since the last import: keep that one, with the player's keys as
+    they were, until its moved keybinds are fixed. Keys lost in an update before this one,
+    and not fixed yet, stay in it."""
+    if not prev.get("actions") or prev.get("profile_id") == profile_id:
+        return
+    path = index_file.with_name(BEFORE_FILE)
+    try:
+        older = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+        have = {a["id"]: a for a in prev["actions"]}
+        for a in older.get("actions", []):
+            mine = have.get(a["id"])
+            if mine is None:
+                prev["actions"].append(a)
+            elif not any(b.get("source") == "user" for b in mine["binds"]):
+                mine["binds"] = a["binds"]
+        _atomic_write(path, json.dumps(prev, indent=1).encode("utf-8"))
+    except (OSError, ValueError, KeyError, TypeError):
+        pass  # never in the way of an import
+
+
+def take_before(path: Path) -> bytes | None:
+    """Fixed, or nothing to fix: forget the kept import. Returns it, for Undo."""
+    try:
+        data = path.read_bytes()
+        path.unlink()
+        return data
+    except OSError:
+        return None
+
+
+def put_before(path: Path, data: bytes) -> None:
+    _atomic_write(path, data)
+
+
 def import_channel(
     channel: Path,
     *,
@@ -155,10 +194,13 @@ def import_channel(
 
     index_file = cache_dir / "actions.json"
     previous_ids = None
+    profile_id = hashlib.sha1(extracted.profile_xml, usedforsecurity=False).hexdigest()
     if index_file.is_file():
         try:
             prev = json.loads(index_file.read_text(encoding="utf-8"))
             previous_ids = {a["id"] for a in prev.get("actions", [])}
+            if not include_hidden:
+                keep_before(index_file, prev, profile_id)
         except (OSError, ValueError, KeyError):
             previous_ids = None
 
@@ -173,7 +215,10 @@ def import_channel(
         used_custom_binds=user is not None,
     )
     if not include_hidden:
-        _atomic_write(index_file, json.dumps(index.to_json(), indent=1).encode("utf-8"))
+        _atomic_write(
+            index_file,
+            json.dumps({**index.to_json(), "profile_id": profile_id}, indent=1).encode("utf-8"),
+        )
     return index
 
 

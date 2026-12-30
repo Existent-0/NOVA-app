@@ -22,6 +22,7 @@ class Bridge(QObject):
     scan = Signal(object)  # signatures.Scan: a mining scan value read on screen
     contract_page = Signal(object)  # (title, objectives) read off a mobiGlas contract page
     partial = Signal(str)  # the words so far, while push-to-talk is held
+    headtrack = Signal(object)  # head tracking's status dict, a few times a second
     _call = Signal(object)
 
     def __init__(self, service: VoiceService) -> None:
@@ -41,6 +42,7 @@ class Bridge(QObject):
         service.on_scan.append(self.scan.emit)
         service.on_contract_page.append(self.contract_page.emit)
         service.on_partial.append(self.partial.emit)
+        service.on_headtrack.append(self.headtrack.emit)
         self._call.connect(self._run)
 
     def later(self, fn) -> None:

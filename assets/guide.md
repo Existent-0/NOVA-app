@@ -76,6 +76,12 @@ With sticks (HOTAS, HOSAS, HOSAM or HOTAM), the builder first asks you to press 
 
 Axes work the same way: for Pitch, move the axis you want the way that should raise the nose. Pull back or push forward, whichever feels right; NOVA sees which way you went and tells the game whether to read that axis the other way round. A bar shows the axis it hears, and **⋯ › Invert** flips it if it came out the wrong way. Pitch, yaw, roll, and the strafe directions (including up and down) can go on an axis, on two buttons, or both. For the speed and acceleration limits, pick **Throttle Lever** or **Spring-Back Stick**. With a lever, the limit sits wherever you leave it. With a stick that springs back to the middle, pushing raises or lowers the limit, and letting go keeps it there. Gamepads come in a later update.
 
+### When a Game Update Moves Your Keybinds
+
+A Star Citizen update can move a keybind to another group. The game then forgets your key for it, and commands made for it can't run. Update 5.0 did this to every door, door lock, and port lock keybind.
+
+NOVA shows a banner when this happens. Click **Fix Them**, and it puts your keys back in the game, sticks included, and moves your commands and Sequence steps to the new keybinds. **Details** lists every change first. A command whose old key can't be found gets a free one. NOVA never replaces a key you've set since, and never takes one that something else uses. It saves a backup first, and **Undo** puts everything back. If Star Citizen is running, your keys go back when you close it. Macro Pad buttons keep working on their own.
+
 ### Stick Setup Guide (Beta)
 
 Star Citizen can't use a stick button as a modifier, so a stick only does as much as it has buttons. Three free Windows tools fix that: **Joystick Gremlin** reads your real sticks and, while you hold one button, gives every other button a second job; **vJoy** makes the virtual sticks Gremlin sends to; **HidHide** hides your real sticks from the game, so it never gets the same press twice.
@@ -295,7 +301,18 @@ What it changes:
 - **Callouts** (experimental) speak up as you play when your reply voice is one of NOVA's characters: arrivals, damage, low fuel, falling oxygen, and more. See [Sound](#sound).
 - **Live Status** keys on a macro pad show readings like quantum time left. See [Macro Pad](#macro-pad).
 
-It only reads. Nothing in the game is pressed because of it, and what it reads stays in memory on your PC. Without it, or if a game patch changes what the game reports, NOVA goes back to reading the screen and the log. Turn it off in **Settings › General › Use Telemetry**.
+What it reads stays in memory on your PC, and never makes NOVA press anything. Without it, or if a game patch changes what the game reports, NOVA goes back to reading the screen and the log. Turn it off in **Settings › General › Use Telemetry**.
+
+### Game Actions
+
+Star Citizen can also do some actions itself when NOVA asks: landing gear, lights, doors, power, flight assists, and more. Set **Game Telemetry Actions** to **Yes**, next to **Game Telemetry** in the game. Your commands, Macro Pad buttons, and Sequences then use it wherever they can.
+
+- **No key needed.** Commands for these actions work even with nothing bound, or bound only to your stick. The Commands page says so on each one.
+- **Everything else presses its key**, as before. So do keys that stay down until you let go, and commands where you've set your own hold time.
+- **You start every action.** NOVA asks the game only when you give a command, press a button, or run a Sequence.
+- **The game can say no**, in a menu for example, or from the wrong seat. **Diagnostics** shows why.
+
+The **Game actions** line in **Diagnostics › Game Link** shows whether it's working, and each command's line there says **game action** when the game did it. To always press keys, turn off **Use game actions** in **Settings › General**.
 
 ## Settings
 
@@ -349,12 +366,12 @@ Here you choose how you talk to NOVA and how closely it listens. Under **How You
 
 #### Callouts
 
-Every character voice watches your ship and speaks up as you play, each in their own way. Callouts are experimental. Choose a character under **Reply voice**, then open **Callouts (Experimental)** on the Sound page to hear one. With the beeps, or a voice you made yourself, nothing speaks up. Callouts also need **Game Telemetry** on in the game (see [Game Link](#game-link)). Each one has its own switch:
+Every character voice watches your ship and speaks up as you play, each in their own way. Callouts are experimental. Choose a character under **Reply voice**, then open **Callouts (Experimental)** on the Sound page to hear one. With the beeps, or a voice you made yourself, nothing speaks up. Callouts also need **Game Telemetry** on in the game (see [Game Link](#game-link)). Each one has its own switch. Click **›** beside a callout for a switch for every notification in it, a **Play** button to hear each one, and its timing:
 
 | Callout | When it speaks |
 | --- | --- |
-| Quantum travel | About how long is left as you leave, then five, three, and one minute to go, and when you arrive. A time that comes within a minute of leaving is skipped, so a 3:30 trip goes from "less than four minutes" straight to one minute |
-| Landing | Once you've been down for about three seconds. The line fits the place: a station or city, or out on a planet or moon. At a station or city you also hear if the hull is damaged or either fuel is under half, unless you have a CrimeStat there |
+| Quantum travel | As you leave, how long the trip is, up to 15 minutes. Then when you arrive. Trips under 90 seconds are silent. Calls at 5, 3, and 1 minutes left are off to start with |
+| Landing | Once you've been down for about three seconds, and not again within 90 seconds of the last one. The line fits the place: a station or city, or out on a planet or moon. At a station or city you also hear if the hull is damaged or either fuel is under half, unless you have a CrimeStat there |
 | Shields | The first hit of a fight, and when they're down |
 | Hull damage | The first hit, then at 75%, 50%, and 25% |
 | Target lock | When someone targets your ship. Once, until you've been clear for 30 seconds, and not when you're already being hit |
@@ -363,9 +380,12 @@ Every character voice watches your ship and speaks up as you play, each in their
 | Low fuel | Hydrogen and quantum fuel, at 25% and 10% |
 | Low food and water | At 25% and 10% |
 | Oxygen dropping | As soon as it falls, then every few seconds until it holds steady |
+| Helmet off | Each time you leave your seat in a ship or vehicle with your helmet off, and anywhere you can't breathe without it. NOVA finds your helmet in the game's log, and stays quiet if it isn't sure |
 | Extreme conditions | When you've stepped out into dangerous heat, cold, or radiation, at most every 15 minutes for each |
 | CrimeStat | When it goes up, and when it's cleared |
 | Greetings | When you take the controls of a ship, by the time of day on your PC, and after you die. It leaves you alone if you were in a ship within the last 15 minutes |
+
+**Minimum time before repeating** sets how long a callout waits before it says the same thing again. The line under it says what the wait is counted from: for **Shields**, for example, it's how long you go without a hit. **Minimum travel time**, under **Quantum travel**, sets the shortest trip it speaks about. The times in the table are the ones NOVA starts with. **Reset This Page** puts back only the callout you have open.
 
 Each character also has an answer of their own when you say "undock" while docked. The command still runs.
 
@@ -470,6 +490,36 @@ While a Sequence is turned off, or Macro Pad buttons are turned off in Settings,
 
 If **Install Plug-in** doesn't work, click **Show Plug-in Files** under **Install It Yourself**. The **Macro Pad Plug-ins** folder beside NOVA has one file for each: **NOVA for Elgato Stream Deck** and **NOVA for VSD Stream Dock**. Double-click yours. If NOVA still doesn't appear, quit the macro pad's app from the system tray and open it again. When NOVA updates, the page offers **Update Plug-in**.
 
+### Head Tracking
+
+Turn your head and your character's head turns. NOVA does this with an ordinary webcam: it finds your face in the camera's picture, works out which way your head points, and tells Star Citizen the way a TrackIR would. It replaces running AITrack and opentrack together.
+
+**Setting it up.** Open **Settings › Head Tracking** and click **Set Up**. It takes about two minutes:
+
+1. **Your Camera.** You should see yourself with a mask drawn over your face. The first time, click **Download** to fetch two model files (20 MB).
+2. **Find Your Center.** Sit the way you play, look at the middle of the screen and click **Measure**.
+3. **Look Around.** Turn your head as far as is comfortable each way while you can still read the screen. Each side is measured by itself, so a camera off to one side still gives an even view.
+4. **Your Habits** (optional). Say a command, then lift a cup to your mouth. NOVA learns to tell the two apart on your camera, and holds the view while your mouth is covered.
+5. **In Star Citizen.** A list of the game's own head tracking options with a suggested value for each, beside what you have now. Untick any you'd like to keep, then click **Use These**. NOVA only changes them while the game is closed, keeps a copy of your options first, and **Put Mine Back** restores it. Two are needed for head tracking to work at all: the source set to **TrackIR**, and **FOIP** off.
+6. **Try It.** A head on the right turns the way your view will. Move the sliders until it feels right, then click **Turn On Head Tracking**.
+
+Then restart Star Citizen. The game looks for head tracking only when it starts.
+
+**While you play.** The camera is on only while Star Citizen is running. Recenter with the game's own recenter key or button: NOVA watches for it and recenters too. The game also has its own keys to switch head tracking on and off and to hold it; add a voice command for each with **Suggest a Keybind** if you like.
+
+- **A hand or a cup over your mouth** holds the view where it is until it's gone. Turning your head ends the hold straight away.
+- **Looking away for a moment** holds the view. After three seconds with no face, the view eases back to center and the Command Overlay says so.
+- **Sitting still** rests the tracker, so it uses very little of your PC until you move.
+- **As you play**, NOVA adjusts steadiness to the light and widens a range you keep turning past. **Keep my settings as they are** stops that.
+
+**The sliders.** **Left and right**, **Up** and **Down** set how far the view turns for a turn of your head. **Roll** tips the view when you tilt your head; at 0 the horizon stays level. **Steadiness** trades a little speed for a calmer view. **Still zone** is how far your head can move before the view does.
+
+**Getting the best from your camera.** Light on your face matters more than the camera: a lamp behind the monitor helps, and a bright window behind you hurts. A camera centered above or below the screen tracks best. Many webcams slow to 15 pictures a second in a dim room, which makes the view feel late. **Low-light boost** lifts a dark picture, but it can't add detail the camera never captured. A webcam trails a fast head turn slightly; infrared trackers don't.
+
+**opentrack and AITrack.** Close them while NOVA's head tracking is on. They use the same connection to the game, and the page warns you when opentrack is running. **Remove** on the page puts the game's TrackIR setting back to what it was before NOVA.
+
+**On Linux** head tracking is Experimental and hasn't been tried with the game yet. Start Star Citizen first, then turn head tracking on, then restart the game once. NOVA runs a small helper inside the game's Wine prefix while the game is running.
+
 ### Accessibility
 
 Ways to make NOVA easier to see, hear, speak to, and use. None of it changes how commands reach the game. The page is in the order below, starting with **Seeing**.
@@ -540,7 +590,7 @@ Changes are saved as you go, so there's no need to press Save unless you want to
 
 **It hears me but picks the wrong command.** Look at the Phrase Coach on the Diagnostics page. Usually two phrases sound too alike, and rewording one of them fixes it.
 
-**A command is recognized but nothing happens in the game.** Check the action has a keyboard or mouse bind in Star Citizen, then press **Refresh Binds**. If it's only bound to your stick, add a keyboard combo such as Left Alt + Left Shift + a letter. If **Only execute commands while game is in focus** is on, the game needs to be in front.
+**A command is recognized but nothing happens in the game.** Check the action has a keyboard or mouse bind in Star Citizen, then press **Refresh Binds**. If its line on the Diagnostics page says **game action**, turn off **Use game actions** in Settings › General to press the key instead. If it's only bound to your stick, add a keyboard combo such as Left Alt + Left Shift + a letter. If **Only execute commands while game is in focus** is on, the game needs to be in front.
 
 **Hold actions act like a tap.** The hold time may be too short for that action. Raise it in the command editor or the sequence step.
 
@@ -549,6 +599,12 @@ Changes are saved as you go, so there's no need to press Save unless you want to
 **A macro pad button shows a warning.** Click the button in the macro pad's app to see why in the panel under it. Usually NOVA isn't running, **Allow Macro Pad buttons** is off in Settings › Macro Pad, or the Sequence is turned off.
 
 **Mining Signatures never shows up.** Check that **Mining Signatures** is on in Settings › Overlays and that the game is in Borderless or Windowed mode. It only reads while Star Citizen is the active window and your ship is in scanning mode, with **SCN** showing under **SCM** or **NAV** left of the crosshair. It only shows values that match a real scan. A new value shows once it's been read twice in the same place, about a third of a second apart, and only a number on its own counts: not one inside a name like AX-4000-RT, or one in a column of numbers, like ammo counts. Still nothing? Go into scanning mode, scan a rock, then open **Diagnostics › Game Link**. The **Mining Signatures** line says what went wrong, or the last value it read and when.
+
+**Head tracking does nothing in the game.** Restart Star Citizen after turning it on: the game only looks at startup. In the game's options, set the head tracking source to **TrackIR** and turn **FOIP** off. Close opentrack if it's running. The Status line in **Settings › Head Tracking** says whether the game is reading it.
+
+**The view shakes or drifts.** Add light on your face first. Then raise **Steadiness** or **Still zone** in Settings › Head Tracking, and press your recenter key while looking at the middle of the screen.
+
+**Head tracking says the camera is in use.** Another app has the camera: a video call, OBS, or the game's own FOIP. Close it, then click **Show Camera** to try again.
 
 **Commands feel slow.** Try the Light speech model in Settings › Voice, and run the Speed Test to compare.
 
@@ -569,9 +625,11 @@ On Wayland desktops, NOVA can't tell which window is in front, so **Only execute
 
 The full privacy policy is in the menu under the logo: **Privacy Policy**.
 
-Game Link reads what Star Citizen reports about your character and ship through the game's own telemetry service, only on your PC. It keeps only the latest report, in memory, and never sends it anywhere. Turning off **Game Telemetry** in the game stops it.
+Game Link reads what Star Citizen reports about your character and ship through the game's own telemetry service, only on your PC. It keeps only the latest report, in memory, and never sends it anywhere. With **Use game actions** on, it also asks the game to do what you tell NOVA to do. Turning off **Game Telemetry** in the game stops it.
 
 NOVA listens only while you hold push-to-talk, or all the time if you pick Open Mic or Voice Activated. Audio is checked in memory and thrown away straight after. Nothing you say is recorded or sent anywhere, and the text it hears is only saved where you put it, like a note you dictate. NOVA goes online to check for updates, which you can turn off in Settings › General, and, while UEX Lookup is on, to ask UEX for prices while UEX Lookup is open or when you ask for one, and for the distances between your Contract Board stops. A request names only the commodity, item, or vehicle, or the places your contracts go to.
+
+With **Head Tracking** on, NOVA uses your camera while Star Citizen is running, and while you have the camera picture open in Settings. Pictures are read in memory to find which way your head points, then thrown away. They are never saved or sent. Only three angles reach the game.
 
 With **Allow Macro Pad buttons** on, NOVA listens for the macro pad plug-ins on this PC only. Other computers can't reach it, and the plug-in proves who it is with a code that changes every time NOVA starts and is kept in your Windows profile, where other accounts on the PC can't read it. Websites open in your browser can't use it.
 

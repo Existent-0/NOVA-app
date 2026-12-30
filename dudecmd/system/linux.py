@@ -308,6 +308,11 @@ def game_running() -> bool:
     return False
 
 
+def game_up() -> bool:
+    """game_running() for a check that repeats."""
+    return game_running()
+
+
 def gremlin_folder():
     """Joystick Gremlin is a Windows tool."""
     return None
@@ -405,3 +410,179 @@ def input_hooks(callback):
     from dudecmd.system.linux_input import EvdevHooks
 
     return EvdevHooks(callback)
+
+
+# -- head tracking --
+
+CAMERA_API = "CAP_ANY"  # which of OpenCV's ways of opening a webcam to use
+
+
+def list_cameras() -> list[tuple[str, str]]:
+    """Linux numbers cameras with gaps (/dev/video0, video2...), which a plain list can't
+    say, so the page keeps its numbered choices here."""
+    return []
+
+
+HEAD_POSE_SIZE = 108  # opentrack's block, read by its DLL
+HEAD_POSE_FILE = "/dev/shm/nova-headtrack"
+# The game's AppImage or checkout folder can move, and Wine has to find these files at
+# the same path every time, so they're copied to NOVA's settings folder first.
+COPY_HEAD_TRACKING_FILES = True
+TRACKIR_KEY = r"Software\NaturalPoint\NATURALPOINT\NPClient Location"
+BRIDGE_EXE = "nova-headtrack-bridge.exe"
+_START_THE_GAME = (
+    "Start Star Citizen first. NOVA sets head tracking up through the game's own Wine, "
+    "and the game needs one restart after that."
+)
+
+
+def head_pose_memory():
+    """A file in /dev/shm. The bridge (start_head_pose_bridge) copies it into the Wine
+    shared memory the game's DLL reads."""
+    import mmap
+
+    fd = os.open(HEAD_POSE_FILE, os.O_RDWR | os.O_CREAT, 0o600)
+    try:
+        os.ftruncate(fd, HEAD_POSE_SIZE)
+        return mmap.mmap(fd, HEAD_POSE_SIZE)
+    finally:
+        os.close(fd)
+
+
+def wine_path(path) -> str:
+    """A Linux path the way a program under Wine names it."""
+    return "Z:" + str(path).replace("/", "\\")
+
+
+def head_tracking_folder_text(folder) -> str:
+    """The folder as the registry value wants it: forward slashes, a slash at the end."""
+    return "Z:" + str(folder).rstrip("/") + "/"
+
+
+def _game_pid() -> int | None:
+    from dudecmd.system import GAME_EXE
+
+    proc = Path("/proc")
+    for d in proc.iterdir() if proc.exists() else ():
+        if not d.name.isdigit():
+            continue
+        try:
+            comm = (d / "comm").read_text(errors="replace").strip().lower()
+            cmd = (d / "cmdline").read_bytes().replace(b"\x00", b" ").decode(errors="replace")
+        except OSError:
+            continue
+        if comm == GAME_EXE or GAME_EXE in cmd.lower().replace("\\", "/"):
+            return int(d.name)
+    return None
+
+
+def _game_wine(pid: int | None = None, proc: Path = Path("/proc")) -> tuple[str, dict] | None:
+    """(the Wine program the running game uses, its environment), so anything NOVA
+    starts lands in the same Wine prefix and the same Wine server as the game."""
+    pid = pid if pid is not None else _game_pid()
+    if pid is None:
+        return None
+    try:
+        raw = (proc / str(pid) / "environ").read_bytes()
+    except OSError:
+        return None
+    env = dict(
+        item.split("=", 1) for item in raw.decode(errors="replace").split("\x00") if "=" in item
+    )
+    loader = env.get("WINELOADER") or ""
+    if not loader:
+        with contextlib.suppress(OSError):
+            exe = os.readlink(proc / str(pid) / "exe")
+            loader = exe.removesuffix("-preloader")
+    if not loader or "WINEPREFIX" not in env:
+        return None
+    env["WINEDEBUG"] = "-all"
+    return loader, env
+
+
+def _wine_prefix() -> Path | None:
+    """The game's Wine prefix: the running game's, or else the one around the game folder."""
+    game = _game_wine()
+    if game:
+        return Path(game[1]["WINEPREFIX"])
+    for folder in game_folder_candidates():
+        if folder.is_dir():
+            for parent in folder.parents:
+                if parent.name == "drive_c":
+                    return parent.parent
+    return None
+
+
+def _read_user_reg(text: str, key: str, name: str) -> str | None:
+    """One string value from the text of a Wine prefix's user.reg."""
+    section = "[" + key.replace("\\", "\\\\").lower() + "]"
+    inside = False
+    for line in text.splitlines():
+        if line.startswith("["):
+            inside = line.lower().startswith(section)
+        elif inside and line.lower().startswith(f'"{name.lower()}"="'):
+            value = line.split("=", 1)[1].strip()[1:-1]
+            return value.replace("\\\\", "\\").replace('\\"', '"') or None
+    return None
+
+
+def trackir_library_folder() -> str | None:
+    prefix = _wine_prefix()
+    if prefix is None:
+        return None
+    try:
+        text = (prefix / "user.reg").read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    return _read_user_reg(text, TRACKIR_KEY, "Path")
+
+
+def set_trackir_library_folder(folder: str | None) -> None:
+    """Through the game's own Wine, so the game has to be running. None removes it."""
+    from dudecmd.system.events import SystemProblem
+
+    game = _game_wine()
+    if game is None:
+        if folder is None and trackir_library_folder() is None:
+            return
+        raise SystemProblem(_START_THE_GAME)
+    loader, env = game
+    key = "HKCU\\" + TRACKIR_KEY
+    if folder is None:
+        cmd = [loader, "reg", "delete", key, "/v", "Path", "/f"]
+    else:
+        cmd = [loader, "reg", "add", key, "/v", "Path", "/t", "REG_SZ", "/d", folder, "/f"]
+    try:
+        done = subprocess.run(cmd, env=env, capture_output=True, timeout=60)  # noqa: S603
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise SystemProblem(f"Wine wouldn't let NOVA set up head tracking ({e}).") from e
+    if done.returncode != 0 and folder is not None:
+        raise SystemProblem("Wine wouldn't let NOVA set up head tracking.")
+
+
+def start_head_pose_bridge(folder):
+    """Start the bridge in the game's Wine prefix. `folder` holds the bridge program.
+    Returns the process (stop it with terminate()), or None when the game isn't running."""
+    game = _game_wine()
+    if game is None:
+        return None
+    loader, env = game
+    cmd = [loader, wine_path(Path(folder) / BRIDGE_EXE), wine_path(HEAD_POSE_FILE)]
+    try:
+        return subprocess.Popen(  # noqa: S603
+            cmd, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+        )
+    except OSError:
+        log.warning("Couldn't start the head tracking bridge", exc_info=True)
+        return None
+
+
+def opentrack_running() -> bool:
+    """opentrack writes to the same shared memory NOVA's head tracking does."""
+    proc = Path("/proc")
+    for d in proc.iterdir() if proc.exists() else ():
+        if d.name.isdigit():
+            with contextlib.suppress(OSError):
+                if (d / "comm").read_text(errors="replace").strip().lower() == "opentrack":
+                    return True
+    return False

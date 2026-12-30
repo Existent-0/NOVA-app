@@ -250,7 +250,13 @@ def test_nothing_presses_an_action_because_of_a_frame():
         if isinstance(fn, ast.FunctionDef) and fn.name != "trigger":
             names = {getattr(c.func, "attr", "") for c in ast.walk(fn) if isinstance(c, ast.Call)}
             assert "TriggerGameAction" not in names and "trigger" not in names, fn.name
-    assert "trigger" not in _calls(ROOT / "dudecmd" / "ui" / "game_link_panel.py")
+    # And in the whole app, only the player's own commands reach it: one caller of trigger(),
+    # and only the pipeline calls that.
+    for f in (ROOT / "dudecmd").rglob("*.py"):
+        name, calls = f.relative_to(ROOT / "dudecmd").as_posix(), _calls(f)
+        assert "trigger" not in calls or name == "input/game_action.py", name
+        assert "perform" not in calls or name == "pipeline.py", name
+        assert "GameActions" not in calls or name == "service.py", name
 
 
 def test_telemetry_never_leaves_the_pc():
@@ -267,7 +273,7 @@ def test_telemetry_never_leaves_the_pc():
 def test_game_link_is_on_by_default():
     from dudecmd.store.config import DEFAULTS
 
-    assert DEFAULTS["game_link"] == {"enabled": True}
+    assert DEFAULTS["game_link"] == {"enabled": True, "actions": True, "actions_told": False}
 
 
 def test_schema_is_cigs_with_its_licence():
@@ -390,3 +396,25 @@ def test_a_seat_with_no_mode_told_leaves_it_to_the_hud(monkeypatch):
     r = reader_mod.ScreenReader(lambda _s: None, game=lambda: situation.live(_Link(f)))
     r.scanning_mode(100.0)
     assert calls and r.mode_source == "hud"
+
+
+def test_a_game_that_goes_quiet_is_noticed_once_and_with_one_watcher(monkeypatch):
+    import threading
+
+    monkeypatch.setattr(client, "STALE_S", 0.4)
+    monkeypatch.setattr(client, "RETRY_S", (0.1,))
+    with replay.FakeGame(interval=0.02) as g:
+        link = client.Link(lambda: [], port=g.port, secret=lambda: g.passphrase)
+        link.start()
+        try:
+            assert wait_for(lambda: link.frames > 40)  # well past STALE_S: still connected
+            assert link.status == client.CONNECTED and g.streams == 1
+            names = [t.name for t in threading.enumerate()]
+            assert names.count("game-link-watch") == 1
+            g.interval = 1.0  # stalled: the connection is open, and nothing comes
+            assert wait_for(lambda: link.status == client.WAITING)
+            g.interval = 0.02
+            assert wait_for(lambda: link.status == client.CONNECTED and g.streams > 1)
+        finally:
+            link.stop()
+    assert wait_for(lambda: "game-link-watch" not in [t.name for t in threading.enumerate()])

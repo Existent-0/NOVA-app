@@ -69,12 +69,15 @@ class PlannedStep:
     label: str
     plan: Plan | None = None  # None: wait step, or an action that can't be pressed
     problem: str = ""  # why an action step will be skipped
+    game: bool = False  # it has no key, but the game can do it itself
 
     @property
     def runnable(self) -> bool:
         if self.step.type in (*TEXT_STEPS, TYPE_STEP):
             return not self.problem
-        return self.step.type in (WAIT_STEP, MESSAGE_STEP, *MOUSE_STEPS) or self.plan is not None
+        return self.step.type in (WAIT_STEP, MESSAGE_STEP, *MOUSE_STEPS) or (
+            self.plan is not None or self.game
+        )
 
     @property
     def duration_ms(self) -> int:
@@ -91,8 +94,10 @@ class PlannedStep:
             from dudecmd.sequences.type_text import duration_ms
 
             return duration_ms(self.step) + self.step.delay_after_ms
-        if self.step.type == MESSAGE_STEP or self.plan is None:
+        if self.step.type == MESSAGE_STEP:
             return 0
+        if self.plan is None:
+            return self.step.delay_after_ms + (self.step.hold_ms or 0) if self.game else 0
         if self.step.held:  # the key goes down (or up) and the sequence carries on
             return self.step.delay_after_ms
         return self.plan.duration_ms + self.step.delay_after_ms
@@ -116,7 +121,7 @@ class SequencePlan:
         return sum(
             1
             for s in self.steps
-            if (s.step.type == ACTION_STEP and s.plan is not None)
+            if (s.step.type == ACTION_STEP and s.runnable)
             or s.step.type in MOUSE_STEPS
             or (s.step.type in (*TEXT_STEPS, TYPE_STEP) and s.runnable)
         )
@@ -131,7 +136,9 @@ def plan_sequence(
     actions: dict[str, Action],
     modes: dict,
     timing: TimingSettings | None = None,
+    game=None,
 ) -> SequencePlan:
+    """game: input.game_action.GameActions, which can do some steps that have no key."""
     from dudecmd.pipeline import bind_from_key, choose_bind, key_label
 
     timing = timing or TimingSettings()
@@ -179,7 +186,10 @@ def plan_sequence(
             label = action.label
             bind = choose_bind(action, step.bind_choice, timing.prefer_device)
             if bind is None:
-                out.append(PlannedStep(i, step, label, problem="no keyboard or mouse bind"))
+                if game is not None and game.call(action.id, None, step.hold_ms, bool(step.held)):
+                    out.append(PlannedStep(i, step, label, game=True))
+                else:
+                    out.append(PlannedStep(i, step, label, problem="no keyboard or mouse bind"))
                 continue
         try:
             plan = build_plan(bind, modes, timing, hold_ms=step.hold_ms)
@@ -226,9 +236,12 @@ def run_sequence(
     rng: random.Random | None = None,
     on_message: Callable[[SequenceStep], None] | None = None,
     finder=None,
+    game: Callable | None = None,
 ) -> SequenceResult:
-    """`finder` looks for text in the game window for text steps (a TextFinder from
-    dudecmd.ocr.find); None while Optical Character Recognition is off."""
+    """`game` has the game do an action step itself: called with the step and its key press,
+    it returns the result, or None to press the key. `finder` looks for text in the game
+    window for text steps (a TextFinder from dudecmd.ocr.find); None while Optical
+    Character Recognition is off."""
     result = SequenceResult(OK)
     result.skipped = [f"{s.number}. {s.label}: {s.problem}" for s in sp.skipped]
     if sp.too_long:
@@ -256,6 +269,7 @@ def run_sequence(
             rng,
             on_message,
             finder,
+            game,
         )
     finally:
         for keys in reversed(list(kept.values())):  # never leave a key down
@@ -313,6 +327,7 @@ def _run_steps(
     rng,
     on_message,
     finder=None,
+    game=None,
 ) -> None:
     for ps in sp.steps:
         if not ps.runnable:
@@ -360,7 +375,19 @@ def _run_steps(
                 sender.release(k)
             status, reason = OK, ""
         else:
-            r = play(ps.plan, sender, guard=guard, abort=abort, sleep=sleep)
+            r = None
+            if game is not None and ps.step.action_id != GENERIC:
+                r = game(ps.step, ps.plan)
+            if r is None and ps.plan is not None:
+                r = play(ps.plan, sender, guard=guard, abort=abort, sleep=sleep)
+            if r is None or r.status not in (OK, ABORTED, GUARD_FAILED):
+                # The game wouldn't do this one. The rest go on, as they do after a key press
+                # the game ignores.
+                result.skipped.append(f"{ps.number}. {ps.label}: {r.reason if r else 'no key'}")
+                if ps.step.delay_after_ms and not sleep(_gap(ps.step.delay_after_ms, rng), abort):
+                    result.status, result.reason = ABORTED, "Aborted."
+                    break
+                continue
             held.update(r.skipped_held)
             status, reason = r.status, r.reason
         if status == GUARD_FAILED:

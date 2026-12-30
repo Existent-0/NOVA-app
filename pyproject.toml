@@ -34,6 +34,8 @@ Issues = "https://github.com/Existent-0/NOVA-app/issues"
 Donate = "https://ko-fi.com/existent_0"
 
 [project.optional-dependencies]
+# Head tracking's camera and face model (Apache-2.0). It brings OpenCV with it.
+headtrack = ["mediapipe>=0.10.14"]
 # av: tests compare the decoder with it. soundfile: writes the voice packs' Ogg files.
 dev = [
     "pytest>=8", "ruff>=0.5", "pyinstaller>=6.6", "av>=12", "soundfile>=0.12",
@@ -55,6 +57,7 @@ include = ["dudecmd*"]
 
 [tool.setuptools.package-data]
 dudecmd = ["binds/*.json", "binds/device_maps/*", "gamelog/*.json", "market/*.json",
+           "headtrack/data/*.json",
            "routes/*.json", "telemetry/schema/*.txt"]
 
 [tool.ruff]

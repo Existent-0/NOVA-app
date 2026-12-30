@@ -193,6 +193,10 @@ def step_text(ps: PlannedStep | None, step: SequenceStep, number: int, label_: s
                 text += "   · tap"
             if step.delay_after_ms:
                 text += f", then {step.delay_after_ms} ms"
+        elif ps is not None and ps.game:
+            text += "   · no key needed"
+            if step.delay_after_ms:
+                text += f", then {step.delay_after_ms} ms"
         elif ps is not None:
             text += f"   · ⚠ skipped: {ps.problem}"
     if not step.enabled:
@@ -918,6 +922,7 @@ class SequenceEditor(FitScroll):
             {a.id: a for a in self.service.index.actions},
             self.service.index.activation_modes,
             self._timing(),
+            getattr(self.service.pipeline, "game", None),
         )
 
     def _timing(self) -> TimingSettings:
@@ -1139,6 +1144,12 @@ class SequenceEditor(FitScroll):
 
     def _show_press(self, st: SequenceStep) -> None:
         ps = next((p for p in self._plan().steps if p.step is st), None)
+        if ps is not None and ps.game:
+            self.press_info.setText("The game does this itself, so it needs no key.")
+            self.press_info.setStyleSheet("")
+            self.hold_row.setVisible(False)
+            self.goto_btn.setVisible(False)
+            return
         if ps is None or ps.plan is None:
             why = ps.problem if ps else "step is off"
             self.press_info.setText(

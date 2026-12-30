@@ -50,7 +50,7 @@ UNBOUND = [
     f"{FLIGHT}/v_retract_landing_system",
     f"{FLIGHT}/v_vtol_on",
     f"{FLIGHT}/v_vtol_off",
-    "spaceship_general/v_open_all_doors",
+    "seat_general/v_open_all_doors",
 ]
 
 

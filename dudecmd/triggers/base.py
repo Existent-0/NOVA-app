@@ -166,9 +166,14 @@ class HookTriggerSource:
         # Set by the service: True while a note of ours is being typed in and our window is
         # in front. Then our own keys work but don't also type (or flip Caps Lock).
         self.hold_back: Callable[[], bool] = lambda: False
+        # Told about every key and button, NOVA's own presses included. It only looks:
+        # nothing it does holds a key back. (Head tracking watches the recenter key.)
+        self.observer: Callable[[object], None] | None = None
 
     def _on_event(self, e) -> bool:
         """Returns True to hold the key back from everything else (Windows only)."""
+        if self.observer is not None:
+            self.observer(e)
         if e.ours:
             return False
         if e.kind == "key":

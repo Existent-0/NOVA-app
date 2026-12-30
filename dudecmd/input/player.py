@@ -29,6 +29,7 @@ class PlayResult:
     status: str
     reason: str = ""
     skipped_held: list[str] = field(default_factory=list)
+    via: str = ""  # how, when it wasn't a key press (input.game_action)
 
     @property
     def ok(self) -> bool:

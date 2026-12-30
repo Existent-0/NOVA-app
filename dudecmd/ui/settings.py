@@ -106,6 +106,7 @@ PAGES = (
     ("Commands", "keyboard"),
     ("Overlays", "overlay"),
     ("Macro Pad", "macro-pad"),
+    ("Head Tracking", "head-tracking"),
     ("Accessibility", "accessibility"),
 )
 # Older page names (the tour, Quick Search, other windows) open the page that has them now.
@@ -140,6 +141,7 @@ RESET = {
         ("ui", "whats_new"),
         ("updates", "check_on_start"),
         ("starstrings", "enabled"),
+        ("game_link", "actions"),
     ],
     "Hotkeys": [
         ("behavior", k)
@@ -181,6 +183,8 @@ RESET = {
         ("feedback", "repeat_on"),
         ("feedback", "unavailable_on"),
         ("feedback", "callouts"),
+        ("feedback", "callout_notices"),
+        ("feedback", "callout_times"),
     ],
     "Commands": [
         ("behavior", "only_when_game_focused"),
@@ -225,6 +229,13 @@ RESET = {
         ("notes", k) for k in ("show_phrases", "hide_phrases", "edit_phrases", "dictate_phrases")
     ],
     "Macro Pad": [("streamdeck", "enabled"), ("streamdeck", "on_overlay")],
+    "Head Tracking": [
+        ("head_tracking", "boost"),
+        ("head_tracking", "far_turns"),
+        ("head_tracking", "keep_settings"),
+        ("head_tracking", "overlay_notes"),
+        ("head_tracking", "profile"),
+    ],
     "Accessibility": [
         ("access", k)
         for k in (
@@ -495,8 +506,10 @@ class SettingsDialog(QDialog):
         outer.addLayout(foot)
 
         from dudecmd.ui.access_page import AccessPage
+        from dudecmd.ui.headtrack_page import HeadTrackPage
 
         self.access_page = AccessPage(self)
+        self.headtrack_page = HeadTrackPage(self)
         builders = {
             "General": self._general,
             "Hotkeys": self._hotkeys,
@@ -505,6 +518,7 @@ class SettingsDialog(QDialog):
             "Commands": self._commands,
             "Overlays": self._overlay,
             "Macro Pad": self._streamdeck,
+            "Head Tracking": self.headtrack_page.build,
             "Accessibility": self.access_page.build,
         }
         # Only the page you open is built straight away; the rest follow one at a time
@@ -816,6 +830,11 @@ class SettingsDialog(QDialog):
         """Put the page on show back to how NOVA starts out, and save it."""
         from dudecmd.store.config import DEFAULTS
 
+        shown = self.stack.currentWidget()
+        kind = shown.widget().property("callout") if isinstance(shown, QScrollArea) else None
+        if kind:
+            self._reset_callout(kind)
+            return
         name = self.current_page()
         c = self.result_config()
         for section, key in RESET.get(name, []):
@@ -941,6 +960,16 @@ class SettingsDialog(QDialog):
             "Improves NOVA performance.",
             self.game_link_on,
             keywords="game link telemetry location scanning mode",
+        )
+        self.game_actions_on = Switch(
+            "Use game actions", bool((self.cfg.get("game_link") or {}).get("actions", True))
+        )
+        g.row(
+            "Use game actions",
+            "Asks the game instead of pressing a key, where it can. Needs Game Telemetry "
+            "Actions on in the game.",
+            self.game_actions_on,
+            keywords="game link telemetry actions trigger keybind press",
         )
         self._starstrings_row(g)
         self.folders_row = g.row(
@@ -1729,12 +1758,12 @@ class SettingsDialog(QDialog):
         self.unavailable_on = Switch("A command has no keybind", fb["unavailable_on"])
         g.row("A command has no keybind", "", self.unavailable_on)
 
-        from dudecmd.telemetry.callouts import GUIDE_VOICE, KINDS
+        from dudecmd.telemetry.callouts import GUIDE_VOICE, KINDS, NOTICES
 
         g = self.callouts_group = self._group(lay, "Callouts (Experimental)")
         self.guide_play = LinkButton("Play", "Plays a random callout")
         set_icon(self.guide_play, "play")
-        self.guide_play.clicked.connect(self._sample_callout)
+        self.guide_play.clicked.connect(lambda _c=False: self._sample_callout())
         g.add_action(self.guide_play)
         self.guide_use = QPushButton(f"Use {GUIDE_VOICE}")
         self.guide_use.setToolTip(f"Makes {GUIDE_VOICE} your reply voice and turns callouts on")
@@ -1747,9 +1776,19 @@ class SettingsDialog(QDialog):
         )
         on = fb.get("callouts") or {}
         self.callout_switches = {}
+        # What was changed on the callouts' own pages. Those pages are built when opened.
+        self._callout_notices = dict(fb.get("callout_notices") or {})
+        self._callout_times = dict(fb.get("callout_times") or {})
         for key, name, hint in KINDS:
             s = self.callout_switches[key] = Switch(name, bool(on.get(key, True)))
-            g.row(name, hint, s, keywords="callout warning alert voice")
+            inside = " ".join(n.name for n in NOTICES if n.kind == key)
+            g.row(
+                name,
+                hint,
+                s,
+                opens=lambda _c=False, k=key: self._open_callout(k),
+                keywords=f"callout warning alert voice notification time repeat {inside}",
+            )
         lay.addStretch(1)
 
         self.pack.changed.connect(self._pack_changed)
@@ -1827,6 +1866,83 @@ class SettingsDialog(QDialog):
             text = "Choose a character voice to have it watch your ship and speak up as you play."
         self.callouts_group.set_fold(text, dim=not speaks)
 
+    def _open_callout(self, kind: str) -> None:
+        """A callout's own page: a switch for each notification in it, and its timing."""
+        from dudecmd.telemetry.callouts import KINDS
+
+        name = next(n for k, n, _h in KINDS if k == kind)
+        if name not in self._sub_parent:
+            self._building = "Sound"
+            self._sub(name, self._callout_page(kind))
+        page_w = self.subs[name].widget()
+        on = self.callout_switches[kind].isChecked()
+        for g in page_w.findChildren(SettingsGroup):
+            g.set_dim(not on, f"Turn on {name} on the Sound page to use these.")
+        self.open_sub(name)
+
+    def _callout_page(self, kind: str) -> QWidget:
+        from dudecmd.telemetry.callouts import KINDS, NOTICES, TIMINGS
+
+        _k, name, hint = next(k for k in KINDS if k[0] == kind)
+        w, lay = page(name, hint, back=("Sound", lambda: self.nav_to("Sound")))
+        w.setProperty("callout", kind)
+        notices = [n for n in NOTICES if n.kind == kind]
+        if len(notices) > 1:  # with only one, the switch on the Sound page is the same thing
+            g = self._group(lay, "Notifications")
+            for n in notices:
+                s = Switch(n.name, bool(self._callout_notices.get(n.key, n.on)))
+                s.toggled.connect(
+                    lambda on, n=n: self._keep_change(self._callout_notices, n.key, on, n.on)
+                )
+                play = LinkButton("Play", "Plays one of its lines")
+                play.setAccessibleName(f"Play {n.name}")
+                play.clicked.connect(lambda _c=False, n=n: self._sample_callout(n.clips))
+                row = g.row(n.name, n.hint, play, s)
+                row.name_label.setBuddy(s)
+        times = [t for t in TIMINGS if t.kind == kind]
+        if times:
+            g = self._group(lay, "Timing")
+            for t in times:
+                unit = 60 if t.minutes else 1
+                box = QSpinBox()
+                box.setRange(t.least // unit, t.most // unit)
+                box.setSuffix(" minutes" if t.minutes else " seconds")
+                if not t.least:
+                    box.setSpecialValueText("No minimum" if t.key == "trip" else "No wait")
+                box.setSingleStep(1 if t.minutes or t.most <= 60 else 5)
+                box.setValue(int(self._callout_times.get(t.key, t.default)) // unit)
+                box.valueChanged.connect(
+                    lambda v, t=t, u=unit: self._keep_change(
+                        self._callout_times, t.key, v * u, t.default
+                    )
+                )
+                g.row(t.name, t.hint, _width(box, 150))
+        lay.addStretch(1)
+        return w
+
+    @staticmethod
+    def _keep_change(changes: dict, key: str, value, default) -> None:
+        """Only what differs from how NOVA starts out is saved."""
+        if value == default:
+            changes.pop(key, None)
+        else:
+            changes[key] = value
+
+    def _reset_callout(self, kind: str) -> None:
+        """Reset This Page on a callout's own page: only that callout."""
+        from dudecmd.telemetry.callouts import KINDS, NOTICES, TIMINGS
+
+        for changes, known in ((self._callout_notices, NOTICES), (self._callout_times, TIMINGS)):
+            for x in known:
+                if x.kind == kind:
+                    changes.pop(x.key, None)
+        name = next(n for k, n, _h in KINDS if k == kind)
+        self._sub_parent.pop(name)
+        old = self.subs[name].widget()
+        self._rows["Sound"] = [x for x in self._rows["Sound"] if not old.isAncestorOf(x[0])]
+        self._open_callout(kind)
+        self._autosave.start()
+
     def _use_guide(self) -> None:
         from dudecmd.telemetry.callouts import GUIDE_VOICE
 
@@ -1834,13 +1950,14 @@ class SettingsDialog(QDialog):
         self._pack_changed()
         self.callouts_group.open_up()
 
-    def _sample_callout(self) -> None:
+    def _sample_callout(self, clips=None) -> None:
+        """Play one of these moments' lines, or any callout."""
         from dudecmd.telemetry.callouts import GUIDE_VOICE, MOMENTS, makes_callouts
 
         pk = self._packs.get(self.pack.current() or "")
         if not makes_callouts(pk):
             pk = self._packs.get(GUIDE_VOICE)
-        have = [c for c in MOMENTS if pk is not None and pk.clips.get(c)]
+        have = [c for c in (clips or MOMENTS) if pk is not None and pk.clips.get(c)]
         if have:
             self._play_sample(pk.pick(self._rng.choice(have), self._rng))
 
@@ -3043,6 +3160,7 @@ class SettingsDialog(QDialog):
         c["channels"] = [self.channels.item(i).text() for i in range(self.channels.count())]
         c["active_channel"] = self.active.currentData() or None
         c.setdefault("game_link", {})["enabled"] = self.game_link_on.isChecked()
+        c["game_link"]["actions"] = self.game_actions_on.isChecked()
         c.setdefault("starstrings", {})["enabled"] = self.starstrings_on.isChecked()
         c.setdefault("binds", {})["reuse_across_situations"] = self.reuse_keys.isChecked()
         c["audio"]["input_device"] = self.mic.currentData()
@@ -3073,12 +3191,15 @@ class SettingsDialog(QDialog):
         f["aborted_on"] = self.aborted_on.isChecked()
         f["unavailable_on"] = self.unavailable_on.isChecked()
         f["callouts"] = {k: s.isChecked() for k, s in self.callout_switches.items()}
+        f["callout_notices"] = dict(self._callout_notices)
+        f["callout_times"] = dict(self._callout_times)
         f["repeat_volume"] = (
             None
             if self.repeat_volume.value() == self.volume.value()
             else self.repeat_volume.value() / 100
         )
         self.access_page.apply(c)
+        self.headtrack_page.apply(c)
         c["behavior"]["only_when_game_focused"] = self.focus_only.isChecked()
         c["behavior"]["tap_ms"] = self.tap.value()
         c["behavior"]["combine"] = self.combine.isChecked()

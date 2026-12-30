@@ -104,6 +104,16 @@ def self_test(out: str | None) -> int:
         lines.append(f"fonts: {fonts}")
         ok &= len(fonts) >= 2
         lines.append(f"theme: {theme.name}")
+        import importlib.util
+
+        if importlib.util.find_spec("mediapipe") is None:
+            lines.append("head tracking: the camera library isn't in this build")
+        else:
+            from dudecmd.headtrack.worker import check
+
+            works, said = check()
+            lines.append(f"head tracking: {said}")
+            ok &= works
     except Exception as exc:  # report anything, never crash silently
         import traceback
 
@@ -370,4 +380,9 @@ def restart_self() -> None:
 
 
 if __name__ == "__main__":
+    # Head tracking runs in a process of its own. In the built app that process starts
+    # from this same program, and this line is what sends it to its own work instead.
+    import multiprocessing
+
+    multiprocessing.freeze_support()
     sys.exit(main())

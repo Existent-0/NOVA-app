@@ -470,8 +470,8 @@ class CommandEditor(FitScroll):
         if a is None:
             self.title.setText(cmd.action_id if cmd else action_id)
             self.path.setText(
-                "This action is no longer in the game. A patch removed or renamed it, but "
-                "your command is kept in case it comes back."
+                "A game update removed this action, and nothing replaced it. Move your "
+                "phrases to another action, or remove this command."
             )
             self.status.setText(
                 f"<span style='color:{status_color(MISSING)}'>Missing action</span>"
@@ -482,7 +482,12 @@ class CommandEditor(FitScroll):
             self.path.setText("")
             st = STATUS_TEXT.get(a.status, a.status)
             tip = ""
-            if a.status == STATUS_JOYSTICK_ONLY:
+            game = getattr(self.service.pipeline, "game", None)
+            if a.status in (STATUS_JOYSTICK_ONLY, STATUS_UNBOUND) and (
+                game is not None and game.call(a.id, None)
+            ):
+                tip = "<br>The game does this itself, so your commands work without a key."
+            elif a.status == STATUS_JOYSTICK_ONLY:
                 tip = f"<br>{JOYSTICK_NOTE}"
             elif a.status == STATUS_UNBOUND:
                 tip = "<br>Bind a key in Star Citizen and your commands here will start working."

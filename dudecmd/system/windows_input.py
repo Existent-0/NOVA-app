@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import ctypes
 import os
+import threading
+import time
 from ctypes import wintypes
 
 from dudecmd.input.base import InputSender
@@ -469,6 +471,11 @@ kernel32.CreateToolhelp32Snapshot.restype = wintypes.HANDLE
 kernel32.CreateToolhelp32Snapshot.argtypes = (wintypes.DWORD, wintypes.DWORD)
 kernel32.Process32FirstW.argtypes = (wintypes.HANDLE, ctypes.POINTER(PROCESSENTRY32W))
 kernel32.Process32NextW.argtypes = (wintypes.HANDLE, ctypes.POINTER(PROCESSENTRY32W))
+kernel32.K32EnumProcesses.argtypes = (
+    ctypes.c_void_p,
+    wintypes.DWORD,
+    ctypes.POINTER(wintypes.DWORD),
+)
 user32.GetKeyboardLayout.restype = ctypes.c_void_p
 user32.GetKeyboardLayout.argtypes = (wintypes.DWORD,)
 user32.VkKeyScanExW.restype = ctypes.c_short
@@ -477,6 +484,10 @@ user32.VkKeyScanExW.argtypes = (ctypes.c_wchar, ctypes.c_void_p)
 
 def process_names() -> list[str]:
     """The file name of every running process ("StarCitizen.exe")."""
+    return [name for _pid, name in _processes()]
+
+
+def _processes() -> list[tuple[int, str]]:
     snap = kernel32.CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0)
     if not snap or snap == wintypes.HANDLE(-1).value:
         return []
@@ -486,11 +497,63 @@ def process_names() -> list[str]:
         entry.dwSize = ctypes.sizeof(PROCESSENTRY32W)
         ok = kernel32.Process32FirstW(snap, ctypes.byref(entry))
         while ok:
-            names.append(entry.szExeFile)
+            names.append((entry.th32ProcessID, entry.szExeFile))
             ok = kernel32.Process32NextW(snap, ctypes.byref(entry))
     finally:
         kernel32.CloseHandle(snap)
     return names
+
+
+def process_ids() -> list[int]:
+    size = 4096
+    while True:
+        ids, got = (wintypes.DWORD * size)(), wintypes.DWORD()
+        if not kernel32.K32EnumProcesses(ids, ctypes.sizeof(ids), ctypes.byref(got)):
+            return []
+        n = got.value // ctypes.sizeof(wintypes.DWORD)
+        if n < size:
+            return list(ids[:n])
+        size *= 2
+
+
+class ProcessWatch:
+    """process_names() for a check that repeats. On a PC with 570 processes one of those
+    took 85 ms of processor time, and this takes 5: Windows lists the IDs quickly, and only
+    a new one has its name looked up. An ID can be used again for another process, so the
+    whole list is read afresh every FRESH_S. Before writing to the game's files, ask
+    process_names(), which is never out of date."""
+
+    FRESH_S = 60.0
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._names: dict[int, str] = {}
+        self._fresh_at: float | None = None
+
+    def names(self) -> list[str]:
+        now = time.monotonic()
+        with self._lock:
+            ids = process_ids()
+            stale = self._fresh_at is None or now - self._fresh_at >= self.FRESH_S
+            if not stale and ids:
+                known = {i: self._names[i] for i in ids if i in self._names}
+                for i in ids:
+                    if i not in known:
+                        image = process_image(i)
+                        if image is None:  # not ours to open: only the full list names it
+                            stale = True
+                            break
+                        known[i] = image.rpartition("\\")[2]
+                self._names = known
+            if stale or not ids:
+                self._names = dict(_processes())
+                for i in ids:  # gone by the time the list was read: don't ask again
+                    self._names.setdefault(i, "")
+                self._fresh_at = now
+            return [n for n in self._names.values() if n]
+
+
+processes = ProcessWatch()
 
 
 # Characters that need AltGr (Ctrl + Alt) on layouts that have it: @ on German, € on

@@ -120,3 +120,6 @@ def _own_data_folder(tmp_path_factory, monkeypatch):
 
     if "DUDECMD_HOME" not in os.environ:
         monkeypatch.setenv("DUDECMD_HOME", str(tmp_path_factory.mktemp("home")))
+    # The import cache sits beside the settings, not in DUDECMD_HOME.
+    cache = tmp_path_factory.mktemp("cache")
+    monkeypatch.setattr("dudecmd.importer.channel.default_cache_root", lambda: cache)

@@ -11,10 +11,13 @@ that's playing.
 
 from __future__ import annotations
 
-from dudecmd.telemetry.callouts import DANGER, ROUTINE, Callout
+from dataclasses import replace
+
+from dudecmd.telemetry.callouts import DANGER, ROUTINE, Callout, said_as
 
 LATE_S = {0: 10.0, 1: 8.0, DANGER: 3.0}  # not said by then: leave it out
 LATE_CLIP_S = {"targeted": 3.0, "missilelock": 2.0}  # old news sooner than the rest
+HELMET_THEN_AIR_S = 4.0  # "you can't breathe here" already says why the oxygen falls
 GAP_S = 6.0  # quiet before a routine line
 # Newer news about these replaces the old: "hull at half", not "hull hit".
 LATEST = {"quantum", "missile", "oxygen", "crime"}
@@ -37,11 +40,21 @@ class Speaker:
         self.player = player
         self.waiting: list[tuple[float, Callout]] = []  # (when it happened, what)
         self.saying: str | None = None  # the last danger callout said
+        self.helmet_at = float("-inf")  # when it last warned about the air with it off
 
-    def add(self, callouts: list[Callout], switches: dict, now: float) -> None:
+    def add(
+        self, callouts: list[Callout], switches: dict, now: float, notices: dict | None = None
+    ) -> None:
+        """switches: by callout. notices: by notification (callouts.said_as)."""
         for c in callouts:
-            if not switches.get(c.kind, True) or not self.player.has(c.clip):
+            clip = said_as(c.clip, switches, notices or {})
+            if clip is None or not self.player.has(clip):
                 continue
+            c = replace(c, clip=clip)
+            if c.clip == "helmetair":
+                self.helmet_at = now
+            elif c.clip == "oxygen" and now - self.helmet_at < HELMET_THEN_AIR_S:
+                continue  # it's said again in a few seconds if it keeps falling
             if c.kind in LATEST:
                 self.waiting = [(t, w) for t, w in self.waiting if w.kind != c.kind]
             aimed = AIMED.get(c.clip)
@@ -76,7 +89,7 @@ class Speaker:
         if not ready:
             return None
         self.waiting.remove(item)
-        self.player.callout(c.clip, danger=c.urgency == DANGER)
+        self.player.callout(c.clip, danger=c.urgency == DANGER, helmet=c.helmet)
         if c.urgency == DANGER:
             self.saying = c.clip
         return c

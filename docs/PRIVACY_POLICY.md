@@ -1,10 +1,10 @@
 # NOVA Privacy Policy
 
-Last updated: December 29, 2026
+Last updated: December 30, 2026
 
 NOVA runs on your PC. It has no accounts, advertising, analytics, or usage
-tracking, and it does not collect or send what you say, what appears on your screen, what
-the game reports, or your settings. This policy describes what the app accesses, where that
+tracking, and it does not collect or send what you say, what your camera sees, what appears on your
+screen, what the game reports, or your settings. This policy describes what the app accesses, where that
 information is kept, and when it connects to the internet.
 
 ## Information Collected
@@ -59,6 +59,29 @@ NOVA reads text from the Star Citizen window using Optical Character Recognition
   is used: contract details on the Contract Board, and the text of a recorded click in that
   Sequence.
 - OCR is available on Windows only.
+
+## Camera
+
+NOVA uses a camera only for Head Tracking, which is off until you turn it on in
+**Settings › Head Tracking**.
+
+- The camera is on while Head Tracking is on and Star Citizen is running, and while you
+  have the camera picture or the setup open in Settings. At all other times it is off, and
+  the part of NOVA that reads it is not running.
+- Each picture is read in memory to find your face and the direction your head points, and
+  is then discarded. Pictures are never saved to disk and never sent anywhere. The picture
+  shown in Settings is drawn from memory and not kept.
+- What leaves NOVA is three angles (turn, tilt up or down, and roll), which are placed in
+  memory on your PC for Star Citizen to read, the way a TrackIR device supplies them.
+- Setup measurements are saved with your settings as numbers: how far you turn each way,
+  how steady the picture is, and your slider positions. Nothing that could recreate a
+  picture of you is saved.
+- To let the game read those angles, NOVA sets a value in the Windows registry that tells
+  games where the TrackIR library is, and keeps a note of the previous value so **Remove**
+  can restore it. On Linux, it does the same inside the game's Wine prefix.
+- If you select **Use These** for the suggested game settings, NOVA changes those options
+  in the game's options file and keeps a copy of the file as it was. It reads only the
+  listed options from that file.
 
 ## Keyboard and Mouse
 
@@ -140,6 +163,12 @@ up prices and distances, and while StarStrings updates are on to keep StarString
   includes the app's version number and no information about you. As with any web request,
   GitHub receives your IP address.
 
+- **Head Tracking models.** When you select **Download** during Head Tracking setup, NOVA
+  downloads two model files, once: one from Google (storage.googleapis.com) and one from
+  GitHub (github.com). The requests include no information about you. As with any web
+  request, each service receives your IP address. Each file is checked against a known
+  fingerprint before it is used.
+
 Some buttons and links open a page in your web browser, such as release notes, the project's
 GitHub page, Ko-fi, UEX pages, links in the User Guide, and the download pages of the
 joystick tools in the Stick Setup Guide. This happens only when you select them.
@@ -149,7 +178,7 @@ joystick tools in the Stick Setup Guide. This happens only when you select them.
 NOVA reads your keybinds and the game's text from Star Citizen's files on your PC.
 
 **Changing your keybinds.** NOVA changes the game's files only when you ask it to,
-with the Keybind Builder, Suggest a Keybind, or Keybind Backups. It then changes only the
+with the Keybind Builder, Suggest a Keybind, Fix Them, or Keybind Backups. It then changes only the
 keybinds you chose, in `actionmaps.xml`, never while the game is running, and saves a backup
 first. Before its first change, it also saves your keybinds as they were as a layout named
 "Before_Void_Command" in the game's `Controls\Mappings` folder. When you save a layout file,
@@ -163,9 +192,10 @@ language is set. It never changes any other game file.
 
 **The game's log.** NOVA reads the game's log file as you play: the Contract Board
 finds the contracts you accept, UEX Lookup learns which star system you are in so prices
-start there, and Mining Signatures learns when you enter and leave armistice zones. It only
-reads the log; it never changes it or writes to its folder. What it finds stays on your PC,
-except the stops the Contract Board asks UEX about, as described above.
+start there, Mining Signatures learns when you enter and leave armistice zones, and Callouts
+learn whether your helmet is on. It only reads the log; it never changes it or writes to its
+folder. What it finds stays on your PC, except the stops the Contract Board asks UEX about, as
+described above.
 
 Game Link, described below, reads what the game reports through its own telemetry service.
 If a future version sends other information to the game, or changes what information is
@@ -191,9 +221,13 @@ and later. You can turn Game Link off in **Settings › General › Use Telemetr
   place you are in when you arrive, load in, or wake up after dying. Callouts use it to speak
   up about your ship, vital signs, and CrimeStat, and Live Status keys on a macro pad show
   those and the time left on your tracked contract. The Diagnostics page shows what the game reports.
-- **What it sends.** NOVA asks the game only for its reports and for the list of
-  actions the game supports. It never asks the game to perform an action. Every game action
-  starts with a command you say or a button you press.
+- **What it sends.** NOVA asks the game for its reports and for the list of actions the
+  game supports. When you say a command, press a button, or run a sequence, NOVA can also ask
+  the game to perform that action instead of pressing its key. It sends the game the action's
+  name and, for some actions, how long to hold it. It never asks for an action on its own or
+  because of what a report says. The game performs actions only if you set **Game Telemetry
+  Actions** to **Yes** in the game. You can turn this off in **Settings › General › Use game
+  actions**.
 - **The passphrase.** The game protects its telemetry service with a passphrase it saves in
   your Star Citizen profile. NOVA reads the passphrase from that file on your PC and
   sends it only to the game, on your PC. It does not save, log, or display it.
@@ -243,7 +277,8 @@ only with whoever you send it to.
 NOVA does not sell, share, or disclose any data, as it does not collect any.
 
 The only external services the app contacts are GitHub, for updates, and, while UEX Lookup
-is on, UEX, for prices and distances. Game Link connects only to the game on your PC. Each
+is on, UEX, for prices and distances. Setting up Head Tracking downloads model files from
+Google and GitHub, once. Game Link connects only to the game on your PC. Each
 service's privacy statement governs the requests it receives. Donations made through Ko-fi
 are subject to Ko-fi's privacy policy.
 

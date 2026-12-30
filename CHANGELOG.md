@@ -2,6 +2,30 @@
 
 What's new in each version of NOVA, newest first.
 
+## 0.17.0 · December 30, 2026
+
+Head tracking with an ordinary webcam, and commands that work with no key bound.
+
+### Highlights
+
+- **Head Tracking.** Turn your head and your character's head turns, with an ordinary webcam. It replaces running AITrack and opentrack together. A two-minute setup measures how far you turn each way, the view holds while a hand or a cup is over your mouth, and the camera is on only while Star Citizen is running or you're setting it up. Start in **Settings › Head Tracking**.
+- **Telemetry Actions.** NOVA can ask Star Citizen to do some things itself, like gear, lights, and doors, so those commands work with no key bound. In the game, open **Options › Comms, FOIP, VR & Head Tracking** and set **Game Telemetry** and **Game Telemetry Actions** to **Yes**. Everything else still presses your keys.
+- **Moved keybinds fixed in one click.** When a game update moves your keybinds, like the door locks in 5.0, NOVA shows a banner. Click **Fix Them** to put the same keys back in the game and move your commands to the new keybinds.
+- **A switch for every callout.** Click **›** beside a callout in **Settings › Sound** to turn each notification on or off, hear it, and set how soon it can repeat.
+- **Quantum trip length.** As a jump starts, your voice tells you how long it'll take, up to 15 minutes. It tells you again when you arrive.
+
+### Improvements
+
+- **Helmet callout.** Your voice tells you when you leave your seat with your helmet off, and when it's off somewhere you can't breathe. Turn it off with **Helmet off** in **Settings › Sound › Callouts**.
+- **Keybind Builder** includes doors and door locks again, after 5.0 moved them. Their Macro Pad pictures are back too.
+- **Undo** stays beside the message after NOVA changes your keybinds.
+- **Landing and oxygen callouts** only mention your helmet when it's off.
+- **Quantum travel callouts** no longer count down, and stay quiet on trips under 90 seconds. Both can be changed.
+- **Landing callouts** no longer repeat within 90 seconds.
+- **NOVA uses less of your processor** while it waits in the background and while it reads Game Telemetry.
+- **Head Tracking on Linux is Experimental.** It hasn't been tried with the game there yet.
+- This update is a bigger download than usual, because of the camera library Head Tracking needs.
+
 ## 0.16.6 · December 29, 2026
 
 Mining Signatures no longer skips scans near other HUD numbers, and the command overlay no longer gets stuck on screen.

@@ -183,9 +183,9 @@
     {
       "situation": "ship_flight",
       "name": "Doors",
-      "toggle": "spaceship_general/v_toggle_all_doors",
-      "on": "spaceship_general/v_open_all_doors",
-      "off": "spaceship_general/v_close_all_doors",
+      "toggle": "seat_general/v_toggle_all_doors",
+      "on": "seat_general/v_open_all_doors",
+      "off": "seat_general/v_close_all_doors",
       "on_word": "Open",
       "off_word": "Close",
       "everyday": true
@@ -193,9 +193,9 @@
     {
       "situation": "ship_flight",
       "name": "Door locks",
-      "toggle": "spaceship_general/v_toggle_all_doorlocks",
-      "on": "spaceship_general/v_lock_all_doors",
-      "off": "spaceship_general/v_unlock_all_doors",
+      "toggle": "seat_general/v_toggle_all_doorlocks",
+      "on": "seat_general/v_lock_all_doors",
+      "off": "seat_general/v_unlock_all_doors",
       "on_word": "Lock",
       "off_word": "Unlock",
       "everyday": true
@@ -378,24 +378,6 @@
       "off": "spaceship_weapons/v_weapon_ui_scale_off",
       "on_word": "On",
       "off_word": "Off"
-    },
-    {
-      "situation": "ground_vehicles",
-      "name": "Doors",
-      "toggle": "vehicle_general/v_toggle_all_doors",
-      "on": "vehicle_general/v_open_all_doors",
-      "off": "vehicle_general/v_close_all_doors",
-      "on_word": "Open",
-      "off_word": "Close"
-    },
-    {
-      "situation": "ground_vehicles",
-      "name": "Door locks",
-      "toggle": "vehicle_general/v_toggle_all_doorlocks",
-      "on": "vehicle_general/v_lock_all_doors",
-      "off": "vehicle_general/v_unlock_all_doors",
-      "on_word": "Lock",
-      "off_word": "Unlock"
     },
     {
       "situation": "turrets",

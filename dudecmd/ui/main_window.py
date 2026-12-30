@@ -36,7 +36,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from dudecmd.service import VoiceService, is_game_focused
+from dudecmd.service import RELOADED, VoiceService, is_game_focused
 from dudecmd.store.commands import CommandSet, load_commands
 from dudecmd.ui.commands_tab import CommandsTab
 from dudecmd.ui.sequences_tab import SequencesTab
@@ -320,6 +320,14 @@ class MainWindow(QMainWindow):
 
         self.whats_new_banner = WhatsNewBanner(self)
         lay.addWidget(self.whats_new_banner)
+        from dudecmd.ui.moved_banner import MovedBanner
+
+        self.moved_banner = MovedBanner(self)
+        lay.addWidget(self.moved_banner)
+        from dudecmd.ui.actions_banner import ActionsBanner
+
+        self.actions_banner = ActionsBanner(self)
+        lay.addWidget(self.actions_banner)
         page = QFrame()
         page.setObjectName("page")
         pl = QVBoxLayout(page)
@@ -464,6 +472,7 @@ class MainWindow(QMainWindow):
         bridge.partial.connect(self.overlay.show_partial)
         bridge.entry.connect(self.overlay.show_entry)
         bridge.caption.connect(self.overlay.show_caption)
+        bridge.headtrack.connect(self._headtrack)
         bridge.prompt.connect(self._prompt)
         bridge.app.connect(self.app_command)
         bridge.dictate.connect(self._dictate)
@@ -869,6 +878,8 @@ class MainWindow(QMainWindow):
         self.sequences_tab.reload()
         if index.actions:
             QTimer.singleShot(1500, self._offer_binds)  # after the window settles
+            self.moved_banner.look()
+            self.actions_banner.look()
         self._watch_log()
 
     def _clear_message(self) -> None:
@@ -900,7 +911,11 @@ class MainWindow(QMainWindow):
 
     def _offer_binds(self) -> None:
         """Once a session: actions with commands that can't run for want of a keybind."""
-        if getattr(self, "_offered_binds", False) or self.message_label.text():
+        if (
+            getattr(self, "_offered_binds", False)
+            or self.message_label.text()
+            or not self.moved_banner.isHidden()  # fixing those comes first
+        ):
             return  # never over another message: the next import can offer it
         voiced = {c.action_id for c in self.service.commands.commands if c.phrases}
         n = sum(1 for a in self.commands_tab.unbound_actions() if a.id in voiced)
@@ -941,9 +956,9 @@ class MainWindow(QMainWindow):
         self.log_timer.stop()
         self.log_watch = None
         channel = self.service.config.get("active_channel")
-        board, prices, scans = self._log_readers()
+        board, prices, scans, helmet = self._log_readers()
         self.service.in_armistice = False
-        if not channel or not (board or prices or scans):
+        if not channel or not (board or prices or scans or helmet):
             return
         self.game_data = game_data_for(channel)
         self.log_watch = LogWatch(
@@ -958,15 +973,17 @@ class MainWindow(QMainWindow):
         )
         self.log_timer.start()
 
-    def _log_readers(self) -> tuple[bool, bool, bool]:
-        """Who wants the game log: the Contract Board, UEX Lookup (your star system), and
-        Mining Signatures (armistice zones, where its search slows down)."""
+    def _log_readers(self) -> tuple[bool, bool, bool, bool]:
+        """Who wants the game log: the Contract Board, UEX Lookup (your star system),
+        Mining Signatures (armistice zones, where its search slows down), and the Helmet off
+        callout."""
         c = self.service.config
         s = c.get("screen") or {}
         return (
             bool((c.get("contracts") or {}).get("enabled", True)),
             bool((c.get("prices") or {}).get("enabled")),
             bool(s.get("enabled") and s.get("scan")),
+            bool((c["feedback"].get("callouts") or {}).get("helmet", True)),
         )
 
     def _armistice_changed(self, inside: bool) -> None:
@@ -1020,13 +1037,18 @@ class MainWindow(QMainWindow):
         try:
             now = time.monotonic()
             link = self.service.game_link
+            fb = self.service.config["feedback"]
             found = self.callouts.update(
                 self.service.game_frame(),
                 now,
                 respawns=link.respawns if link is not None else 0,
+                helmet=self.log_watch.helmet.worn() if self.log_watch is not None else None,
+                times=fb.get("callout_times"),
             )
             player.docked = self.callouts.docked
-            self.speaker.add(found, self.service.config["feedback"].get("callouts") or {}, now)
+            self.speaker.add(
+                found, fb.get("callouts") or {}, now, notices=fb.get("callout_notices")
+            )
             self.speaker.tick(now, listening=self.service.state == LISTENING)
         except Exception:  # a report that reads oddly never takes the app down
             logging.getLogger(__name__).exception("Callouts")
@@ -1058,6 +1080,8 @@ class MainWindow(QMainWindow):
                 logging.getLogger(__name__).exception("Game.log reader")
 
     def _message(self, text: str) -> None:
+        if text.startswith(RELOADED) and self._undo_fn is not None:
+            return  # NOVA's own change, just read back: its message and Undo stay
         self.message_label.setText(text)
         self.message_label.setToolTip(text)
         self.message_undo.setVisible(False)
@@ -1427,6 +1451,12 @@ class MainWindow(QMainWindow):
             return True
         self._message("Notes are off. Turn them on in Settings › Overlays.")
         return False
+
+    def _headtrack(self, status) -> None:
+        """Head tracking lost the player's face, or has it back: say so over the game."""
+        marker = status.get("marker") if isinstance(status, dict) else ""
+        if marker:
+            self.overlay.show_message(marker, name="Head Tracking")
 
     def _seq_message(self, payload) -> None:
         """A sequence's message step ran: show it on the overlay the step picked."""

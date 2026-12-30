@@ -146,7 +146,7 @@ class BuilderShell(QDialog):
         self.skip = QPushButton("Skip")
         self.skip.setObjectName("rowLink")
         self.skip.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.skip.clicked.connect(self.next)
+        self.skip.clicked.connect(self.skip_page)
         foot.addWidget(self.skip)
         foot.addStretch(1)
         self.back = QPushButton("Back")
@@ -225,6 +225,14 @@ class BuilderShell(QDialog):
             return
         if self.index == len(self.pages) - 1:
             self.finish()
+            return
+        self.leaving(page)
+        self.go(self.index + 1)
+
+    def skip_page(self) -> None:
+        """Skip moves on from an optional page whether or not it was finished."""
+        page = self.page()
+        if page is None or not page.optional or self.index >= len(self.pages) - 1:
             return
         self.leaving(page)
         self.go(self.index + 1)

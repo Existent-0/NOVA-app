@@ -61,6 +61,7 @@ animations_on = _impl.animations_on
 game_focused = _impl.game_focused  # True / False, or None when the system can't tell
 focus_check_available = _impl.focus_check_available
 game_running = _impl.game_running  # () -> is Star Citizen running
+game_up = _impl.game_up  # () -> the same for a check that repeats: cheap, a minute behind at worst
 gremlin_running = _impl.gremlin_running  # () -> Joystick Gremlin running, None off Windows
 gremlin_folder = _impl.gremlin_folder  # () -> Path of Gremlin's settings and log, or None
 keyboard_has_altgr = _impl.keyboard_has_altgr  # () -> Right Alt is AltGr on this layout
@@ -80,6 +81,23 @@ screen_capture_available = _impl.screen_capture_available
 # (hide=overlay window ids) -> (RGB picture, (x, y) on screen), or None if the game isn't
 # the active window. Safe from any thread.
 grab_game_window = _impl.grab_game_window
+
+# -- head tracking --
+# () -> the block of shared memory opentrack's NPClient64.dll reads, as a writable buffer
+head_pose_memory = _impl.head_pose_memory
+# The folder the game loads its TrackIR library from: () -> str or None, and (str or None)
+trackir_library_folder = _impl.trackir_library_folder
+set_trackir_library_folder = _impl.set_trackir_library_folder
+# (folder) -> the text the registry value takes for it
+head_tracking_folder_text = _impl.head_tracking_folder_text
+# True where the DLL has to be copied to a folder that never moves before the game is told
+COPY_HEAD_TRACKING_FILES = _impl.COPY_HEAD_TRACKING_FILES
+# (folder with the bridge program) -> a process to terminate() later, or None if not needed
+start_head_pose_bridge = _impl.start_head_pose_bridge
+opentrack_running = _impl.opentrack_running  # () -> opentrack is using the same memory
+CAMERA_API = _impl.CAMERA_API  # the name of the OpenCV constant for opening a webcam
+# () -> [(name, ID)] in OpenCV's order, or [] where the system can't say
+list_cameras = _impl.list_cameras
 
 
 def recognition_threads() -> int:

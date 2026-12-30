@@ -38,7 +38,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: python -m pip install -e ".[dev]"
+      - run: python -m pip install -e ".[dev,headtrack]"
 
       - name: Check the tag matches the app version
         shell: pwsh
@@ -126,7 +126,7 @@ jobs:
             xcb-util-wm xcb-util-image xcb-util-keysyms xcb-util-renderutil xcb-util-cursor \
             libICE libSM
       - uses: actions/checkout@v7
-      - run: python3.12 -m pip install -e ".[dev]"
+      - run: python3.12 -m pip install -e ".[dev,headtrack]"
 
       - name: Check the tag matches the app version
         run: |

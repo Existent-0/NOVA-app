@@ -132,20 +132,13 @@ spaceship_mining/v_jettison_volatile_cargo | icon_common_3D_cargo_boxes |  | Jet
 spaceship_salvage/v_salvage_toggle_fire_focused | salvage | toggle | Salvage Fire
 spaceship_salvage/tractor_beam_vehicle_increase_distance | icon_common_tractor_push |  | Push
 spaceship_salvage/tractor_beam_vehicle_decrease_distance | icon_common_tractor_pull |  | Pull
-spaceship_general/v_toggle_all_doors | icon_common_Doors | toggle | Doors
-vehicle_general/v_toggle_all_doors | icon_common_Doors | toggle | Doors
-spaceship_general/v_open_all_doors | Engineering_Icon_RoomDoor_open |  | Open Doors | on
-vehicle_general/v_open_all_doors | Engineering_Icon_RoomDoor_open |  | Open Doors | on
-spaceship_general/v_close_all_doors | icon_common_door_closed_new |  | Close Doors | off
-vehicle_general/v_close_all_doors | icon_common_door_closed_new |  | Close Doors | off
-spaceship_general/v_toggle_all_doorlocks | icon_common_solid_critical_locked | toggle | Door Locks
-vehicle_general/v_toggle_all_doorlocks | icon_common_solid_critical_locked | toggle | Door Locks
-spaceship_general/v_lock_all_doors | icon_common_door_locked |  | Lock Doors | on
-vehicle_general/v_lock_all_doors | icon_common_door_locked |  | Lock Doors | on
-spaceship_general/v_unlock_all_doors | icon_common_door_unlocked |  | Unlock Doors | off
-vehicle_general/v_unlock_all_doors | icon_common_door_unlocked |  | Unlock Doors | off
-spaceship_general/v_toggle_all_portlocks | icon_common_solid_positive_unlocked | toggle | Port Locks
-vehicle_general/v_toggle_all_portlocks | icon_common_solid_positive_unlocked | toggle | Port Locks
+seat_general/v_toggle_all_doors | icon_common_Doors | toggle | Doors
+seat_general/v_open_all_doors | Engineering_Icon_RoomDoor_open |  | Open Doors | on
+seat_general/v_close_all_doors | icon_common_door_closed_new |  | Close Doors | off
+seat_general/v_toggle_all_doorlocks | icon_common_solid_critical_locked | toggle | Door Locks
+seat_general/v_lock_all_doors | icon_common_door_locked |  | Lock Doors | on
+seat_general/v_unlock_all_doors | icon_common_door_unlocked |  | Unlock Doors | off
+seat_general/v_toggle_all_portlocks | icon_common_solid_positive_unlocked | toggle | Port Locks
 seat_general/v_enter_remote_turret_1 | icon_common_turret | 1 | Turret 1
 seat_general/v_enter_remote_turret_2 | icon_common_turret | 2 | Turret 2
 turret_movement/turret_remote_exit | icon_common_turret |  | Exit Turret
@@ -179,10 +172,8 @@ seat_general/v_operator_mode_cycle_back | arrow_encased_carat_left | prev | Prev
 seat_general/v_light_amplification_toggle | icon_common_infra_red | toggle | Light Amp
 seat_general/v_light_amplification_on | icon_common_infra_red |  | Light Amp On | on
 seat_general/v_light_amplification_off | icon_common_infra_red |  | Light Amp Off | off
-spaceship_general/v_lock_all_ports | icon_common_lock_action |  | Lock Ports
-vehicle_general/v_lock_all_ports | icon_common_lock_action |  | Lock Ports
-spaceship_general/v_unlock_all_ports | icon_common_unlock_action |  | Unlock Ports
-vehicle_general/v_unlock_all_ports | icon_common_unlock_action |  | Unlock Ports
+seat_general/v_lock_all_ports | icon_common_lock_action |  | Lock Ports
+seat_general/v_unlock_all_ports | icon_common_unlock_action |  | Unlock Ports
 spaceship_movement/v_ifcs_speed_limiter_up | icon_common_move_up | hold | Limit Up
 spaceship_movement/v_ifcs_speed_limiter_down | icon_common_move_down | hold | Limit Down
 spaceship_movement/v_accel_range_up | VelocityCruiseIcon | hold | Accel Up

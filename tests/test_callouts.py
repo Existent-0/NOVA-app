@@ -19,7 +19,16 @@ from dudecmd.feedback.speaker import Speaker
 from dudecmd.store.config import DEFAULTS
 from dudecmd.streamdeck import link, plugin
 from dudecmd.telemetry import gauges
-from dudecmd.telemetry.callouts import KINDS, MOMENTS, Callout, Callouts, time_of_day
+from dudecmd.telemetry.callouts import (
+    KINDS,
+    MOMENTS,
+    NOTICES,
+    TIMINGS,
+    Callout,
+    Callouts,
+    said_as,
+    time_of_day,
+)
 from dudecmd.telemetry.schema import api_pb2
 from dudecmd.telemetry.schema import types_pb2 as t
 
@@ -35,6 +44,8 @@ class Flight:
         self.now = 1000.0
         self.said = []
         self.respawns = 0
+        self.helmet = None
+        self.times = {}
         f = self.f = api_pb2.TelemetryStreamResponse()
         f.game.state = t.GAME_STATE_IN_GAME
         v = f.actor.vitals
@@ -76,6 +87,8 @@ class Flight:
                     self.f,
                     self.now,
                     respawns=self.respawns,
+                    helmet=self.helmet,
+                    times=self.times,
                     wall=WALL + self.now,
                 )
             ]
@@ -89,31 +102,60 @@ def flying():
     return s
 
 
-def test_quantum_travel_counts_down_and_arrives():
-    s = flying()
+def _travel(s, seconds, stop_at=0.0):
     q = s.v.quantum_travel
+    q.state = t.QUANTUM_TRAVEL_STATE_TRAVELING
+    q.eta_seconds = seconds
 
-    def travel(seconds, stop_at=0.0):
-        q.state = t.QUANTUM_TRAVEL_STATE_TRAVELING
-        q.eta_seconds = seconds
+    def tick():
+        q.eta_seconds = max(0.0, q.eta_seconds - 0.25)
 
-        def tick():
-            q.eta_seconds = max(0.0, q.eta_seconds - 0.25)
+    got = s.go(seconds - stop_at, tick)
+    q.state = t.QUANTUM_TRAVEL_STATE_COOLDOWN
+    q.ClearField("eta_seconds")
+    return got + s.go(2)
 
-        got = s.go(seconds - stop_at, tick)
-        q.state = t.QUANTUM_TRAVEL_STATE_COOLDOWN
-        q.ClearField("eta_seconds")
-        return got + s.go(2)
 
-    assert travel(30) == travel(70) == ["arrived"]
-    assert travel(100) == ["qtundertwo", "arrived"]
-    assert travel(150) == ["qtunderthree", "qtone", "arrived"]
-    # A marker right after you leave is left out: 3:05, and 3:30 too.
-    assert travel(185) == travel(210.5) == ["qtunderfour", "qtone", "arrived"]
-    assert travel(245) == travel(290) == ["qtthree", "qtone", "arrived"]
-    assert travel(330) == ["qtundersix", "qtthree", "qtone", "arrived"]
-    assert travel(420) == travel(900) == ["qtfive", "qtthree", "qtone", "arrived"]
-    assert travel(150, stop_at=70) == ["qtunderthree"]  # pulled out early: not arriving
+def _heard(clips, notices=None):
+    said = [said_as(c, {}, notices or {}) for c in clips]
+    return [c for c in said if c]
+
+
+def test_a_quantum_trip_gets_its_length_and_its_arrival():
+    s = flying()
+    assert _travel(s, 12) == _travel(s, 89) == []  # under 90 seconds: silent
+    for seconds, clip in (
+        (90, "qtundertwo"),
+        (150, "qtunderthree"),
+        (210.5, "qtunderfour"),
+        (299, "qtunderfive"),
+        (301, "qtundersix"),
+        (365, "qtaboutsix"),
+        (425, "qtaboutseven"),
+        (900, "qtaboutfifteen"),
+    ):
+        assert _heard(_travel(s, seconds)) == [clip, "arrived"], seconds
+    assert _heard(_travel(s, 1000)) == ["arrived"]  # longer than any line says
+    assert _heard(_travel(s, 150, stop_at=70)) == ["qtunderthree"]  # pulled out: no arrival
+
+
+def test_quantum_timings_are_the_players():
+    s = flying()
+    s.times = {"trip": 0}
+    assert _travel(s, 12) == ["arrived"]  # too short to say how long
+    assert _travel(s, 70) == ["qtundertwo", "arrived"]
+    s.times = {"trip": 300}
+    assert _travel(s, 250) == []
+    assert _heard(_travel(s, 305)) == ["qtundersix", "arrived"]
+    s.times = {"quantum": 600}
+    assert _travel(s, 100) == []  # both were said less than 10 minutes ago
+    s.go(600)
+    assert _heard(_travel(s, 100)) == ["qtundertwo", "arrived"]
+    # The countdown is there for whoever wants it.
+    s.times = {}
+    on = {"qtone": True, "qtthree": True}
+    assert _heard(_travel(s, 205), on) == ["qtunderfour", "qtone", "arrived"]
+    assert _heard(_travel(s, 260), on) == ["qtunderfive", "qtthree", "qtone", "arrived"]
 
 
 def test_a_landing_is_said_once_even_if_it_bounces():
@@ -129,6 +171,48 @@ def test_a_landing_is_said_once_even_if_it_bounces():
     s.go(4)
     s.v.flight.state.is_landed = True
     assert s.go(6) == []
+
+
+def test_two_landings_close_together_get_one_line():
+    s = flying()
+
+    def hop(air, ground):
+        s.v.flight.state.is_landed = False
+        got = s.go(air)
+        s.v.flight.state.is_landed = True
+        return got + s.go(ground)
+
+    assert hop(12, 5) == ["landed"]
+    assert hop(12, 5) == hop(12, 45) == []  # 74 seconds after the last one
+    assert hop(12, 5) == ["landed"]
+    s.times = {"landed": 10}
+    assert hop(12, 5) == ["landed"]
+
+
+def test_every_notification_has_its_own_switch():
+    kinds = {k for k, *_ in KINDS}
+    assert {n.kind for n in NOTICES} == kinds and {x.kind for x in TIMINGS} <= kinds
+    for clip, (kind, _u) in MOMENTS.items():
+        mine = [n for n in NOTICES if clip in n.clips]
+        if clip == "needboth":
+            continue
+        assert len(mine) == 1 and mine[0].kind == kind, clip
+        assert said_as(clip, {}, {mine[0].key: True}) == clip
+        assert said_as(clip, {kind: False}, {mine[0].key: True}) is None
+        if not clip.startswith("need"):
+            assert said_as(clip, {}, {mine[0].key: False}) is None
+    # Needing both is said as whichever is on, then as a landing.
+    assert said_as("needboth", {}, {}) == "needboth"
+    assert said_as("needboth", {}, {"needfuel": False}) == "needrepair"
+    off = {"needfuel": False, "needrepair": False}
+    assert said_as("needboth", {}, off) == "landedport"
+    assert said_as("needboth", {}, {**off, "landedport": False}) is None
+    p = Player()
+    sp = Speaker(p)
+    sp.add([Callout("hullhit"), Callout("shielddown")], {}, 10.0, notices={"shielddown": False})
+    for i in range(20):
+        sp.tick(10.0 + i)
+    assert p.said == ["hullhit"]
 
 
 def test_shields_draining_for_nav_is_not_an_attack():
@@ -592,6 +676,145 @@ def test_nothing_is_said_from_the_menu():
     assert s.c.update(None, s.now) == []
 
 
+def in_seat(helmet):
+    s = Flight()
+    s.f.actor.state.locomotion = t.ACTOR_LOCOMOTION_STATE_SEATED
+    s.f.actor.environment.breathable_atmosphere = True
+    s.f.actor.vitals.pressure = 1.0
+    s.f.actor.environment.external_temperature = 20
+    s.helmet = helmet
+    s.go(5)
+    return s
+
+
+def stand(s, how=t.ACTOR_LOCOMOTION_STATE_ON_FOOT):
+    s.leave()
+    s.f.actor.state.locomotion = how
+
+
+def sit(s):
+    s.board()
+    s.f.actor.state.locomotion = t.ACTOR_LOCOMOTION_STATE_SEATED
+
+
+def test_leaving_the_seat_without_a_helmet_is_said_every_time():
+    s = in_seat(False)
+    for _ in range(3):
+        stand(s)
+        assert s.go(20) == ["helmetoff"]
+        sit(s)
+        assert s.go(5) == []
+
+
+def test_nothing_about_a_helmet_that_is_on_or_not_known():
+    for helmet in (True, None):
+        s = in_seat(helmet)
+        stand(s)
+        assert s.go(20) == []
+        s.f.actor.environment.breathable_atmosphere = False
+        assert s.go(20) == []
+    s = in_seat(None)  # in your hand as you get up
+    stand(s)
+    s.go(3)
+    s.helmet = True  # and on
+    assert s.go(20) == []
+    s = in_seat(None)
+    stand(s)
+    s.go(3)
+    s.helmet = False  # known a little late
+    assert s.go(20) == ["helmetoff"]
+    s = in_seat(False)
+    stand(s)  # just changing seats
+    assert s.go(0.5) == []
+    sit(s)
+    assert s.go(10) == []
+
+
+def test_a_bench_in_a_station_is_no_ship_seat():
+    s = in_seat(False)
+    stand(s)
+    s.go(5)
+    s.f.actor.state.locomotion = t.ACTOR_LOCOMOTION_STATE_SEATED
+    s.go(5)
+    s.f.actor.state.locomotion = t.ACTOR_LOCOMOTION_STATE_ON_FOOT
+    assert s.go(20) == []
+
+
+def test_no_helmet_where_there_is_no_air():
+    s = in_seat(False)
+    stand(s, t.ACTOR_LOCOMOTION_STATE_EVA)  # straight out into space
+    s.f.actor.environment.breathable_atmosphere = False
+    assert s.go(30) == ["helmetair"]  # one line, not both
+    s.helmet = True
+    assert s.go(5) == []
+    s.helmet = False  # took it off out there
+    assert s.go(5) == ["helmetair"]
+    s.f.actor.environment.breathable_atmosphere = True
+    assert s.go(20) == []
+    s.f.actor.environment.breathable_atmosphere = False
+    assert s.go(20) == ["helmetair"]
+
+
+def test_dying_in_the_seat_says_nothing_about_a_helmet():
+    s = in_seat(False)
+    s.f.actor.vitals.health.current = 0
+    s.go(2)
+    stand(s)
+    s.go(2)
+    s.f.actor.vitals.health.current = 100
+    assert s.go(20) == ["respawn"]
+
+
+def test_lines_that_mention_a_helmet_have_to_be_true():
+    from dudecmd.feedback.packs import discover_packs
+    from dudecmd.telemetry.callouts import helmet_fits
+
+    s = in_seat(True)
+    s.f.actor.vitals.oxygen.current = 0.9
+    s.now += 0.25
+    (c,) = s.c.update(s.f, s.now, wall=WALL + s.now, helmet=True)
+    assert c.clip == "oxygen" and c.helmet is True
+
+    voices = [p for p in discover_packs() if p.clips.get("oxygen")]
+    assert len(voices) == 10
+
+    def about(pack, clip, helmet):
+        """The lines about a helmet that this moment can play."""
+        fits = [
+            text for f in pack.clips[clip] if helmet_fits(text := pack.caption(f, clip), helmet)
+        ]
+        assert fits, f"{pack.name}: {clip} has nothing to say with the helmet {helmet}"
+        return [t for t in fits if "helmet" in t.lower() or "mask" in t.lower()]
+
+    for pack in voices:
+        for clip in MOMENTS:
+            if MOMENTS[clip][0] == "helmet" or clip not in pack.clips:
+                continue
+            assert about(pack, clip, None) == [], pack.name  # not sure: not a word about it
+            on = about(pack, clip, True)
+            assert on in ([], ["May I take your helmet, sir?"]), pack.name
+            assert "May I take your helmet, sir?" not in about(pack, clip, False)
+        assert about(pack, "landedwild", False)  # off for sure: the reminder can play
+        for clip in ("helmetoff", "helmetair"):
+            assert all(helmet_fits(pack.caption(f, clip), False) for f in pack.clips[clip])
+
+
+def test_the_helmet_warning_stands_in_for_the_first_oxygen_one():
+    p = Player()
+    s = Speaker(p)
+    s.add([Callout("helmetair"), Callout("oxygen")], {}, 10.0)
+    s.tick(10.0)
+    s.tick(11.0)
+    assert p.said == ["helmetair"]
+    s.add([Callout("oxygenfalling")], {}, 14.0)
+    s.tick(14.0)
+    assert p.said == ["helmetair", "oxygenfalling"]
+    s = Speaker(p := Player())  # with the helmet switch off, oxygen still speaks
+    s.add([Callout("helmetair"), Callout("oxygen")], {"helmet": False}, 10.0)
+    s.tick(10.0)
+    assert p.said == ["oxygen"]
+
+
 # -- saying them ---------------------------------------------------------------------------
 
 
@@ -608,7 +831,7 @@ class Player:
     def in_danger(self, now):
         return now < self.danger
 
-    def callout(self, clip, danger=False):
+    def callout(self, clip, danger=False, helmet=None):
         self.said.append(clip)
 
 
@@ -649,7 +872,7 @@ class Talking(Player):
 
     now = 0.0
 
-    def callout(self, clip, danger=False):
+    def callout(self, clip, danger=False, helmet=None):
         super().callout(clip, danger)
         self.ends = self.now + 3.0
         self.danger = self.ends if danger else 0.0
@@ -887,11 +1110,48 @@ def test_callouts_are_recorded_in_takes_of_their_own(monkeypatch, tmp_path):
 
 
 def test_settings_switches(service, qapp):  # noqa: F811
-    from dudecmd.ui.settings import SettingsDialog
+    from PySide6.QtWidgets import QSpinBox
 
+    from dudecmd.ui.settings import SettingsDialog
+    from dudecmd.ui.widgets.settings_rows import Switch
+
+    service.config["feedback"]["pack"] = "Joe"
     d = SettingsDialog(service)
+    d.nav_to("Sound")
     assert set(d.callout_switches) == {k for k, *_ in KINDS}
     assert all(s.isChecked() for s in d.callout_switches.values())
+    # A callout's own page is only made when it's opened.
+    assert not {n for _k, n, _h in KINDS} & set(d.subs)
+    d.callouts_group.rows[1].chevron.click()
+    assert "Quantum travel" in d.subs and "Landing" not in d.subs
+    w = d.subs["Quantum travel"].widget()
+    switches = {s.accessibleName(): s for s in w.findChildren(Switch)}
+    assert [n for n, s in switches.items() if not s.isChecked()] == [
+        "5 minutes left",
+        "3 minutes left",
+        "1 minute left",
+    ]
+    fb = d.result_config()["feedback"]
+    assert fb["callout_notices"] == fb["callout_times"] == {}  # only what's changed is kept
+    switches["Arrival"].setChecked(False)
+    switches["1 minute left"].setChecked(True)
+    trip, again = w.findChildren(QSpinBox)
+    assert (trip.value(), again.value()) == (90, 0)
+    trip.setValue(120)
+    assert d.save_now()
+    fb = service.config["feedback"]
+    assert fb["callout_notices"] == {"arrived": False, "qtone": True}
+    assert fb["callout_times"] == {"trip": 120}
+    d._open_callout("greeting")  # shown in minutes, kept in seconds
+    d.subs["Greetings"].widget().findChildren(QSpinBox)[0].setValue(30)
+    assert d.result_config()["feedback"]["callout_times"] == {"trip": 120, "away": 1800}
+    d._open_callout("quantum")
+    d.reset_page()  # only this callout
+    fb = d.result_config()["feedback"]
+    assert fb["callout_notices"] == {} and fb["callout_times"] == {"away": 1800}
+    for kind, *_ in KINDS:
+        d._open_callout(kind)
+    d.close()
 
 
 # -- live keys -----------------------------------------------------------------------------

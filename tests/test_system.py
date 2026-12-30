@@ -5,7 +5,9 @@ system-specific part into dudecmd/system/windows.py and linux.py (see its __init
 from __future__ import annotations
 
 import ast
+import os
 import re
+import sys
 from pathlib import Path
 
 import pytest
@@ -82,3 +84,45 @@ def test_an_update_in_place_renames_void_commands_shortcuts(tmp_path):
     (desktop / "Void Command.lnk").write_text("old")
     assert windows.show_new_name("0.16.0", programs, desktop, uninstall_key=None) == ["NOVA.lnk"]
     assert (desktop / "NOVA.lnk").read_text() == "desktop"
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows only")
+def test_the_repeating_process_check_is_right_without_reading_the_whole_list(monkeypatch):
+    from dudecmd.system import windows_input as ws
+
+    running = {4: "System", 10: "explorer.exe"}
+    full, clock = [], {"now": 100.0}
+    openable = {10, 20}
+
+    def whole():
+        full.append(1)
+        return list(running.items())
+
+    monkeypatch.setattr(ws, "process_ids", lambda: list(running))
+    monkeypatch.setattr(ws, "_processes", whole)
+    monkeypatch.setattr(
+        ws, "process_image", lambda i: "C:\\x\\" + running[i] if i in openable else None
+    )
+    monkeypatch.setattr(ws.time, "monotonic", lambda: clock["now"])
+    w = ws.ProcessWatch()
+    assert set(w.names()) == {"System", "explorer.exe"} and len(full) == 1
+    running[20] = "StarCitizen.exe"
+    assert "StarCitizen.exe" in w.names() and len(full) == 1  # only the new one looked up
+    del running[20]
+    assert "StarCitizen.exe" not in w.names() and len(full) == 1
+    running[30] = "opentrack.exe"  # one NOVA can't open: the whole list names it
+    assert "opentrack.exe" in w.names() and len(full) == 2
+    w.names()
+    assert len(full) == 2
+    running[10] = "StarCitizen.exe"  # an ID used again
+    clock["now"] += w.FRESH_S
+    assert "StarCitizen.exe" in w.names() and len(full) == 3
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows only")
+def test_the_repeating_process_check_finds_this_very_process():
+    from dudecmd.system import windows_input as ws
+
+    me = Path(ws.process_image(os.getpid())).name
+    w = ws.ProcessWatch()
+    assert me in w.names() and me in w.names() and me in ws.process_names()

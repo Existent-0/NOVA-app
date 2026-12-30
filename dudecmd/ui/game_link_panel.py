@@ -56,7 +56,11 @@ class GameLinkPanel(QFrame):
         where = f"Star Citizen {link.channel_name}" if link.channel_name else ""
         self.status.setText(client.status_text(link.status, where))
         connected = link.status == client.CONNECTED
-        self._set_rows((situation.summary(link.frame) if connected else []) + self._mining())
+        rows = situation.summary(link.frame) if connected else []
+        game = getattr(self.service.pipeline, "game", None)
+        if connected and game is not None:
+            rows = [*rows, ("Game actions", game.status())]
+        self._set_rows(rows + self._mining())
 
     def _mining(self) -> list[tuple[str, str]]:
         """How Mining Signatures' screen reading is going, or nothing while it's off."""

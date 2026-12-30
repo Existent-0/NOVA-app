@@ -27,7 +27,7 @@ from dudecmd.input.activation import Plan, TimingSettings, UnsupportedBind, buil
 from dudecmd.input.arbiter import STICKY, ArbitratedSender, KeyArbiter
 from dudecmd.input.base import InputSender
 from dudecmd.input.keymap import KeyInfo
-from dudecmd.input.player import play
+from dudecmd.input.player import PlayResult, play
 from dudecmd.matching.matcher import MatchResult
 from dudecmd.store.commands import Command, CommandSet
 
@@ -219,14 +219,16 @@ def decide(
     actions: dict[str, Action],
     modes: dict,
     timing: TimingSettings,
+    game=None,
 ) -> Decision:
+    """game: input.game_action.GameActions, which can do some actions that have no key."""
     if not match.accepted:
         return Decision(REJECT, match, note=match.reason)
     seq = commands.sequence(match.command_id)
     if seq is not None:
         from dudecmd.sequences.runner import plan_sequence
 
-        sp = plan_sequence(seq, actions, modes, timing)
+        sp = plan_sequence(seq, actions, modes, timing, game)
         d = Decision(EXECUTE, match, sequence=sp)
         if sp.too_long:
             d.kind, d.note = NOT_AVAILABLE, f"sequence is over the limit ({sp.total_ms} ms)"
@@ -241,6 +243,8 @@ def decide(
         return Decision(NOT_AVAILABLE, match, cmd, note=f"Missing action {cmd.action_id}")
     bind = choose_bind(action, cmd.bind_choice, timing.prefer_device if timing else KEYBOARD)
     if bind is None:
+        if game is not None and game.call(action.id, None, cmd.hold_ms, cmd.sticky):
+            return Decision(EXECUTE, match, cmd, action)
         return Decision(NOT_AVAILABLE, match, cmd, action, note="no keyboard or mouse bind")
     try:
         plan = build_plan(bind, modes, timing, hold_ms=cmd.hold_ms)
@@ -398,6 +402,14 @@ class _StampingSender(InputSender):
         if self.t0 is not None:
             self.trace.append(((now - self.t0) * 1000, f"{key_name(key.token)} {what}"))
 
+    def note(self, what: str) -> None:
+        """Something other than a key: the game did it itself."""
+        now = time.perf_counter()
+        if self.first is None:
+            self.first = now
+        if self.t0 is not None:
+            self.trace.append(((now - self.t0) * 1000, what))
+
     def is_physically_down(self, key: KeyInfo) -> bool:
         return self.inner.is_physically_down(key)
 
@@ -475,6 +487,7 @@ class VoicePipeline:
         self.combine_word = ""
         # A sequence's message step: (step, sequence name), shown on an overlay.
         self.on_message: Callable[[object, str], None] = lambda step, name: None
+        self.game = None  # asks the game to do it instead of a key press (GameActions)
         self.text_finder = None  # finds text on screen for a sequence's text steps (OCR on)
         self.confirm_ids: set[str] = set()  # actions that wait for the confirmation phrase
         self.confirm_phrase = "confirm"  # Settings › Commands › Confirmation phrase
@@ -766,7 +779,7 @@ class VoicePipeline:
         if pending is not None:  # anything but "confirm" cancels the risky command
             self._log_app(match, pending[0].decision.label, "canceled: not confirmed", **info)
         modes = self.index.activation_modes
-        decision = decide(match, self.commands, self.actions, modes, self.timing)
+        decision = decide(match, self.commands, self.actions, modes, self.timing, self.game)
         if self.combine_word:
             joined = self._joined(core, match, strict=open_mic and not addressed)
             if joined is not None:
@@ -1106,7 +1119,9 @@ class VoicePipeline:
         if whole.accepted and whole.score >= min(m.score for m in matches):
             return None
         modes = self.index.activation_modes
-        decisions = [decide(m, self.commands, self.actions, modes, self.timing) for m in matches]
+        decisions = [
+            decide(m, self.commands, self.actions, modes, self.timing, self.game) for m in matches
+        ]
         if any(d.kind != EXECUTE or self.needs_confirm(d) for d in decisions):
             return None
         first, *rest = decisions
@@ -1173,9 +1188,9 @@ class VoicePipeline:
         keys = ArbitratedSender(stamping, self.arbiter, owner, abort)
         if self.timer_ctx is not None:
             with self.timer_ctx():
-                result = self._press(d, keys, guard, abort, owner)
+                result = self._press(d, keys, guard, abort, owner, dry)
         else:
-            result = self._press(d, keys, guard, abort, owner)
+            result = self._press(d, keys, guard, abort, owner, dry)
         latency = (stamping.first - job.t_release) * 1000 if stamping.first else None
         if latency is not None:
             self.last_latency_ms = latency
@@ -1186,6 +1201,8 @@ class VoicePipeline:
                 self.commands_dirty = True
             if d.sequence is not None:
                 outcome = f"{verb} sequence: {result.summary()}"
+            elif result.via:
+                outcome = f"{verb} {result.via}"
             else:
                 outcome = f"{verb} {d.plan.family} ({d.plan.mode})"
             if d.note:
@@ -1216,7 +1233,7 @@ class VoicePipeline:
         Returns why it can't run, or None once it's queued."""
         from dudecmd.sequences.runner import plan_sequence
 
-        sp = plan_sequence(seq, self.actions, self.index.activation_modes, self.timing)
+        sp = plan_sequence(seq, self.actions, self.index.activation_modes, self.timing, self.game)
         if sp.too_long:
             from dudecmd.store.commands import RUNTIME_LIMIT, duration_text
 
@@ -1244,26 +1261,45 @@ class VoicePipeline:
         bind = choose_bind(
             action, command.bind_choice if command else None, self.timing.prefer_device
         )
+        plan = None
+        hold_ms = command.hold_ms if command else None
         if bind is None:
-            return "It has no keyboard or mouse bind in the game."
-        try:
-            plan = build_plan(
-                bind,
-                self.index.activation_modes,
-                self.timing,
-                hold_ms=command.hold_ms if command else None,
-            )
-        except UnsupportedBind as exc:
-            return str(exc)
+            sticky = command is not None and command.sticky
+            if self.game is None or not self.game.call(action_id, None, hold_ms, sticky):
+                return "It has no keyboard or mouse bind in the game."
+        else:
+            try:
+                plan = build_plan(bind, self.index.activation_modes, self.timing, hold_ms=hold_ms)
+            except UnsupportedBind as exc:
+                return str(exc)
         match = MatchResult(source, "", True, command.id if command else action_id, None, 100.0)
-        d = Decision(EXECUTE, match, command, action, plan, note="; ".join(plan.warnings))
+        note = "; ".join(plan.warnings) if plan else ""
+        d = Decision(EXECUTE, match, command, action, plan, note=note)
         try:
             self._submit(Job(d, time.perf_counter(), counts=False))
         except queue.Full:
             return BUSY
         return None
 
-    def _press(self, d: Decision, sender: InputSender, guard, abort, owner: int):
+    def _ask_game(
+        self, action_id: str, plan, hold_ms, kept: bool, sender, guard, abort, dry: bool
+    ) -> PlayResult | None:
+        """Have the game do it, if it can. None: press the key."""
+        from dudecmd.input.game_action import NO_WAY
+
+        call = self.game.call(action_id, plan, hold_ms, kept) if self.game is not None else None
+        result = None
+        if call is not None:
+            if dry:
+                return PlayResult("ok", via=f"game action {call.name}")
+            result = self.game.perform(call, guard, abort, has_key=plan is not None)
+            if result is not None and result.ok:
+                sender.inner.note(result.via)
+        if result is None and plan is None:
+            return PlayResult("refused", NO_WAY)
+        return result
+
+    def _press(self, d: Decision, sender: InputSender, guard, abort, owner: int, dry: bool = False):
         if d.sequence is not None:
             from dudecmd.sequences.runner import run_sequence
 
@@ -1275,7 +1311,23 @@ class VoicePipeline:
                 abort=abort,
                 on_message=lambda step: self.on_message(step, name),
                 finder=self.text_finder,
+                game=lambda step, plan: self._ask_game(
+                    step.action_id, plan, step.hold_ms, bool(step.held), sender, guard, abort, dry
+                ),
             )
+        cmd = d.command
+        result = self._ask_game(
+            d.action.id,
+            d.plan,
+            cmd.hold_ms if cmd else None,
+            bool(cmd and cmd.sticky),
+            sender,
+            guard,
+            abort,
+            dry,
+        )
+        if result is not None:
+            return result
         if d.command is not None and d.command.sticky and d.plan.family in ("hold", "continuous"):
             from dudecmd.input.player import press_and_keep
 

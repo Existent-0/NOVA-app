@@ -108,6 +108,9 @@ def is_game_focused() -> bool | None:
     return system.game_focused()
 
 
+RELOADED = "Binds reloaded:"
+
+
 class VoiceService:
     def __init__(self, config: dict) -> None:
         self.config = config
@@ -138,6 +141,8 @@ class VoiceService:
         self.on_state: list[Callable[[str], None]] = []
         self.on_entry: list[Callable[[LogEntry], None]] = []
         self.on_index: list[Callable[[ActionIndex], None]] = []
+        self.on_headtrack: list[Callable[[dict], None]] = []  # head tracking's status
+        self.head_tracking = None  # headtrack.feature.Feature, once started
         self.on_message: list[Callable[[str], None]] = []
         self.on_muted: list[Callable[[bool], None]] = []
         self.on_app: list[Callable[[str], None]] = []  # spoken app commands: pages, show, mute
@@ -219,8 +224,21 @@ class VoiceService:
             raise
         self.index_error = None
         self.import_time = time.time()
+        from dudecmd.binds import moved
+
+        if moved.remember(self.config, (a.id for a in index.actions), self.before_update()):
+            save_config(self.config)
+            self._apply_access()
         self.set_index(index)
         return index
+
+    def before_update(self) -> Path:
+        """The last import before a game update, while there's anything to fix from it."""
+        from dudecmd.importer.channel import BEFORE_FILE, default_cache_root
+
+        return (
+            default_cache_root() / Path(self.config.get("active_channel") or "").name / BEFORE_FILE
+        )
 
     def set_index(self, index: ActionIndex) -> None:
         self.index = index
@@ -281,6 +299,12 @@ class VoiceService:
         self.pipeline.layout_names = lambda: list(self.config.get("overlay_layouts") or {})
         self.pipeline.on_prompt = lambda text: self._emit(self.on_prompt, text)
         self.pipeline.on_message = lambda step, name: self._emit(self.on_seq_message, (step, name))
+        from dudecmd.input.game_action import GameActions
+
+        self.pipeline.game = GameActions(
+            lambda: self.game_link,
+            lambda: bool(self.config.get("game_link", {}).get("actions", True)),
+        )
         from dudecmd.ocr.find import TextFinder
 
         self.pipeline.text_finder = TextFinder(self.ocr_engine, hide=lambda: self.overlay_windows)
@@ -296,6 +320,7 @@ class VoiceService:
         if listen:  # the Macro Pad helper has nothing that uses Game Link
             self.apply_game_link()
             self.apply_screen()
+            self.apply_head_tracking()
 
     def set_streamdeck(self, on: bool) -> None:
         """Turn Macro Pad buttons on or off straight away (Install Plug-in does this)."""
@@ -324,8 +349,9 @@ class VoiceService:
         return situation.fresh(self.game_link)
 
     def apply_game_link(self) -> None:
-        """Open or close the connection to the game's telemetry service. It only reads:
-        nothing it receives presses anything (see dudecmd/telemetry)."""
+        """Open or close the connection to the game's telemetry service.
+        Nothing it receives presses anything (see dudecmd/telemetry); what the player asks
+        for goes to the game over it too (input.game_action)."""
         on = bool(self.config.get("game_link", {}).get("enabled", True))
         if on and self.game_link is None:
             from dudecmd.telemetry import client, passphrase
@@ -339,6 +365,25 @@ class VoiceService:
         elif not on and self.game_link is not None:
             self.game_link.stop()
             self.game_link = None
+
+    def apply_head_tracking(self) -> None:
+        """Settings › Head Tracking. Nothing is loaded and no camera opens until the
+        player turns it on or opens that page."""
+        if self.head_tracking is None:
+            on = bool((self.config.get("head_tracking") or {}).get("enabled"))
+            if not on:
+                return
+            self.head_tracking_feature()
+        self.head_tracking.apply()
+
+    def head_tracking_feature(self):
+        """Head tracking's controller, made the first time it's needed."""
+        if self.head_tracking is None:
+            from dudecmd.headtrack.feature import Feature
+
+            self.head_tracking = Feature(self)
+            self.on_index.append(lambda index: self.head_tracking.refresh_binds(index))
+        return self.head_tracking
 
     def apply_streamdeck(self) -> None:
         """Settings › Macro Pad: open or close the link the plug-in talks to."""
@@ -784,6 +829,8 @@ class VoiceService:
 
     def shutdown(self) -> None:
         self.stop_watch()
+        if self.head_tracking is not None:
+            self.head_tracking.shutdown()
         if self.game_link is not None:
             self.game_link.stop()
             self.game_link = None
@@ -828,6 +875,7 @@ class VoiceService:
         self.apply_streamdeck()
         self.apply_game_link()
         self.apply_screen()
+        self.apply_head_tracking()
         rec_o, rec_n = old["recognition"], new["recognition"]
         if rec_o["tier"] != rec_n["tier"]:
             threading.Thread(target=self._reload_engine, daemon=True).start()
@@ -876,7 +924,7 @@ class VoiceService:
     def _reimport(self) -> None:
         try:
             self.import_index()
-            self.message(f"Binds reloaded: {len(self.index.actions)} actions.")
+            self.message(f"{RELOADED} {len(self.index.actions)} actions.")
         except Exception as exc:
             self.message(f"Couldn't read binds: {exc}")
 

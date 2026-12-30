@@ -36,6 +36,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from dudecmd import system
+from dudecmd.binds import moved
 from dudecmd.importer.groups import CATEGORIZED, IN_GAME, OTHER, common_category
 from dudecmd.streamdeck import keyart
 from dudecmd.telemetry import gauges
@@ -184,6 +185,10 @@ def catalog(service) -> dict:
         if key and key.caption.lower() not in a.label.lower():
             items[a.id]["short"] = key.caption  # its key's caption, for Search: "Gear"
         pressable.append(a)
+    # Buttons made before a game update moved their action: known, but not listed.
+    for old, new in ((service.config.get("binds") or {}).get("moved") or {}).items():
+        if new in items:
+            items.setdefault(old, items[new])
 
     def grouped(view: str, actions: list) -> list[dict]:
         out: dict[str, list[str]] = {}
@@ -270,6 +275,7 @@ def art(
     name: the player's own name for the key, in place of the usual one."""
     own = " ".join(str(name or "").split())[:MAX_KEY_NAME]
     if kind == "keybind":
+        item_id = moved.current(service.config, item_id)
         return keyart.keybind_png(item_id, caption=caption, dim=dim, text=text, label=own)
     if kind == "sequence":
         seq = service.commands.sequence(item_id)
@@ -342,6 +348,8 @@ def run(service, kind: str, item_id: str) -> str | None:
             return OFF_SEQUENCE
         return p.queue_sequence(seq, source=SOURCE, reply=False)
     if kind == "keybind":
+        if item_id not in p.actions:  # a game update may have moved it
+            item_id = moved.current(service.config, item_id)
         if item_id not in p.actions:
             return GONE_KEYBIND
         return p.queue_action(item_id, _command_for(service, item_id), source=SOURCE)

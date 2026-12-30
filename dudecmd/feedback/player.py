@@ -177,11 +177,16 @@ class FeedbackPlayer:
     def in_danger(self, now: float) -> bool:
         return now < self._danger_ends
 
-    def callout(self, clip: str, danger: bool = False) -> None:
-        from dudecmd.telemetry.callouts import lines_for
+    def callout(self, clip: str, danger: bool = False, helmet: bool | None = None) -> None:
+        """helmet: on, off, or None when it isn't known. Lines about it have to be true."""
+        from dudecmd.telemetry.callouts import helmet_fits, lines_for
 
         pack = self.settings.pack
-        path = pack.pick_from(*lines_for(clip, pack.clips.get)) if self.has(clip) else None
+        path = None
+        if self.has(clip):
+            path = pack.pick_from(
+                *lines_for(clip, pack.clips.get), fits=lambda text: helmet_fits(text, helmet)
+            )
         if path is None:
             return
         self._caption(pack, path, clip)

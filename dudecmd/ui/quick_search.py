@@ -34,6 +34,8 @@ SETTINGS_PAGES = {
     "let go, scale, zoom, text size, high contrast, bigger buttons, "
     "focus outline, symbols, color blind, reduce motion, animation, visual only, deaf, "
     "captions, subtitles, simple mode, tooltips, screen reader, narrator, keyboard",
+    "Head Tracking": "webcam, camera, head tracking, look around, trackir, opentrack, "
+    "aitrack, recenter, still zone, sensitivity, roll, low-light boost, setup, face",
 }
 LIMIT = 60
 

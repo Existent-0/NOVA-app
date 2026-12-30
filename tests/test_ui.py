@@ -806,6 +806,7 @@ def test_settings_pages_and_random_samples(service, qapp, monkeypatch):
         "Commands",
         "Overlays",
         "Macro Pad",
+        "Head Tracking",
         "Accessibility",
     ]
     # Older page names still open the page that has those settings now.
@@ -1072,9 +1073,9 @@ def test_settings_opens_with_one_page_and_builds_the_rest(service, qapp):
     import time
 
     end = time.monotonic() + 10
-    while len(d._built) < 8 and time.monotonic() < end:
+    while len(d._built) < 9 and time.monotonic() < end:
         qapp.processEvents()
-    assert len(d._built) == 8
+    assert len(d._built) == 9
     # A setting on a page that isn't built yet is still there when you ask for it.
     e = SettingsDialog(service, None, "General")
     assert e.tap.value() == service.config["behavior"]["tap_ms"]
@@ -1954,3 +1955,26 @@ def test_a_void_command_folder_stays_in_use_until_it_moves(tmp_path, monkeypatch
     assert files.user_files_root() == tmp_path / "Void Command"  # the move failed
     (tmp_path / "NOVA").mkdir()
     assert files.user_files_root() == tmp_path / "NOVA"
+
+
+def test_the_game_actions_banner_shows_until_got_it_and_never_again(service, qapp, monkeypatch):
+    from dudecmd.ui.bridge import Bridge
+    from dudecmd.ui.main_window import MainWindow
+    from dudecmd.ui.theme import load_theme
+
+    saved = []
+    monkeypatch.setattr("dudecmd.store.config.save_config", lambda c, p=None: saved.append(1))
+    w = MainWindow(service, Bridge(service), load_theme("nova"))
+    banner, link = w.actions_banner, service.config["game_link"]
+    link.update(enabled=True, actions=False)
+    banner.look()
+    assert banner.isHidden()  # the player always presses keys: nothing to tell them
+    link["actions"] = True
+    banner.look()
+    assert (
+        not banner.isHidden() and "Game Telemetry and Game Telemetry Actions" in banner.text.text()
+    )
+    banner.got_it.click()
+    assert banner.isHidden() and link["actions_told"] and saved
+    banner.look()
+    assert banner.isHidden()

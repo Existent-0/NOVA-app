@@ -5,8 +5,8 @@ frame. When the game isn't running, is still loading, or the player regenerates 
 passphrase, it waits and tries again on its own, so the rest of the app only reads
 link.status and link.frame.
 
-trigger() performs one game action the player asked for, right now. Nothing in this module
-calls it; see the package docstring for why a frame must never lead to one.
+trigger() performs one game action the player asked for, right now. Only
+input.game_action calls it; see the package docstring for why a frame must never lead to one.
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ CONNECTED = "connected"  # frames are arriving
 
 RETRY_S = (1.0, 2.0, 3.0, 5.0)  # waits between tries, then the last one over and over
 STALE_S = 2.0  # no frame for this long while connected: the game has stalled or closed
-TRIGGER_TIMEOUT_S = 0.15  # roadmap §2: past this, the keybind path is faster
+TRIGGER_TIMEOUT_S = 0.5
 
 
 @dataclass(frozen=True)
@@ -52,7 +52,7 @@ class Result:
 
     @property
     def reached_game(self) -> bool:
-        """The game answered. If it didn't, pressing the keybind instead is safe."""
+        """The game answered. After a TIMEOUT it may still have done it."""
         return self.status not in ("NOT_CONNECTED", "TIMEOUT", "ERROR")
 
 
@@ -220,12 +220,18 @@ class Link:
         self._call = call = self._stub.TelemetryStream(
             api.TelemetryStreamRequest(), metadata=self._meta()
         )
-        watchdog = threading.Timer(STALE_S, call.cancel)
-        watchdog.daemon = True
-        watchdog.start()
+        heard = [time.monotonic()]
+        done = threading.Event()
+
+        def watch() -> None:  # one thread for the whole stream: 20 reports come a second
+            while not done.wait(STALE_S / 8):
+                if time.monotonic() - heard[0] > STALE_S:
+                    call.cancel()
+                    return
+
+        threading.Thread(target=watch, name="game-link-watch", daemon=True).start()
         try:
             for frame in call:
-                watchdog.cancel()
                 if self._stop.is_set():
                     call.cancel()
                     return
@@ -234,11 +240,9 @@ class Link:
                     self.connected_at = time.monotonic()
                     self._set(CONNECTED)
                     self._list_actions(api)
-                watchdog = threading.Timer(STALE_S, call.cancel)
-                watchdog.daemon = True
-                watchdog.start()
+                heard[0] = time.monotonic()
         finally:
-            watchdog.cancel()
+            done.set()
         if not self._stop.is_set():
             raise _Stale
 

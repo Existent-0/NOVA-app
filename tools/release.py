@@ -171,6 +171,22 @@ Star Citizen
   Space Industries and Cloud Imperium are trademarks of Cloud Imperium Rights LLC. No game
   files are included.
 
+Head tracking library (assets/headtrack/NPClient64.dll)
+  opentrack's TrackIR-compatible client library, unchanged, from opentrack 2026.1.0
+  (https://github.com/opentrack/opentrack). Written by uglyDwarf for linuxtrack (MIT
+  License). The licence and credit files are beside it in assets/headtrack. NOVA is not
+  affiliated with opentrack, linuxtrack or NaturalPoint.
+
+Head tracking models (models/headtrack, downloaded when head tracking is set up)
+  MediaPipe Face Landmarker: Copyright Google LLC. Apache-2.0.
+  https://ai.google.dev/edge/mediapipe
+  6DRepNet head pose model (MobileNetV3): Copyright (c) Yakhyokhuja Valikhujaev. MIT
+  License. https://github.com/yakhyo/head-pose-estimation
+
+Face mask shape (dudecmd/headtrack/data/face_mesh.json)
+  MediaPipe's canonical face model and its edge list: Copyright Google LLC. Apache-2.0.
+  https://github.com/google-ai-edge/mediapipe
+
 Star Citizen icons (assets/keyart/cig)
   Copyright (c) Cloud Imperium Games. All rights reserved. Icons from CIG's StarDeck
   plug-in (https://github.com/cig-oss/sc-stardeck-plugin, tools/sc-icons), used under
@@ -198,6 +214,8 @@ def runtime_distributions() -> list[md.Distribution]:
     """NOVA's runtime dependencies and theirs (from pyproject.toml)."""
     deps = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     queue = [_requirement_name(r) for r in deps["project"]["dependencies"]]
+    # Head tracking's camera library is in the build when it's installed (dudecmd.spec).
+    queue += [_requirement_name(r) for r in deps["project"]["optional-dependencies"]["headtrack"]]
     seen: dict[str, md.Distribution] = {}
     while queue:
         name = queue.pop()

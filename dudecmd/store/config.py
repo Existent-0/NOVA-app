@@ -50,10 +50,14 @@ DEFAULTS: dict = {
             "fuel": True,
             "vitals": True,
             "oxygen": True,
+            "helmet": True,
             "outside": True,
             "crime": True,
             "greeting": True,
         },
+        # Only what the player changed, by callouts.Notice.key and callouts.Timing.key.
+        "callout_notices": {},
+        "callout_times": {},  # seconds
     },
     "behavior": {
         "only_when_game_focused": True,
@@ -139,7 +143,24 @@ DEFAULTS: dict = {
     "streamdeck": {"enabled": False, "text_size": 100, "on_overlay": False},
     # Game Link: Star Citizen's own telemetry (5.0 on), read on this PC only (dudecmd/telemetry).
     # On by default: it connects only once Game Telemetry is on in the game.
-    "game_link": {"enabled": True},
+    # actions: ask the game to do what you say, where it can, instead of pressing the key.
+    # actions_told: the player has clicked Got It on the banner about them.
+    "game_link": {"enabled": True, "actions": True, "actions_told": False},
+    # Head tracking from a webcam (dudecmd/headtrack). Off until the player turns it on:
+    # it uses the camera. profile holds only what differs from the fitted defaults.
+    "head_tracking": {
+        "enabled": False,
+        "set_up": False,
+        "camera": 0,
+        "camera_name": "",
+        "camera_id": "",
+        "boost": "auto",
+        "far_turns": True,
+        "keep_settings": False,
+        "overlay_notes": True,
+        "follow_game_key": True,
+        "profile": {},
+    },
     # MrKraken's StarStrings, kept up to date in the LIVE folder (dudecmd/starstrings.py).
     # Off until the player turns it on: it changes files in the game folder.
     "starstrings": {"enabled": False},

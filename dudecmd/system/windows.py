@@ -494,6 +494,14 @@ def game_running() -> bool:
     return any(n.lower() == GAME_EXE for n in ws.process_names())
 
 
+def game_up() -> bool:
+    """game_running() for a check that repeats: far cheaper, and right within a minute."""
+    from dudecmd.system import GAME_EXE
+    from dudecmd.system import windows_input as ws
+
+    return any(n.lower() == GAME_EXE for n in ws.processes.names())
+
+
 def gremlin_folder():
     """Joystick Gremlin's own folder (its settings and system.log), or None."""
     from pathlib import Path
@@ -632,3 +640,146 @@ def input_hooks(callback):
     from dudecmd.system.windows_hooks import LowLevelHooks
 
     return LowLevelHooks(callback, keyboard=True, mouse=True)
+
+
+# -- head tracking --
+
+CAMERA_API = "CAP_DSHOW"  # which of OpenCV's ways of opening a webcam to use
+
+
+def list_cameras() -> list[tuple[str, str]]:
+    """(name, ID) of every webcam, in the order OpenCV numbers them: both walk DirectShow's
+    list. The ID stays the same when the camera is unplugged and plugged back into the
+    same port. Opens no camera."""
+    import uuid
+
+    ole32, oleaut32 = ctypes.OleDLL("ole32"), ctypes.WinDLL("oleaut32")
+
+    def guid(text: str):
+        return (ctypes.c_byte * 16).from_buffer_copy(uuid.UUID(text).bytes_le)
+
+    def call(obj, slot: int, *args) -> int:
+        """Method number `slot` of a COM object. Arguments are pointers or numbers."""
+        table = ctypes.cast(obj, ctypes.POINTER(ctypes.POINTER(ctypes.c_void_p))).contents
+        kinds = [ctypes.c_ulong if isinstance(a, int) else ctypes.c_void_p for a in args]
+        method = ctypes.WINFUNCTYPE(ctypes.c_long, ctypes.c_void_p, *kinds)(table[slot])
+        return method(obj, *args)
+
+    class Variant(ctypes.Structure):
+        _fields_ = [
+            ("kind", ctypes.c_ushort),
+            ("reserved", ctypes.c_ushort * 3),
+            ("text", ctypes.c_void_p),
+            ("more", ctypes.c_void_p),
+        ]
+
+    release, text_kind = 2, 8  # IUnknown::Release, VT_BSTR
+
+    def read(bag, name: str) -> str:
+        value = Variant()
+        key = ctypes.create_unicode_buffer(name)
+        if call(bag, 3, key, ctypes.byref(value), None) != 0:  # IPropertyBag::Read
+            return ""
+        out = ctypes.wstring_at(value.text) if value.kind == text_kind and value.text else ""
+        oleaut32.VariantClear(ctypes.byref(value))
+        return out
+
+    try:
+        ole32.CoInitializeEx(None, 0)
+        ours = True
+    except OSError:
+        ours = False  # this thread already uses COM another way, which is fine
+    found: list[tuple[str, str]] = []
+    devices, cameras = ctypes.c_void_p(), ctypes.c_void_p()
+    try:
+        ole32.CoCreateInstance(
+            guid("62BE5D10-60EB-11d0-BD3B-00A0C911CE86"),  # the system device enumerator
+            None,
+            1,
+            guid("29840822-5B84-11D0-BD3B-00A0C911CE86"),
+            ctypes.byref(devices),
+        )
+        kind = guid("860BB310-5D01-11d0-BD3B-00A0C911CE86")  # video input devices
+        if call(devices, 3, kind, ctypes.byref(cameras), 0) != 0 or not cameras:
+            return []
+        while True:
+            item, bag = ctypes.c_void_p(), ctypes.c_void_p()
+            if call(cameras, 3, 1, ctypes.byref(item), None) != 0:  # Next
+                break
+            try:
+                wanted = guid("55272A00-42CB-11CE-8135-00AA004BB851")  # its property bag
+                name = path = ""
+                if call(item, 9, None, None, wanted, ctypes.byref(bag)) == 0:
+                    name, path = read(bag, "FriendlyName"), read(bag, "DevicePath")
+                    call(bag, release)
+                found.append((name or f"Camera {len(found) + 1}", path))
+            finally:
+                call(item, release)
+    except OSError:
+        return found
+    finally:
+        for obj in (cameras, devices):
+            if obj:
+                call(obj, release)
+        if ours:
+            ole32.CoUninitialize()
+    return found
+
+
+HEAD_POSE_NAME, HEAD_POSE_SIZE = "FT_SharedMem", 108  # opentrack's, read by its DLL
+COPY_HEAD_TRACKING_FILES = False  # the game loads the DLL straight from NOVA's folder
+TRACKIR_KEY = r"Software\NaturalPoint\NATURALPOINT\NPClient Location"
+
+
+def head_pose_memory():
+    """The named block opentrack's NPClient64.dll reads the pose from. Created if
+    nothing has made it yet, and shared with whatever has."""
+    import mmap
+
+    return mmap.mmap(-1, HEAD_POSE_SIZE, tagname=HEAD_POSE_NAME)
+
+
+def trackir_library_folder() -> str | None:
+    import winreg
+
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, TRACKIR_KEY) as key:
+            return str(winreg.QueryValueEx(key, "Path")[0]) or None
+    except OSError:
+        return None
+
+
+def set_trackir_library_folder(folder: str | None) -> None:
+    """None removes the value, which is how it is on a PC with no head tracker."""
+    import winreg
+
+    try:
+        with winreg.CreateKeyEx(
+            winreg.HKEY_CURRENT_USER, TRACKIR_KEY, 0, winreg.KEY_SET_VALUE
+        ) as key:
+            if folder is None:
+                with contextlib.suppress(FileNotFoundError):
+                    winreg.DeleteValue(key, "Path")
+            else:
+                winreg.SetValueEx(key, "Path", 0, winreg.REG_SZ, folder)
+    except OSError as e:
+        from dudecmd.system.events import SystemProblem
+
+        raise SystemProblem(f"Windows wouldn't let NOVA set up head tracking ({e}).") from e
+
+
+def head_tracking_folder_text(folder) -> str:
+    """The folder as the registry value wants it: forward slashes, a slash at the end."""
+    return str(folder).replace("\\", "/").rstrip("/") + "/"
+
+
+def start_head_pose_bridge(folder):
+    """Linux needs a bridge into Wine. Here the game's DLL reads NOVA's memory directly."""
+    return None
+
+
+def opentrack_running() -> bool:
+    """opentrack writes to the same shared memory NOVA's head tracking does."""
+    from dudecmd.system import windows_input as ws
+
+    return any(n.lower().startswith("opentrack") for n in ws.processes.names())

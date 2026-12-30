@@ -31,7 +31,7 @@ if (-not $SkipTests) {
 }
 
 Step "Speech models"
-Run $py tools\fetch_models.py tiny.en base.en
+Run $py tools\fetch_models.py tiny.en base.en ocr
 
 Step "Build"
 Run $py -m PyInstaller --noconfirm dudecmd.spec

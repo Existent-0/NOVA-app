@@ -14,6 +14,7 @@ import random
 import re
 import sys
 import wave
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -122,10 +123,15 @@ class VoicePack:
                 return f
         return self.pick(clip)
 
-    def pick_from(self, *clips: str | None) -> Path | None:
-        """A random line from several clips taken together, never the last one again."""
+    def pick_from(
+        self, *clips: str | None, fits: Callable[[str], bool] | None = None
+    ) -> Path | None:
+        """A random line from several clips taken together, never the last one again.
+        fits: leave out lines whose words don't, if any others are left."""
         names = [c for c in clips if c]
         files = [f for c in names for f in self.clips.get(c) or []]
+        if fits is not None:
+            files = [f for f in files if fits(self.caption(f, ""))] or files
         heard = [self._last.get(c) for c in names]
         choices = [f for f in files if f not in heard] or files
         if not choices:

@@ -28,6 +28,8 @@ from dudecmd.contracts.board import from_log
 from dudecmd.contracts.gamedata import GameData
 from dudecmd.contracts.model import ContractStore
 from dudecmd.gamelog import ContractTracker, Parser, Tailer
+from dudecmd.gamelog.helmet import Helmet
+from dudecmd.gamelog.parser import line_time
 from dudecmd.gamelog.places import system_of
 
 log = logging.getLogger(__name__)
@@ -77,6 +79,7 @@ class LogWatch:
         self.armistice = False
         self.on_armistice = on_armistice
         self.on_read = on_read  # a contract just got its cargo and SCU from a mobiGlas page
+        self.helmet = Helmet()
         self.system = ""  # the star system of the last place the log named
         self.store = store
         self.game = game
@@ -98,6 +101,7 @@ class LogWatch:
 
     def _new_session(self) -> None:
         self.parser.reset()
+        self.helmet.reset()
         self.tracker = ContractTracker()
         self._start_session()
         self._set_armistice(False)
@@ -224,6 +228,8 @@ class LogWatch:
 
     def _lines(self, lines: list[str]) -> None:
         changed = False
+        for line in lines:
+            self.helmet.feed(line, line_time(line))
         for event in self.parser.feed_all(lines):
             if event.mission_id:
                 self.mentioned.add(event.mission_id)

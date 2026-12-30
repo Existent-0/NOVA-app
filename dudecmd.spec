@@ -26,7 +26,15 @@ def _portaudio():
     raise SystemExit("PortAudio not found: install portaudio (dnf) or libportaudio2 (apt).")
 
 
-from PyInstaller.utils.hooks import collect_data_files, collect_dynamic_libs
+from PyInstaller.utils.hooks import collect_all, collect_data_files, collect_dynamic_libs
+
+# Head tracking's camera library is optional (pip install -e ".[headtrack]"). When it's
+# installed on the build machine it goes into the build, about 240 MB; when it isn't, the
+# Head Tracking page says the library is missing and the rest of NOVA is unaffected.
+try:
+    _mp_datas, _mp_binaries, _mp_hidden = collect_all("mediapipe")
+except Exception:
+    _mp_datas, _mp_binaries, _mp_hidden = [], [], []
 
 block_cipher = None
 
@@ -38,6 +46,7 @@ a = Analysis(
         *collect_dynamic_libs("sdl2dll"),
         *collect_dynamic_libs("ctranslate2"),
         *_portaudio(),
+        *_mp_binaries,
     ],
     datas=[
         *collect_data_files("sdl2dll"),
@@ -49,8 +58,10 @@ a = Analysis(
         # CIG's licence and SDK version for the telemetry schema the generated code is made from
         ("dudecmd/telemetry/schema/*.txt", "dudecmd/telemetry/schema"),
         ("dudecmd/routes/*.json", "dudecmd/routes"),  # quantum drives for the route planner
+        ("dudecmd/headtrack/data/*.json", "dudecmd/headtrack/data"),  # the mask's shape
+        *_mp_datas,
     ],
-    hiddenimports=["sdl2", "sdl2dll"],
+    hiddenimports=["sdl2", "sdl2dll", *_mp_hidden],
     # PyAV (FFmpeg, ~68 MB) is left out: Custom Voices read audio with miniaudio, and
     # faster-whisper only needs PyAV for reading files, which the app never asks it to do.
     runtime_hooks=["packaging/rthook_no_av.py"],
