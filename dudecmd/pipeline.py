@@ -854,6 +854,11 @@ class VoicePipeline:
         self._wake_timer.daemon = True
         self._wake_timer.start()
 
+    @property
+    def awake(self) -> bool:
+        """The wake phrase was said (or skipped): waiting for a command."""
+        return time.monotonic() < self._awake_until
+
     def _wake_expired(self) -> None:
         if self._awake_until and time.monotonic() >= self._awake_until:
             self._sleep()
@@ -1142,6 +1147,16 @@ class VoicePipeline:
             for d in [job.decision, *job.decision.then]:
                 if not self._run_decision(job, d, owner, abort):
                     break
+        except Exception as exc:  # say so, so it doesn't look like it's still working
+            log.exception("Running a command failed")
+            self._log(
+                d,
+                None,
+                f"skipped: {exc}",
+                transcript=job.transcript,
+                recognized_ms=job.recognized_ms,
+                ok=False,
+            )
         finally:
             with self._run_lock:
                 self._running.pop(owner, None)

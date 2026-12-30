@@ -93,6 +93,8 @@ LARGE_AND_CLEAR = {
 }
 HEAD_SIZE, BODY_SIZE = 16, 12  # pt: the headline (what happened) and the lines under it
 PAD_Y = 9
+# "Working it out…" goes after this long. A long sequence's result still shows at its end.
+WORKING_MAX_S = 10
 # The badge beside the headline: the result at a glance, without leaning on color.
 SYMBOL = {OK: "✓", MISS: "?", FAIL: "!", PROMPT: "!", "working": "…"}
 
@@ -341,6 +343,10 @@ class Overlay(QWidget):
         self.pulse = QTimer(self)
         self.pulse.setInterval(33)
         self.pulse.timeout.connect(self._tick)
+        self._since = 0.0  # when it started showing what it shows
+        self.leaving = QTimer(self)
+        self.leaving.setInterval(1000)
+        self.leaving.timeout.connect(self._check_leaving)
         self.linger = QTimer(self)
         self.linger.setSingleShot(True)
         self.linger.timeout.connect(self._fade_out)
@@ -475,7 +481,13 @@ class Overlay(QWidget):
     # -- what it shows --
     def set_state(self, state: str) -> None:
         """Service state: Listening while push-to-talk is held, Processing after."""
-        if self.messages_only or not self.enabled or self.arranging or self.service.muted:
+        if self.messages_only or self.arranging:
+            return
+        if state == "Idle":  # muted or not: "Listening…" never outlasts the listening
+            if self.status in ("listening", "working"):
+                self.linger.start(600)  # released too early, or Open Mic noise: just go away
+            return
+        if not self.enabled or self.service.muted:
             return
         if self._message_up():
             return  # a sequence's message stays up its full time
@@ -483,8 +495,28 @@ class Overlay(QWidget):
             self._show("listening", "Listening…", "", "")
         elif state == "Processing" and self.status == "listening":
             self._show("working", "Working it out…", self.heard, "")  # keep the words
-        elif state == "Idle" and self.status in ("listening", "working"):
-            self.linger.start(600)  # released too early, or Open Mic noise: just go away
+
+    def _check_leaving(self) -> None:
+        """Once a second while it's up: whatever it shows must have an end coming. If the
+        signal that would take it down never came, it goes anyway."""
+        if self.arranging or self.linger.isActive():
+            return
+        if self.fade.state() == QPropertyAnimation.State.Running:
+            return
+        up = time.monotonic() - self._since
+        if self.status == "listening" and (up < 1 or getattr(self.service, "listening", False)):
+            return
+        if self.status == "working" and up < WORKING_MAX_S:
+            return
+        self.linger.start(600)
+
+    def showEvent(self, event) -> None:  # noqa: N802 - Qt override
+        self.leaving.start()
+        super().showEvent(event)
+
+    def hideEvent(self, event) -> None:  # noqa: N802 - Qt override
+        self.leaving.stop()
+        super().hideEvent(event)
 
     def show_partial(self, text: str) -> None:
         """The words so far, while push-to-talk is held."""
@@ -586,6 +618,7 @@ class Overlay(QWidget):
     ) -> None:
         self.status, self.caption, self.heard, self.command = status, caption, heard, command
         self.note = note
+        self._since = time.monotonic()
         if not keep_reply:
             self.reply = ""
         if self.suppressed:  # Hide All: nothing shows, and nothing animates unseen

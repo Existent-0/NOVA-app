@@ -794,3 +794,70 @@ def test_numbers_grouped_together_are_a_panel_not_a_scan(monkeypatch):
     r.read_once()
     r.read_once()
     assert [s.value for s in got] == [4000]
+
+
+def _reads(picture, boxes, texts):
+    from dudecmd.ocr import reader
+
+    r = reader.ScreenReader(lambda s: None, engine=FakeEngine(boxes, texts))
+    found = r.scan_in(picture)
+    return r, found and found[0].value
+
+
+def test_the_advanced_huds_own_numbers_dont_hide_a_scan():
+    """The compass, pitch ladder, and altitude sit in the middle of the screen. A scan
+    value beside them still counts, whatever color it is."""
+    picture = np.full((600, 800, 3), 230, np.uint8)  # everything the same color
+    scan = (506, 523, 71, 32)
+    hud = [(432, 460, 35, 22), (520, 480, 42, 21), (582, 530, 38, 18), (440, 545, 43, 22)]
+    texts = [("7,650", 1.0), ("80", 1.0), ("100", 1.0), ("-10", 0.9), ("0.72", 1.0)]
+    assert _reads(picture, [scan, *hud], texts)[1] == 7650
+    # White numbers in line with a yellow value aren't its panel either.
+    x, y, w, h = scan
+    picture[y : y + h, x : x + w] = (240, 200, 40)
+    assert _reads(picture, [scan, (506, 480, 60, 22)], [("7,650", 1.0), ("120", 1.0)])[1] == 7650
+
+
+def test_a_value_passed_over_as_a_panel_is_noted():
+    picture = _hud(400, 600)
+    column = [(400, 100, 60, 20), (400, 126, 60, 20)]
+    r, value = _reads(picture, column, [("4,000", 0.99), ("900", 0.99)])
+    assert value is None and r._passed_over == {4000}
+
+
+def test_a_narrower_window_is_searched_as_far_to_each_side():
+    from dudecmd.ocr import reader
+
+    assert reader.search_area(None) == reader.SEARCH_AREA
+    assert reader.search_area((3440, 1440)) == reader.SEARCH_AREA
+    left, _top, width, _h = reader.search_area((1920, 1080))
+    assert abs(width * 1920 / 1080 - 0.40 * 3440 / 1440) < 0.01
+    assert abs(left + width / 2 - 0.5) < 1e-9
+    assert reader.search_area((800, 1000))[2] <= 1.0
+
+
+def test_a_reader_that_cant_run_says_so_once(monkeypatch):
+    from dudecmd.ocr import reader
+
+    told = []
+    r = reader.ScreenReader(lambda s: None, engine=object(), on_problem=told.append)
+    assert r.status().startswith("Ready")
+    for _ in range(5):
+        r._failed(OSError("no onnxruntime"))
+    assert told == [reader.FAILED] and "no onnxruntime" in r.status()
+
+
+def test_a_black_picture_is_told_apart_from_no_scan(monkeypatch):
+    from dudecmd import system
+    from dudecmd.ocr import reader
+
+    pic = [np.zeros((100, 200, 3), np.uint8)]
+    monkeypatch.setattr(
+        system, "grab_game_window", lambda hide=(), area=None: (pic[0], (0, 0), (1920, 1080))
+    )
+    r = reader.ScreenReader(lambda s: None, engine=FakeEngine([], []))
+    r.read_once()
+    assert "black" in r.status()
+    pic[0] = _hud(100, 200)
+    r.read_once()
+    assert "No scan value" in r.status()

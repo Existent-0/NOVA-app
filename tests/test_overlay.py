@@ -135,3 +135,116 @@ def test_each_overlay_has_a_header_and_a_body_size(service, qapp):  # noqa: F811
         box.end_arrange()
         box.bar.close()
         box.close()
+
+
+def _up(service):  # noqa: F811
+    service.config["overlay"]["enabled"] = True
+    o = Overlay(service)
+    o.set_state("Listening")
+    assert o.isVisible()
+    return o
+
+
+def _leaving(o) -> bool:
+    return not o.isVisible() or o.linger.isActive()
+
+
+def test_muting_while_talking_takes_the_overlay_down(service, qapp):  # noqa: F811
+    """Mute while the key is down: the recording is dropped, so no result ever comes."""
+    from types import SimpleNamespace
+
+    from dudecmd.speech.capture import ClipBuffer
+
+    buf = ClipBuffer()
+    service.mic = SimpleNamespace(buffer=buf, opened_name="")
+    o = _up(service)
+    service.pipeline.on_state = o.set_state
+    buf.start()
+    service.set_muted(True)
+    assert not buf.recording and _leaving(o)
+    service.set_muted(False)
+    service.mic = None
+    o.close()
+
+
+def test_a_tap_that_doesnt_wake_it_takes_the_overlay_down(service, qapp, monkeypatch):  # noqa: F811
+    """Voice Activated: a tap skips the wake phrase, but not while another app is in front."""
+    import time
+    from types import SimpleNamespace
+
+    from dudecmd.speech.capture import ClipBuffer
+
+    buf = ClipBuffer()
+    service.mic = SimpleNamespace(buffer=buf, opened_name="")
+    service._detector = object()
+    service.pipeline.wake_phrases = ["nova"]
+    monkeypatch.setattr(service, "_open_mic_may_listen", lambda: False)
+    o = _up(service)
+    service.pipeline.on_state = o.set_state
+    buf.start()
+    service._ptt_down_at = time.perf_counter()
+    assert service._wake_tap() and _leaving(o)
+    service.mic = service._detector = None
+    o.close()
+
+
+def test_a_command_that_fails_with_an_error_still_ends(service, qapp, monkeypatch):  # noqa: F811
+    from dudecmd.matching.matcher import MatchResult
+    from dudecmd.pipeline import EXECUTE, Decision, Job
+
+    p = service.pipeline
+    states = []
+    monkeypatch.setattr(p, "on_state", states.append)
+    monkeypatch.setattr(p, "_run_decision", lambda *a: 1 / 0)
+    d = Decision(EXECUTE, MatchResult("gear", "x", True, "x", None, 100.0))
+    p.run_job(Job(d, 0.0))
+    assert states == ["Idle"] and not p._running
+    assert not p.activity.entries[-1].ok
+
+
+def test_a_missed_signal_never_leaves_the_overlay_up(service, qapp, monkeypatch):  # noqa: F811
+    from dudecmd.ui import overlay
+
+    clock = [100.0]
+    monkeypatch.setattr(overlay.time, "monotonic", lambda: clock[0])
+    o = _up(service)
+    assert o.leaving.isActive()
+    monkeypatch.setattr(type(service), "listening", True)
+    clock[0] += 5
+    o._check_leaving()
+    assert not o.linger.isActive()  # still talking: it stays
+    monkeypatch.setattr(type(service), "listening", False)
+    o._check_leaving()
+    assert o.linger.isActive()
+    o.set_state("Listening")
+    o.set_state("Processing")
+    o._check_leaving()
+    assert not o.linger.isActive()  # working on it
+    clock[0] += overlay.WORKING_MAX_S
+    o._check_leaving()
+    assert o.linger.isActive()
+    o.show_entry(_e("landing gear", ok=True, accepted=True))
+    o.linger.stop()  # a result whose timer was lost
+    o._check_leaving()
+    assert o.linger.isActive()
+    o._hide_now()
+    assert not o.leaving.isActive()
+    o.close()
+
+
+def test_a_full_clip_isnt_listening(service):  # noqa: F811
+    """Push-to-talk's release was never seen: after a full clip, nothing more is heard."""
+    import time
+    from types import SimpleNamespace
+
+    from dudecmd.speech.capture import MAX_CLIP_S, ClipBuffer
+
+    buf = ClipBuffer()
+    service.mic = SimpleNamespace(buffer=buf, opened_name="")
+    assert not service.listening
+    buf.start()
+    service._ptt_down_at = time.perf_counter()
+    assert service.listening
+    service._ptt_down_at -= MAX_CLIP_S
+    assert not service.listening
+    service.mic = None

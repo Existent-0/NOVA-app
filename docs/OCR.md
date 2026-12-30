@@ -76,8 +76,11 @@ Mineable and FPS Mineable.
   timers) never get past this.
 - A line with %, +, or - is never a scan.
 - The value stands alone. A line with more than one number doesn't count. A candidate
-  with another number within `NEIGHBOR_GAP` of its own height, on any side, is part of
-  a panel (ammo counts) and doesn't count. The few candidates left are read again with
+  with another number within `NEIGHBOR_GAP` of its own height, and lined up with it in a
+  row or column (`LINE_UP`), is part of a panel (ammo counts) and doesn't count. The
+  Advanced HUD's compass, pitch ladder, and altitude pass close by a scan value, so signed
+  numbers, decimals, percentages, and numbers that aren't yellow beside a yellow value
+  are ignored here. The few candidates left are read again with
   letters allowed: a number inside a name ("AX-4000-RT" reads as 4000 with digits only)
   has letters or a dash, and doesn't count.
 - The game shows one scan at a time, so the reader passes one value a pass. If more than
@@ -86,7 +89,8 @@ Mineable and FPS Mineable.
   `_yellow` judges the letters' own pixels (`YELLOW_SHARE`), so a bright sky behind
   them doesn't hide the yellow.
 - It only looks where the game shows scans: the middle third across, the top half down
-  (`SEARCH_AREA`). Once it finds a value it locks on to a small box around it and reads
+  (`SEARCH_AREA`), and wider on a 16:9 window, so it reaches as far to each side
+  (`SEARCH_REACH`). Once it finds a value it locks on to a small box around it and reads
   that. A locked pass that finds nothing makes the next pass search the whole area
   again, and after 30 seconds with no scan it lets go of the lock. On a 3440×1440 window
   a search pass takes about 390 ms and a locked pass about 22 ms. Both read the game at

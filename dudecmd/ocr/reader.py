@@ -40,7 +40,7 @@ What counts, so a stray number on the HUD never shows as a scan:
   past this; a scan value holds still.
 - A percentage or a signed number ("12%", "+4,000") is never a scan.
 - The value stands alone. A number with letters on its line is part of a name
-  ("AX-4000-RT"), and a number with other numbers close around it is part of a panel
+  ("AX-4000-RT"), and a number in a row or column of others is part of a panel
   (ammo counts on the weapons display). The scan value has neither.
 """
 
@@ -59,6 +59,9 @@ log = logging.getLogger(__name__)
 # (left, top, width, height) as fractions of the game window: the middle third across, the
 # top half down, and a little past it in case the value sits on the line.
 SEARCH_AREA = (0.30, 0.02, 0.40, 0.58)
+# SEARCH_AREA suits an ultrawide window. A narrower one shows the same view in less width,
+# so it's searched as far to each side of the middle as this many window heights.
+SEARCH_REACH = 0.478
 PASS_EVERY_S = 1.0  # searching: one pass a second, start to start
 # No scan in a while (flying, trading, on foot): search half as often. A scan found
 # goes straight back to full speed.
@@ -90,7 +93,8 @@ SURE = 0.6  # less sure than this of a read: ignore it
 CONFIRM_S = 3.0  # a new value's second read counts if it comes within this long
 CONFIRM_PX = 120  # and lands within this far of the first (plus the value's own height)
 YELLOW_SHARE = 0.05  # this much of a crop in the scan's yellow: the text is yellow
-NEIGHBOR_GAP = 2.5  # another number nearer than this many text heights: part of a panel
+NEIGHBOR_GAP = 2.5  # another number nearer than this many text heights
+LINE_UP = 0.25  # and lined up with it to within this many: part of a panel
 MODE_EVERY_S = 1.0  # look at the mode label at most this often
 # The label wasn't found (a flicker, a glance away): scanning mode counts for this long
 # after it was last seen. A label that reads another mode ends it at once.
@@ -101,7 +105,11 @@ MODE_MIN_PX = (80, 50)  # but at least this much on each side
 # area at most this often: it takes as long as a search for the label.
 ANGLE_EVERY_S = 5.0
 
+BLACK = 8  # nothing in the picture brighter than this: Windows gave us an empty one
+FAILS_TO_TELL = 3  # this many passes failed in a row: say so, once
+
 MISSING = "Optical character recognition can't start: its files are missing. Reinstall NOVA."
+FAILED = "Mining Signatures can't read the screen. Diagnostics › Game Link says why."
 
 
 class ScreenReader:
@@ -147,6 +155,15 @@ class ScreenReader:
         self._angle_looked = float("-inf")  # when it last looked for the angle everywhere
         self.passes = 0
         self.last_pass_ms = 0.0
+        self._size: tuple[int, int] | None = None  # the game window's, from the last grab
+        # For Diagnostics and app.log: how the reading is going.
+        self.error = ""  # why the last pass failed, or "" when it worked
+        self._fails = 0  # passes failed in a row
+        self.black = False  # the last picture of the game was empty
+        self.last_value: tuple[int, float] | None = None  # (value, time.time()) last shown
+        self._looks = 0  # passes since scanning mode started
+        self._values: set[int] = set()  # what it showed in that time
+        self._passed_over: set[int] = set()  # scan values it saw but didn't count
 
     @property
     def running(self) -> bool:
@@ -178,8 +195,9 @@ class ScreenReader:
             start = time.monotonic()
             try:
                 read = self.read_once()
-            except Exception:  # never take the app down over one bad picture
-                log.exception("Screen reading pass failed")
+                self.error, self._fails = "", 0
+            except Exception as exc:  # never take the app down over one bad picture
+                self._failed(exc)
                 read = False
             took = time.monotonic() - start
             if not read:
@@ -193,6 +211,47 @@ class ScreenReader:
             else:
                 rest = self.search_every() - took
             self._stop.wait(max(0.05, rest))
+
+    def _failed(self, exc: Exception) -> None:
+        """Note a failed pass. The first of a run goes to app.log, and a run of them is
+        told to the player: the models may not load at all on this PC."""
+        self.error = f"{type(exc).__name__}: {exc}"
+        self._fails += 1
+        if self._fails == 1:
+            log.exception("Screen reading pass failed")
+        if self._fails == FAILS_TO_TELL:
+            self.on_problem(FAILED)
+
+    def status(self) -> str:
+        """How the reading is going, for Diagnostics."""
+        if self._fails >= FAILS_TO_TELL:
+            return f"Can't read the screen. {self.error}"
+        if self.black:
+            return (
+                "The picture of the game comes back black. "
+                "Set the game's Window Mode to Borderless."
+            )
+        if self.last_value is not None:
+            value, when = self.last_value
+            return f"Last read {value:,} at {time.strftime('%H:%M', time.localtime(when))}"
+        if self.passes:
+            return "Read the screen in scanning mode. No scan value found yet."
+        return "Ready. Reads the screen while your ship is in scanning mode."
+
+    def _scan_over(self) -> None:
+        """Scanning mode ended: one line in app.log on how it went."""
+        if self._looks:
+            log.info(
+                "Mining scan: %d looks at a %s window, showed %s, passed over %s%s",
+                self._looks,
+                "x".join(map(str, self._size or ())),
+                sorted(self._values) or "nothing",
+                sorted(self._passed_over) or "nothing",
+                ", picture black" if self.black else "",
+            )
+        self._looks = 0
+        self._values.clear()
+        self._passed_over.clear()
 
     def search_every(self, now: float | None = None) -> float:
         now = time.monotonic() if now is None else now
@@ -214,24 +273,29 @@ class ScreenReader:
             self.lock = None
             self._first = None
             self._gone(time.monotonic())
+            self._scan_over()
             return True
+        search = search_area(self._size)
         locked = self.lock is not None and not self._search_next
-        area = self.lock if locked else SEARCH_AREA
+        area = self.lock if locked else search
         grabbed = system.grab_game_window(tuple(self.hide()), area)
         if grabbed is None:
             self._gone()  # the game isn't in front: the scan isn't on screen either
             return False
         image, _start, size = grabbed
+        self._size = size
+        self.black = int(image.max(initial=0)) <= BLACK
         t = time.perf_counter()
         found = self.scan_in(image)
         if found is None and locked:  # it moved out of the box: look for it now
-            again = system.grab_game_window(tuple(self.hide()), SEARCH_AREA)
+            again = system.grab_game_window(tuple(self.hide()), search)
             if again is not None:
                 image, _start, size = again
-                area = SEARCH_AREA
+                area = search
                 found = self.scan_in(image)
         self.last_pass_ms = (time.perf_counter() - t) * 1000
         self.passes += 1
+        self._looks += 1
         now = time.monotonic()
         if found is None:
             if self.lock is not None and now - self._seen > LET_GO_S:
@@ -245,7 +309,10 @@ class ScreenReader:
         if not self._showing and not self._confirmed(scan, box, area, size, now):
             return True  # seen once: locked on, and read again next pass to be sure
         self._seen = now
-        self.on_scan(self._steady(scan))  # every time: it keeps Mining Signatures up
+        steady = self._steady(scan)
+        self.last_value = (steady.value, time.time())
+        self._values.add(steady.value)
+        self.on_scan(steady)  # every time: it keeps Mining Signatures up
         self._showing = True
         return True
 
@@ -412,7 +479,15 @@ class ScreenReader:
             return None
         crops = [image[y : y + h, x : x + w] for x, y, w, h in boxes]
         lines = self._engine.read_lines(crops, NUMBERS)
-        numbers = [b for b, line in zip(boxes, lines, strict=False) if _has_digits(line.text)]
+        # Numbers that could be counts on a panel. The Advanced HUD's own (pitch "-10",
+        # altitude "0.72", fuel "98%") aren't, and nor is a smudge.
+        numbers = [
+            (b, crop)
+            for b, crop, line in zip(boxes, crops, lines, strict=False)
+            if line.score >= SURE_KNOWN
+            and _has_digits(line.text)
+            and not any(c in line.text for c in "%+-.")
+        ]
         known = self._shown.value if self._showing and self._shown is not None else None
         found = []  # (rank, value, box, crop)
         for box, crop, line in zip(boxes, crops, lines, strict=False):
@@ -422,8 +497,15 @@ class ScreenReader:
             values = [v for v in values if line.score >= SURE or v == known]
             if len(signatures.numbers_in(line.text)) != 1 or not values:
                 continue  # no scan value, or more than one number on the line
-            if any(other is not box and _near(box, other) for other in numbers):
-                continue  # other numbers close around it: a panel, like ammo counts
+            if any(
+                other is not box
+                and _near(box, other)
+                and _lined_up(box, other)
+                and (_yellow(look) or not _yellow(crop))
+                for other, look in numbers
+            ):
+                self._passed_over.update(values)
+                continue  # in a row or column of numbers: a panel, like ammo counts
             found.append(((_yellow(crop), box[3], line.score), values[0], box, crop))
         if not found:
             return None
@@ -453,6 +535,27 @@ def _near(a, b) -> bool:
     gap_y = max(0, max(ay, by) - min(ay + ah, by + bh))
     reach = NEIGHBOR_GAP * ah
     return gap_x < reach and gap_y < reach
+
+
+def _lined_up(a, b) -> bool:
+    """Are two boxes set out like numbers on a panel: in one column, sharing a left or
+    right edge, or in one row? The compass and pitch ladder pass by a scan value without
+    lining up with it."""
+    ax, ay, aw, ah = a
+    bx, by, bw, bh = b
+    slack = LINE_UP * ah
+    column = abs(ax - bx) < slack or abs(ax + aw - bx - bw) < slack
+    row = abs(ay + ah / 2 - by - bh / 2) < slack
+    return column or row
+
+
+def search_area(size: tuple[int, int] | None) -> tuple[float, float, float, float]:
+    """Where to look for the scan value in a window this big (see SEARCH_REACH)."""
+    if not size or not all(size):
+        return SEARCH_AREA
+    left, top, width, height = SEARCH_AREA
+    half = min(0.5, max(width / 2, SEARCH_REACH * size[1] / size[0]))
+    return SEARCH_AREA if half - width / 2 < 0.005 else (0.5 - half, top, 2 * half, height)
 
 
 def _yellow(crop) -> bool:

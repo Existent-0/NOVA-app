@@ -548,7 +548,7 @@ Changes are saved as you go, so there's no need to press Save unless you want to
 
 **A macro pad button shows a warning.** Click the button in the macro pad's app to see why in the panel under it. Usually NOVA isn't running, **Allow Macro Pad buttons** is off in Settings › Macro Pad, or the Sequence is turned off.
 
-**Mining Signatures never shows up.** Check that **Mining Signatures** is on in Settings › Overlays and that the game is in Borderless or Windowed mode. It only reads while Star Citizen is the active window and your ship is in scanning mode, with **SCN** showing under **SCM** or **NAV** left of the crosshair. It only shows values that match a real scan. A new value shows once it's been read twice in the same place, about a third of a second apart, and only a number on its own counts: not one inside a name like AX-4000-RT, or one among other numbers, like ammo counts.
+**Mining Signatures never shows up.** Check that **Mining Signatures** is on in Settings › Overlays and that the game is in Borderless or Windowed mode. It only reads while Star Citizen is the active window and your ship is in scanning mode, with **SCN** showing under **SCM** or **NAV** left of the crosshair. It only shows values that match a real scan. A new value shows once it's been read twice in the same place, about a third of a second apart, and only a number on its own counts: not one inside a name like AX-4000-RT, or one in a column of numbers, like ammo counts. Still nothing? Go into scanning mode, scan a rock, then open **Diagnostics › Game Link**. The **Mining Signatures** line says what went wrong, or the last value it read and when.
 
 **Commands feel slow.** Try the Light speech model in Settings › Voice, and run the Speed Test to compare.
 

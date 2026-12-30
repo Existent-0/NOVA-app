@@ -678,6 +678,7 @@ class VoiceService:
             self.pipeline.muted = self.muted
             if self.muted and self.mic is not None and self.mic.buffer.recording:
                 self.mic.buffer.stop()
+                self.pipeline.recording_finished(None, time.perf_counter())
         self._emit(self.on_muted, self.muted)
 
     @property
@@ -757,7 +758,21 @@ class VoiceService:
             if self.mic is not None and self.mic.buffer.recording:
                 self.mic.buffer.stop()  # nothing was said: drop it
         self.skip_wake_phrase()
+        if not self.pipeline.awake:  # paused or muted: nothing is listening after all
+            self.pipeline.recording_finished(None, time.perf_counter())
         return True
+
+    @property
+    def listening(self) -> bool:
+        """Is anything you say being taken down right now? False once the clip is full,
+        as when push-to-talk's release was never seen (another window took it)."""
+        if self.pipeline is not None and self.pipeline.awake:
+            return True
+        if self.mic is None or not self.mic.buffer.recording:
+            return False
+        from dudecmd.speech.capture import MAX_CLIP_S
+
+        return time.perf_counter() - getattr(self, "_ptt_down_at", 0.0) < MAX_CLIP_S
 
     def _finish_recording(self, t: float | None = None) -> None:
         with self._lock:

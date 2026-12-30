@@ -51,12 +51,17 @@ class GameLinkPanel(QFrame):
         link = self.service.game_link
         if link is None:
             self.status.setText("Off. Turn on Use Telemetry in Settings › General.")
-            self._set_rows([])
+            self._set_rows(self._mining())
             return
         where = f"Star Citizen {link.channel_name}" if link.channel_name else ""
         self.status.setText(client.status_text(link.status, where))
         connected = link.status == client.CONNECTED
-        self._set_rows(situation.summary(link.frame) if connected else [])
+        self._set_rows((situation.summary(link.frame) if connected else []) + self._mining())
+
+    def _mining(self) -> list[tuple[str, str]]:
+        """How Mining Signatures' screen reading is going, or nothing while it's off."""
+        reader = getattr(self.service, "screen", None)
+        return [("Mining Signatures", reader.status())] if reader is not None else []
 
     def _set_rows(self, rows: list[tuple[str, str]]) -> None:
         if rows == self._shown:

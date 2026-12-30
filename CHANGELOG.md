@@ -2,6 +2,14 @@
 
 What's new in each version of NOVA, newest first.
 
+## Unreleased
+
+### Fixes
+
+- **Mining Signatures works with the Advanced HUD.** It skipped a scan value that was close to the compass, the pitch ladder, or another HUD number. It also looks further to each side on 16:9 screens.
+- **Mining Signatures tells you when it can't read the screen.** Its line in **Diagnostics › Game Link** says what went wrong, or the last value it read.
+- **The command overlay no longer stays on screen.** It could get stuck if you muted while talking, tapped push-to-talk while voice commands were paused, or a command failed.
+
 ## 0.16.5 · December 29, 2026
 
 Every character voice now speaks up as you play, and a missile lock is no longer called out as a missile.
