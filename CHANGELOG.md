@@ -2,6 +2,22 @@
 
 What's new in each version of NOVA, newest first.
 
+## 0.16.5 · December 29, 2026
+
+Every character voice now speaks up as you play, and a missile lock is no longer called out as a missile.
+
+### Highlights
+
+- **Every character makes callouts (Experimental).** Joe, Jeeves, Duchess, Officer, Tactical, Vanguard, Haze, Driftwood, and Burnout now watch your ship like C-H4L does, each with more than 240 lines written for them. They need **Game Telemetry** on in the game. **If one of them is already your reply voice, they start speaking up after this update.** Turn off any callout you don't want in **Settings › Sound › Callouts (Experimental)**.
+- **A missile lock is no longer called a missile.** C-H4L said a missile was coming when someone only had a missile lock on you. Now he says so only while a missile is on its way.
+- **New callouts for target lock and missile lock.** Hear when someone targets your ship, and when they get a missile lock, before they fire. Target lock, missile lock, and incoming missile each have their own switch.
+
+### Improvements
+
+- **Target lock** plays once, then stays quiet until you've been clear for 30 seconds. It also stays quiet when you're already being hit.
+- **Say "undock" while you're docked.** Every character now has an answer. Add "undock" as a phrase on **Docking (Initiate)** to try it.
+- This update is a bigger download than usual, because of the new voice lines.
+
 ## 0.16.4 · December 29, 2026
 
 C-H4L now knows where you are, and what he says fits the place.
