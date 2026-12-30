@@ -749,6 +749,35 @@ def test_the_plug_in_starts_the_helper_when_nova_is_closed(tmp_path):
     assert json.loads(out.stdout) == [True, "off", False], out.stderr
 
 
+def test_a_helper_that_hangs_up_while_stopping_is_still_waited_for(tmp_path):
+    """Asked to stop, it can close before its answer gets back. On a slow PC it then needs
+    more than a moment to finish and remove its file."""
+    import socket
+    import threading
+    import time
+
+    from dudecmd.streamdeck import helper
+
+    server = socket.create_server(("127.0.0.1", 0))
+    path = tmp_path / "streamdeck.json"
+    info = {"helper": True, "token": "t", "port": server.getsockname()[1]}
+    path.write_text(json.dumps(info), encoding="utf-8")
+
+    def helper_closing():
+        conn, _ = server.accept()
+        conn.recv(4096)
+        conn.close()  # no answer
+        time.sleep(2.5)
+        path.unlink()
+
+    t = threading.Thread(target=helper_closing, daemon=True)
+    t.start()
+    assert helper.stop_running(timeout_s=10, path=path)
+    assert not path.exists()
+    t.join(5)
+    server.close()
+
+
 def test_the_helper_serves_buttons_with_no_window_then_hands_over(tmp_path, monkeypatch, qapp):
     """helper.run start to finish: no speech model or microphone, the link answers, and it
     stops when NOVA asks."""

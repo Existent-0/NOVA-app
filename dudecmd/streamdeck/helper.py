@@ -18,10 +18,12 @@ about to replace the program.
 
 from __future__ import annotations
 
+import http.client
 import json
 import logging
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -95,10 +97,15 @@ def stop_running(timeout_s: float = 4.0, path: Path | None = None) -> bool:
     )
     try:
         urllib.request.urlopen(req, timeout=2).read()  # noqa: S310
-    except OSError:
-        # Either it's gone already (the file was left behind), or it stopped before its
-        # answer reached us: then it removes its file in a moment.
-        timeout_s = min(timeout_s, 1.5)
+    except (OSError, http.client.HTTPException) as exc:
+        # Nothing there, or something else on its port: it's gone and left the file behind.
+        # Anything else means it got the request and closed before its answer reached us,
+        # so it's still finishing and gets the full time.
+        gone = isinstance(exc, urllib.error.HTTPError) or isinstance(
+            getattr(exc, "reason", exc), ConnectionRefusedError
+        )
+        if gone:
+            timeout_s = min(timeout_s, 1.5)
         end = time.monotonic() + timeout_s
         while time.monotonic() < end:
             try:
