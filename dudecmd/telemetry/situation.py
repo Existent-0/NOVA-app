@@ -14,8 +14,10 @@ from dataclasses import dataclass
 def _enum(msg, field: str, prefix: str) -> str:
     """An enum field's value as a word: VEHICLE_MASTER_MODE_SCM -> 'scm'."""
     desc = msg.DESCRIPTOR.fields_by_name[field].enum_type
-    name = desc.values_by_number[getattr(msg, field)].name
-    return name.removeprefix(prefix).lower()
+    value = desc.values_by_number.get(getattr(msg, field))
+    if value is None:  # newer than the list NOVA has
+        return "unknown"
+    return value.name.removeprefix(prefix).lower()
 
 
 def place(frame) -> str:
@@ -208,7 +210,9 @@ def system_name(node) -> str:
 
 @dataclass(frozen=True)
 class Live:
-    scanning: bool  # seated in scanning mode: a mining scan can be on screen
+    # Seated in scanning mode: a mining scan can be on screen. None when you're seated but
+    # the game doesn't say in which mode.
+    scanning: bool | None
     armistice: bool | None  # None while the location isn't known
     system: str  # star system as UEX names it ("Stanton", not the game's "Stanton System")
     place: str  # the whole location, "Stanton › Hurston › Lorville", or ""
@@ -235,11 +239,11 @@ def live(link, now: float | None = None) -> Live | None:
     if game_state(f) != "in_game" or not f.HasField("actor"):
         return None
     a = f.actor.state
-    scanning = (
-        _enum(a, "locomotion", "ACTOR_LOCOMOTION_STATE_") == "seated"
-        and a.HasField("operator_mode")
-        and _enum(a, "operator_mode", "ACTOR_OPERATOR_MODE_") == "scanning"
-    )
+    scanning: bool | None = False
+    if _enum(a, "locomotion", "ACTOR_LOCOMOTION_STATE_") == "seated":
+        mode = _enum(a, "operator_mode", "ACTOR_OPERATOR_MODE_")
+        told = a.HasField("operator_mode") and mode not in ("unspecified", "unknown")
+        scanning = mode == "scanning" if told else None
     known = a.HasField("location") and len(a.location.hierarchy) > 0
     system = ""
     if known:

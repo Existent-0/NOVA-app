@@ -375,3 +375,18 @@ def test_system_names_match_uex():
     assert situation.system_name(node("StantonSolarSystem", "Stanton System")) == "Stanton"
     assert situation.system_name(node("NyxSolarSystem", "")) == "Nyx"
     assert situation.system_name(node("", "Castra")) == "Castra"
+
+
+def test_a_seat_with_no_mode_told_leaves_it_to_the_hud(monkeypatch):
+    from dudecmd.ocr import reader as reader_mod
+
+    f = _scanning_frame()
+    for mode in (types_pb2.ACTOR_OPERATOR_MODE_UNSPECIFIED, 99):  # 99: newer than NOVA's list
+        f.actor.state.operator_mode = mode
+        assert situation.live(_Link(f)).scanning is None
+        assert situation.summary(f)
+    calls = []
+    monkeypatch.setattr(reader_mod.system, "grab_game_window", lambda *a: calls.append(a))
+    r = reader_mod.ScreenReader(lambda _s: None, game=lambda: situation.live(_Link(f)))
+    r.scanning_mode(100.0)
+    assert calls and r.mode_source == "hud"

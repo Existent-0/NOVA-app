@@ -861,3 +861,56 @@ def test_a_black_picture_is_told_apart_from_no_scan(monkeypatch):
     pic[0] = _hud(100, 200)
     r.read_once()
     assert "No scan value" in r.status()
+
+
+def _moving(monkeypatch, size, step, pass_s):
+    """Two passes over a value that moves `step` px between them, each taking pass_s."""
+    from dudecmd import system
+    from dudecmd.ocr import reader
+
+    clock = [100.0]
+    monkeypatch.setattr(reader.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(reader.time, "perf_counter", lambda: clock[0])
+    at = [600]
+    w, h = size
+
+    def grab(hide=(), area=None):
+        clock[0] += pass_s
+        left = round(area[0] * w)
+        fake.boxes = [(at[0] + round(0.35 * w) - left, 300, 80, 24)]
+        return _hud(400, 700), (0, 0), size
+
+    fake = FakeEngine([], [("6,340", 0.95)])
+    monkeypatch.setattr(system, "grab_game_window", grab)
+    got = []
+    r = reader.ScreenReader(got.append, engine=fake)
+    r.read_once()
+    at[0] += step
+    r._search_next = True  # it left the lock's box: a full search again
+    r.read_once()
+    return [s.value for s in got]
+
+
+def test_a_slow_pc_still_gets_its_second_read(monkeypatch):
+    assert _moving(monkeypatch, (1920, 1080), 0, 0.5) == [6340]
+    assert _moving(monkeypatch, (1920, 1080), 0, 4.0) == [6340]
+
+
+def test_a_value_may_move_as_far_on_a_4k_screen(monkeypatch):
+    assert _moving(monkeypatch, (3840, 2160), 200, 0.5) == [6340]
+    assert _moving(monkeypatch, (1920, 1080), 200, 0.5) == []
+
+
+def test_a_number_that_isnt_a_known_signature_is_told(monkeypatch):
+    from dudecmd import system
+    from dudecmd.ocr import reader
+
+    pic = _hud(400, 700)
+    monkeypatch.setattr(
+        system, "grab_game_window", lambda hide=(), area=None: (pic, (0, 0), (1920, 1080))
+    )
+    fake = FakeEngine([(300, 300, 80, 24)], [("5,123", 0.97)])
+    r = reader.ScreenReader(lambda s: None, engine=fake)
+    for _ in range(reader.UNKNOWN_READS):
+        r.read_once()
+    assert "5,123" in r.status()

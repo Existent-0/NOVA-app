@@ -49,6 +49,7 @@ from __future__ import annotations
 import logging
 import threading
 import time
+from collections import Counter
 from collections.abc import Callable
 
 from dudecmd import system
@@ -91,7 +92,12 @@ FINDER_SIDE = 1920  # the finder's picture size; small HUD numbers need the deta
 NUMBER_SHAPE = 6.0  # wider than this many times its height: a sentence, not a value
 SURE = 0.6  # less sure than this of a read: ignore it
 CONFIRM_S = 3.0  # a new value's second read counts if it comes within this long
-CONFIRM_PX = 120  # and lands within this far of the first (plus the value's own height)
+CONFIRM_LATE_S = 15.0  # or, on a slow PC, on the very next pass, up to this long after
+# and lands within this far of the first (plus the value's own height), in a window up to
+# 1440 high. A taller one has the same view in more pixels, so it's further there.
+CONFIRM_PX = 120
+SURE_UNKNOWN = 0.9  # and read this surely, so a misread digit isn't told as one
+UNKNOWN_READS = 3  # a number read this often that isn't a scan value is worth telling
 YELLOW_SHARE = 0.05  # this much of a crop in the scan's yellow: the text is yellow
 NEIGHBOR_GAP = 2.5  # another number nearer than this many text heights
 LINE_UP = 0.25  # and lined up with it to within this many: part of a panel
@@ -140,7 +146,8 @@ class ScreenReader:
         self._started = 0.0
         self._shown = None  # the scan it last passed on
         self._new: tuple[int, int] = (0, 0)  # (a different value, times read in a row)
-        self._first: tuple[int, float, float, float] | None = None  # (value, x, y, when)
+        # (value, x, y, when, which pass)
+        self._first: tuple[int, float, float, float, int] | None = None
         self._search_next = False  # a locked pass found nothing: search the next one
         self._track: tuple[float, float, float] | None = None  # (x, y, when) last read, px
         self._velocity = (0.0, 0.0)  # how the value moves on screen, px a second
@@ -164,6 +171,8 @@ class ScreenReader:
         self._looks = 0  # passes since scanning mode started
         self._values: set[int] = set()  # what it showed in that time
         self._passed_over: set[int] = set()  # scan values it saw but didn't count
+        self._unknown: Counter[int] = Counter()  # numbers read that aren't scan values
+        self._slowest_ms = 0.0
 
     @property
     def running(self) -> bool:
@@ -234,24 +243,35 @@ class ScreenReader:
         if self.last_value is not None:
             value, when = self.last_value
             return f"Last read {value:,} at {time.strftime('%H:%M', time.localtime(when))}"
+        odd = self._odd()
+        if odd:
+            return f"Read {odd[0]:,}, which isn't a scan value NOVA knows."
         if self.passes:
             return "Read the screen in scanning mode. No scan value found yet."
         return "Ready. Reads the screen while your ship is in scanning mode."
+
+    def _odd(self) -> list[int]:
+        """Numbers read over and over that aren't scan values, most often first."""
+        return [v for v, n in self._unknown.most_common(5) if n >= UNKNOWN_READS]
 
     def _scan_over(self) -> None:
         """Scanning mode ended: one line in app.log on how it went."""
         if self._looks:
             log.info(
-                "Mining scan: %d looks at a %s window, showed %s, passed over %s%s",
+                "Mining scan: %d looks at a %s window, showed %s, passed over %s, "
+                "not scan values %s, slowest look %.0f ms%s",
                 self._looks,
                 "x".join(map(str, self._size or ())),
                 sorted(self._values) or "nothing",
                 sorted(self._passed_over) or "nothing",
+                self._odd() or "none",
+                self._slowest_ms,
                 ", picture black" if self.black else "",
             )
         self._looks = 0
         self._values.clear()
         self._passed_over.clear()
+        self._slowest_ms = 0.0
 
     def search_every(self, now: float | None = None) -> float:
         now = time.monotonic() if now is None else now
@@ -275,6 +295,8 @@ class ScreenReader:
             self._gone(time.monotonic())
             self._scan_over()
             return True
+        if self._looks == 0:
+            self._unknown.clear()  # kept until now, for Diagnostics
         search = search_area(self._size)
         locked = self.lock is not None and not self._search_next
         area = self.lock if locked else search
@@ -294,6 +316,7 @@ class ScreenReader:
                 area = search
                 found = self.scan_in(image)
         self.last_pass_ms = (time.perf_counter() - t) * 1000
+        self._slowest_ms = max(self._slowest_ms, self.last_pass_ms)
         self.passes += 1
         self._looks += 1
         now = time.monotonic()
@@ -324,7 +347,7 @@ class ScreenReader:
             told = self.game()
         except Exception:
             told = None
-        if told is not None:
+        if told is not None and told.scanning is not None:
             self.mode_source = "game"
             self._game_scanning = told.scanning and not told.menu_open
             if self._game_scanning:
@@ -415,10 +438,13 @@ class ScreenReader:
         full_w, full_h = size
         x = box[0] + box[2] / 2 + area[0] * full_w
         y = box[1] + box[3] / 2 + area[1] * full_h
-        first, self._first = self._first, (scan.value, x, y, now)
-        if first is None or first[0] != scan.value or now - first[3] > CONFIRM_S:
+        first, self._first = self._first, (scan.value, x, y, now, self.passes)
+        if first is None or first[0] != scan.value:
             return False
-        near = CONFIRM_PX + box[3]
+        limit = CONFIRM_LATE_S if self.passes - first[4] == 1 else CONFIRM_S
+        if now - first[3] > limit:
+            return False
+        near = CONFIRM_PX * max(1.0, full_h / 1440) + box[3]
         if abs(x - first[1]) > near or abs(y - first[2]) > near:
             return False
         self._first = None
@@ -493,9 +519,12 @@ class ScreenReader:
         for box, crop, line in zip(boxes, crops, lines, strict=False):
             if line.score < SURE_KNOWN or any(c in line.text for c in "%+-"):
                 continue  # unsure, or a percentage or a change ("+4,000"): not a scan
-            values = [v for v in signatures.numbers_in(line.text) if signatures.identify(v)]
+            read = signatures.numbers_in(line.text)
+            values = [v for v in read if signatures.identify(v)]
+            if read and not values and line.score >= SURE_UNKNOWN:
+                self._unknown[read[0]] += 1
             values = [v for v in values if line.score >= SURE or v == known]
-            if len(signatures.numbers_in(line.text)) != 1 or not values:
+            if len(read) != 1 or not values:
                 continue  # no scan value, or more than one number on the line
             if any(
                 other is not box
