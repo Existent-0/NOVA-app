@@ -28,7 +28,13 @@ KINDS = (
     ("landed", "Landing", "At a station or city, also if you need repairs or fuel."),
     ("shields", "Shields", "When they're hit, and when they're down."),
     ("hull", "Hull damage", "The first hit, then 75%, 50%, and 25%."),
-    ("missile", "Incoming missile", ""),
+    (
+        "targeted",
+        "Target lock",
+        "When someone targets your ship. Once, until you've been clear for 30 seconds.",
+    ),
+    ("missilelock", "Missile lock", "When someone has a missile lock on you, before they fire."),
+    ("missile", "Incoming missile", "When a missile is on its way to you."),
     ("fuel", "Low fuel", "Hydrogen and quantum, at 25% and 10%."),
     ("vitals", "Low food and water", "At 25% and 10%."),
     ("oxygen", "Oxygen dropping", "Repeats until your oxygen holds steady."),
@@ -68,6 +74,8 @@ MOMENTS: dict[str, tuple[str, int]] = {
     "hullthreequarters": ("hull", WARNING),
     "hullhalf": ("hull", DANGER),
     "hullquarter": ("hull", DANGER),
+    "targeted": ("targeted", WARNING),
+    "missilelock": ("missilelock", WARNING),
     "missile": ("missile", DANGER),
     "fuellow": ("fuel", WARNING),
     "fuelcritical": ("fuel", WARNING),
@@ -103,9 +111,9 @@ ALSO = {
 # Said on its own, or as this other line until it has been recorded.
 OR_ELSE = {"needrepair": "landedport", "needfuel": "landedport", "needboth": "landedport"}
 
-UNDOCK = "undock"  # not a callout: his reply to that command, when the ship is docked
+UNDOCK = "undock"  # not a callout: a reply to that command, when the ship is docked
 
-GUIDE_VOICE = "C-H4L"  # the one voice that makes callouts
+GUIDE_VOICE = "C-H4L"  # the voice to suggest when yours has no callouts
 
 NEEDS_REPAIR = 0.95  # hull under this at a port: more than a scratch
 NEEDS_FUEL = 0.50  # either fuel under this at a port
@@ -150,7 +158,15 @@ GREET_S = 2.0  # sat down this long
 RESPAWN_S = 3.0
 
 CRIMES = ("crimeone", "crimetwo", "crimethree", "crimefour", "crimefive")
-_QUIET_LIGHTS = ("unspecified", "nominal", "off")
+# The one missile light: steady red while someone has a missile lock on you, flashing once a
+# missile is in the air (seen live by the sc-cockpit project, Dec 23, 2026).
+_MISSILE, _MISSILE_LOCK = "major_flashing", "major_on"
+MISSILE_LOCK_S = 0.5  # held this long
+MISSILE_LOCK_CLEAR_S = 5.0  # gone this long: the next one is new
+# The radar light: steady red while something has the ship targeted. In Wingman AI's recorded
+# fight it came on 28 s before the first hit and stayed on. Amber is the radar itself.
+_TARGETED = "major_on"
+TARGETED_S = 1.0
 
 
 @dataclass(frozen=True)
@@ -197,6 +213,11 @@ def kind_of_place(location) -> str:
     return ""
 
 
+def makes_callouts(pack) -> bool:
+    """This voice has something to say on its own."""
+    return pack is not None and any(pack.clips.get(c) for c in MOMENTS)
+
+
 def lines_for(clip: str, recorded) -> tuple[str, ...]:
     """The clips to pick a line for this moment from. recorded(clip): the voice has it."""
     if not recorded(clip) and clip in OR_ELSE:
@@ -230,6 +251,33 @@ class _Low:
         return hit[1]
 
 
+class _Lock:
+    """A warning light: said once, when it has held, until it's been out a while."""
+
+    def __init__(self, hold: float, clear: float) -> None:
+        self.hold, self.clear = hold, clear
+        self.since: float | None = None
+        self.lit_at = -1e9
+        self.said = False
+
+    def skip(self, now: float) -> None:
+        self.lit_at, self.since, self.said = now, None, True
+
+    def update(self, lit: bool, now: float) -> bool:
+        if not lit:
+            self.since = None
+            if now - self.lit_at >= self.clear:
+                self.said = False
+            return False
+        self.lit_at = now
+        if self.since is None:
+            self.since = now
+        if self.said or now - self.since < self.hold:
+            return False
+        self.said = True
+        return True
+
+
 class _Ship:
     """What's remembered about the ship you're in. A different ship starts fresh."""
 
@@ -247,6 +295,8 @@ class _Ship:
         self.hull_hit_at = -1e9
         self.missile_at: float | None = None
         self.missile_clear: float | None = None
+        self.lock = _Lock(MISSILE_LOCK_S, MISSILE_LOCK_CLEAR_S)
+        self.targeted = _Lock(TARGETED_S, QUIET_S)
         self.air_since: float | None = None
         self.flown = False
         self.down_at: float | None = None
@@ -450,6 +500,7 @@ class Callouts:
         self._shields(s, v, now, out)
         self._hull(s, v, now, out)
         self._missile(s, v, now, out)
+        self._locks(s, v, now, out)
 
     def _greet(self, now: float, wall: float, traveling: bool, out: list[str]) -> None:
         if self._aboard_since is None:
@@ -586,10 +637,7 @@ class Callouts:
 
     @staticmethod
     def _missile(s: _Ship, v, now: float, out: list[str]) -> None:
-        lit = v.HasField("annunciators") and (
-            _enum(v.annunciators, "misl", "ANNUNCIATOR_STATE_") not in _QUIET_LIGHTS
-        )
-        if not lit:  # the light can flash: gone for two seconds is gone
+        if _light(v, "misl") != _MISSILE:  # gone for two seconds is gone
             if s.missile_clear is None:
                 s.missile_clear = now
             elif now - s.missile_clear >= 2.0:
@@ -599,6 +647,24 @@ class Callouts:
         if s.missile_at is None or now - s.missile_at >= MISSILE_AGAIN_S:
             s.missile_at = now
             out.append("missile")
+
+    @staticmethod
+    def _locks(s: _Ship, v, now: float, out: list[str]) -> None:
+        light = _light(v, "misl")
+        if light == _MISSILE:
+            s.lock.skip(now)  # the light goes steady again after a missile: no news
+        elif s.lock.update(light == _MISSILE_LOCK, now):
+            out.append("missilelock")
+        lit = _light(v, "radr") == _TARGETED and not v.flight.state.is_landed
+        fighting = now - max(s.shield_hit_at, s.hull_hit_at) < QUIET_S
+        if lit and (fighting or light in (_MISSILE, _MISSILE_LOCK)):
+            s.targeted.skip(now)  # you already know
+        elif s.targeted.update(lit, now):
+            out.append("targeted")
+
+
+def _light(v, name: str) -> str:
+    return _enum(v.annunciators, name, "ANNUNCIATOR_STATE_") if v.HasField("annunciators") else ""
 
 
 def _ratio(gauge) -> float | None:

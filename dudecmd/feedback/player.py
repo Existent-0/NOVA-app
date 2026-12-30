@@ -164,13 +164,11 @@ class FeedbackPlayer:
     # -- callouts (telemetry.callouts, said by feedback.speaker) --
 
     def has(self, clip: str) -> bool:
-        """C-H4L is the reply voice and has a line for this. No other voice makes callouts."""
-        from dudecmd.telemetry.callouts import GUIDE_VOICE, lines_for
+        """The reply voice has a line for this."""
+        from dudecmd.telemetry.callouts import lines_for
 
         pack = self.settings.pack
-        if pack is None or pack.name != GUIDE_VOICE:
-            return False
-        return bool(lines_for(clip, pack.clips.get))
+        return pack is not None and bool(lines_for(clip, pack.clips.get))
 
     def quiet_for(self, now: float) -> float:
         """Seconds since the last clip ended; negative while one plays."""
@@ -232,7 +230,7 @@ class FeedbackPlayer:
         self.play(CONFIRMED)
 
     def acknowledge_undock(self) -> bool:
-        """C-H4L's own answer to "undock" while docked. False: reply as usual."""
+        """The voice's own answer to "undock" while docked. False: reply as usual."""
         from dudecmd.telemetry.callouts import UNDOCK
 
         if not (self.docked and self.settings.confirmed_on and self.has(UNDOCK)):

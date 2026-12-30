@@ -292,7 +292,7 @@ What it changes:
 - **Mining Signatures** knows the moment you switch to scanning mode, without reading the HUD label, and looks for the scan a few times a second while you scan.
 - **UEX Lookup** knows which star system you're in, so prices start there.
 - **Location** shows the name of a place as you get there.
-- **Callouts** (experimental) speak up as you play when C-H4L is your reply voice: arrivals, damage, low fuel, falling oxygen, and more. See [Sound](#sound).
+- **Callouts** (experimental) speak up as you play when your reply voice is one of NOVA's characters: arrivals, damage, low fuel, falling oxygen, and more. See [Sound](#sound).
 - **Live Status** keys on a macro pad show readings like quantum time left. See [Macro Pad](#macro-pad).
 
 It only reads. Nothing in the game is pressed because of it, and what it reads stays in memory on your PC. Without it, or if a game patch changes what the game reports, NOVA goes back to reading the screen and the log. Turn it off in **Settings › General › Use Telemetry**.
@@ -349,15 +349,17 @@ Here you choose how you talk to NOVA and how closely it listens. Under **How You
 
 #### Callouts
 
-**C-H4L** watches your ship and speaks up on his own as you play. Callouts are experimental, and only he makes them: choose him under **Reply voice**, or open **Callouts (Experimental)** on the Sound page to hear one and switch. With any other voice, nothing speaks up. Callouts also need **Game Telemetry** on in the game (see [Game Link](#game-link)). Each one has its own switch:
+Every character voice watches your ship and speaks up as you play, each in their own way. Callouts are experimental. Choose a character under **Reply voice**, then open **Callouts (Experimental)** on the Sound page to hear one. With the beeps, or a voice you made yourself, nothing speaks up. Callouts also need **Game Telemetry** on in the game (see [Game Link](#game-link)). Each one has its own switch:
 
 | Callout | When it speaks |
 | --- | --- |
 | Quantum travel | About how long is left as you leave, then five, three, and one minute to go, and when you arrive. A time that comes within a minute of leaving is skipped, so a 3:30 trip goes from "less than four minutes" straight to one minute |
-| Landing | Once you've been down for about three seconds. What he says fits the place: a station or city, or out on a planet or moon. At a station or city he also says if the hull is damaged or either fuel is under half, unless you have a CrimeStat there |
+| Landing | Once you've been down for about three seconds. The line fits the place: a station or city, or out on a planet or moon. At a station or city you also hear if the hull is damaged or either fuel is under half, unless you have a CrimeStat there |
 | Shields | The first hit of a fight, and when they're down |
 | Hull damage | The first hit, then at 75%, 50%, and 25% |
-| Incoming missile | When your ship warns of one, and again while the warning lasts |
+| Target lock | When someone targets your ship. Once, until you've been clear for 30 seconds, and not when you're already being hit |
+| Missile lock | When someone has a missile lock on you, before they fire |
+| Incoming missile | When a missile is on its way to you, and again until it's gone |
 | Low fuel | Hydrogen and quantum fuel, at 25% and 10% |
 | Low food and water | At 25% and 10% |
 | Oxygen dropping | As soon as it falls, then every few seconds until it holds steady |
@@ -365,7 +367,7 @@ Here you choose how you talk to NOVA and how closely it listens. Under **How You
 | CrimeStat | When it goes up, and when it's cleared |
 | Greetings | When you take the controls of a ship, by the time of day on your PC, and after you die. It leaves you alone if you were in a ship within the last 15 minutes |
 
-He also has his own answer when you say "undock" while docked. The command still runs.
+Each character also has an answer of their own when you say "undock" while docked. The command still runs.
 
 Danger cuts in on anything else that's playing. The rest wait until you've finished talking. When damage comes fast, you hear the worst of it: losing your shields skips "shields are holding", and hull at 25% cuts off anything milder.
 

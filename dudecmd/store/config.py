@@ -44,6 +44,8 @@ DEFAULTS: dict = {
             "landed": True,
             "shields": True,
             "hull": True,
+            "targeted": True,
+            "missilelock": True,
             "missile": True,
             "fuel": True,
             "vitals": True,

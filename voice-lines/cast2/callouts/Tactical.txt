@@ -1,0 +1,53 @@
+morning: [Clipped] Morning. Systems green. | [Terse] Good morning. Radio check, good. | [Flat] Oh-dark-thirty. Ready. | [Tactical] Morning. Standing by for tasking. | [Clipped] Good morning. Weapons and comms are up.
+afternoon: [Clipped] Good afternoon. Green across the board. | [Terse] Afternoon. Ready to move. | [Flat] Afternoon. No traffic. | [Tactical] Good afternoon. Awaiting tasking. | [Clipped] Afternoon. Comms are up.
+evening: [Clipped] Good evening. Systems green. | [Terse] Evening. Ready to roll. | [Flat] Evening. Sector's quiet. | [Tactical] Good evening. Standing by. | [Clipped] Evening. You're on the clock.
+night: [Clipped] Night ops. Ready. | [Terse] Late shift. Copy. | [Flat] Dark out. Good cover. | [Tactical] Night watch. All quiet. | [Clipped] Sleep's for the reserves.
+welcomeback: [Clipped] Welcome back. | [Tactical] Operator's back on station. | [Terse] Back in the seat. Good. | [Flat] You're back. No contacts. | [Clipped] Got you. Ready to move. | [Tactical] Good to have eyes on you. | [Terse] Back on comms. | [Flat] Nothing to report. | [Clipped] Seat's yours. | [Tactical] Welcome back. Picking up where we left off.
+respawn: [Flat] You were K.I.A. Not anymore. | [Clipped] You're back up. | [Terse] Took a dirt nap. You're good. | [Tactical] Man down, now man up. Move. | [Flat] New body. Same mission. | [Clipped] Shake it off. Back in the fight.
+qtundertwo: [Clipped] Under two mikes. | [Tactical] E.T.A. under two minutes. | [Terse] Short hop. Under two. | [Flat] Less than two minutes out.
+qtunderthree: [Clipped] Under three mikes. | [Tactical] E.T.A. under three minutes. | [Terse] Less than three. Check gear. | [Flat] Less than three minutes out.
+qtunderfour: [Clipped] Under four mikes. | [Tactical] E.T.A. under four minutes. | [Terse] Less than four. Load up. | [Flat] Less than four minutes out.
+qtundersix: [Clipped] Under six mikes. | [Tactical] E.T.A. under six minutes. | [Terse] Long haul. Under six. | [Flat] Less than six. Rack out if you can.
+qtfive: [Clipped] Five mikes. | [Tactical] E.T.A. five minutes. | [Terse] Five minutes out. | [Flat] Five minutes. On course. | [Clipped] Five mikes. Stay frosty.
+qtthree: [Clipped] Three mikes. | [Tactical] E.T.A. three minutes. | [Terse] Three minutes out. | [Flat] Three minutes. No contacts. | [Clipped] Three mikes. Gear check.
+qtone: [Clipped] One mike. | [Tactical] E.T.A. one minute. | [Terse] One minute out. | [Flat] One minute. Look alive. | [Clipped] One mike. Weapons ready.
+arrived: [Clipped] On station. | [Tactical] Objective reached. | [Terse] We're here. | [Flat] Quantum complete. | [Clipped] In position. | [Tactical] On target. Eyes up. | [Terse] Arrived. Check your six. | [Flat] A.O. reached.
+landed: [Clipped] Wheels down. | [Tactical] Touchdown. | [Terse] We're down. | [Flat] On the deck. | [Clipped] Down. Engines cool. | [Tactical] Good landing. Any landing.
+landedport: [Clipped] At base. Resupply. | [Tactical] Friendly ground. Weapons safe. | [Terse] We're in. Restock. | [Flat] In port. Chow's that way. | [Clipped] Base secure. Take ten. | [Tactical] We're in. I've got the ship.
+landedwild: [Clipped] L.Z. is cold. Watch it. | [Tactical] Boots on the ground. | [Terse] Helmet, then door. | [Flat] No friendlies in range. | [Clipped] Down in the field. Stay low. | [Tactical] Move with purpose out there.
+needrepair: [Clipped] At base. Hull needs repair. | [Tactical] We're in. Patch the hull. | [Terse] Down. Hull's chewed up. Fix it. | [Flat] Repairs before the next sortie.
+needfuel: [Clipped] At base. Fuel's under half. | [Tactical] We're in. Refuel. | [Terse] Down. Top off the tanks. | [Flat] Refuel before the next sortie.
+needboth: [Clipped] At base. Repair and refuel. | [Tactical] We're in. Hull and fuel need work. | [Terse] Down. Patch it. Gas it.
+backport: [Clipped] Back from base. Good. | [Tactical] Resupply complete? | [Terse] You're back. Let's move. | [Flat] Liberty's over. | [Clipped] Loaded up? Rolling.
+backwild: [Clipped] Back inside the wire. | [Tactical] Patrol recovered. | [Terse] You're in. Door shut. | [Flat] No contacts while you were out.
+shieldhit: [Sharp] Contact. Shields hit. | [Sharp] Taking fire. | [Tactical, urgent] Contact, contact. | [Sharp] Shields hit. Evade. | [Tactical, urgent] Under fire. Return fire. | [Sharp] Hostile fire. Shields taking it.
+shielddown: [Urgent, terse] Shields down. | [Urgent, terse] Shields down, shields down. | [Sharp] No shields. Break off. | [Urgent, terse] Lost shields. Move. | [Sharp] Shields zero. | [Urgent, terse] Shields out. Get to cover.
+hullhit: [Sharp] Hull hit. | [Urgent, terse] Taking hull damage. | [Sharp] We're hit. Hull damage. | [Tactical, urgent] Hits on the hull. | [Sharp] Hull's taking rounds. | [Urgent, terse] Hull hit. Jink.
+hullthreequarters: [Sharp] Hull, seventy-five percent. | [Tactical] Seventy-five percent hull. In the fight. | [Flat] Hull at seventy-five. Still good.
+hullhalf: [Sharp] Hull, fifty percent. | [Urgent, terse] Half hull. Break off. | [Tactical, urgent] Fifty percent hull. Watch it. | [Sharp] Hull at fifty. Reposition.
+hullquarter: [Urgent, terse] Hull critical. Twenty-five percent. | [Urgent, terse] Twenty-five percent hull. Bug out. | [Sharp] Hull's failing. Disengage. | [Urgent, terse] Mayday territory. Get out.
+targeted: [Terse] We're targeted. | [Tactical] Hostile's painting us. | [Clipped] Eyes on us. | [Terse] Targeted. Heads up. | [Tactical] We're in their sights.
+missilelock: [Terse] We're missile locked. | [Tactical] Missile lock on us. | [Clipped] Hostile has missile lock. | [Terse] Missile lock confirmed. | [Tactical] Be advised. Missile locked.
+missile: [Urgent, terse] Missile, missile. | [Urgent, terse] Missile inbound. | [Sharp] Missile. Flares, flares. | [Urgent, terse] Missile. Break, break. | [Sharp] Inbound. Evade. | [Urgent, terse] Missile. Defend.
+fuellow: [Clipped] Hydrogen below twenty-five percent. | [Tactical] Joker fuel. Hydrogen's low. | [Terse] Low hydrogen. | [Flat] Hydrogen low. Plan a tanker.
+fuelcritical: [Sharp] Bingo fuel. Hydrogen at ten percent. | [Urgent, terse] Ten percent hydrogen. Refuel now. | [Sharp] Hydrogen critical. R.T.B.
+qfuellow: [Clipped] Quantum fuel below twenty-five percent. | [Tactical] Quantum fuel low. Short hops only. | [Terse] Low quantum. | [Flat] Quantum's low. Watch your range.
+qfuelcritical: [Sharp] Quantum critical. Ten percent. | [Urgent, terse] Ten percent quantum. Refuel first. | [Sharp] Bingo quantum. No more jumps.
+foodlow: [Clipped] Food below twenty-five percent. | [Tactical] Chow time. | [Terse] Eat. | [Flat] You're low on calories. | [Clipped] Break out a ration.
+foodcritical: [Sharp] Food, ten percent. Eat now. | [Urgent, terse] You're starving. Eat. | [Sharp] No chow, no fight. Eat.
+waterlow: [Clipped] Water below twenty-five percent. | [Tactical] Hydrate. | [Terse] Drink water. | [Flat] Canteen. Use it. | [Clipped] Water's low. Drink up.
+watercritical: [Sharp] Water, ten percent. Drink now. | [Urgent, terse] You're dehydrated. Drink. | [Sharp] Water. Now.
+oxygen: [Urgent, terse] Oxygen dropping. Helmet. | [Sharp] You're losing air. Mask up. | [Urgent, terse] O-two falling. Helmet on. | [Sharp] Oxygen warning. Check your helmet.
+oxygenfalling: [Urgent, terse] Helmet. | [Sharp] Still dropping. | [Urgent, terse] Air. Now. | [Sharp] Helmet, helmet. | [Urgent, terse] O-two still falling. | [Sharp] Get to air. | [Urgent, terse] Seal it up. | [Sharp] Move, move. | [Urgent, terse] Running dry. | [Sharp] Helmet on. Do it.
+oxygencritical: [Urgent, terse] Oxygen critical. | [Sharp] Stay awake. | [Urgent, terse] Almost out of air. | [Sharp] Eyes open. Stay with me. | [Urgent, terse] Respond. Respond.
+oxygenstable: [Flat] Oxygen stable. | [Tactical] O-two is good. | [Clipped] Good air. Breathe. | [Terse] Holding steady. | [Flat] Stable. Too close.
+toohot: [Sharp] Extreme heat. Watch your suit. | [Tactical] Heat's critical. Move fast. | [Flat] Hot zone. The other kind.
+toocold: [Sharp] Extreme cold. Watch your suit. | [Tactical] Cold's critical. Keep moving. | [Flat] Freezing. Don't stop.
+radiation: [Sharp] Radiation. Limit exposure. | [Tactical] Rads at your position. | [Flat] Hot zone. Radiation. Clear out.
+crimeone: [Clipped] CrimeStat one. | [Flat] CrimeStat one. Minor heat. | [Tactical] CrimeStat one. Didn't see it.
+crimetwo: [Clipped] CrimeStat two. | [Flat] CrimeStat two. Heat's rising. | [Tactical] CrimeStat two. Go quiet.
+crimethree: [Sharp] CrimeStat three. Bounty's active. | [Tactical] You're a target. Bounty issued. | [Flat] CrimeStat three. Hunters inbound. | [Clipped] Bounty on you. Check your six.
+crimefour: [Sharp] CrimeStat four. Go dark. | [Tactical] CrimeStat four. Avoid patrols. | [Flat] CrimeStat four. Major heat.
+crimefive: [Sharp] CrimeStat five. Max heat. | [Tactical] CrimeStat five. Everyone's hostile. | [Flat] CrimeStat five. Priority target. You. | [Clipped] CrimeStat five. Still with you.
+crimeclear: [Clipped] CrimeStat clear. | [Tactical] Heat's off. | [Terse] You're clean. | [Flat] Record's clear. Out.
+undock: [Clipped] Negative. Hold position. [short pause] [Flat] Kidding. Clear to launch.

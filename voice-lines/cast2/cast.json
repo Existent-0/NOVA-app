@@ -41,6 +41,11 @@
       "description": "Clipped tactical radio talk. Copy, roger, out.",
       "look_for": "Female (or male), 30s, terse military radio delivery, calm and flat.",
       "max_s": 1.4
+    },
+    "Burnout": {
+      "description": "A laid-back, sleepy voice that never gets worked up.",
+      "look_for": "Male, sleepy stoner, spaced out, never gets worked up. American.",
+      "max_s": 3.0
     }
   }
 }

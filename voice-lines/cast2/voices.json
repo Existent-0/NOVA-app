@@ -52,6 +52,9 @@
       "voice_settings": {
         "stability": 0.65
       }
+    },
+    "Burnout": {
+      "voice_id": ""
     }
   }
 }

@@ -714,9 +714,9 @@ def test_cast2_lines_batches_and_captions():
 
     rows = list(csv.DictReader(open(Path("voice-lines/cast2/lines.csv"), encoding="utf-8")))
     packs = {r["pack"] for r in rows}
-    assert len(packs) == 8
+    assert len(packs) == 9
     counts = Counter((r["pack"], r["clip"]) for r in rows)
-    for pack in packs:
+    for pack in packs - {"Burnout"}:  # his replies came before these scripts
         for clip in ("confirmed", "repeat", "unavailable", "aborted"):
             assert counts[(pack, clip)] >= 5, (pack, clip)
     assert all(r["text"].startswith("[") for r in rows)  # every line has a delivery tag

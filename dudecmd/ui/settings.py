@@ -1741,7 +1741,7 @@ class SettingsDialog(QDialog):
         self.guide_use.clicked.connect(self._use_guide)
         g.add_action(self.guide_use)
         g.row(
-            f"What {GUIDE_VOICE} tells you as you play",
+            "What your voice tells you as you play",
             "Needs Use Telemetry on here, and Game Telemetry set to Yes in the game.",
             keywords="callouts announcements alerts companion C-H4L",
         )
@@ -1813,17 +1813,19 @@ class SettingsDialog(QDialog):
         )
 
     def _fold_callouts(self) -> None:
-        """Callouts come with one voice. With any other, they're folded and grayed out."""
-        from dudecmd.telemetry.callouts import GUIDE_VOICE
+        """Callouts come with the character voices. With any other, they're folded and
+        grayed out."""
+        from dudecmd.telemetry.callouts import GUIDE_VOICE, makes_callouts
 
-        chosen = self.pack.current() == GUIDE_VOICE
-        self.guide_use.setVisible(not chosen and GUIDE_VOICE in self._packs)
-        self.guide_play.setVisible(GUIDE_VOICE in self._packs)
-        if chosen:
-            text = f"{GUIDE_VOICE} watches your ship and speaks up as you play."
+        name = self.pack.current()
+        speaks = makes_callouts(self._packs.get(name or ""))
+        self.guide_use.setVisible(not speaks and GUIDE_VOICE in self._packs)
+        self.guide_play.setVisible(speaks or GUIDE_VOICE in self._packs)
+        if speaks:
+            text = f"{name} watches your ship and speaks up as you play."
         else:
-            text = f"Choose {GUIDE_VOICE} and he'll watch your ship and speak up as you play."
-        self.callouts_group.set_fold(text, dim=not chosen)
+            text = "Choose a character voice to have it watch your ship and speak up as you play."
+        self.callouts_group.set_fold(text, dim=not speaks)
 
     def _use_guide(self) -> None:
         from dudecmd.telemetry.callouts import GUIDE_VOICE
@@ -1833,9 +1835,11 @@ class SettingsDialog(QDialog):
         self.callouts_group.open_up()
 
     def _sample_callout(self) -> None:
-        from dudecmd.telemetry.callouts import GUIDE_VOICE, MOMENTS
+        from dudecmd.telemetry.callouts import GUIDE_VOICE, MOMENTS, makes_callouts
 
-        pk = self._packs.get(GUIDE_VOICE)
+        pk = self._packs.get(self.pack.current() or "")
+        if not makes_callouts(pk):
+            pk = self._packs.get(GUIDE_VOICE)
         have = [c for c in MOMENTS if pk is not None and pk.clips.get(c)]
         if have:
             self._play_sample(pk.pick(self._rng.choice(have), self._rng))

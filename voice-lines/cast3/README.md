@@ -1,6 +1,6 @@
 # Cast 3: C-H4L
 
-One character, 328 lines: 95 replies (42 affirmative, 29 misunderstood, 12 aborted, and 12 no keybind), 232 callouts, which he says on his own as you play, and one special reply to "undock".
+One character, 338 lines: 95 replies (42 affirmative, 29 misunderstood, 12 aborted, and 12 no keybind), 242 callouts, which he says on his own as you play, and one special reply to "undock".
 
 C-H4L is a serene ship's computer: cold, courteous, and oddly fond of you. The lines are original, except the reply to "undock", which quotes HAL on purpose. Some of them nod to other famous machines (see Tributes). He never raises his voice, and the jokes only work if he doesn't seem to know they're jokes.
 

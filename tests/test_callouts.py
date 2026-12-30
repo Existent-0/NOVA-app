@@ -9,6 +9,7 @@ import time
 import urllib.request
 from datetime import datetime
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from test_streamdeck import _node
@@ -188,6 +189,64 @@ def test_a_missile_repeats_while_its_light_is_on():
     assert s.go(2) == ["missile"]
     a.misl = a.ANNUNCIATOR_STATE_NOMINAL
     assert s.go(10) == []
+
+
+def test_a_missile_lock_is_not_a_missile():
+    s = flying()
+    a = s.v.annunciators
+    for light in ("MINOR_ON", "MINOR_FLASHING"):
+        a.misl = getattr(a, f"ANNUNCIATOR_STATE_{light}")
+        assert s.go(10) == []
+    a.misl = a.ANNUNCIATOR_STATE_MAJOR_ON  # steady: only locked on
+    assert s.go(20) == ["missilelock"]
+    a.misl = a.ANNUNCIATOR_STATE_MAJOR_FLASHING  # now one is in the air
+    assert s.go(3) == ["missile"]
+    a.misl = a.ANNUNCIATOR_STATE_MAJOR_ON  # it missed, and they still have the lock
+    assert s.go(20) == []
+
+
+def test_a_brief_missile_lock_is_not_said():
+    s = flying()
+    a = s.v.annunciators
+    a.misl = a.ANNUNCIATOR_STATE_MAJOR_ON
+    assert s.go(0.5) == []
+    a.misl = a.ANNUNCIATOR_STATE_NOMINAL
+    assert s.go(10) == []
+    a.misl = a.ANNUNCIATOR_STATE_MAJOR_ON
+    assert s.go(2) == ["missilelock"]
+
+
+def test_being_targeted_is_said_once_a_fight():
+    s = flying()
+    a = s.v.annunciators
+    a.radr = a.ANNUNCIATOR_STATE_MINOR_ON  # the radar itself, seen as shields came up
+    assert s.go(10) == []
+    for n in range(3):  # they lose you and find you again
+        a.radr = a.ANNUNCIATOR_STATE_MAJOR_ON
+        got = s.go(20)
+        assert got == (["targeted"] if n == 0 else [])
+        a.radr = a.ANNUNCIATOR_STATE_NOMINAL
+        assert s.go(10) == []
+    s.go(30)
+    a.radr = a.ANNUNCIATOR_STATE_MAJOR_ON
+    assert s.go(3) == ["targeted"]
+
+
+def test_a_missile_lock_says_enough_about_being_targeted():
+    s = flying()
+    a = s.v.annunciators
+    a.radr = a.misl = a.ANNUNCIATOR_STATE_MAJOR_ON
+    assert s.go(20) == ["missilelock"]
+
+
+def test_a_missile_drops_a_lock_still_waiting():
+    from dudecmd.feedback.speaker import Speaker
+
+    sp = Speaker(SimpleNamespace(has=lambda clip: True))
+    sp.add([Callout("targeted"), Callout("missilelock")], {}, 0.0)
+    assert [c.clip for _t, c in sp.waiting] == ["missilelock"]
+    sp.add([Callout("missile")], {}, 0.1)
+    assert [c.clip for _t, c in sp.waiting] == ["missile"]
 
 
 def test_fuel_waits_for_power_and_warns_twice():
@@ -449,7 +508,7 @@ def test_undock_has_its_own_answer_only_while_docked():
     assert ask("undock") == ask("Un-dock the ship") == ["undock"]
     assert ask("request docking") == ["confirmed"]  # the same key, but not what was asked
     assert ask("undock", docked=False) == ["confirmed"]
-    assert ask("undock", voice="Someone Else") == ["confirmed"]
+    assert ask("undock", voice="Someone Else") == ["undock"]  # any voice with a line for it
     assert ask("undock", recorded=False) == ["confirmed"]
     assert ask("undock", on=False) == ["confirmed"]  # which stays quiet by itself
     assert ask("undock", reply="silent") == ["silent"]  # your own choice comes first
@@ -659,6 +718,9 @@ def test_a_take_with_long_pauses_inside_lines_is_cut_by_its_words(monkeypatch):
     )
     lengths = [len(p) / pp.RATE for p in parts]
     assert abs(lengths[0] - 1.5) < 0.12 and abs(lengths[1] - 0.3) < 0.12
+    # The word times can be off: a one-word line still gets a pause on each side.
+    gaps = [(1.0, 1.5), (2.0, 2.6), (3.2, 3.8)]
+    assert vl.pick_gaps(gaps, [2.4, 2.6], ["Landed.", "Touchdown."]) == gaps[1:]
     # A faint crackle before the voice goes; a short first word at full volume stays.
     voice, gap = _voice(1.0), np.zeros(int(0.3 * pp.RATE), np.float32)
     crackle = np.concatenate([_voice(0.1) * 0.03, gap, voice])
@@ -723,20 +785,35 @@ def test_new_lines_are_the_ones_without_a_clip(monkeypatch, tmp_path):
         sys.modules.pop("voice_lines", None)
 
 
-def test_only_the_guide_voice_makes_callouts():
+def test_any_voice_with_callouts_makes_them():
     from types import SimpleNamespace
 
     from dudecmd.feedback.player import FeedbackPlayer, FeedbackSettings
-    from dudecmd.telemetry.callouts import GUIDE_VOICE
+    from dudecmd.telemetry.callouts import makes_callouts
 
-    clips = {"arrived": [Path("arrived.ogg")]}
-    him = FeedbackPlayer(FeedbackSettings(SimpleNamespace(name=GUIDE_VOICE, clips=clips)))
-    assert him.has("arrived") and not him.has("missile")
-    other = FeedbackPlayer(FeedbackSettings(SimpleNamespace(name="My Voice", clips=clips)))
-    assert not other.has("arrived")  # even with a clip of that name
+    voice = SimpleNamespace(name="Joe", clips={"arrived": [Path("arrived.ogg")]})
+    p = FeedbackPlayer(FeedbackSettings(voice))
+    assert makes_callouts(voice) and p.has("arrived") and not p.has("missile")
+    beeps = SimpleNamespace(name="Beeps", clips={"confirmed": [Path("confirmed.ogg")]})
+    assert not makes_callouts(beeps) and not makes_callouts(None)
+    assert not FeedbackPlayer(FeedbackSettings(beeps)).has("arrived")
 
 
-def test_callout_settings_unlock_with_the_guide_voice(service, qapp):  # noqa: F811
+def test_every_character_has_every_callout():
+    from dudecmd.feedback.packs import discover_packs
+    from dudecmd.telemetry.callouts import UNDOCK
+
+    voices = [p for p in discover_packs() if p.captions and p.clips.get("morning")]
+    names = {p.name for p in voices}
+    assert names >= {"C-H4L", "Burnout", "Driftwood", "Haze", "Jeeves", "Officer", "Vanguard"}
+    assert names >= {"Joe", "Duchess", "Tactical"}
+    for p in voices:
+        for clip in (*MOMENTS, UNDOCK):
+            assert p.clips.get(clip), f"{p.name}: {clip}"
+            assert all(p.captions.get(f.name) for f in p.clips[clip]), f"{p.name}: {clip}"
+
+
+def test_callout_settings_unlock_with_a_character_voice(service, qapp):  # noqa: F811
     from dudecmd.telemetry.callouts import GUIDE_VOICE
     from dudecmd.ui.settings import SettingsDialog
 
@@ -754,6 +831,8 @@ def test_callout_settings_unlock_with_the_guide_voice(service, qapp):  # noqa: F
     assert d.result_config()["feedback"]["pack"] == GUIDE_VOICE
     d.pack.set_current("Beeps")
     assert g.is_dim() and not g.body.isEnabled()
+    d.pack.set_current("Joe")
+    assert not g.is_dim() and g.body.isEnabled() and d.guide_use.isHidden()
     assert all(d.result_config()["feedback"]["callouts"].values())  # your switches are kept
     d.close()
 

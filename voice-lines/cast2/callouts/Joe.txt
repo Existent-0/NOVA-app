@@ -1,0 +1,296 @@
+# morning
+[Casual] Morning. Everything's working.
+[Matter-of-fact] Morning. Ship's ready to go.
+[Neutral] Good morning. Coffee first, right?
+[Flat] Morning. Nothing broke overnight.
+[Casual] Hey, morning. Where to?
+# afternoon
+[Casual] Afternoon. Ship's good.
+[Matter-of-fact] Good afternoon. All set here.
+[Flat] Afternoon. You didn't miss much.
+[Neutral] Hey. Good afternoon. Let's get to it.
+[Casual] Afternoon. Got a plan?
+# evening
+[Casual] Evening. Ship's ready.
+[Matter-of-fact] Good evening. Everything checks out.
+[Neutral] Evening. Long day?
+[Flat] Evening. Second shift, I guess.
+[Casual] Hey, good evening. Let's fly.
+# night
+[Casual] It's late. But okay, let's go.
+[Flat] You know what time it is, right?
+[Neutral] Late one tonight. Ship's ready.
+[Matter-of-fact] Nobody else is up. Less traffic.
+[Casual] One more run, huh? Sure.
+# welcomeback
+[Casual] Hey. Welcome back.
+[Matter-of-fact] Welcome back. Ship's fine.
+[Neutral] There you are.
+[Flat] Oh, good. You're back.
+[Casual] Back already? Okay.
+[Matter-of-fact] Welcome back. I didn't touch anything.
+[Neutral] Hey, you're back. Ready when you are.
+[Flat] Welcome back. It was pretty quiet.
+[Casual] Good to see you. Let's go.
+[Matter-of-fact] You're back. Right where we left off.
+# respawn
+[Matter-of-fact] So, you died. You're okay now.
+[Casual] Hey. You're up. That looked rough.
+[Flat] Well, that didn't work.
+[Neutral] You died. Happens. Take a second.
+[Casual] New body. Same job.
+[Flat] Let's not do that again.
+# qtundertwo
+[Matter-of-fact] Less than two minutes. Short one.
+[Casual] We'll be there in under two minutes.
+[Neutral] Under two minutes to go.
+[Flat] Less than two minutes. Don't get comfortable.
+# qtunderthree
+[Matter-of-fact] Less than three minutes.
+[Casual] We'll be there in under three minutes.
+[Neutral] Under three minutes. Not bad.
+[Flat] Less than three minutes. Stretch or something.
+# qtunderfour
+[Matter-of-fact] Less than four minutes.
+[Casual] We'll be there in under four minutes.
+[Neutral] Under four minutes to go.
+[Flat] Less than four minutes. Check your messages.
+# qtundersix
+[Matter-of-fact] Less than six minutes.
+[Casual] Under six minutes. Go grab a snack.
+[Neutral] We'll be there in under six minutes.
+[Flat] Less than six minutes. Yeah, it's a long one.
+# qtfive
+[Matter-of-fact] Five minutes out.
+[Casual] Five minutes to go.
+[Neutral] We're there in five.
+[Flat] Five minutes left. Still flying.
+[Casual] Five more minutes. You've got time.
+# qtthree
+[Matter-of-fact] Three minutes out.
+[Casual] Three minutes to go.
+[Neutral] We're there in three.
+[Flat] Three minutes left. Halfway through a song.
+[Casual] Three more minutes.
+# qtone
+[Matter-of-fact] One minute out.
+[Casual] One minute. Heads up.
+[Neutral] We're there in a minute.
+[Matter-of-fact] One minute left. Get ready.
+[Flat] One minute. Back to work.
+# arrived
+[Matter-of-fact] We're here.
+[Casual] Okay, we made it.
+[Neutral] That's our stop.
+[Matter-of-fact] Out of quantum. We're here.
+[Flat] Here we are.
+[Casual] Alright. This is the place.
+[Neutral] We've arrived.
+[Flat] We're here. That wasn't so bad.
+# landed
+[Matter-of-fact] We're down.
+[Casual] Okay. Landed.
+[Neutral] Touchdown.
+[Flat] We're down. Good enough.
+[Casual] Nice. We're on the ground.
+[Matter-of-fact] Landed. Everything's still attached.
+# landedport
+[Casual] We're parked. Go stretch your legs.
+[Matter-of-fact] We're in. Get what you need.
+[Neutral] Parked. I'll watch the ship.
+[Flat] We're parked. Grab me a burrito. Kidding.
+[Casual] Okay, we're in. Take a break.
+[Matter-of-fact] We're here. Good place to restock.
+# landedwild
+[Casual] We're down. Watch your step.
+[Matter-of-fact] We're down. Helmet on before you go out.
+[Neutral] Landed. Not much around here.
+[Flat] We're down. Middle of nowhere.
+[Casual] We're down. Don't wander too far.
+[Matter-of-fact] Landed. Remember where we parked.
+# needrepair
+[Matter-of-fact] We're down. Hull's banged up. Fix it here.
+[Casual] Landed. We should get the hull repaired.
+[Flat] We're down. There's a hole in the ship, so.
+[Neutral] We're in. Get repairs before we go.
+# needfuel
+[Matter-of-fact] We're down. Tank's under half. Fill up here.
+[Casual] Landed. Might as well get gas.
+[Neutral] We're in. Refuel before we go.
+[Flat] We're down. Let's not be the guy who runs out.
+# needboth
+[Matter-of-fact] We're down. We need repairs and fuel.
+[Casual] Landed. Fix it up and fill it up.
+[Flat] We're in. Repairs, fuel, the works.
+# backport
+[Casual] Hey. Get everything you needed?
+[Matter-of-fact] You're back. Ready to head out?
+[Neutral] Welcome back. How were the lines?
+[Flat] Back from shopping. Okay.
+[Casual] Welcome back. Nobody towed us.
+# backwild
+[Casual] Hey, you made it back.
+[Matter-of-fact] You're back. Good. Shut the door.
+[Flat] Welcome back. Wipe your boots.
+[Neutral] Welcome back. Nobody came by.
+# shieldhit
+[Firm] We're getting shot at.
+[Firm] Shields just took a hit.
+[Matter-of-fact] Somebody's shooting at us.
+[Firm] Shields are hit. Holding for now.
+[Flat] Yep. That's gunfire.
+[Firm] Taking fire on the shields. Move.
+# shielddown
+[Urgent, controlled] Shields are down.
+[Urgent, controlled] We lost the shields.
+[Urgent, controlled] Shields are gone. Move.
+[Firm] No shields. Get us out of here.
+[Urgent, controlled] Shields are out. It's all hull now.
+[Firm] Shields down. That's bad.
+# hullhit
+[Firm] They hit the hull.
+[Firm] Hull's taking damage.
+[Matter-of-fact] That one got through.
+[Firm] We've got hull damage.
+[Flat] Okay, that's the actual ship.
+[Firm] Hull's hit. Don't sit still.
+# hullthreequarters
+[Matter-of-fact] Hull's at seventy-five percent.
+[Firm] Seventy-five percent hull left.
+[Flat] Hull's at seventy-five percent. Could be worse.
+# hullhalf
+[Firm] Hull's at fifty percent.
+[Firm] Half the hull's gone.
+[Serious] Fifty percent hull. Think about leaving.
+[Flat] Hull's at fifty percent. This isn't great.
+# hullquarter
+[Urgent, controlled] Hull's at twenty-five percent. Get out.
+[Urgent, controlled] Twenty-five percent hull. We need to go.
+[Serious] We're coming apart here.
+[Urgent, controlled] Hull's almost gone. Leave. Now.
+# targeted
+[Matter-of-fact] We're being targeted.
+[Flat] Somebody's targeting us.
+[Casual] They've got eyes on us.
+[Serious] We've been targeted.
+[Neutral] Someone's aiming at us.
+# missilelock
+[Matter-of-fact] We're missile locked.
+[Flat] Okay. We're missile locked.
+[Casual] They've got a missile lock on us.
+[Neutral] That's a missile lock.
+[Serious] Missile lock. That's us.
+# missile
+[Urgent, controlled] Missile.
+[Urgent, controlled] Missile incoming.
+[Urgent, controlled] Incoming missile. Countermeasures.
+[Urgent, controlled] Missile. Break off.
+[Firm] That's a missile. Move.
+[Urgent, controlled] Missile on us. Dodge it.
+# fuellow
+[Matter-of-fact] Hydrogen's under twenty-five percent.
+[Casual] We're getting low on hydrogen.
+[Neutral] Low on hydrogen. Find a gas station.
+[Flat] Hydrogen's low. Just saying.
+# fuelcritical
+[Firm] Hydrogen's at ten percent.
+[Firm] Ten percent hydrogen. Refuel now.
+[Serious] We're almost out of hydrogen.
+# qfuellow
+[Matter-of-fact] Quantum fuel's under twenty-five percent.
+[Casual] We're getting low on quantum fuel.
+[Neutral] Low on quantum fuel. No long trips.
+[Flat] Quantum fuel's low. Plan around it.
+# qfuelcritical
+[Firm] Quantum fuel's at ten percent.
+[Firm] Ten percent quantum fuel. Top up before we jump.
+[Flat] Almost no quantum fuel. We might live here now.
+# foodlow
+[Casual] You should eat something.
+[Matter-of-fact] Food's under twenty-five percent.
+[Neutral] You're hungry. Go eat.
+[Casual] Hey, when'd you last eat?
+[Flat] Food's low. Have a sandwich.
+# foodcritical
+[Firm] Food's at ten percent. Eat something.
+[Serious] You're starving. Eat now.
+[Firm] Seriously. Food. Now.
+# waterlow
+[Casual] You should drink something.
+[Matter-of-fact] Water's under twenty-five percent.
+[Neutral] You're thirsty. Go drink.
+[Casual] Hey, drink some water.
+[Flat] Water's low. Coffee doesn't count.
+# watercritical
+[Firm] Water's at ten percent. Drink something.
+[Serious] You're really dehydrated. Drink now.
+[Firm] Seriously. Water. Now.
+# oxygen
+[Firm] You're losing oxygen. Helmet.
+[Firm] Oxygen's dropping. Put your helmet on.
+[Urgent, controlled] Hey. Your oxygen's going down.
+[Firm] Oxygen's dropping. Check your helmet.
+# oxygenfalling
+[Firm] Helmet.
+[Firm] Still dropping.
+[Urgent, controlled] Put your helmet on.
+[Firm] You need air.
+[Urgent, controlled] Oxygen's still going down.
+[Firm] Come on. Helmet.
+[Urgent, controlled] You don't have much air left.
+[Firm] Hey. Air. Now.
+[Urgent, controlled] Get somewhere with air.
+[Serious] I'm not kidding. Helmet.
+# oxygencritical
+[Serious] Oxygen's critical.
+[Urgent, controlled] You're about to pass out.
+[Serious] Hey. Stay with me.
+[Urgent, controlled] There's almost no air left.
+[Serious] Come on. Breathe.
+# oxygenstable
+[Relieved] Okay. Oxygen's stable.
+[Matter-of-fact] Oxygen's holding. You're good.
+[Casual] There you go. Breathe.
+[Flat] Stable. That was dumb.
+[Relieved] Oxygen's steady. Good.
+# toohot
+[Firm] It's dangerously hot out here. Watch your suit.
+[Matter-of-fact] Way too hot out here. Make it quick.
+[Flat] It's hot. Like, kill-you hot.
+# toocold
+[Firm] It's dangerously cold out here. Watch your suit.
+[Matter-of-fact] Way too cold out here. Keep moving.
+[Flat] It's freezing. You picked this place.
+# radiation
+[Firm] There's radiation here. Don't stay long.
+[Matter-of-fact] I'm picking up radiation. Make it quick.
+[Flat] That's radiation. So, maybe leave.
+# crimeone
+[Matter-of-fact] CrimeStat one. No big deal.
+[Flat] CrimeStat one. Whatever you did, they noticed.
+[Casual] That's a CrimeStat of one. Pay the fine.
+# crimetwo
+[Matter-of-fact] CrimeStat two. Ease up a little.
+[Flat] CrimeStat two. So that's how today's going.
+[Neutral] You're at CrimeStat two. Keep your head down.
+# crimethree
+[Serious] CrimeStat three. There's a bounty on you.
+[Matter-of-fact] There's a bounty out on you now.
+[Flat] CrimeStat three. You're worth money now.
+[Neutral] CrimeStat three. People will come looking.
+# crimefour
+[Serious] CrimeStat four. Stay away from security.
+[Matter-of-fact] You're at CrimeStat four. That's a lot.
+[Flat] CrimeStat four. I just work here.
+# crimefive
+[Serious] CrimeStat five. Everybody's after you.
+[Matter-of-fact] CrimeStat five. That's as high as it goes.
+[Flat] CrimeStat five. Well, you committed to it.
+[Neutral] CrimeStat five. Trust nobody.
+# crimeclear
+[Matter-of-fact] CrimeStat's cleared.
+[Casual] You're clean. Nice.
+[Neutral] Your record's clear. Keep it that way.
+[Flat] CrimeStat's gone. Never happened.
+# undock
+[Flat] Nope. We live here now. [short pause] [Casual] I'm kidding. Let's go.

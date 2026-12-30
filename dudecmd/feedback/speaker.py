@@ -14,9 +14,12 @@ from __future__ import annotations
 from dudecmd.telemetry.callouts import DANGER, ROUTINE, Callout
 
 LATE_S = {0: 10.0, 1: 8.0, DANGER: 3.0}  # not said by then: leave it out
+LATE_CLIP_S = {"targeted": 3.0, "missilelock": 2.0}  # old news sooner than the rest
 GAP_S = 6.0  # quiet before a routine line
 # Newer news about these replaces the old: "hull at half", not "hull hit".
 LATEST = {"quantum", "missile", "oxygen", "crime"}
+# From least to worst: a missile drops the lock still waiting to be said.
+AIMED = {"targeted": 1, "missilelock": 2, "missile": 3}
 # Damage to the ship, from least to worst.
 DAMAGE = {
     clip: rank
@@ -41,6 +44,9 @@ class Speaker:
                 continue
             if c.kind in LATEST:
                 self.waiting = [(t, w) for t, w in self.waiting if w.kind != c.kind]
+            aimed = AIMED.get(c.clip)
+            if aimed:
+                self.waiting = [x for x in self.waiting if AIMED.get(x[1].clip, 9) >= aimed]
             rank = DAMAGE.get(c.clip)
             if rank:
                 ranks = [DAMAGE.get(w.clip, 0) for _t, w in self.waiting]
@@ -51,7 +57,9 @@ class Speaker:
 
     def tick(self, now: float, listening: bool = False) -> Callout | None:
         """Say the next line if it's time to. Returns what was said."""
-        self.waiting = [(t, c) for t, c in self.waiting if now - t <= LATE_S[c.urgency]]
+        self.waiting = [
+            (t, c) for t, c in self.waiting if now - t <= LATE_CLIP_S.get(c.clip, LATE_S[c.urgency])
+        ]
         settled = [w for w in self.waiting if now - w[0] >= SETTLE_S.get(w[1].clip, 0.0)]
         if not settled:
             return None

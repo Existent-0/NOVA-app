@@ -59,6 +59,249 @@ Driftwood,aborted,2,"[Relaxed] Bailing on that, man."
 Driftwood,aborted,3,"[Mellow] Cool, we'll skip it."
 Driftwood,aborted,4,[Easygoing] Scrapped. All good.
 Driftwood,aborted,5,[Lazy] Aaand... stopped.
+Driftwood,morning,1,"[Relaxed] Mornin', man. Dawn patrol."
+Driftwood,morning,2,"[Mellow] Hey, good morning, dude. Glassy out there today."
+Driftwood,morning,3,[Lazy drawl] Mornin'. Ship's all waxed up.
+Driftwood,morning,4,"[Sleepy] Whoa. Morning came early, man."
+Driftwood,morning,5,"[Easygoing] Good morning, brother. Let's go catch something."
+Driftwood,afternoon,1,"[Relaxed] Afternoon, man. Perfect time to paddle out."
+Driftwood,afternoon,2,"[Lazy drawl] Hey, good afternoon, dude. No rush."
+Driftwood,afternoon,3,"[Mellow] Afternoon, brother. Sun's up, ship's up."
+Driftwood,afternoon,4,[Amused] Heh. Afternoon already? Nice.
+Driftwood,afternoon,5,"[Easygoing] Good afternoon, man. Wherever you're headed, I'm in."
+Driftwood,evening,1,"[Mellow] Evening, man. Sunset session."
+Driftwood,evening,2,"[Relaxed] Good evening, dude. She's all yours."
+Driftwood,evening,3,"[Content sigh] Ahh. Best part of the day, man."
+Driftwood,evening,4,"[Lazy drawl] Evening, brother. One more set?"
+Driftwood,evening,5,"[Easygoing] Hey, good evening. Let's ride it out easy."
+Driftwood,night,1,"[Mellow] Night surfing. Right on, man."
+Driftwood,night,2,"[Drowsy] It's late, dude. I dig it."
+Driftwood,night,3,"[Relaxed] Just us and the stars, man."
+Driftwood,night,4,"[Lazy drawl] Whole ocean to ourselves tonight, brother."
+Driftwood,night,5,[Amused] Heh. Tide's out and you're still up.
+Driftwood,welcomeback,1,"[Relaxed] Hey, there's my dude."
+Driftwood,welcomeback,2,"[Lazy drawl] Welcome back, man."
+Driftwood,welcomeback,3,[Mellow] Right on. You're back.
+Driftwood,welcomeback,4,[Amused] Heh. Look what washed up.
+Driftwood,welcomeback,5,"[Easygoing] Hey, brother. Kept your spot warm."
+Driftwood,welcomeback,6,"[Unhurried] Welcome back, dude. Nothing happened. It was great."
+Driftwood,welcomeback,7,"[Mellow] Back on the board, man."
+Driftwood,welcomeback,8,"[Content] There you are, man. Missed ya."
+Driftwood,welcomeback,9,"[Relaxed] Hey, man. Tide brought you back."
+Driftwood,welcomeback,10,"[Lazy grin] Good timing, dude. I just woke up."
+Driftwood,respawn,1,"[Gentle] Whoa, man. You wiped out."
+Driftwood,respawn,2,"[Mellow] Easy, dude. You died a little."
+Driftwood,respawn,3,"[Relaxed] Gnarly wipeout, brother. You're okay."
+Driftwood,respawn,4,"[Amused] Heh. Ocean won that one, man."
+Driftwood,respawn,5,"[Easygoing] New body, dude. Same good soul."
+Driftwood,respawn,6,"[Gentle] Breathe, man. Everybody eats it sometimes."
+Driftwood,qtundertwo,1,"[Relaxed] Quick ride, man. Under two minutes."
+Driftwood,qtundertwo,2,"[Lazy drawl] Less than two minutes, dude. Hang loose."
+Driftwood,qtundertwo,3,[Mellow] Under two minutes. Just a little wave.
+Driftwood,qtundertwo,4,"[Easygoing] We'll be there in under two, brother."
+Driftwood,qtunderthree,1,"[Relaxed] Under three minutes, man. Nice little cruise."
+Driftwood,qtunderthree,2,"[Lazy drawl] Less than three minutes, dude. Kick back."
+Driftwood,qtunderthree,3,[Mellow] We're there in under three. Enjoy the glide.
+Driftwood,qtunderthree,4,"[Easygoing] Less than three minutes, brother. Just float."
+Driftwood,qtunderfour,1,"[Relaxed] Under four minutes, man. Let her run."
+Driftwood,qtunderfour,2,"[Lazy drawl] Less than four minutes, dude. Good long wave."
+Driftwood,qtunderfour,3,"[Mellow] We're there in under four. Feet up, brother."
+Driftwood,qtunderfour,4,[Easygoing] Less than four minutes. I'm just watchin' the blue.
+Driftwood,qtundersix,1,"[Relaxed] Under six minutes, man. That's a long, sweet ride."
+Driftwood,qtundersix,2,"[Lazy drawl] Less than six minutes, dude. Nap if you want."
+Driftwood,qtundersix,3,"[Mellow] We're there in under six. No hurry, right?"
+Driftwood,qtundersix,4,[Content sigh] Less than six minutes. Ahh. This is living.
+Driftwood,qtfive,1,"[Relaxed] Five minutes out, man."
+Driftwood,qtfive,2,"[Lazy drawl] Five more minutes of this, dude. Beautiful."
+Driftwood,qtfive,3,"[Mellow] Five minutes, brother. Still cruisin'."
+Driftwood,qtfive,4,[Drowsy] Mm. Five minutes. I was driftin'.
+Driftwood,qtfive,5,"[Easygoing] Five to go, man. Ride's smooth."
+Driftwood,qtthree,1,"[Relaxed] Three minutes out, man."
+Driftwood,qtthree,2,"[Lazy drawl] Three more minutes, dude. Stay loose."
+Driftwood,qtthree,3,"[Mellow] Three minutes, brother. I can almost smell the beach."
+Driftwood,qtthree,4,"[Easygoing] Three to go. We're in the pocket, man."
+Driftwood,qtthree,5,"[Amused] Three minutes. Heh. Time flies, dude."
+Driftwood,qtone,1,"[Relaxed] One minute, man."
+Driftwood,qtone,2,"[Lazy drawl] One minute out, dude. Sit up, maybe."
+Driftwood,qtone,3,"[Mellow] One more minute, brother. Shore's comin' up."
+Driftwood,qtone,4,"[Easygoing] One minute to go. Find your feet, man."
+Driftwood,qtone,5,[Content sigh] Ahh. Last minute of the wave.
+Driftwood,arrived,1,"[Relaxed] We're here, man."
+Driftwood,arrived,2,[Mellow] And... we're there. Sweet ride.
+Driftwood,arrived,3,"[Lazy drawl] Made it, dude."
+Driftwood,arrived,4,[Amused] Heh. Rode that one all the way in.
+Driftwood,arrived,5,"[Content] This is the spot, brother."
+Driftwood,arrived,6,"[Easygoing] Out of quantum, man. All smooth."
+Driftwood,arrived,7,"[Drowsy] Oh, hey. We're here."
+Driftwood,arrived,8,"[Mellow] Paddle's over, dude. We made it."
+Driftwood,landed,1,"[Relaxed] We're down, man."
+Driftwood,landed,2,"[Mellow] Toes in the sand, dude."
+Driftwood,landed,3,[Lazy drawl] Aaand... landed.
+Driftwood,landed,4,[Amused] Heh. Stuck it.
+Driftwood,landed,5,"[Content] Smooth landing, brother."
+Driftwood,landed,6,"[Easygoing] That's us on the ground, man."
+Driftwood,landedport,1,"[Relaxed] We're parked, man. Go get a taco."
+Driftwood,landedport,2,"[Mellow] We're in, dude. Good folks around here."
+Driftwood,landedport,3,"[Lazy drawl] Parked up. Rinse the salt off, brother."
+Driftwood,landedport,4,"[Easygoing] We're in. Stock up, chill out."
+Driftwood,landedport,5,"[Amused] Heh. Civilization, man. Weird, right?"
+Driftwood,landedport,6,"[Content] Good harbor, dude. Take your time."
+Driftwood,landedwild,1,"[Relaxed] We're down, man. Got the whole beach to ourselves."
+Driftwood,landedwild,2,"[Mellow] Down and quiet, dude. Watch the rocks."
+Driftwood,landedwild,3,"[Lazy drawl] We're out in the sticks, brother. Love it."
+Driftwood,landedwild,4,"[Gentle] Helmet first, man. Then go explore."
+Driftwood,landedwild,5,"[Easygoing] Landed. Nobody for miles, dude."
+Driftwood,landedwild,6,"[Unhurried] Look around, man. Just don't drift too far."
+Driftwood,needrepair,1,"[Mellow] We're parked, man. The hull's got some dings in it."
+Driftwood,needrepair,2,"[Relaxed] We're in, dude. Hull could use some love."
+Driftwood,needrepair,3,"[Lazy drawl] Down safe. Let's patch the hull, brother."
+Driftwood,needrepair,4,[Easygoing] We're in. Get her fixed up before we paddle out.
+Driftwood,needfuel,1,"[Relaxed] We're parked, man. Tank's under half."
+Driftwood,needfuel,2,"[Mellow] We're in, dude. Good spot to gas up."
+Driftwood,needfuel,3,"[Lazy drawl] Down safe. She's thirsty, brother."
+Driftwood,needfuel,4,[Easygoing] We're in. Top her off before we roll.
+Driftwood,needboth,1,"[Mellow] We're parked, man. She needs a patch and a fill-up."
+Driftwood,needboth,2,"[Relaxed] We're in, dude. Dinged up and thirsty."
+Driftwood,needboth,3,"[Lazy drawl] Down safe. Repairs, fuel, then waves."
+Driftwood,backport,1,"[Relaxed] Hey, man. Bring me anything?"
+Driftwood,backport,2,"[Mellow] Welcome back, dude. Crowded in there, huh?"
+Driftwood,backport,3,[Lazy drawl] There you are. Ready to get back out there?
+Driftwood,backport,4,"[Amused] Heh. You smell like noodles, man."
+Driftwood,backport,5,"[Easygoing] Good stop, brother. Let's roll."
+Driftwood,backwild,1,"[Relaxed] Hey, you made it back, man."
+Driftwood,backwild,2,"[Mellow] Welcome back, dude. Shake the sand off."
+Driftwood,backwild,3,"[Lazy drawl] How was the hike, brother?"
+Driftwood,backwild,4,[Easygoing] There you are. I was just listenin' to the wind.
+Driftwood,shieldhit,1,"[Alert, still mellow] Whoa. They're shooting at us, man."
+Driftwood,shieldhit,2,"[Alert] Shields took a hit, dude."
+Driftwood,shieldhit,3,[Surprised] Hey. Somebody's hostile.
+Driftwood,shieldhit,4,"[Alert, still mellow] Shields are gettin' choppy, man."
+Driftwood,shieldhit,5,"[Alert] We're takin' fire, brother."
+Driftwood,shieldhit,6,"[Unimpressed] Not cool, man. They're shooting."
+Driftwood,shielddown,1,"[Urgent, low] Shields are down, man."
+Driftwood,shielddown,2,"[Urgent, low] Shields are gone, dude. Move."
+Driftwood,shielddown,3,"[Worried] We got no shields, brother."
+Driftwood,shielddown,4,"[Urgent, low] Shields just dropped, man. Bail out."
+Driftwood,shielddown,5,"[Worried] Whoa. No shields, dude."
+Driftwood,shielddown,6,"[Serious] We're naked out here, man. Shields are down."
+Driftwood,hullhit,1,"[Alert] They're hittin' the hull, man."
+Driftwood,hullhit,2,"[Worried] Ow. That was the hull, dude."
+Driftwood,hullhit,3,"[Alert] Hull damage, brother."
+Driftwood,hullhit,4,"[Alert, still mellow] That one put a ding in us, man."
+Driftwood,hullhit,5,"[Worried] We're takin' it on the hull, dude."
+Driftwood,hullhit,6,"[Alert] Hull's hit. Carve out of there, man."
+Driftwood,hullthreequarters,1,"[Alert, still mellow] Hull's at seventy-five percent, man."
+Driftwood,hullthreequarters,2,"[Mellow] Seventy-five percent hull, dude. Still floatin'."
+Driftwood,hullthreequarters,3,"[Alert] We're down to seventy-five percent hull, brother."
+Driftwood,hullhalf,1,"[Worried] Hull's at fifty percent, man."
+Driftwood,hullhalf,2,"[Serious] Half the hull's gone, dude."
+Driftwood,hullhalf,3,"[Worried] Fifty percent hull. Rough water, brother."
+Driftwood,hullhalf,4,"[Serious] Hull's at fifty. Maybe we head in, man."
+Driftwood,hullquarter,1,"[Urgent, low] Twenty-five percent hull, man. Get out."
+Driftwood,hullquarter,2,"[Serious] Hull's at twenty-five percent. We're goin' under, dude."
+Driftwood,hullquarter,3,"[Urgent, low] She's breakin' up, man."
+Driftwood,hullquarter,4,"[Serious] Hull's almost gone, brother. Please. Leave."
+Driftwood,targeted,1,"[Alert] Somebody's eyeing us, man."
+Driftwood,targeted,2,"[Mellow, alert] We're being targeted, dude."
+Driftwood,targeted,3,"[Alert] They're lookin' at us, brother."
+Driftwood,targeted,4,"[Serious] We've been targeted, man."
+Driftwood,targeted,5,[Worried] Somebody's got us in their sights.
+Driftwood,missilelock,1,"[Mellow, alert] We're missile locked, man."
+Driftwood,missilelock,2,"[Mellow] Somebody's got a missile lock on us, dude."
+Driftwood,missilelock,3,"[Alert] Missile lock, brother."
+Driftwood,missilelock,4,"[Unhurried] We're missile locked, dude."
+Driftwood,missilelock,5,"[Mellow, alert] That's a missile lock, man."
+Driftwood,missile,1,"[Urgent] Missile, man!"
+Driftwood,missile,2,"[Urgent] Missile incoming, dude."
+Driftwood,missile,3,"[Urgent] Missile! Pop the flares, man."
+Driftwood,missile,4,"[Urgent] Incoming missile. Dive, brother."
+Driftwood,missile,5,"[Alarmed] Whoa, whoa. Missile."
+Driftwood,missile,6,"[Urgent] Missile on our tail, dude."
+Driftwood,fuellow,1,"[Mellow] Hydrogen's under twenty-five percent, man."
+Driftwood,fuellow,2,"[Relaxed] Gettin' low on hydrogen, dude."
+Driftwood,fuellow,3,"[Lazy drawl] We're runnin' a little dry, brother. Hydrogen's low."
+Driftwood,fuellow,4,"[Easygoing] Low on hydrogen. Let's find a pump, man."
+Driftwood,fuelcritical,1,"[Serious] Ten percent hydrogen, man."
+Driftwood,fuelcritical,2,"[Worried] Hydrogen's at ten percent, dude. We gotta gas up."
+Driftwood,fuelcritical,3,"[Serious] Tank's about empty, brother. We'll be driftin' for real."
+Driftwood,qfuellow,1,"[Mellow] Quantum fuel's under twenty-five percent, man."
+Driftwood,qfuellow,2,"[Relaxed] Low on quantum fuel, dude. Keep it local."
+Driftwood,qfuellow,3,"[Lazy drawl] Quantum's runnin' low, brother."
+Driftwood,qfuellow,4,"[Easygoing] Not much quantum fuel left. Short rides only, man."
+Driftwood,qfuelcritical,1,"[Serious] Quantum fuel's at ten percent, man."
+Driftwood,qfuelcritical,2,"[Worried] Ten percent quantum fuel, dude. Fill up first."
+Driftwood,qfuelcritical,3,"[Amused] Quantum's almost gone. Hope you like it here, brother."
+Driftwood,foodlow,1,"[Relaxed] You should eat, man."
+Driftwood,foodlow,2,"[Mellow] Food's under twenty-five percent, dude."
+Driftwood,foodlow,3,[Lazy drawl] You know what sounds good? Lunch.
+Driftwood,foodlow,4,"[Easygoing] Tummy's rumblin', brother. Go eat."
+Driftwood,foodlow,5,"[Amused] Heh. Snack time, man."
+Driftwood,foodcritical,1,"[Serious] Food's at ten percent, man. Eat something."
+Driftwood,foodcritical,2,"[Worried] You're starvin', dude. For real."
+Driftwood,foodcritical,3,"[Serious] Food, brother. Right now."
+Driftwood,waterlow,1,"[Relaxed] Drink some water, man."
+Driftwood,waterlow,2,"[Mellow] Water's under twenty-five percent, dude."
+Driftwood,waterlow,3,"[Lazy drawl] You're dryin' out, brother."
+Driftwood,waterlow,4,"[Easygoing] Stay hydrated, man."
+Driftwood,waterlow,5,"[Amused] Whole life by the water, and you forget to drink. Heh."
+Driftwood,watercritical,1,"[Serious] Water's at ten percent, man. Drink."
+Driftwood,watercritical,2,"[Worried] You're way dehydrated, dude."
+Driftwood,watercritical,3,"[Serious] Water, brother. Right now."
+Driftwood,oxygen,1,"[Alert] Whoa, man. Your oxygen's dropping."
+Driftwood,oxygen,2,"[Urgent, low] Helmet, dude. You're losin' air."
+Driftwood,oxygen,3,"[Alert] Oxygen's goin' down, brother. Check your helmet."
+Driftwood,oxygen,4,"[Urgent, low] Hey, man. You're leakin' air."
+Driftwood,oxygenfalling,1,"[Urgent, low] Helmet, man."
+Driftwood,oxygenfalling,2,"[Alert] Still droppin', dude."
+Driftwood,oxygenfalling,3,"[Urgent, low] You need air, brother."
+Driftwood,oxygenfalling,4,"[Worried] Man, put the helmet on."
+Driftwood,oxygenfalling,5,"[Urgent, low] Oxygen's still fallin'."
+Driftwood,oxygenfalling,6,"[Serious] This isn't a chill thing, dude."
+Driftwood,oxygenfalling,7,"[Urgent, low] Come up for air, man."
+Driftwood,oxygenfalling,8,"[Worried] You're running out, brother."
+Driftwood,oxygenfalling,9,"[Urgent, low] Air, dude. Now."
+Driftwood,oxygenfalling,10,"[Serious] Please, man. Helmet."
+Driftwood,oxygencritical,1,"[Serious] Oxygen's critical, man."
+Driftwood,oxygencritical,2,"[Worried] Don't go under, dude."
+Driftwood,oxygencritical,3,"[Serious] Stay with me, brother."
+Driftwood,oxygencritical,4,"[Urgent, low] There's hardly any air left, man."
+Driftwood,oxygencritical,5,"[Worried] Hey. Hey, man. Wake up."
+Driftwood,oxygenstable,1,"[Relieved sigh] Ahh. Oxygen's stable, man."
+Driftwood,oxygenstable,2,"[Relieved] There it is. Breathe, dude."
+Driftwood,oxygenstable,3,"[Mellow] Air's holdin' steady, brother."
+Driftwood,oxygenstable,4,"[Relieved chuckle] Heh. You scared me, man."
+Driftwood,oxygenstable,5,"[Relaxed] Good air, dude. In and out."
+Driftwood,toohot,1,"[Alert, still mellow] Dangerously hot out here, man. Watch your suit."
+Driftwood,toohot,2,"[Worried] It's cookin' out here, dude. Don't stay long."
+Driftwood,toohot,3,"[Lazy drawl] Whoa. That's a sunburn you don't walk off, man."
+Driftwood,toocold,1,"[Alert, still mellow] Dangerously cold out here, man. Watch your suit."
+Driftwood,toocold,2,"[Worried] It's freezin', dude. Keep movin'."
+Driftwood,toocold,3,"[Lazy drawl] Brr. Shoulda brought the thick wetsuit, man."
+Driftwood,radiation,1,"[Alert, still mellow] There's radiation out here, man. Make it quick."
+Driftwood,radiation,2,"[Worried] Bad rays, dude. Radiation."
+Driftwood,radiation,3,"[Lazy drawl] That's not a healthy glow, brother. Radiation."
+Driftwood,crimeone,1,"[Amused] CrimeStat one. Heh. Lifeguard's lookin' at you, man."
+Driftwood,crimeone,2,"[Mellow] That's a CrimeStat of one, dude. No biggie."
+Driftwood,crimeone,3,"[Relaxed] CrimeStat one, man. We've all been there."
+Driftwood,crimetwo,1,"[Mellow] CrimeStat two, man. Maybe mellow out."
+Driftwood,crimetwo,2,"[Amused] Heh. CrimeStat two. You're makin' waves, dude."
+Driftwood,crimetwo,3,"[Relaxed] CrimeStat two, brother. Lay low a while."
+Driftwood,crimethree,1,"[Alert, still mellow] CrimeStat three. There's a bounty on you, man."
+Driftwood,crimethree,2,"[Worried] They put a price on you, dude."
+Driftwood,crimethree,3,"[Mellow] CrimeStat three. Sharks are circlin', brother."
+Driftwood,crimethree,4,"[Amused] Bounty's out, man. You're kinda famous."
+Driftwood,crimefour,1,"[Worried] CrimeStat four, man. That's heavy."
+Driftwood,crimefour,2,"[Alert, still mellow] CrimeStat four, dude. Stay outta town."
+Driftwood,crimefour,3,"[Mellow] CrimeStat four. Somebody's really bummed at you, brother."
+Driftwood,crimefive,1,"[Worried] CrimeStat five, man. That's the big one."
+Driftwood,crimefive,2,"[Serious] CrimeStat five. Everybody's after you, dude."
+Driftwood,crimefive,3,"[Amused] Heh. Maxed it out, man. CrimeStat five."
+Driftwood,crimefive,4,"[Mellow] CrimeStat five. I still like you, brother."
+Driftwood,crimeclear,1,"[Relaxed] CrimeStat's clear, man."
+Driftwood,crimeclear,2,"[Mellow] Clean slate, dude."
+Driftwood,crimeclear,3,[Content sigh] Ahh. Record's all washed out.
+Driftwood,crimeclear,4,"[Easygoing] You're free and clear, brother."
+Driftwood,undock,1,"[Lazy drawl] Aw, man... but I just got comfy. [short pause] [Relaxed chuckle] Heh. Okay, let's go."
 Haze,confirmed,1,"[Dreamy] Mmm, okay. Done."
 Haze,confirmed,2,"[Giggly] Hehe, got it."
 Haze,confirmed,3,"[Relaxed] Sure thing, babe."
@@ -119,6 +362,249 @@ Haze,aborted,2,"[Mellow] Never mind, then."
 Haze,aborted,3,[Unbothered] Cancelled. No stress.
 Haze,aborted,4,[Soft] Letting that one go.
 Haze,aborted,5,[Giggles] Aaand we're not doing that.
+Haze,morning,1,"[Dreamy] Mmm, good morning, babe."
+Haze,morning,2,"[Sleepy] Morning, friend. Five more minutes?"
+Haze,morning,3,"[Giggly] Hehe, good morning, space cadet."
+Haze,morning,4,[Soft] Good morning. I had the prettiest dream.
+Haze,morning,5,"[Warm] Morning, babe. The ship says hi."
+Haze,afternoon,1,"[Dreamy] Good afternoon, babe."
+Haze,afternoon,2,"[Mellow] Afternoon, friend. The light's so nice."
+Haze,afternoon,3,"[Playful] Good afternoon, space cadet."
+Haze,afternoon,4,"[Giggly] Is it afternoon? Hehe, okay."
+Haze,afternoon,5,"[Relaxed] Hey, you. Let's float somewhere nice."
+Haze,evening,1,"[Dreamy] Good evening, babe."
+Haze,evening,2,"[Soft] Evening, friend. Cozy in here, huh?"
+Haze,evening,3,[Mellow] Good evening. The stars got dressed up.
+Haze,evening,4,"[Warm] Hey, you. Best time to fly."
+Haze,evening,5,"[Playful] Evening, space cadet. Where are we drifting?"
+Haze,night,1,"[Soft, sleepy] Mm. It's so late, babe."
+Haze,night,2,[Dreamy] Everybody's asleep but us.
+Haze,night,3,[Giggly] Hehe. We should be in bed.
+Haze,night,4,[Mellow] Night flights are my favorite.
+Haze,night,5,"[Warm] Late night, friend. I'll keep you company."
+Haze,welcomeback,1,"[Warm] Hey, babe. You're back."
+Haze,welcomeback,2,"[Dreamy] Mmm, there you are."
+Haze,welcomeback,3,"[Giggly] Hehe, hi again."
+Haze,welcomeback,4,"[Soft] Welcome back, friend."
+Haze,welcomeback,5,"[Playful] Welcome aboard, space cadet."
+Haze,welcomeback,6,[Mellow] I was just humming to the ship.
+Haze,welcomeback,7,"[Cheerful, slow] Ooh, yay. You're here."
+Haze,welcomeback,8,[Relaxed] Welcome back. I saved your seat.
+Haze,welcomeback,9,"[Sleepy] Oh, hey. I was napping."
+Haze,welcomeback,10,[Warm] It's better when you're here.
+Haze,respawn,1,"[Gentle] Oh, babe. You died."
+Haze,respawn,2,"[Soft] Shh. You're okay now, friend."
+Haze,respawn,3,[Dreamy] You went to the stars and came back.
+Haze,respawn,4,"[Giggly, gentle] Oops. Hehe. You're okay, right?"
+Haze,respawn,5,[Warm] Brand new you. Still cute.
+Haze,respawn,6,[Gentle] Slow breaths. You had a big day.
+Haze,qtundertwo,1,"[Dreamy] Less than two minutes, babe."
+Haze,qtundertwo,2,[Mellow] A tiny trip. Under two minutes.
+Haze,qtundertwo,3,"[Playful] Under two minutes, space cadet. Hold on."
+Haze,qtundertwo,4,"[Giggly] Less than two minutes. Hehe, zoom."
+Haze,qtunderthree,1,"[Dreamy] Less than three minutes, babe."
+Haze,qtunderthree,2,[Mellow] Under three minutes. Look at the pretty lights.
+Haze,qtunderthree,3,"[Soft] We're there in under three, friend."
+Haze,qtunderthree,4,[Relaxed] Less than three minutes. Just enough to daydream.
+Haze,qtunderfour,1,"[Dreamy] Less than four minutes, babe."
+Haze,qtunderfour,2,"[Mellow] Under four minutes. Get cozy, friend."
+Haze,qtunderfour,3,"[Playful] Under four minutes, space cadet. Wanna play a game?"
+Haze,qtunderfour,4,[Relaxed] Less than four minutes. I'll put on a song in my head.
+Haze,qtundersix,1,"[Dreamy] Less than six minutes, babe. Mmm, a long one."
+Haze,qtundersix,2,[Sleepy] Under six minutes. Nap time.
+Haze,qtundersix,3,"[Mellow] We're there in under six, friend."
+Haze,qtundersix,4,[Giggly] Under six minutes. Hehe. Did you bring snacks?
+Haze,qtfive,1,"[Dreamy] Five more minutes, babe."
+Haze,qtfive,2,"[Mellow] Five minutes, friend. So sparkly."
+Haze,qtfive,3,[Sleepy] Mm. Five minutes.
+Haze,qtfive,4,[Relaxed] Five minutes to go. No rush.
+Haze,qtfive,5,"[Playful] Five minutes, space cadet."
+Haze,qtthree,1,"[Dreamy] Three more minutes, babe."
+Haze,qtthree,2,"[Mellow] Three minutes, friend."
+Haze,qtthree,3,[Soft] Three minutes. I'm counting stars.
+Haze,qtthree,4,[Giggly] Three minutes. Hehe. I lost count of the stars.
+Haze,qtthree,5,[Relaxed] Three minutes to go.
+Haze,qtone,1,"[Dreamy] One more minute, babe."
+Haze,qtone,2,"[Warm] One minute, friend. Almost there."
+Haze,qtone,3,"[Playful] One minute, space cadet. Shoes on."
+Haze,qtone,4,"[Soft] One minute. Wakey, wakey."
+Haze,qtone,5,"[Cheerful, slow] Ooh. One minute."
+Haze,arrived,1,"[Dreamy] We're here, babe."
+Haze,arrived,2,"[Cheerful, slow] Ooh, we made it."
+Haze,arrived,3,"[Mellow] Here we are, friend."
+Haze,arrived,4,[Giggly] Hehe. We just flew through space.
+Haze,arrived,5,[Soft] Look. It's so pretty.
+Haze,arrived,6,"[Playful] We've arrived, space cadet."
+Haze,arrived,7,[Relaxed] All done with quantum. That was lovely.
+Haze,arrived,8,[Sleepy] Mm? Oh. We're here.
+Haze,landed,1,"[Dreamy] Mmm. We're down, babe."
+Haze,landed,2,[Mellow] Soft landing. Nice.
+Haze,landed,3,[Giggly] Hehe. Boop. Landed.
+Haze,landed,4,"[Relaxed] We're on the ground, friend."
+Haze,landed,5,[Warm] Good job. We landed.
+Haze,landed,6,[Playful] The ship is sitting now.
+Haze,landedport,1,"[Warm] We're parked, babe. Go get a treat."
+Haze,landedport,2,"[Mellow] We're in, friend. Take your time."
+Haze,landedport,3,"[Cheerful, slow] Ooh. I bet they have snacks here."
+Haze,landedport,4,"[Playful] We're in, space cadet. Go be a people."
+Haze,landedport,5,"[Relaxed] Parked. Have a shower, get cozy."
+Haze,landedport,6,[Dreamy] So many lights here. Pretty.
+Haze,landedwild,1,"[Dreamy] We're down, babe. It's just us and the sky."
+Haze,landedwild,2,"[Soft] Helmet on first, okay, friend?"
+Haze,landedwild,3,[Mellow] So quiet out here.
+Haze,landedwild,4,"[Playful] New rocks, space cadet. Go say hi."
+Haze,landedwild,5,"[Warm] Be careful out there, babe."
+Haze,landedwild,6,[Relaxed] We're down. Don't float off without me.
+Haze,needrepair,1,"[Gentle] We're parked, babe. The ship has some boo-boos."
+Haze,needrepair,2,"[Mellow] We're in, friend. Let's get the hull fixed."
+Haze,needrepair,3,[Soft] We're in. She's a bit banged up. Repairs?
+Haze,needrepair,4,"[Warm] Parked. Let's patch her up, okay?"
+Haze,needfuel,1,"[Mellow] We're parked, babe. Tank's under half."
+Haze,needfuel,2,"[Soft] We're in, friend. The ship's thirsty."
+Haze,needfuel,3,[Giggly] Parked. Hehe. We should probably get fuel.
+Haze,needfuel,4,[Relaxed] We're in. Let's fill her up while we're here.
+Haze,needboth,1,"[Gentle] We're parked, babe. She needs fixing and fuel."
+Haze,needboth,2,"[Mellow] We're in, friend. Repairs and fuel, okay?"
+Haze,needboth,3,[Giggly] Parked. We're all scratched up and empty. Hehe. Oops.
+Haze,backport,1,"[Warm] Hey, babe. Did you get a treat?"
+Haze,backport,2,"[Mellow] Welcome back, friend. Was it busy?"
+Haze,backport,3,"[Playful] Ooh, what'd you buy?"
+Haze,backport,4,[Dreamy] I watched the ships come and go.
+Haze,backport,5,[Relaxed] You're back. Ready to float away?
+Haze,backwild,1,"[Warm] You came back, babe. Yay."
+Haze,backwild,2,"[Mellow] Welcome back, friend. Find anything pretty?"
+Haze,backwild,3,[Playful] Did you bring me a rock?
+Haze,backwild,4,[Soft] There you are. It got lonely out here.
+Haze,shieldhit,1,"[Startled] Oh! They're shooting us, babe."
+Haze,shieldhit,2,[Alert] Something hit the shields.
+Haze,shieldhit,3,[Upset] Hey. That's so rude. We're being shot.
+Haze,shieldhit,4,"[Alert] We're under fire, friend."
+Haze,shieldhit,5,"[Startled] Ooh, no. Shields got hit."
+Haze,shieldhit,6,"[Alert] Shields are taking it, babe. Move."
+Haze,shielddown,1,"[Worried, clear] Shields are down, babe."
+Haze,shielddown,2,"[Urgent, soft] No more shields."
+Haze,shielddown,3,"[Worried, clear] The shields popped, friend."
+Haze,shielddown,4,"[Urgent, soft] Shields are gone. Go, go."
+Haze,shielddown,5,"[Worried, clear] We don't have shields. Fly away."
+Haze,shielddown,6,[Scared] Babe. The shields are gone.
+Haze,hullhit,1,[Startled] Ow. That was the hull.
+Haze,hullhit,2,"[Worried] They're hurting the ship, babe."
+Haze,hullhit,3,"[Alert] We've got hull damage, friend."
+Haze,hullhit,4,[Worried] That one got through.
+Haze,hullhit,5,"[Alert] The hull's hit, babe."
+Haze,hullhit,6,"[Upset] Hey, stop. That's our ship."
+Haze,hullthreequarters,1,"[Worried] Hull's at seventy-five percent, babe."
+Haze,hullthreequarters,2,"[Mellow] Seventy-five percent hull, friend."
+Haze,hullthreequarters,3,[Alert] We're at seventy-five percent hull.
+Haze,hullhalf,1,"[Worried] Hull's at fifty percent, babe."
+Haze,hullhalf,2,"[Serious] Half the hull is gone, friend."
+Haze,hullhalf,3,[Worried] Fifty percent hull. My vibes are bad.
+Haze,hullhalf,4,[Serious] We're at fifty percent. Can we go home?
+Haze,hullquarter,1,"[Scared] Twenty-five percent hull, babe. Please go."
+Haze,hullquarter,2,"[Urgent, soft] Hull's at twenty-five percent."
+Haze,hullquarter,3,"[Scared] The ship's falling apart, friend."
+Haze,hullquarter,4,"[Urgent, soft] Hull's almost gone. Leave, babe."
+Haze,targeted,1,"[Alert] Somebody's looking at us, babe."
+Haze,targeted,2,[Worried] We're being targeted.
+Haze,targeted,3,"[Nervous] Someone's aiming at us, friend."
+Haze,targeted,4,"[Alert] They see us, babe."
+Haze,targeted,5,"[Worried] Um, we've been targeted."
+Haze,missilelock,1,"[Mellow, alert] We're missile locked, babe."
+Haze,missilelock,2,[Soft] They've got a missile lock on us.
+Haze,missilelock,3,"[Nervous] Um, missile lock, friend."
+Haze,missilelock,4,"[Mellow] We're missile locked, friend."
+Haze,missilelock,5,[Curious] Ooh. That's a missile lock.
+Haze,missile,1,"[Urgent] Missile, babe!"
+Haze,missile,2,[Urgent] Missile coming.
+Haze,missile,3,"[Scared] Missile! Dodge it, friend."
+Haze,missile,4,"[Urgent] There's a missile. Turn, turn."
+Haze,missile,5,[Urgent] Incoming missile. Do the sparkly things.
+Haze,missile,6,"[Scared] Babe, missile!"
+Haze,fuellow,1,"[Mellow] Hydrogen's under twenty-five percent, babe."
+Haze,fuellow,2,"[Soft] We're getting low on hydrogen, friend."
+Haze,fuellow,3,[Relaxed] Low on hydrogen. We should find a fuel place.
+Haze,fuellow,4,[Playful] The tank's getting floaty. Hydrogen's low.
+Haze,fuelcritical,1,"[Worried] Hydrogen's at ten percent, babe."
+Haze,fuelcritical,2,[Serious] Ten percent hydrogen. We really need fuel.
+Haze,fuelcritical,3,"[Worried] We're almost out of hydrogen, friend."
+Haze,qfuellow,1,"[Mellow] Quantum fuel's under twenty-five percent, babe."
+Haze,qfuellow,2,"[Soft] Low on the sparkly fuel, friend. The quantum one."
+Haze,qfuellow,3,[Relaxed] Quantum fuel's low. Little trips only.
+Haze,qfuellow,4,"[Playful] Not much quantum fuel, space cadet."
+Haze,qfuelcritical,1,"[Worried] Quantum fuel's at ten percent, babe."
+Haze,qfuelcritical,2,[Serious] Ten percent quantum fuel. Fill up before we go.
+Haze,qfuelcritical,3,"[Giggly, nervous] Quantum's almost gone. Hehe. We might be stuck."
+Haze,foodlow,1,"[Warm] You should eat something, babe."
+Haze,foodlow,2,"[Mellow] Food's under twenty-five percent, friend."
+Haze,foodlow,3,"[Cheerful, slow] Ooh. Snack time."
+Haze,foodlow,4,"[Playful] Feed yourself, space cadet."
+Haze,foodlow,5,[Soft] Your belly's talking.
+Haze,foodcritical,1,"[Worried] Food's at ten percent, babe. Please eat."
+Haze,foodcritical,2,"[Serious] You're starving, friend."
+Haze,foodcritical,3,"[Worried] No more waiting, babe. Eat."
+Haze,waterlow,1,"[Warm] Drink some water, babe."
+Haze,waterlow,2,"[Mellow] Water's under twenty-five percent, friend."
+Haze,waterlow,3,[Soft] Little sip? For me?
+Haze,waterlow,4,[Playful] Plants need water. So do you.
+Haze,waterlow,5,[Dreamy] You're drying out like a flower.
+Haze,watercritical,1,"[Worried] Water's at ten percent, babe. Drink."
+Haze,watercritical,2,"[Serious] You're really dehydrated, friend."
+Haze,watercritical,3,"[Worried] Water, babe. Right now, please."
+Haze,oxygen,1,"[Worried, clear] Babe, you're losing air."
+Haze,oxygen,2,[Alert] Your oxygen's going down. Helmet.
+Haze,oxygen,3,"[Worried, clear] Helmet, friend. Your air's dropping."
+Haze,oxygen,4,"[Alert] Oxygen's falling, babe. Check your helmet."
+Haze,oxygenfalling,1,"[Worried, clear] Helmet, babe."
+Haze,oxygenfalling,2,"[Urgent, soft] It's still going down."
+Haze,oxygenfalling,3,"[Worried, clear] You need air, friend."
+Haze,oxygenfalling,4,"[Urgent, soft] Put it on, babe."
+Haze,oxygenfalling,5,[Scared] Your air's running out.
+Haze,oxygenfalling,6,"[Urgent, soft] Please. Helmet."
+Haze,oxygenfalling,7,"[Worried, clear] Find some air, babe."
+Haze,oxygenfalling,8,[Scared] Still falling. Hurry.
+Haze,oxygenfalling,9,"[Serious] I'm not giggling, babe."
+Haze,oxygenfalling,10,"[Urgent, soft] Air, friend. Now."
+Haze,oxygencritical,1,"[Scared] Oxygen's critical, babe."
+Haze,oxygencritical,2,"[Urgent, soft] Don't fall asleep. Please."
+Haze,oxygencritical,3,[Scared] Stay here with me.
+Haze,oxygencritical,4,"[Urgent, soft] There's almost no air."
+Haze,oxygencritical,5,[Scared] Babe? Babe.
+Haze,oxygenstable,1,"[Relieved sigh] Oh, thank goodness. Your air's steady."
+Haze,oxygenstable,2,"[Relieved] Oxygen's stable, babe."
+Haze,oxygenstable,3,[Soft] That's it. Breathe with me.
+Haze,oxygenstable,4,[Relieved giggle] Hehe. Don't ever do that again.
+Haze,oxygenstable,5,"[Warm] Good air. Good job, friend."
+Haze,toohot,1,"[Worried] It's dangerously hot, babe. Watch your suit."
+Haze,toohot,2,[Mellow] So toasty out here. Too toasty. Don't stay.
+Haze,toohot,3,"[Playful] You're gonna melt, space cadet. Hurry."
+Haze,toocold,1,"[Worried] It's dangerously cold, babe. Watch your suit."
+Haze,toocold,2,"[Soft] Brr. Keep moving, friend."
+Haze,toocold,3,"[Playful] You'll be a popsicle, space cadet. Hurry."
+Haze,radiation,1,"[Worried] There's radiation here, babe. Don't stay long."
+Haze,radiation,2,"[Mellow] Ooh, bad glow. That's radiation, friend."
+Haze,radiation,3,[Playful] Invisible sparkles. The mean kind. Radiation.
+Haze,crimeone,1,[Giggly] CrimeStat one. Hehe. Naughty.
+Haze,crimeone,2,"[Mellow] That's a CrimeStat of one, babe. Oops."
+Haze,crimeone,3,"[Playful] CrimeStat one, space cadet. I won't tell."
+Haze,crimetwo,1,"[Playful] CrimeStat two. Babe, what did you do?"
+Haze,crimetwo,2,"[Mellow] CrimeStat two, friend. Maybe be nicer."
+Haze,crimetwo,3,[Giggly] CrimeStat two. Hehe. Uh oh.
+Haze,crimethree,1,"[Worried] CrimeStat three. There's a bounty on you, babe."
+Haze,crimethree,2,"[Mellow] People are looking for you, friend. For money."
+Haze,crimethree,3,[Playful] Ooh. You're worth something now. CrimeStat three.
+Haze,crimethree,4,"[Soft] There's a bounty. Stay close to me, okay?"
+Haze,crimefour,1,"[Worried] CrimeStat four, babe. That's a lot."
+Haze,crimefour,2,"[Mellow] CrimeStat four. Let's not go into town, friend."
+Haze,crimefour,3,"[Giggly, nervous] CrimeStat four. Hehe. Oh no."
+Haze,crimefive,1,"[Worried] CrimeStat five, babe. Everybody's mad."
+Haze,crimefive,2,[Dreamy] CrimeStat five. So many stars. The bad kind.
+Haze,crimefive,3,"[Serious] CrimeStat five. They're all coming, friend."
+Haze,crimefive,4,[Warm] CrimeStat five. You're still my favorite.
+Haze,crimeclear,1,"[Cheerful, slow] Yay. Your CrimeStat's gone, babe."
+Haze,crimeclear,2,"[Mellow] All clean, friend."
+Haze,crimeclear,3,[Giggly] Hehe. You're a good person again.
+Haze,crimeclear,4,[Relaxed] No more CrimeStat. Deep breath.
+Haze,undock,1,"[Sleepy] Mmm, no. Too cozy. [short pause] [Giggles] Hehe. Kidding, babe. Let's go."
 Jeeves,confirmed,1,"[Polished] Very good, sir."
 Jeeves,confirmed,2,[Calm] Done.
 Jeeves,confirmed,3,"[Dry, courteous] Right away."
@@ -170,6 +656,249 @@ Jeeves,aborted,2,[Composed] Belay that. Halted.
 Jeeves,aborted,3,"[Polished] Cancelled, sir."
 Jeeves,aborted,4,[Measured] Standing down.
 Jeeves,aborted,5,"[Dry] Never mind, then."
+Jeeves,morning,1,"[Polished] Good morning, sir. Tea is a sound idea."
+Jeeves,morning,2,"[Courteous] Good morning, sir. The ship is presentable."
+Jeeves,morning,3,"[Dry] Good morning. Up before noon, I see."
+Jeeves,morning,4,"[Calm] Good morning, sir. All is in order."
+Jeeves,morning,5,"[Refined] A fine morning for it, whatever it may be."
+Jeeves,afternoon,1,"[Polished] Good afternoon, sir."
+Jeeves,afternoon,2,[Courteous] Good afternoon. The ship is at your disposal.
+Jeeves,afternoon,3,"[Dry] Good afternoon, sir. I'd begun without you."
+Jeeves,afternoon,4,[Calm] Good afternoon. Nothing pressing to report.
+Jeeves,afternoon,5,"[Refined] Good afternoon, sir. Shall we venture out?"
+Jeeves,evening,1,"[Polished] Good evening, sir."
+Jeeves,evening,2,[Courteous] Good evening. The cabin lights are to your taste.
+Jeeves,evening,3,"[Dry] Good evening, sir. Dressed for piracy, I see."
+Jeeves,evening,4,[Calm] Good evening. Everything has been seen to.
+Jeeves,evening,5,"[Refined] An agreeable evening for a flight, sir."
+Jeeves,night,1,"[Dry] It's rather late, sir."
+Jeeves,night,2,"[Courteous] Burning the midnight oil, sir?"
+Jeeves,night,3,[Dry wit] Nothing respectable happens at this hour. Shall we?
+Jeeves,night,4,"[Calm] The ship is ready, sir. Bed is also an option."
+Jeeves,night,5,"[Understated] A late start, sir. Or a very early one."
+Jeeves,welcomeback,1,"[Polished] Welcome back, sir."
+Jeeves,welcomeback,2,"[Courteous] May I take your helmet, sir?"
+Jeeves,welcomeback,3,[Dry] Ah. You've returned in one piece.
+Jeeves,welcomeback,4,"[Calm] All is as you left it, sir."
+Jeeves,welcomeback,5,[Refined] A pleasure to have you back.
+Jeeves,welcomeback,6,"[Dry wit] The ship behaved better than you did, I expect."
+Jeeves,welcomeback,7,"[Composed] Welcome aboard, sir."
+Jeeves,welcomeback,8,"[Understated] There you are, sir."
+Jeeves,welcomeback,9,"[Courteous] Your seat, sir."
+Jeeves,welcomeback,10,[Dry] I had the place to myself. It was bliss.
+Jeeves,respawn,1,"[Understated] You appear to have died, sir."
+Jeeves,respawn,2,"[Courteous] Welcome back to the living, sir."
+Jeeves,respawn,3,"[Dry] That was inelegant, sir."
+Jeeves,respawn,4,"[Calm] Do take a moment, sir. Death is tiring."
+Jeeves,respawn,5,[Dry wit] I'd cancelled your appointments. I'll restore them.
+Jeeves,respawn,6,"[Refined] A fresh body, sir. Freshly pressed."
+Jeeves,qtundertwo,1,"[Polished] Under two minutes, sir."
+Jeeves,qtundertwo,2,[Dry] Less than two minutes. Hardly worth sitting down.
+Jeeves,qtundertwo,3,[Calm] We'll arrive in under two minutes.
+Jeeves,qtundertwo,4,"[Courteous] A brief journey, sir. Under two minutes."
+Jeeves,qtunderthree,1,"[Polished] Under three minutes, sir."
+Jeeves,qtunderthree,2,[Dry] Less than three minutes. Time to straighten one's collar.
+Jeeves,qtunderthree,3,[Calm] We'll arrive in under three minutes.
+Jeeves,qtunderthree,4,"[Courteous] Less than three minutes, sir. Do relax."
+Jeeves,qtunderfour,1,"[Polished] Under four minutes, sir."
+Jeeves,qtunderfour,2,[Dry] Less than four minutes. The perfect steep for tea.
+Jeeves,qtunderfour,3,[Calm] We'll arrive in under four minutes.
+Jeeves,qtunderfour,4,"[Courteous] Less than four minutes, sir. I shall mind the drive."
+Jeeves,qtundersix,1,"[Polished] Under six minutes, sir."
+Jeeves,qtundersix,2,[Dry] Less than six minutes. I do hope you brought a book.
+Jeeves,qtundersix,3,[Calm] We'll arrive in under six minutes.
+Jeeves,qtundersix,4,"[Courteous] Less than six minutes, sir. Pray be comfortable."
+Jeeves,qtfive,1,"[Polished] Five minutes, sir."
+Jeeves,qtfive,2,[Calm] We arrive in five minutes.
+Jeeves,qtfive,3,[Dry] Five minutes more. The view is unchanged.
+Jeeves,qtfive,4,"[Courteous] Five minutes remain, sir."
+Jeeves,qtfive,5,"[Refined] Five minutes, sir. All is quite smooth."
+Jeeves,qtthree,1,"[Polished] Three minutes, sir."
+Jeeves,qtthree,2,[Calm] We arrive in three minutes.
+Jeeves,qtthree,3,[Dry] Three minutes. Do try to look purposeful.
+Jeeves,qtthree,4,"[Courteous] Three minutes remain, sir."
+Jeeves,qtthree,5,"[Refined] Three minutes, sir. Right on schedule."
+Jeeves,qtone,1,"[Polished] One minute, sir."
+Jeeves,qtone,2,[Calm] We arrive in one minute.
+Jeeves,qtone,3,[Dry] One minute. Best put down the biscuit.
+Jeeves,qtone,4,"[Courteous] One minute remains, sir."
+Jeeves,qtone,5,"[Refined] One minute, sir. Kindly be seated."
+Jeeves,arrived,1,"[Polished] We have arrived, sir."
+Jeeves,arrived,2,"[Calm] Your destination, sir."
+Jeeves,arrived,3,[Dry] We're here. Try to contain yourself.
+Jeeves,arrived,4,"[Courteous] Here we are, sir."
+Jeeves,arrived,5,"[Refined] Arrived, and in good order."
+Jeeves,arrived,6,[Understated] That went rather well.
+Jeeves,arrived,7,"[Composed] Quantum travel concluded, sir."
+Jeeves,arrived,8,"[Dry wit] Punctual as ever. You're welcome, sir."
+Jeeves,landed,1,"[Polished] We have landed, sir."
+Jeeves,landed,2,"[Calm] Safely down, sir."
+Jeeves,landed,3,[Dry] Landed. The teacups survived.
+Jeeves,landed,4,[Understated] A respectable landing.
+Jeeves,landed,5,"[Refined] We are on the ground, sir."
+Jeeves,landed,6,"[Composed] Down, and quite level."
+Jeeves,landedport,1,"[Courteous] We're parked, sir. Do stretch your legs."
+Jeeves,landedport,2,"[Polished] We're in, sir. The amenities await."
+Jeeves,landedport,3,"[Dry] Civilisation, sir. Or near enough."
+Jeeves,landedport,4,[Calm] We're in. A good moment to resupply.
+Jeeves,landedport,5,"[Dry wit] Mind your pockets in there, sir."
+Jeeves,landedport,6,"[Refined] I shall wait with the ship, sir."
+Jeeves,landedwild,1,"[Courteous] Your helmet, sir, before the door."
+Jeeves,landedwild,2,"[Dry] We've landed nowhere in particular, sir."
+Jeeves,landedwild,3,"[Polished] We're down, sir. Do tread carefully."
+Jeeves,landedwild,4,"[Understated] A touch rustic, sir."
+Jeeves,landedwild,5,"[Calm] No help for miles, sir. Go gently."
+Jeeves,landedwild,6,"[Dry wit] I shan't be joining you out there, sir."
+Jeeves,needrepair,1,"[Courteous] We're in, sir. The hull requires repair."
+Jeeves,needrepair,2,"[Dry] We're parked. The hull has looked better, sir."
+Jeeves,needrepair,3,"[Calm] We're down, sir. I'd suggest repairs here."
+Jeeves,needrepair,4,"[Understated] Safely in. There is the matter of the holes, sir."
+Jeeves,needfuel,1,"[Courteous] We're in, sir. The tanks are under half."
+Jeeves,needfuel,2,"[Dry] We're parked. Even I can't fly on charm. Fuel, sir."
+Jeeves,needfuel,3,"[Calm] We're down, sir. I'd suggest refuelling here."
+Jeeves,needfuel,4,[Understated] Safely in. A spot of fuel wouldn't go amiss.
+Jeeves,needboth,1,"[Courteous] We're in, sir. Repairs and fuel are advised."
+Jeeves,needboth,2,"[Dry] We're parked. She's battered and parched, sir."
+Jeeves,needboth,3,"[Calm] We're down, sir. Repairs first, then fuel."
+Jeeves,backport,1,"[Courteous] A successful outing, sir?"
+Jeeves,backport,2,[Dry] You've been shopping. I can tell.
+Jeeves,backport,3,"[Polished] Welcome back, sir. Shall we depart?"
+Jeeves,backport,4,[Refined] I trust the locals were civil.
+Jeeves,backport,5,"[Dry wit] I'd have sent for the porter, had we one."
+Jeeves,backwild,1,"[Courteous] Safely back, sir. Splendid."
+Jeeves,backwild,2,"[Dry] Your boots, sir. The carpet."
+Jeeves,backwild,3,[Understated] No limbs missing. Excellent.
+Jeeves,backwild,4,"[Refined] Back from your ramble, sir?"
+Jeeves,shieldhit,1,"[Composed, alert] We're being fired upon, sir."
+Jeeves,shieldhit,2,[Dry] Someone is shooting at us. How tiresome.
+Jeeves,shieldhit,3,"[Alert] The shields have been struck, sir."
+Jeeves,shieldhit,4,"[Composed, alert] Shields under fire, sir."
+Jeeves,shieldhit,5,"[Dry] An uninvited guest, sir. Armed."
+Jeeves,shieldhit,6,"[Alert] Enemy fire, sir. Do dodge."
+Jeeves,shielddown,1,"[Grave, composed] The shields are down, sir."
+Jeeves,shielddown,2,"[Urgent, composed] We have no shields, sir."
+Jeeves,shielddown,3,"[Grave, composed] Shields have failed. Evade, sir."
+Jeeves,shielddown,4,"[Urgent, composed] Shields gone, sir. Move at once."
+Jeeves,shielddown,5,"[Grave, composed] Our shields have deserted us, sir."
+Jeeves,shielddown,6,"[Urgent, composed] No shields, sir. I must insist we leave."
+Jeeves,hullhit,1,"[Alert] The hull is hit, sir."
+Jeeves,hullhit,2,"[Composed, alert] We're taking hull damage, sir."
+Jeeves,hullhit,3,"[Dry] That was the hull, sir. I was fond of it."
+Jeeves,hullhit,4,"[Alert] Hull damage, sir."
+Jeeves,hullhit,5,[Understated] They've scratched the paint. And beneath it.
+Jeeves,hullhit,6,"[Composed, alert] They're through to the hull, sir."
+Jeeves,hullthreequarters,1,"[Composed] Hull at seventy-five percent, sir."
+Jeeves,hullthreequarters,2,[Calm] Seventy-five percent hull remains.
+Jeeves,hullthreequarters,3,"[Understated] Seventy-five percent hull, sir. A trifle dented."
+Jeeves,hullhalf,1,"[Grave, composed] Hull at fifty percent, sir."
+Jeeves,hullhalf,2,"[Composed] Half the hull is gone, sir."
+Jeeves,hullhalf,3,[Dry] Fifty percent hull. I'd call that impolite.
+Jeeves,hullhalf,4,"[Grave, composed] Fifty percent, sir. Might we withdraw?"
+Jeeves,hullquarter,1,"[Urgent, composed] Hull at twenty-five percent, sir. Withdraw."
+Jeeves,hullquarter,2,"[Grave, composed] The hull is failing, sir."
+Jeeves,hullquarter,3,"[Urgent, composed] Twenty-five percent, sir. We must go."
+Jeeves,hullquarter,4,"[Grave, composed] Sir. It has been an honour. Do leave."
+Jeeves,targeted,1,"[Alert, composed] We're being targeted, sir."
+Jeeves,targeted,2,"[Dry] Someone has taken an interest, sir."
+Jeeves,targeted,3,"[Composed] We have been targeted, sir."
+Jeeves,targeted,4,"[Alert, composed] They're aiming at us, sir."
+Jeeves,targeted,5,"[Dry] We're in someone's sights, sir."
+Jeeves,missilelock,1,"[Composed] We are missile locked, sir."
+Jeeves,missilelock,2,"[Alert, composed] Missile lock, sir."
+Jeeves,missilelock,3,"[Dry] They have a missile lock on us, sir."
+Jeeves,missilelock,4,"[Composed] Sir, we're missile locked."
+Jeeves,missilelock,5,"[Dry] It appears we're missile locked, sir."
+Jeeves,missile,1,"[Urgent, composed] Missile, sir."
+Jeeves,missile,2,"[Urgent, composed] Incoming missile, sir."
+Jeeves,missile,3,"[Alert] Missile. Countermeasures, sir."
+Jeeves,missile,4,"[Urgent, composed] Missile, sir. Do turn."
+Jeeves,missile,5,"[Dry, urgent] A missile, sir. Addressed to us."
+Jeeves,missile,6,"[Urgent, composed] Missile inbound. Evade, sir."
+Jeeves,fuellow,1,"[Calm] Hydrogen is below twenty-five percent, sir."
+Jeeves,fuellow,2,"[Courteous] We're low on hydrogen, sir."
+Jeeves,fuellow,3,"[Dry] Hydrogen is low. I mention it early, for once."
+Jeeves,fuellow,4,"[Measured] Hydrogen is running down, sir."
+Jeeves,fuelcritical,1,"[Composed, alert] Hydrogen at ten percent, sir."
+Jeeves,fuelcritical,2,"[Grave, composed] Ten percent hydrogen. Refuel promptly, sir."
+Jeeves,fuelcritical,3,[Dry] We're nearly out of hydrogen. Walking is undignified.
+Jeeves,qfuellow,1,"[Calm] Quantum fuel is below twenty-five percent, sir."
+Jeeves,qfuellow,2,"[Courteous] We're low on quantum fuel, sir."
+Jeeves,qfuellow,3,"[Dry] Quantum fuel is low. Nothing extravagant, please."
+Jeeves,qfuellow,4,"[Measured] Quantum fuel is running down, sir."
+Jeeves,qfuelcritical,1,"[Composed, alert] Quantum fuel at ten percent, sir."
+Jeeves,qfuelcritical,2,"[Grave, composed] Ten percent quantum fuel. Refuel first, sir."
+Jeeves,qfuelcritical,3,"[Dry] Quantum fuel is all but gone. Do you like it here, sir?"
+Jeeves,foodlow,1,"[Courteous] Might I suggest a meal, sir?"
+Jeeves,foodlow,2,"[Calm] Your food is below twenty-five percent, sir."
+Jeeves,foodlow,3,"[Dry] One cannot live on adrenaline, sir."
+Jeeves,foodlow,4,"[Polished] Dinner is overdue, sir."
+Jeeves,foodlow,5,"[Understated] You look a little peckish, sir."
+Jeeves,foodcritical,1,"[Composed, alert] Food at ten percent, sir. Please eat."
+Jeeves,foodcritical,2,"[Grave, composed] You are starving, sir."
+Jeeves,foodcritical,3,"[Dry, urgent] Eat something, sir. Manners are optional."
+Jeeves,waterlow,1,"[Courteous] A glass of water, sir?"
+Jeeves,waterlow,2,"[Calm] Your water is below twenty-five percent, sir."
+Jeeves,waterlow,3,"[Dry] Whisky does not count, sir."
+Jeeves,waterlow,4,"[Polished] Something to drink, sir, before long."
+Jeeves,waterlow,5,"[Understated] You sound a little parched, sir."
+Jeeves,watercritical,1,"[Composed, alert] Water at ten percent, sir. Please drink."
+Jeeves,watercritical,2,"[Grave, composed] You are severely dehydrated, sir."
+Jeeves,watercritical,3,"[Urgent, composed] Water, sir. At once."
+Jeeves,oxygen,1,"[Urgent, composed] Your oxygen is falling, sir."
+Jeeves,oxygen,2,"[Alert] Helmet, sir. You're losing air."
+Jeeves,oxygen,3,"[Urgent, composed] Oxygen dropping, sir. Check your helmet."
+Jeeves,oxygen,4,"[Alert] Sir, your air is escaping."
+Jeeves,oxygenfalling,1,"[Urgent, composed] Helmet, sir."
+Jeeves,oxygenfalling,2,"[Alert] Still falling, sir."
+Jeeves,oxygenfalling,3,"[Urgent, composed] You require air, sir."
+Jeeves,oxygenfalling,4,"[Urgent, composed] The helmet, sir. Now."
+Jeeves,oxygenfalling,5,"[Grave, composed] Sir, I must insist."
+Jeeves,oxygenfalling,6,"[Alert] Air, sir. Quickly."
+Jeeves,oxygenfalling,7,"[Urgent, composed] It continues to fall."
+Jeeves,oxygenfalling,8,"[Grave, composed] This is not the time for style, sir."
+Jeeves,oxygenfalling,9,"[Urgent, composed] Do find some air, sir."
+Jeeves,oxygenfalling,10,"[Grave, composed] Sir. Please."
+Jeeves,oxygencritical,1,"[Grave, composed] Oxygen is critical, sir."
+Jeeves,oxygencritical,2,"[Urgent, composed] Do stay with me, sir."
+Jeeves,oxygencritical,3,"[Grave, composed] There is scarcely any air left."
+Jeeves,oxygencritical,4,"[Urgent, composed] Sir? Sir."
+Jeeves,oxygencritical,5,"[Grave, composed] I forbid you to faint, sir."
+Jeeves,oxygenstable,1,"[Relieved, composed] Oxygen is stable, sir."
+Jeeves,oxygenstable,2,"[Calm] Your air is steady, sir."
+Jeeves,oxygenstable,3,"[Dry] Breathing suits you, sir."
+Jeeves,oxygenstable,4,[Understated] That was rather close.
+Jeeves,oxygenstable,5,"[Courteous] Much better, sir. Do carry on."
+Jeeves,toohot,1,"[Composed, alert] Dangerously hot, sir. Mind your suit."
+Jeeves,toohot,2,"[Dry] It is beastly hot, sir. Don't dawdle."
+Jeeves,toohot,3,"[Understated] A little warm for a jacket, sir. Or for life."
+Jeeves,toocold,1,"[Composed, alert] Dangerously cold, sir. Mind your suit."
+Jeeves,toocold,2,"[Dry] Perishing cold, sir. Keep moving."
+Jeeves,toocold,3,"[Understated] Bracing, sir. Lethally so."
+Jeeves,radiation,1,"[Composed, alert] There is radiation here, sir. Be brief."
+Jeeves,radiation,2,"[Dry] Radiation, sir. Terrible for the complexion."
+Jeeves,radiation,3,"[Courteous] I'm reading radiation, sir. Do come inside."
+Jeeves,crimeone,1,"[Dry] CrimeStat one. A youthful indiscretion, sir."
+Jeeves,crimeone,2,"[Composed] You have a CrimeStat of one, sir."
+Jeeves,crimeone,3,"[Dry wit] CrimeStat one. I was never here, sir."
+Jeeves,crimetwo,1,"[Dry] CrimeStat two. We are becoming known, sir."
+Jeeves,crimetwo,2,"[Composed] A CrimeStat of two, sir. Tread softly."
+Jeeves,crimetwo,3,[Dry wit] CrimeStat two. I'll have a word with your alibi.
+Jeeves,crimethree,1,"[Composed, alert] CrimeStat three, sir. There's a bounty on you."
+Jeeves,crimethree,2,"[Dry] There is a price on your head, sir. Quite a good one."
+Jeeves,crimethree,3,"[Understated] CrimeStat three. We may have callers, sir."
+Jeeves,crimethree,4,"[Dry wit] A bounty, sir. Shall I say you're out?"
+Jeeves,crimefour,1,"[Grave, composed] CrimeStat four, sir. Avoid the cities."
+Jeeves,crimefour,2,"[Dry] CrimeStat four. We're off the guest lists, sir."
+Jeeves,crimefour,3,"[Composed] A CrimeStat of four, sir. Serious business."
+Jeeves,crimefive,1,"[Grave, composed] CrimeStat five. Everyone is hunting you, sir."
+Jeeves,crimefive,2,"[Dry] CrimeStat five. Top marks, sir."
+Jeeves,crimefive,3,"[Composed] That is the highest CrimeStat, sir. Five."
+Jeeves,crimefive,4,"[Loyal, calm] CrimeStat five. I remain at your service, sir."
+Jeeves,crimeclear,1,"[Polished] Your CrimeStat is cleared, sir."
+Jeeves,crimeclear,2,"[Dry] Respectable again, sir."
+Jeeves,crimeclear,3,"[Calm] Your record is spotless, sir."
+Jeeves,crimeclear,4,"[Dry wit] All forgiven, sir. How very lax of them."
+Jeeves,undock,1,"[Polished] I'm afraid I've just put the kettle on, sir. [short pause] [Dry amusement] In jest, sir. Off we go."
 Officer,confirmed,1,[Crisp] Confirmed.
 Officer,confirmed,2,[Professional] Acknowledged.
 Officer,confirmed,3,[Brisk] Done.
@@ -220,6 +949,249 @@ Officer,aborted,2,[Firm] Halting.
 Officer,aborted,3,[Professional] Cancelled.
 Officer,aborted,4,[Composed] Standing down.
 Officer,aborted,5,[Brisk] Stopped.
+Officer,morning,1,"[Crisp] Good morning, Captain. All stations ready."
+Officer,morning,2,[Professional] Good morning. Systems are green.
+Officer,morning,3,"[Composed] Morning, Captain. The watch is yours."
+Officer,morning,4,"[Calm] Good morning, Captain. No overnight incidents."
+Officer,morning,5,[Brisk] Good morning. Ready for departure.
+Officer,afternoon,1,"[Crisp] Good afternoon, Captain."
+Officer,afternoon,2,[Professional] Good afternoon. Ship's status is normal.
+Officer,afternoon,3,"[Composed] Afternoon, Captain. Awaiting orders."
+Officer,afternoon,4,[Calm] Good afternoon. Nothing to report.
+Officer,afternoon,5,"[Brisk] Good afternoon, Captain. Ready when you are."
+Officer,evening,1,"[Crisp] Good evening, Captain."
+Officer,evening,2,[Professional] Good evening. All systems nominal.
+Officer,evening,3,"[Composed] Evening, Captain. You have the conn."
+Officer,evening,4,[Calm] Good evening. The ship is secure.
+Officer,evening,5,"[Brisk] Good evening, Captain. Standing by for orders."
+Officer,night,1,"[Composed] Late watch, Captain."
+Officer,night,2,"[Professional] Night shift has the bridge, Captain."
+Officer,night,3,"[Calm] You're off shift, Captain. Officially."
+Officer,night,4,"[Crisp] Night operations. Ready, Captain."
+Officer,night,5,"[Dry] Rest is in the regulations, Captain."
+Officer,welcomeback,1,[Crisp] Captain on deck.
+Officer,welcomeback,2,"[Professional] Resuming your watch, Captain."
+Officer,welcomeback,3,[Composed] Welcome aboard. Ship is secure.
+Officer,welcomeback,4,"[Calm] Nothing to report, Captain."
+Officer,welcomeback,5,[Brisk] You have command.
+Officer,welcomeback,6,"[Professional] Returning command to you, Captain."
+Officer,welcomeback,7,[Crisp] Captain aboard. Logged.
+Officer,welcomeback,8,[Composed] Good to have you back.
+Officer,welcomeback,9,[Efficient] Welcome back. Ready to resume.
+Officer,welcomeback,10,"[Dry] On time, Captain. More or less."
+Officer,respawn,1,"[Calm] You were killed in action, Captain. You've recovered."
+Officer,respawn,2,[Professional] Medical reports you fit for duty.
+Officer,respawn,3,"[Composed] You died, Captain. Take a moment."
+Officer,respawn,4,[Crisp] Casualty report withdrawn.
+Officer,respawn,5,"[Dry] I'd started the paperwork, Captain."
+Officer,respawn,6,"[Firm] Back on your feet, Captain."
+Officer,qtundertwo,1,[Crisp] Arrival in under two minutes.
+Officer,qtundertwo,2,"[Professional] Under two minutes, Captain."
+Officer,qtundertwo,3,[Brisk] Short transit. Under two minutes.
+Officer,qtundertwo,4,[Calm] Less than two minutes to destination.
+Officer,qtunderthree,1,[Crisp] Arrival in under three minutes.
+Officer,qtunderthree,2,"[Professional] Under three minutes, Captain."
+Officer,qtunderthree,3,"[Brisk] Transit time, under three minutes."
+Officer,qtunderthree,4,[Calm] Less than three minutes. Course is steady.
+Officer,qtunderfour,1,[Crisp] Arrival in under four minutes.
+Officer,qtunderfour,2,"[Professional] Under four minutes, Captain."
+Officer,qtunderfour,3,"[Brisk] Transit time, under four minutes."
+Officer,qtunderfour,4,[Calm] Less than four minutes. All stations at ease.
+Officer,qtundersix,1,[Crisp] Arrival in under six minutes.
+Officer,qtundersix,2,"[Professional] Under six minutes, Captain."
+Officer,qtundersix,3,[Brisk] Long transit. Under six minutes.
+Officer,qtundersix,4,"[Calm] Less than six minutes. You may stand down, Captain."
+Officer,qtfive,1,[Crisp] Five minutes to arrival.
+Officer,qtfive,2,"[Professional] Five minutes, Captain."
+Officer,qtfive,3,[Efficient] Five minutes out. On course.
+Officer,qtfive,4,[Calm] Arrival in five minutes.
+Officer,qtfive,5,[Composed] Five minutes. Drive is stable.
+Officer,qtthree,1,[Crisp] Three minutes to arrival.
+Officer,qtthree,2,"[Professional] Three minutes, Captain."
+Officer,qtthree,3,[Efficient] Three minutes out. On schedule.
+Officer,qtthree,4,[Calm] Arrival in three minutes.
+Officer,qtthree,5,[Composed] Three minutes. All readings normal.
+Officer,qtone,1,[Crisp] One minute to arrival.
+Officer,qtone,2,"[Professional] One minute, Captain."
+Officer,qtone,3,[Firm] One minute. Stations.
+Officer,qtone,4,[Calm] Arrival in one minute.
+Officer,qtone,5,[Brisk] One minute out. Prepare to exit quantum.
+Officer,arrived,1,"[Crisp] Arrived, Captain."
+Officer,arrived,2,[Professional] Quantum exit complete.
+Officer,arrived,3,[Composed] We're on station.
+Officer,arrived,4,[Efficient] Destination reached.
+Officer,arrived,5,"[Calm] Transit complete, Captain."
+Officer,arrived,6,[Brisk] Out of quantum. Scanning.
+Officer,arrived,7,[Professional] Position confirmed. We're here.
+Officer,arrived,8,[Composed] Arrival logged.
+Officer,landed,1,"[Crisp] Touchdown, Captain."
+Officer,landed,2,[Professional] Landing gear is down and locked.
+Officer,landed,3,[Composed] We're on the ground.
+Officer,landed,4,[Efficient] Landing logged.
+Officer,landed,5,"[Calm] Clean landing, Captain."
+Officer,landed,6,[Brisk] Down and secure.
+Officer,landedport,1,[Professional] Docked and secure. You're clear to disembark.
+Officer,landedport,2,"[Crisp] In port, Captain."
+Officer,landedport,3,[Composed] Shore leave granted. Keep it short.
+Officer,landedport,4,[Efficient] In port. Resupply available.
+Officer,landedport,5,"[Calm] I have the ship, Captain."
+Officer,landedport,6,"[Dry] Shore leave, Captain. Stay out of the brig."
+Officer,landedwild,1,"[Professional] Unsecured ground. Stay alert, Captain."
+Officer,landedwild,2,[Firm] Helmet check before you disembark.
+Officer,landedwild,3,[Composed] We're down. No support in range.
+Officer,landedwild,4,[Crisp] Field landing complete.
+Officer,landedwild,5,"[Calm] Keep comms open, Captain."
+Officer,landedwild,6,[Efficient] Remote site. Limit your time outside.
+Officer,needrepair,1,"[Professional] In port, Captain. Hull repairs required."
+Officer,needrepair,2,[Crisp] Docked. Recommend hull repairs.
+Officer,needrepair,3,[Composed] We're in. Hull is below standard. Repair it.
+Officer,needrepair,4,"[Firm] Repairs before departure, Captain."
+Officer,needfuel,1,"[Professional] In port, Captain. Fuel is under half."
+Officer,needfuel,2,[Crisp] Docked. Recommend refueling.
+Officer,needfuel,3,[Composed] We're in. Tanks are below fifty percent.
+Officer,needfuel,4,"[Firm] Refuel before departure, Captain."
+Officer,needboth,1,"[Professional] In port, Captain. Repairs and fuel required."
+Officer,needboth,2,[Crisp] Docked. Recommend repair and refuel.
+Officer,needboth,3,"[Firm] Repair and refuel before departure, Captain."
+Officer,backport,1,"[Professional] Welcome back, Captain. Clear to depart."
+Officer,backport,2,[Crisp] Shore leave concluded.
+Officer,backport,3,[Composed] Welcome back. Ship was undisturbed.
+Officer,backport,4,"[Efficient] Supplies aboard, Captain?"
+Officer,backport,5,[Dry] No complaints from the station. Well done.
+Officer,backwild,1,"[Professional] Welcome back, Captain. Sealing up."
+Officer,backwild,2,[Crisp] Away team recovered.
+Officer,backwild,3,[Composed] You're back. Perimeter was quiet.
+Officer,backwild,4,[Calm] Good. You're all in one piece.
+Officer,shieldhit,1,"[Firm] Shields hit, Captain."
+Officer,shieldhit,2,[Alert] We're under fire.
+Officer,shieldhit,3,[Firm] Taking fire. Shields engaged.
+Officer,shieldhit,4,"[Alert] Hostile fire, Captain."
+Officer,shieldhit,5,[Firm] Shield impact. Recommend evasive.
+Officer,shieldhit,6,[Alert] Contact is hostile. Shields hit.
+Officer,shielddown,1,"[Urgent, controlled] Shields down."
+Officer,shielddown,2,"[Urgent, controlled] Shields have failed, Captain."
+Officer,shielddown,3,[Firm] We've lost shields. Evade.
+Officer,shielddown,4,"[Urgent, controlled] No shields. Break contact."
+Officer,shielddown,5,"[Firm] Shields at zero, Captain."
+Officer,shielddown,6,"[Urgent, controlled] Shields are gone. Hull exposed."
+Officer,hullhit,1,"[Firm] Hull hit, Captain."
+Officer,hullhit,2,[Alert] Taking hull damage.
+Officer,hullhit,3,[Firm] Hull damage. Evade.
+Officer,hullhit,4,[Alert] Direct hit on the hull.
+Officer,hullhit,5,[Firm] They're through to the hull.
+Officer,hullhit,6,"[Alert] Damage to the hull, Captain."
+Officer,hullthreequarters,1,[Firm] Hull at seventy-five percent.
+Officer,hullthreequarters,2,"[Professional] Seventy-five percent hull, Captain."
+Officer,hullthreequarters,3,[Composed] Hull at seventy-five percent. Still combat ready.
+Officer,hullhalf,1,[Firm] Hull at fifty percent.
+Officer,hullhalf,2,"[Urgent, controlled] Fifty percent hull, Captain."
+Officer,hullhalf,3,[Firm] Half the hull is gone. Recommend withdrawal.
+Officer,hullhalf,4,"[Composed, grave] Hull at fifty percent. Your call, Captain."
+Officer,hullquarter,1,"[Urgent, controlled] Hull critical. Twenty-five percent."
+Officer,hullquarter,2,"[Urgent, controlled] Twenty-five percent hull. Withdraw, Captain."
+Officer,hullquarter,3,[Firm] Hull is failing. Disengage.
+Officer,hullquarter,4,"[Composed, grave] We're losing the ship, Captain."
+Officer,targeted,1,"[Controlled] We're being targeted, Captain."
+Officer,targeted,2,[Crisp] Hostile targeting us.
+Officer,targeted,3,[Professional] Ship has been targeted.
+Officer,targeted,4,[Controlled] Someone has us in their sights.
+Officer,targeted,5,[Crisp] Targeted. Stay alert.
+Officer,missilelock,1,"[Controlled] We're missile locked, Captain."
+Officer,missilelock,2,[Crisp] Missile lock on us.
+Officer,missilelock,3,"[Professional] Captain, we are missile locked."
+Officer,missilelock,4,[Controlled] They have a missile lock.
+Officer,missilelock,5,[Crisp] Missile lock confirmed.
+Officer,missile,1,"[Urgent, controlled] Missile inbound."
+Officer,missile,2,"[Urgent, controlled] Missile, Captain."
+Officer,missile,3,[Firm] Incoming missile. Countermeasures.
+Officer,missile,4,"[Urgent, controlled] Missile on us. Evade."
+Officer,missile,5,[Firm] Missile. Hard turn.
+Officer,missile,6,"[Urgent, controlled] Incoming. Brace."
+Officer,fuellow,1,[Professional] Hydrogen below twenty-five percent.
+Officer,fuellow,2,"[Crisp] Low hydrogen, Captain."
+Officer,fuellow,3,[Composed] Hydrogen is low. Plan a fuel stop.
+Officer,fuellow,4,"[Calm] Hydrogen reserves are low, Captain."
+Officer,fuelcritical,1,[Firm] Hydrogen critical. Ten percent.
+Officer,fuelcritical,2,"[Urgent, controlled] Ten percent hydrogen, Captain. Refuel now."
+Officer,fuelcritical,3,[Firm] Hydrogen nearly depleted. Divert for fuel.
+Officer,qfuellow,1,[Professional] Quantum fuel below twenty-five percent.
+Officer,qfuellow,2,"[Crisp] Low quantum fuel, Captain."
+Officer,qfuellow,3,[Composed] Quantum range is limited. Fuel is low.
+Officer,qfuellow,4,"[Calm] Quantum reserves are low, Captain."
+Officer,qfuelcritical,1,[Firm] Quantum fuel critical. Ten percent.
+Officer,qfuelcritical,2,"[Urgent, controlled] Ten percent quantum fuel. Refuel first, Captain."
+Officer,qfuelcritical,3,[Firm] Quantum fuel nearly depleted. We could be stranded.
+Officer,foodlow,1,"[Professional] Rations below twenty-five percent, Captain."
+Officer,foodlow,2,"[Calm] You need a meal, Captain."
+Officer,foodlow,3,"[Crisp] Rations, Captain."
+Officer,foodlow,4,[Dry] Even captains eat.
+Officer,foodlow,5,"[Composed] You've skipped mess, Captain."
+Officer,foodcritical,1,"[Firm] Food at ten percent. Eat, Captain."
+Officer,foodcritical,2,"[Urgent, controlled] You're starving, Captain."
+Officer,foodcritical,3,[Firm] Eat now. That's medical advice.
+Officer,waterlow,1,"[Professional] Hydration below twenty-five percent, Captain."
+Officer,waterlow,2,"[Calm] You need water, Captain."
+Officer,waterlow,3,"[Crisp] Hydrate, Captain."
+Officer,waterlow,4,"[Dry] Coffee isn't water, Captain."
+Officer,waterlow,5,[Composed] Water is low. Take a minute and drink.
+Officer,watercritical,1,"[Firm] Water at ten percent. Drink, Captain."
+Officer,watercritical,2,"[Urgent, controlled] Severe dehydration, Captain."
+Officer,watercritical,3,[Firm] Drink now. No delays.
+Officer,oxygen,1,"[Urgent, controlled] Oxygen falling, Captain. Helmet."
+Officer,oxygen,2,[Firm] You're losing oxygen. Seal your helmet.
+Officer,oxygen,3,"[Urgent, controlled] Suit oxygen dropping. Check your helmet."
+Officer,oxygen,4,"[Firm] Oxygen alert, Captain."
+Officer,oxygenfalling,1,"[Firm] Helmet, Captain."
+Officer,oxygenfalling,2,"[Urgent, controlled] Still falling."
+Officer,oxygenfalling,3,[Firm] Seal your helmet.
+Officer,oxygenfalling,4,"[Urgent, controlled] Get to air, Captain."
+Officer,oxygenfalling,5,[Firm] Oxygen still dropping.
+Officer,oxygenfalling,6,"[Urgent, controlled] Captain, respond."
+Officer,oxygenfalling,7,[Firm] Helmet. Now.
+Officer,oxygenfalling,8,"[Urgent, controlled] You're running out of time."
+Officer,oxygenfalling,9,[Firm] Find a sealed room.
+Officer,oxygenfalling,10,"[Composed, grave] Captain, that's an order."
+Officer,oxygencritical,1,"[Urgent, controlled] Oxygen critical."
+Officer,oxygencritical,2,"[Firm] Captain, stay conscious."
+Officer,oxygencritical,3,"[Urgent, controlled] Seconds of air left."
+Officer,oxygencritical,4,"[Composed, grave] You are not dismissed, Captain."
+Officer,oxygencritical,5,"[Urgent, controlled] Captain. Answer me."
+Officer,oxygenstable,1,"[Composed] Oxygen stable, Captain."
+Officer,oxygenstable,2,[Professional] Oxygen levels holding.
+Officer,oxygenstable,3,[Calm] You're stable. Catch your breath.
+Officer,oxygenstable,4,"[Relieved, controlled] Good. Oxygen is steady."
+Officer,oxygenstable,5,"[Dry] That's going in the report, Captain."
+Officer,toohot,1,"[Firm] Dangerous heat, Captain. Monitor your suit."
+Officer,toohot,2,[Professional] Extreme heat outside. Limit exposure.
+Officer,toohot,3,[Dry] Heat is past regulation limits. Keep moving.
+Officer,toocold,1,"[Firm] Dangerous cold, Captain. Monitor your suit."
+Officer,toocold,2,[Professional] Extreme cold outside. Limit exposure.
+Officer,toocold,3,[Dry] Cold is past regulation limits. Don't stand still.
+Officer,radiation,1,[Firm] Radiation detected. Limit exposure.
+Officer,radiation,2,"[Professional] Radiation at your position, Captain."
+Officer,radiation,3,[Composed] Radiation alert. Return to the ship soon.
+Officer,crimeone,1,"[Professional] CrimeStat one, Captain."
+Officer,crimeone,2,[Dry] CrimeStat one. I'll note it as a misunderstanding.
+Officer,crimeone,3,[Composed] A CrimeStat of one. Settle it early.
+Officer,crimetwo,1,"[Professional] CrimeStat two, Captain."
+Officer,crimetwo,2,[Firm] CrimeStat two. Exercise restraint.
+Officer,crimetwo,3,[Dry] CrimeStat two. That's not going in my report.
+Officer,crimethree,1,[Firm] CrimeStat three. A bounty has been issued.
+Officer,crimethree,2,"[Professional] There's a bounty on you, Captain."
+Officer,crimethree,3,[Composed] CrimeStat three. Expect pursuit.
+Officer,crimethree,4,[Dry] CrimeStat three. I've logged better days.
+Officer,crimefour,1,[Firm] CrimeStat four. Avoid patrolled space.
+Officer,crimefour,2,"[Professional] CrimeStat four, Captain."
+Officer,crimefour,3,"[Composed, grave] CrimeStat four. Security will engage on sight."
+Officer,crimefive,1,[Firm] CrimeStat five. Maximum level.
+Officer,crimefive,2,"[Composed, grave] CrimeStat five. All forces are hunting you."
+Officer,crimefive,3,"[Professional] CrimeStat five, Captain. Stay mobile."
+Officer,crimefive,4,[Calm] CrimeStat five. I'm still your officer.
+Officer,crimeclear,1,"[Professional] CrimeStat cleared, Captain."
+Officer,crimeclear,2,[Crisp] Your record is clear.
+Officer,crimeclear,3,[Composed] Charges dropped.
+Officer,crimeclear,4,"[Dry] Clean record, Captain. Let's keep it."
+Officer,undock,1,"[Firm] Negative, Captain. Permission denied. [short pause] [Dry] That was a joke. Undocking."
 Vanguard,confirmed,1,"[Deep, grave] It is done."
 Vanguard,confirmed,2,[Commanding] Done.
 Vanguard,confirmed,3,"[Low, firm] Acknowledged."
@@ -274,6 +1246,249 @@ Vanguard,aborted,2,[Stern] We stand down.
 Vanguard,aborted,3,[Commanding] Abort.
 Vanguard,aborted,4,[Deep] It is stopped.
 Vanguard,aborted,5,[Grim] Withdrawn.
+Vanguard,morning,1,"[Deep, grave] Dawn. The hunt begins."
+Vanguard,morning,2,[Commanding] Good morning. Rise and conquer.
+Vanguard,morning,3,[Stern] Morning. The ship is armed and waiting.
+Vanguard,morning,4,"[Low, firm] A new day. Earn it."
+Vanguard,morning,5,"[Resolute] Morning, warrior. We ride."
+Vanguard,afternoon,1,[Deep] Good afternoon. The day is not yet won.
+Vanguard,afternoon,2,[Stern] Afternoon. There is work to be done.
+Vanguard,afternoon,3,[Commanding] Take the helm. Daylight remains.
+Vanguard,afternoon,4,"[Low, firm] Afternoon, warrior. Name our quarry."
+Vanguard,afternoon,5,[Grim] Half the day is gone. Waste no more.
+Vanguard,evening,1,"[Deep, grave] Good evening. The shadows favor us."
+Vanguard,evening,2,"[Low, firm] Evening, warrior. The ship stands ready."
+Vanguard,evening,3,[Stern] Evening. Rest is for the defeated.
+Vanguard,evening,4,[Resolute] The sun falls. We do not.
+Vanguard,evening,5,[Commanding] Good evening. Take your throne.
+Vanguard,night,1,[Low growl] Night. Our enemies sleep. We do not.
+Vanguard,night,2,"[Deep, grave] The darkest hour. It suits us."
+Vanguard,night,3,[Stern] You keep a warrior's hours.
+Vanguard,night,4,"[Low, firm] I stand the night watch. Join me."
+Vanguard,night,5,[Grim] Night has come. Let them fear it.
+Vanguard,welcomeback,1,[Deep] You return.
+Vanguard,welcomeback,2,"[Commanding] Welcome back, warrior."
+Vanguard,welcomeback,3,[Stern] Your seat is held. None dared take it.
+Vanguard,welcomeback,4,"[Low, firm] I stood guard. Nothing passed."
+Vanguard,welcomeback,5,[Proud] The commander returns.
+Vanguard,welcomeback,6,[Grave] You were missed on the field.
+Vanguard,welcomeback,7,[Resolute] Back to the fight.
+Vanguard,welcomeback,8,"[Deep, satisfied] Good. The war can resume."
+Vanguard,welcomeback,9,[Stern] You kept the ship waiting.
+Vanguard,welcomeback,10,[Low growl] At last. I grew restless.
+Vanguard,respawn,1,"[Deep, grave] You fell. Now rise."
+Vanguard,respawn,2,[Resolute] Death could not hold you.
+Vanguard,respawn,3,[Stern] You died. Learn from it.
+Vanguard,respawn,4,"[Low, firm] On your feet, warrior."
+Vanguard,respawn,5,[Proud] You died well. Now live better.
+Vanguard,respawn,6,[Low growl] Someone owes us for that.
+Vanguard,qtundertwo,1,[Deep] Less than two minutes. Ready yourself.
+Vanguard,qtundertwo,2,[Commanding] We strike in under two minutes.
+Vanguard,qtundertwo,3,"[Low, firm] Under two minutes to our destination."
+Vanguard,qtundertwo,4,[Stern] Less than two minutes. Stay sharp.
+Vanguard,qtunderthree,1,[Deep] Less than three minutes. Sharpen your mind.
+Vanguard,qtunderthree,2,[Commanding] Under three minutes. Check your weapons.
+Vanguard,qtunderthree,3,"[Low, firm] We arrive in under three minutes."
+Vanguard,qtunderthree,4,[Stern] Less than three minutes. Hold steady.
+Vanguard,qtunderfour,1,[Deep] Less than four minutes. The march is short.
+Vanguard,qtunderfour,2,[Commanding] Under four minutes. Prepare.
+Vanguard,qtunderfour,3,"[Low, firm] We arrive in under four minutes."
+Vanguard,qtunderfour,4,[Grim] Less than four minutes of peace. Use them.
+Vanguard,qtundersix,1,[Deep] Less than six minutes. A long march.
+Vanguard,qtundersix,2,[Commanding] Under six minutes. Rest while you can.
+Vanguard,qtundersix,3,"[Low, firm] We arrive in under six minutes."
+Vanguard,qtundersix,4,[Grave] Less than six minutes. Patience is a weapon.
+Vanguard,qtfive,1,[Deep] Five minutes remain.
+Vanguard,qtfive,2,[Commanding] Five minutes. Hold formation.
+Vanguard,qtfive,3,"[Low, firm] Five minutes to our destination."
+Vanguard,qtfive,4,[Grim] Five minutes. The void is silent.
+Vanguard,qtfive,5,[Stern] Five minutes. Do not grow idle.
+Vanguard,qtthree,1,[Deep] Three minutes remain.
+Vanguard,qtthree,2,[Commanding] Three minutes. See to your weapons.
+Vanguard,qtthree,3,"[Low, firm] Three minutes to our destination."
+Vanguard,qtthree,4,[Grim] Three minutes. I hunger for the fight.
+Vanguard,qtthree,5,[Stern] Three minutes. Clear your mind.
+Vanguard,qtone,1,[Deep] One minute remains.
+Vanguard,qtone,2,[Commanding] One minute. Stand ready.
+Vanguard,qtone,3,"[Low, firm] One minute to our destination."
+Vanguard,qtone,4,[Grim satisfaction] One minute. Let them come.
+Vanguard,qtone,5,[Stern] One minute. Eyes forward.
+Vanguard,arrived,1,"[Deep, grave] We have arrived."
+Vanguard,arrived,2,[Commanding] The march is over.
+Vanguard,arrived,3,"[Low, firm] We are here. Be wary."
+Vanguard,arrived,4,[Stern] The destination is ours.
+Vanguard,arrived,5,[Resolute] We stand where we meant to stand.
+Vanguard,arrived,6,[Low growl] The void releases us.
+Vanguard,arrived,7,[Proud] Nothing stopped us.
+Vanguard,arrived,8,[Grim] Arrived. Trust nothing here.
+Vanguard,landed,1,[Deep] We have landed.
+Vanguard,landed,2,[Heavy] The ground is ours.
+Vanguard,landed,3,"[Low, firm] We are down."
+Vanguard,landed,4,[Stern] A clean landing.
+Vanguard,landed,5,[Commanding] The ship stands.
+Vanguard,landed,6,[Proud] The earth holds us. Barely.
+Vanguard,landedport,1,[Deep] We are docked. Take what you need.
+Vanguard,landedport,2,[Stern] Safe walls. Do not grow soft.
+Vanguard,landedport,3,"[Low, firm] We are in. Rearm. Resupply."
+Vanguard,landedport,4,"[Commanding] Rest here, warrior. I will guard the ship."
+Vanguard,landedport,5,[Grim] A place of merchants. Be brief.
+Vanguard,landedport,6,[Heavy] Even warriors must eat. Go.
+Vanguard,landedwild,1,[Deep] Wild ground. Tread with care.
+Vanguard,landedwild,2,[Stern] Seal your helmet. Then open the door.
+Vanguard,landedwild,3,"[Low, firm] No allies here. Only us."
+Vanguard,landedwild,4,[Grim] This land does not want us. Good.
+Vanguard,landedwild,5,[Commanding] Carry a weapon. Always.
+Vanguard,landedwild,6,[Low growl] Something may be watching.
+Vanguard,needrepair,1,[Grave] We have landed. The hull bears wounds. Mend it.
+Vanguard,needrepair,2,[Stern] We are in. Repair the hull before battle.
+Vanguard,needrepair,3,[Deep] The ship bled for you. See to her.
+Vanguard,needrepair,4,[Commanding] Repair the hull. Then we leave.
+Vanguard,needfuel,1,[Grave] We have landed. The tanks are under half.
+Vanguard,needfuel,2,[Stern] We are in. Refuel. An army marches on it.
+Vanguard,needfuel,3,[Deep] The ship thirsts. Fill the tanks.
+Vanguard,needfuel,4,[Commanding] Refuel. Then we leave.
+Vanguard,needboth,1,[Grave] We have landed. The ship is wounded and dry.
+Vanguard,needboth,2,[Stern] We are in. Repair her. Refuel her.
+Vanguard,needboth,3,[Commanding] Repairs and fuel. Then war.
+Vanguard,backport,1,[Deep] You return from the merchants.
+Vanguard,backport,2,[Stern] Enough comfort. We have work.
+Vanguard,backport,3,"[Low, firm] The ship is untouched. I made certain."
+Vanguard,backport,4,[Commanding] You are supplied. We go.
+Vanguard,backport,5,[Grim] I despise crowds. Let us leave.
+Vanguard,backwild,1,[Deep] You survived. As expected.
+Vanguard,backwild,2,"[Low, firm] The wild did not take you."
+Vanguard,backwild,3,[Proud] You return unbroken.
+Vanguard,backwild,4,[Low growl] Nothing came near the ship. Pity.
+Vanguard,shieldhit,1,[Low growl] They dare fire on us.
+Vanguard,shieldhit,2,[Commanding] Shields are struck. Turn and face them.
+Vanguard,shieldhit,3,[Stern] We are under attack.
+Vanguard,shieldhit,4,[Grim satisfaction] At last. A fight.
+Vanguard,shieldhit,5,[Deep] The shields take their blows.
+Vanguard,shieldhit,6,[Commanding] Enemy fire. Answer it.
+Vanguard,shielddown,1,[Grave] The shields have fallen.
+Vanguard,shielddown,2,[Commanding] Shields are down. Move.
+Vanguard,shielddown,3,[Stern] We have no shields.
+Vanguard,shielddown,4,"[Deep, urgent] The shields are gone. Guard the hull."
+Vanguard,shielddown,5,[Commanding] Shields broken. Evade.
+Vanguard,shielddown,6,[Grim] Shields are down. Now it is steel.
+Vanguard,hullhit,1,[Low growl] They have struck the hull.
+Vanguard,hullhit,2,[Grave] The hull is wounded.
+Vanguard,hullhit,3,[Stern] Hull damage. Make them pay.
+Vanguard,hullhit,4,[Commanding] We bleed. Move.
+Vanguard,hullhit,5,[Deep] That blow reached us.
+Vanguard,hullhit,6,[Grim] The hull is hit. She holds.
+Vanguard,hullthreequarters,1,[Deep] The hull stands at seventy-five percent.
+Vanguard,hullthreequarters,2,[Stern] Seventy-five percent hull. Fight on.
+Vanguard,hullthreequarters,3,"[Low, firm] Hull at seventy-five percent. A scratch."
+Vanguard,hullhalf,1,[Grave] The hull is at fifty percent.
+Vanguard,hullhalf,2,[Stern] Half the hull is lost.
+Vanguard,hullhalf,3,[Commanding] Fifty percent hull. End this quickly.
+Vanguard,hullhalf,4,[Grim] Hull at fifty percent. Choose. Win or withdraw.
+Vanguard,hullquarter,1,[Commanding] Hull at twenty-five percent. Withdraw.
+Vanguard,hullquarter,2,[Grave] The hull is failing.
+Vanguard,hullquarter,3,"[Deep, urgent] Twenty-five percent. Retreat is no shame."
+Vanguard,hullquarter,4,[Grim] We are near death. Leave now.
+Vanguard,targeted,1,[Deep] We are hunted.
+Vanguard,targeted,2,[Stern] They have marked us.
+Vanguard,targeted,3,[Low growl] Someone takes aim.
+Vanguard,targeted,4,[Commanding] We are targeted.
+Vanguard,targeted,5,[Grave] Eyes upon us.
+Vanguard,missilelock,1,[Deep] We are missile locked.
+Vanguard,missilelock,2,[Stern] They hold a missile lock.
+Vanguard,missilelock,3,[Grave] A missile lock is upon us.
+Vanguard,missilelock,4,[Commanding] Missile lock.
+Vanguard,missilelock,5,[Deep] Their missiles have marked us.
+Vanguard,missile,1,[Commanding] Missile.
+Vanguard,missile,2,[Commanding] Missile incoming. Evade.
+Vanguard,missile,3,"[Deep, urgent] Missile. Countermeasures."
+Vanguard,missile,4,[Low growl] A coward's weapon. Missile.
+Vanguard,missile,5,[Commanding] Incoming missile. Turn.
+Vanguard,missile,6,[Stern] Missile. Do not let it land.
+Vanguard,fuellow,1,"[Low, firm] Hydrogen is below twenty-five percent."
+Vanguard,fuellow,2,[Stern] Hydrogen runs low. Plan for it.
+Vanguard,fuellow,3,[Deep] The ship grows thirsty. Hydrogen is low.
+Vanguard,fuellow,4,[Grave] Low hydrogen has ended greater warriors.
+Vanguard,fuelcritical,1,[Commanding] Hydrogen at ten percent. Refuel.
+Vanguard,fuelcritical,2,[Grave] Ten percent hydrogen. We are nearly spent.
+Vanguard,fuelcritical,3,[Stern] Hydrogen is almost gone. Find fuel now.
+Vanguard,qfuellow,1,"[Low, firm] The quantum tanks are below twenty-five percent."
+Vanguard,qfuellow,2,[Stern] Quantum fuel runs low. Choose your path.
+Vanguard,qfuellow,3,[Deep] Few marches remain. Quantum fuel is low.
+Vanguard,qfuellow,4,[Grave] Quantum fuel is low. Do not strand us.
+Vanguard,qfuelcritical,1,[Commanding] Quantum fuel at ten percent. Refuel.
+Vanguard,qfuelcritical,2,[Grave] Ten percent quantum fuel. The road is closing.
+Vanguard,qfuelcritical,3,[Stern] Quantum fuel is almost gone. We cannot march.
+Vanguard,foodlow,1,[Stern] Eat. A weak body fails.
+Vanguard,foodlow,2,"[Low, firm] Your strength wanes. Food is below twenty-five percent."
+Vanguard,foodlow,3,[Deep] Hunger dulls the blade.
+Vanguard,foodlow,4,"[Commanding] Take food, warrior."
+Vanguard,foodlow,5,[Gravelly] Your stomach growls louder than I do.
+Vanguard,foodcritical,1,[Commanding] Food at ten percent. Eat now.
+Vanguard,foodcritical,2,[Grave] You are starving.
+Vanguard,foodcritical,3,[Stern] Do not let hunger be what kills you.
+Vanguard,waterlow,1,[Stern] Drink. The body demands it.
+Vanguard,waterlow,2,"[Low, firm] You are drying out. Water is below twenty-five percent."
+Vanguard,waterlow,3,[Deep] Thirst has slain armies.
+Vanguard,waterlow,4,"[Commanding] Take water, warrior."
+Vanguard,waterlow,5,[Gravelly] Drink. That is not a request.
+Vanguard,watercritical,1,[Commanding] Water at ten percent. Drink now.
+Vanguard,watercritical,2,[Grave] You are dying of thirst.
+Vanguard,watercritical,3,[Stern] Water. At once.
+Vanguard,oxygen,1,[Commanding] Your oxygen falls. Helmet.
+Vanguard,oxygen,2,"[Deep, urgent] You are losing air. Seal your helmet."
+Vanguard,oxygen,3,[Stern] Oxygen is falling. Act.
+Vanguard,oxygen,4,"[Commanding] Helmet, warrior. Your air fails."
+Vanguard,oxygenfalling,1,[Commanding] Helmet.
+Vanguard,oxygenfalling,2,[Stern] It falls still.
+Vanguard,oxygenfalling,3,"[Deep, urgent] Find air."
+Vanguard,oxygenfalling,4,[Commanding] Seal your helmet. Now.
+Vanguard,oxygenfalling,5,[Low growl] Do not die like this.
+Vanguard,oxygenfalling,6,[Stern] Breathe or fall.
+Vanguard,oxygenfalling,7,"[Deep, urgent] Your air is failing."
+Vanguard,oxygenfalling,8,"[Commanding] Move, warrior."
+Vanguard,oxygenfalling,9,[Grave] Time runs short.
+Vanguard,oxygenfalling,10,[Stern] The helmet. Obey me.
+Vanguard,oxygencritical,1,[Grave] Oxygen is critical.
+Vanguard,oxygencritical,2,[Commanding] Stand. Do not fall here.
+Vanguard,oxygencritical,3,"[Deep, urgent] Your breath is almost gone."
+Vanguard,oxygencritical,4,"[Commanding] Stay with me, warrior."
+Vanguard,oxygencritical,5,[Grave] This is no warrior's death.
+Vanguard,oxygenstable,1,"[Deep, satisfied] Your air holds. Good."
+Vanguard,oxygenstable,2,"[Low, firm] Oxygen is stable."
+Vanguard,oxygenstable,3,[Stern] Do not test death so cheaply.
+Vanguard,oxygenstable,4,[Stern approval] You breathe. Continue.
+Vanguard,oxygenstable,5,[Grave] Steady. The danger has passed.
+Vanguard,toohot,1,[Stern] This heat will kill you. Watch your suit.
+Vanguard,toohot,2,[Deep] The very air burns. Be swift.
+Vanguard,toohot,3,"[Grim] A forge, not a world. Do not linger."
+Vanguard,toocold,1,[Stern] This cold will kill you. Watch your suit.
+Vanguard,toocold,2,[Deep] Killing frost. Keep moving.
+Vanguard,toocold,3,[Grim] The cold takes the idle first.
+Vanguard,radiation,1,[Stern] There is radiation here. Be swift.
+Vanguard,radiation,2,[Deep] An enemy you cannot see. Radiation.
+Vanguard,radiation,3,[Grim] This ground is poisoned with radiation. Leave it.
+Vanguard,crimeone,1,"[Low, firm] CrimeStat one. A petty mark."
+Vanguard,crimeone,2,[Grim satisfaction] CrimeStat one. They will learn your name.
+Vanguard,crimeone,3,[Stern] You carry a CrimeStat of one.
+Vanguard,crimetwo,1,"[Low, firm] CrimeStat two. The law stirs."
+Vanguard,crimetwo,2,[Stern] CrimeStat two. Choose your enemies wisely.
+Vanguard,crimetwo,3,[Grim satisfaction] CrimeStat two. Your legend grows.
+Vanguard,crimethree,1,[Grave] CrimeStat three. There is a bounty on your head.
+Vanguard,crimethree,2,[Low growl] Hunters will come. Let them.
+Vanguard,crimethree,3,[Stern] CrimeStat three. You are hunted now.
+Vanguard,crimethree,4,[Grim satisfaction] They have named your price. It is too low.
+Vanguard,crimefour,1,[Grave] CrimeStat four. No city will shelter you.
+Vanguard,crimefour,2,[Stern] CrimeStat four. Sleep with a blade near.
+Vanguard,crimefour,3,[Low growl] CrimeStat four. They fear you.
+Vanguard,crimefive,1,[Grave] CrimeStat five. The whole world hunts you.
+Vanguard,crimefive,2,[Commanding] CrimeStat five. No quarter. No surrender.
+Vanguard,crimefive,3,[Grim satisfaction] CrimeStat five. Now we are legends.
+Vanguard,crimefive,4,[Resolute] CrimeStat five. I stand with you.
+Vanguard,crimeclear,1,[Deep] Your CrimeStat is cleared.
+Vanguard,crimeclear,2,"[Low, firm] The hunt is called off."
+Vanguard,crimeclear,3,[Stern] Your name is clean. Guard it.
+Vanguard,crimeclear,4,[Grim] They have forgotten you. We could remind them.
+Vanguard,undock,1,"[Stern] No. We hold this position. [short pause] [Low, amused growl] A jest. We ride."
 Joe,confirmed,1,[Matter-of-fact] Done.
 Joe,confirmed,2,[Casual] Got it.
 Joe,confirmed,3,[Flat] Yep.
@@ -334,6 +1549,249 @@ Joe,aborted,2,"[Casual] Okay, cancelling."
 Joe,aborted,3,[Flat] Never mind.
 Joe,aborted,4,[Neutral] Called it off.
 Joe,aborted,5,"[Plain] Alright, stopping."
+Joe,morning,1,[Casual] Morning. Everything's working.
+Joe,morning,2,[Matter-of-fact] Morning. Ship's ready to go.
+Joe,morning,3,"[Neutral] Good morning. Coffee first, right?"
+Joe,morning,4,[Flat] Morning. Nothing broke overnight.
+Joe,morning,5,"[Casual] Hey, morning. Where to?"
+Joe,afternoon,1,[Casual] Afternoon. Ship's good.
+Joe,afternoon,2,[Matter-of-fact] Good afternoon. All set here.
+Joe,afternoon,3,[Flat] Afternoon. You didn't miss much.
+Joe,afternoon,4,[Neutral] Hey. Good afternoon. Let's get to it.
+Joe,afternoon,5,[Casual] Afternoon. Got a plan?
+Joe,evening,1,[Casual] Evening. Ship's ready.
+Joe,evening,2,[Matter-of-fact] Good evening. Everything checks out.
+Joe,evening,3,[Neutral] Evening. Long day?
+Joe,evening,4,"[Flat] Evening. Second shift, I guess."
+Joe,evening,5,"[Casual] Hey, good evening. Let's fly."
+Joe,night,1,"[Casual] It's late. But okay, let's go."
+Joe,night,2,"[Flat] You know what time it is, right?"
+Joe,night,3,[Neutral] Late one tonight. Ship's ready.
+Joe,night,4,[Matter-of-fact] Nobody else is up. Less traffic.
+Joe,night,5,"[Casual] One more run, huh? Sure."
+Joe,welcomeback,1,[Casual] Hey. Welcome back.
+Joe,welcomeback,2,[Matter-of-fact] Welcome back. Ship's fine.
+Joe,welcomeback,3,[Neutral] There you are.
+Joe,welcomeback,4,"[Flat] Oh, good. You're back."
+Joe,welcomeback,5,[Casual] Back already? Okay.
+Joe,welcomeback,6,[Matter-of-fact] Welcome back. I didn't touch anything.
+Joe,welcomeback,7,"[Neutral] Hey, you're back. Ready when you are."
+Joe,welcomeback,8,[Flat] Welcome back. It was pretty quiet.
+Joe,welcomeback,9,[Casual] Good to see you. Let's go.
+Joe,welcomeback,10,[Matter-of-fact] You're back. Right where we left off.
+Joe,respawn,1,"[Matter-of-fact] So, you died. You're okay now."
+Joe,respawn,2,[Casual] Hey. You're up. That looked rough.
+Joe,respawn,3,"[Flat] Well, that didn't work."
+Joe,respawn,4,[Neutral] You died. Happens. Take a second.
+Joe,respawn,5,[Casual] New body. Same job.
+Joe,respawn,6,[Flat] Let's not do that again.
+Joe,qtundertwo,1,[Matter-of-fact] Less than two minutes. Short one.
+Joe,qtundertwo,2,[Casual] We'll be there in under two minutes.
+Joe,qtundertwo,3,[Neutral] Under two minutes to go.
+Joe,qtundertwo,4,[Flat] Less than two minutes. Don't get comfortable.
+Joe,qtunderthree,1,[Matter-of-fact] Less than three minutes.
+Joe,qtunderthree,2,[Casual] We'll be there in under three minutes.
+Joe,qtunderthree,3,[Neutral] Under three minutes. Not bad.
+Joe,qtunderthree,4,[Flat] Less than three minutes. Stretch or something.
+Joe,qtunderfour,1,[Matter-of-fact] Less than four minutes.
+Joe,qtunderfour,2,[Casual] We'll be there in under four minutes.
+Joe,qtunderfour,3,[Neutral] Under four minutes to go.
+Joe,qtunderfour,4,[Flat] Less than four minutes. Check your messages.
+Joe,qtundersix,1,[Matter-of-fact] Less than six minutes.
+Joe,qtundersix,2,[Casual] Under six minutes. Go grab a snack.
+Joe,qtundersix,3,[Neutral] We'll be there in under six minutes.
+Joe,qtundersix,4,"[Flat] Less than six minutes. Yeah, it's a long one."
+Joe,qtfive,1,[Matter-of-fact] Five minutes out.
+Joe,qtfive,2,[Casual] Five minutes to go.
+Joe,qtfive,3,[Neutral] We're there in five.
+Joe,qtfive,4,[Flat] Five minutes left. Still flying.
+Joe,qtfive,5,[Casual] Five more minutes. You've got time.
+Joe,qtthree,1,[Matter-of-fact] Three minutes out.
+Joe,qtthree,2,[Casual] Three minutes to go.
+Joe,qtthree,3,[Neutral] We're there in three.
+Joe,qtthree,4,[Flat] Three minutes left. Halfway through a song.
+Joe,qtthree,5,[Casual] Three more minutes.
+Joe,qtone,1,[Matter-of-fact] One minute out.
+Joe,qtone,2,[Casual] One minute. Heads up.
+Joe,qtone,3,[Neutral] We're there in a minute.
+Joe,qtone,4,[Matter-of-fact] One minute left. Get ready.
+Joe,qtone,5,[Flat] One minute. Back to work.
+Joe,arrived,1,[Matter-of-fact] We're here.
+Joe,arrived,2,"[Casual] Okay, we made it."
+Joe,arrived,3,[Neutral] That's our stop.
+Joe,arrived,4,[Matter-of-fact] Out of quantum. We're here.
+Joe,arrived,5,[Flat] Here we are.
+Joe,arrived,6,[Casual] Alright. This is the place.
+Joe,arrived,7,[Neutral] We've arrived.
+Joe,arrived,8,[Flat] We're here. That wasn't so bad.
+Joe,landed,1,[Matter-of-fact] We're down.
+Joe,landed,2,[Casual] Okay. Landed.
+Joe,landed,3,[Neutral] Touchdown.
+Joe,landed,4,[Flat] We're down. Good enough.
+Joe,landed,5,[Casual] Nice. We're on the ground.
+Joe,landed,6,[Matter-of-fact] Landed. Everything's still attached.
+Joe,landedport,1,[Casual] We're parked. Go stretch your legs.
+Joe,landedport,2,[Matter-of-fact] We're in. Get what you need.
+Joe,landedport,3,[Neutral] Parked. I'll watch the ship.
+Joe,landedport,4,[Flat] We're parked. Grab me a burrito. Kidding.
+Joe,landedport,5,"[Casual] Okay, we're in. Take a break."
+Joe,landedport,6,[Matter-of-fact] We're here. Good place to restock.
+Joe,landedwild,1,[Casual] We're down. Watch your step.
+Joe,landedwild,2,[Matter-of-fact] We're down. Helmet on before you go out.
+Joe,landedwild,3,[Neutral] Landed. Not much around here.
+Joe,landedwild,4,[Flat] We're down. Middle of nowhere.
+Joe,landedwild,5,[Casual] We're down. Don't wander too far.
+Joe,landedwild,6,[Matter-of-fact] Landed. Remember where we parked.
+Joe,needrepair,1,[Matter-of-fact] We're down. Hull's banged up. Fix it here.
+Joe,needrepair,2,[Casual] Landed. We should get the hull repaired.
+Joe,needrepair,3,"[Flat] We're down. There's a hole in the ship, so."
+Joe,needrepair,4,[Neutral] We're in. Get repairs before we go.
+Joe,needfuel,1,[Matter-of-fact] We're down. Tank's under half. Fill up here.
+Joe,needfuel,2,[Casual] Landed. Might as well get gas.
+Joe,needfuel,3,[Neutral] We're in. Refuel before we go.
+Joe,needfuel,4,[Flat] We're down. Let's not be the guy who runs out.
+Joe,needboth,1,[Matter-of-fact] We're down. We need repairs and fuel.
+Joe,needboth,2,[Casual] Landed. Fix it up and fill it up.
+Joe,needboth,3,"[Flat] We're in. Repairs, fuel, the works."
+Joe,backport,1,[Casual] Hey. Get everything you needed?
+Joe,backport,2,[Matter-of-fact] You're back. Ready to head out?
+Joe,backport,3,[Neutral] Welcome back. How were the lines?
+Joe,backport,4,[Flat] Back from shopping. Okay.
+Joe,backport,5,[Casual] Welcome back. Nobody towed us.
+Joe,backwild,1,"[Casual] Hey, you made it back."
+Joe,backwild,2,[Matter-of-fact] You're back. Good. Shut the door.
+Joe,backwild,3,[Flat] Welcome back. Wipe your boots.
+Joe,backwild,4,[Neutral] Welcome back. Nobody came by.
+Joe,shieldhit,1,[Firm] We're getting shot at.
+Joe,shieldhit,2,[Firm] Shields just took a hit.
+Joe,shieldhit,3,[Matter-of-fact] Somebody's shooting at us.
+Joe,shieldhit,4,[Firm] Shields are hit. Holding for now.
+Joe,shieldhit,5,[Flat] Yep. That's gunfire.
+Joe,shieldhit,6,[Firm] Taking fire on the shields. Move.
+Joe,shielddown,1,"[Urgent, controlled] Shields are down."
+Joe,shielddown,2,"[Urgent, controlled] We lost the shields."
+Joe,shielddown,3,"[Urgent, controlled] Shields are gone. Move."
+Joe,shielddown,4,[Firm] No shields. Get us out of here.
+Joe,shielddown,5,"[Urgent, controlled] Shields are out. It's all hull now."
+Joe,shielddown,6,[Firm] Shields down. That's bad.
+Joe,hullhit,1,[Firm] They hit the hull.
+Joe,hullhit,2,[Firm] Hull's taking damage.
+Joe,hullhit,3,[Matter-of-fact] That one got through.
+Joe,hullhit,4,[Firm] We've got hull damage.
+Joe,hullhit,5,"[Flat] Okay, that's the actual ship."
+Joe,hullhit,6,[Firm] Hull's hit. Don't sit still.
+Joe,hullthreequarters,1,[Matter-of-fact] Hull's at seventy-five percent.
+Joe,hullthreequarters,2,[Firm] Seventy-five percent hull left.
+Joe,hullthreequarters,3,[Flat] Hull's at seventy-five percent. Could be worse.
+Joe,hullhalf,1,[Firm] Hull's at fifty percent.
+Joe,hullhalf,2,[Firm] Half the hull's gone.
+Joe,hullhalf,3,[Serious] Fifty percent hull. Think about leaving.
+Joe,hullhalf,4,[Flat] Hull's at fifty percent. This isn't great.
+Joe,hullquarter,1,"[Urgent, controlled] Hull's at twenty-five percent. Get out."
+Joe,hullquarter,2,"[Urgent, controlled] Twenty-five percent hull. We need to go."
+Joe,hullquarter,3,[Serious] We're coming apart here.
+Joe,hullquarter,4,"[Urgent, controlled] Hull's almost gone. Leave. Now."
+Joe,targeted,1,[Matter-of-fact] We're being targeted.
+Joe,targeted,2,[Flat] Somebody's targeting us.
+Joe,targeted,3,[Casual] They've got eyes on us.
+Joe,targeted,4,[Serious] We've been targeted.
+Joe,targeted,5,[Neutral] Someone's aiming at us.
+Joe,missilelock,1,[Matter-of-fact] We're missile locked.
+Joe,missilelock,2,[Flat] Okay. We're missile locked.
+Joe,missilelock,3,[Casual] They've got a missile lock on us.
+Joe,missilelock,4,[Neutral] That's a missile lock.
+Joe,missilelock,5,[Serious] Missile lock. That's us.
+Joe,missile,1,"[Urgent, controlled] Missile."
+Joe,missile,2,"[Urgent, controlled] Missile incoming."
+Joe,missile,3,"[Urgent, controlled] Incoming missile. Countermeasures."
+Joe,missile,4,"[Urgent, controlled] Missile. Break off."
+Joe,missile,5,[Firm] That's a missile. Move.
+Joe,missile,6,"[Urgent, controlled] Missile on us. Dodge it."
+Joe,fuellow,1,[Matter-of-fact] Hydrogen's under twenty-five percent.
+Joe,fuellow,2,[Casual] We're getting low on hydrogen.
+Joe,fuellow,3,[Neutral] Low on hydrogen. Find a gas station.
+Joe,fuellow,4,[Flat] Hydrogen's low. Just saying.
+Joe,fuelcritical,1,[Firm] Hydrogen's at ten percent.
+Joe,fuelcritical,2,[Firm] Ten percent hydrogen. Refuel now.
+Joe,fuelcritical,3,[Serious] We're almost out of hydrogen.
+Joe,qfuellow,1,[Matter-of-fact] Quantum fuel's under twenty-five percent.
+Joe,qfuellow,2,[Casual] We're getting low on quantum fuel.
+Joe,qfuellow,3,[Neutral] Low on quantum fuel. No long trips.
+Joe,qfuellow,4,[Flat] Quantum fuel's low. Plan around it.
+Joe,qfuelcritical,1,[Firm] Quantum fuel's at ten percent.
+Joe,qfuelcritical,2,[Firm] Ten percent quantum fuel. Top up before we jump.
+Joe,qfuelcritical,3,[Flat] Almost no quantum fuel. We might live here now.
+Joe,foodlow,1,[Casual] You should eat something.
+Joe,foodlow,2,[Matter-of-fact] Food's under twenty-five percent.
+Joe,foodlow,3,[Neutral] You're hungry. Go eat.
+Joe,foodlow,4,"[Casual] Hey, when'd you last eat?"
+Joe,foodlow,5,[Flat] Food's low. Have a sandwich.
+Joe,foodcritical,1,[Firm] Food's at ten percent. Eat something.
+Joe,foodcritical,2,[Serious] You're starving. Eat now.
+Joe,foodcritical,3,[Firm] Seriously. Food. Now.
+Joe,waterlow,1,[Casual] You should drink something.
+Joe,waterlow,2,[Matter-of-fact] Water's under twenty-five percent.
+Joe,waterlow,3,[Neutral] You're thirsty. Go drink.
+Joe,waterlow,4,"[Casual] Hey, drink some water."
+Joe,waterlow,5,[Flat] Water's low. Coffee doesn't count.
+Joe,watercritical,1,[Firm] Water's at ten percent. Drink something.
+Joe,watercritical,2,[Serious] You're really dehydrated. Drink now.
+Joe,watercritical,3,[Firm] Seriously. Water. Now.
+Joe,oxygen,1,[Firm] You're losing oxygen. Helmet.
+Joe,oxygen,2,[Firm] Oxygen's dropping. Put your helmet on.
+Joe,oxygen,3,"[Urgent, controlled] Hey. Your oxygen's going down."
+Joe,oxygen,4,[Firm] Oxygen's dropping. Check your helmet.
+Joe,oxygenfalling,1,[Firm] Helmet.
+Joe,oxygenfalling,2,[Firm] Still dropping.
+Joe,oxygenfalling,3,"[Urgent, controlled] Put your helmet on."
+Joe,oxygenfalling,4,[Firm] You need air.
+Joe,oxygenfalling,5,"[Urgent, controlled] Oxygen's still going down."
+Joe,oxygenfalling,6,[Firm] Come on. Helmet.
+Joe,oxygenfalling,7,"[Urgent, controlled] You don't have much air left."
+Joe,oxygenfalling,8,[Firm] Hey. Air. Now.
+Joe,oxygenfalling,9,"[Urgent, controlled] Get somewhere with air."
+Joe,oxygenfalling,10,[Serious] I'm not kidding. Helmet.
+Joe,oxygencritical,1,[Serious] Oxygen's critical.
+Joe,oxygencritical,2,"[Urgent, controlled] You're about to pass out."
+Joe,oxygencritical,3,[Serious] Hey. Stay with me.
+Joe,oxygencritical,4,"[Urgent, controlled] There's almost no air left."
+Joe,oxygencritical,5,[Serious] Come on. Breathe.
+Joe,oxygenstable,1,[Relieved] Okay. Oxygen's stable.
+Joe,oxygenstable,2,[Matter-of-fact] Oxygen's holding. You're good.
+Joe,oxygenstable,3,[Casual] There you go. Breathe.
+Joe,oxygenstable,4,[Flat] Stable. That was dumb.
+Joe,oxygenstable,5,[Relieved] Oxygen's steady. Good.
+Joe,toohot,1,[Firm] It's dangerously hot out here. Watch your suit.
+Joe,toohot,2,[Matter-of-fact] Way too hot out here. Make it quick.
+Joe,toohot,3,"[Flat] It's hot. Like, kill-you hot."
+Joe,toocold,1,[Firm] It's dangerously cold out here. Watch your suit.
+Joe,toocold,2,[Matter-of-fact] Way too cold out here. Keep moving.
+Joe,toocold,3,[Flat] It's freezing. You picked this place.
+Joe,radiation,1,[Firm] There's radiation here. Don't stay long.
+Joe,radiation,2,[Matter-of-fact] I'm picking up radiation. Make it quick.
+Joe,radiation,3,"[Flat] That's radiation. So, maybe leave."
+Joe,crimeone,1,[Matter-of-fact] CrimeStat one. No big deal.
+Joe,crimeone,2,"[Flat] CrimeStat one. Whatever you did, they noticed."
+Joe,crimeone,3,[Casual] That's a CrimeStat of one. Pay the fine.
+Joe,crimetwo,1,[Matter-of-fact] CrimeStat two. Ease up a little.
+Joe,crimetwo,2,[Flat] CrimeStat two. So that's how today's going.
+Joe,crimetwo,3,[Neutral] You're at CrimeStat two. Keep your head down.
+Joe,crimethree,1,[Serious] CrimeStat three. There's a bounty on you.
+Joe,crimethree,2,[Matter-of-fact] There's a bounty out on you now.
+Joe,crimethree,3,[Flat] CrimeStat three. You're worth money now.
+Joe,crimethree,4,[Neutral] CrimeStat three. People will come looking.
+Joe,crimefour,1,[Serious] CrimeStat four. Stay away from security.
+Joe,crimefour,2,[Matter-of-fact] You're at CrimeStat four. That's a lot.
+Joe,crimefour,3,[Flat] CrimeStat four. I just work here.
+Joe,crimefive,1,[Serious] CrimeStat five. Everybody's after you.
+Joe,crimefive,2,[Matter-of-fact] CrimeStat five. That's as high as it goes.
+Joe,crimefive,3,"[Flat] CrimeStat five. Well, you committed to it."
+Joe,crimefive,4,[Neutral] CrimeStat five. Trust nobody.
+Joe,crimeclear,1,[Matter-of-fact] CrimeStat's cleared.
+Joe,crimeclear,2,[Casual] You're clean. Nice.
+Joe,crimeclear,3,[Neutral] Your record's clear. Keep it that way.
+Joe,crimeclear,4,[Flat] CrimeStat's gone. Never happened.
+Joe,undock,1,[Flat] Nope. We live here now. [short pause] [Casual] I'm kidding. Let's go.
 Duchess,confirmed,1,"[Bright, posh] Lovely. Done."
 Duchess,confirmed,2,"[Warm] Of course, darling."
 Duchess,confirmed,3,[Crisp] Right away.
@@ -390,6 +1848,249 @@ Duchess,aborted,2,"[Brisk] Right, cancelled."
 Duchess,aborted,3,"[Dry] Never mind, then."
 Duchess,aborted,4,[Polite] Called off.
 Duchess,aborted,5,[Crisp] Halted.
+Duchess,morning,1,"[Bright, posh] Good morning, darling. Kettle's on."
+Duchess,morning,2,"[Warm] Morning, love. Sleep well?"
+Duchess,morning,3,[Cheerful] Good morning. Isn't it a glorious one?
+Duchess,morning,4,"[Dry] Good morning, dear. You look... awake."
+Duchess,morning,5,"[Brisk] Morning, darling. Chop chop, the stars won't wait."
+Duchess,afternoon,1,"[Bright, posh] Good afternoon, darling."
+Duchess,afternoon,2,"[Warm] Afternoon, love. Shall we go out?"
+Duchess,afternoon,3,[Cheerful] Good afternoon. Just in time for tea.
+Duchess,afternoon,4,"[Dry] Good afternoon, dear. Fashionably late, I see."
+Duchess,afternoon,5,[Polished] Lovely afternoon for a little trouble.
+Duchess,evening,1,"[Bright, posh] Good evening, darling."
+Duchess,evening,2,"[Warm] Evening, love. Come and sit down."
+Duchess,evening,3,"[Amused] Good evening. Gin first, or flying first?"
+Duchess,evening,4,"[Polished] Good evening, dear. Somewhere smart tonight?"
+Duchess,evening,5,"[Cheerful] Evening, darling. The stars put on their pearls."
+Duchess,night,1,"[Dry] It's terribly late, darling."
+Duchess,night,2,"[Warm] Still up, love? So am I."
+Duchess,night,3,[Amused] Only cats and scoundrels are up now. Which are we?
+Duchess,night,4,"[Gentle] You'll be cross in the morning, dear."
+Duchess,night,5,[Polished] A midnight flight. How romantic.
+Duchess,welcomeback,1,"[Bright, posh] There you are, darling."
+Duchess,welcomeback,2,"[Warm] Welcome back, love."
+Duchess,welcomeback,3,"[Cheerful] Oh, good. The place was dull without you."
+Duchess,welcomeback,4,[Dry] Back so soon? I'd just got comfortable.
+Duchess,welcomeback,5,"[Pleased] Welcome home, dear."
+Duchess,welcomeback,6,[Amused] Do tell me everything.
+Duchess,welcomeback,7,"[Polished] Welcome aboard, darling."
+Duchess,welcomeback,8,"[Gentle] Sit down, love. You've earned it."
+Duchess,welcomeback,9,[Dry wit] I haven't touched a thing. Barely.
+Duchess,welcomeback,10,[Warm] I did miss you. Don't let it go to your head.
+Duchess,respawn,1,"[Gentle] Oh, darling. You died."
+Duchess,respawn,2,"[Warm] There, there, love. All better."
+Duchess,respawn,3,"[Dry] Well, that was dramatic, dear."
+Duchess,respawn,4,"[Amused] A new body. It suits you, darling."
+Duchess,respawn,5,"[Brisk] Up you get, love. No harm done."
+Duchess,respawn,6,[Dry wit] Do warn me next time. I'd have worn black.
+Duchess,qtundertwo,1,"[Bright, posh] Under two minutes, darling."
+Duchess,qtundertwo,2,[Brisk] A little hop. Less than two minutes.
+Duchess,qtundertwo,3,"[Warm] We'll be there in under two, love."
+Duchess,qtundertwo,4,[Amused] Less than two minutes. Don't unpack.
+Duchess,qtunderthree,1,"[Bright, posh] Under three minutes, darling."
+Duchess,qtunderthree,2,"[Warm] We'll be there in under three, love."
+Duchess,qtunderthree,3,[Amused] Less than three minutes. Time to fix your hair.
+Duchess,qtunderthree,4,"[Polished] Less than three minutes, dear. All very smooth."
+Duchess,qtunderfour,1,"[Bright, posh] Under four minutes, darling."
+Duchess,qtunderfour,2,"[Warm] We'll be there in under four, love."
+Duchess,qtunderfour,3,[Amused] Less than four minutes. Just long enough for gossip.
+Duchess,qtunderfour,4,"[Polished] Less than four minutes, dear. Do sit back."
+Duchess,qtundersix,1,"[Bright, posh] Under six minutes, darling."
+Duchess,qtundersix,2,"[Warm] We'll be there in under six, love."
+Duchess,qtundersix,3,[Amused] Less than six minutes. I'll pour.
+Duchess,qtundersix,4,[Dry] Less than six minutes. I should've brought my knitting.
+Duchess,qtfive,1,"[Bright, posh] Five minutes, darling."
+Duchess,qtfive,2,"[Warm] Five more minutes, love."
+Duchess,qtfive,3,"[Polished] We arrive in five minutes, dear."
+Duchess,qtfive,4,[Amused] Five minutes. Tell me a secret.
+Duchess,qtfive,5,[Dry] Five minutes. It is a bit samey out there.
+Duchess,qtthree,1,"[Bright, posh] Three minutes, darling."
+Duchess,qtthree,2,"[Warm] Three more minutes, love."
+Duchess,qtthree,3,"[Polished] We arrive in three minutes, dear."
+Duchess,qtthree,4,[Brisk] Three minutes. Finish your tea.
+Duchess,qtthree,5,[Dry] Three minutes. I've had longer kisses.
+Duchess,qtone,1,"[Bright, posh] One minute, darling."
+Duchess,qtone,2,"[Warm] Nearly there, love. One minute."
+Duchess,qtone,3,"[Brisk] One minute. Shoes on, dear."
+Duchess,qtone,4,[Cheerful] One minute. How exciting.
+Duchess,qtone,5,"[Polished] One minute, dear. Best foot forward."
+Duchess,arrived,1,"[Bright, posh] Here we are, darling."
+Duchess,arrived,2,[Cheerful] We've arrived. Lovely.
+Duchess,arrived,3,"[Warm] We made it, love."
+Duchess,arrived,4,[Pleased] What a view.
+Duchess,arrived,5,[Dry] Well. I've seen it now.
+Duchess,arrived,6,"[Polished] We've arrived, dear. Smooth as silk."
+Duchess,arrived,7,"[Brisk] Right, that's us."
+Duchess,arrived,8,"[Amused] Made an entrance, didn't we?"
+Duchess,landed,1,"[Bright, posh] Down we are, darling."
+Duchess,landed,2,[Pleased] Beautifully done.
+Duchess,landed,3,"[Warm] Safe and sound, love."
+Duchess,landed,4,[Dry] We've landed. More or less gracefully.
+Duchess,landed,5,[Cheerful] Terra firma. Lovely.
+Duchess,landed,6,"[Polished] Landed, dear. Not a hair out of place."
+Duchess,landedport,1,"[Bright, posh] We're parked, darling. Off to the shops."
+Duchess,landedport,2,"[Warm] We're in, love. Have a proper rest."
+Duchess,landedport,3,"[Cheerful] Ooh, civilisation."
+Duchess,landedport,4,"[Dry] We're in, dear. Don't talk to strangers."
+Duchess,landedport,5,"[Polished] Freshen up, darling. We have standards."
+Duchess,landedport,6,[Amused] Bring me back something sparkly.
+Duchess,landedwild,1,[Dry] How very rural.
+Duchess,landedwild,2,"[Warm] Mind how you go, love."
+Duchess,landedwild,3,"[Brisk] Helmet on, darling. No arguments."
+Duchess,landedwild,4,"[Polished] We're down, dear. A bit remote, isn't it?"
+Duchess,landedwild,5,"[Gentle] Don't go far, love."
+Duchess,landedwild,6,[Amused] Not a soul about. Bliss.
+Duchess,needrepair,1,"[Bright, posh] We're parked, darling. The hull needs mending."
+Duchess,needrepair,2,"[Warm] We're in, love. Let's get her patched up."
+Duchess,needrepair,3,"[Dry] We're in, dear. She looks a fright. Repairs, please."
+Duchess,needrepair,4,"[Brisk] We're down. Hull repairs first, darling."
+Duchess,needfuel,1,"[Bright, posh] We're parked, darling. Tanks are under half."
+Duchess,needfuel,2,"[Warm] We're in, love. Let's top her up."
+Duchess,needfuel,3,"[Dry] We're in, dear. She's drinking like my late husband. Fuel."
+Duchess,needfuel,4,"[Brisk] We're down. Fuel first, darling."
+Duchess,needboth,1,"[Bright, posh] We're parked, darling. Repairs and fuel, please."
+Duchess,needboth,2,"[Dry] We're in, dear. She's battered and bone dry."
+Duchess,needboth,3,"[Brisk] We're down. Mend her, fill her up, off we go."
+Duchess,backport,1,"[Bright, posh] What did you buy, darling?"
+Duchess,backport,2,"[Warm] Welcome back, love. Was it heaving?"
+Duchess,backport,3,[Amused] Any gossip?
+Duchess,backport,4,"[Dry] You were ages. There was a sale, wasn't there?"
+Duchess,backport,5,"[Polished] Back at last, dear. Shall we?"
+Duchess,backwild,1,"[Warm] Back in one piece, love. Good."
+Duchess,backwild,2,"[Dry] You're filthy, darling. Come in."
+Duchess,backwild,3,[Cheerful] Did you have a nice ramble?
+Duchess,backwild,4,[Gentle] There you are. I was starting to fret.
+Duchess,shieldhit,1,"[Alert, clipped] We're being shot at, darling."
+Duchess,shieldhit,2,[Indignant] How dare they. They're firing on us.
+Duchess,shieldhit,3,"[Alert, clipped] Shields have been hit, dear."
+Duchess,shieldhit,4,"[Alert, clipped] Incoming fire, love."
+Duchess,shieldhit,5,"[Indignant] Well, that's just rude."
+Duchess,shieldhit,6,"[Alert, clipped] They're at our shields, darling. Move."
+Duchess,shielddown,1,"[Urgent, clipped] Shields are down, darling."
+Duchess,shielddown,2,"[Urgent, clipped] We've lost the shields."
+Duchess,shielddown,3,"[Worried] No shields, love. Do hurry."
+Duchess,shielddown,4,"[Urgent, clipped] Shields are gone, dear. Off we go."
+Duchess,shielddown,5,"[Urgent, clipped] Shields have failed. Get us away."
+Duchess,shielddown,6,[Worried] Darling. We've no shields.
+Duchess,hullhit,1,"[Alert, clipped] They've hit the hull, darling."
+Duchess,hullhit,2,"[Alert, clipped] Hull damage, dear."
+Duchess,hullhit,3,[Indignant] That was our hull.
+Duchess,hullhit,4,"[Worried] They're hurting her, love."
+Duchess,hullhit,5,"[Alert, clipped] We're taking hull damage."
+Duchess,hullhit,6,[Indignant] We only just had her painted.
+Duchess,hullthreequarters,1,"[Composed, alert] Hull's at seventy-five percent, darling."
+Duchess,hullthreequarters,2,"[Alert, clipped] Seventy-five percent hull, dear."
+Duchess,hullthreequarters,3,[Dry] Seventy-five percent hull. She's had worse nights.
+Duchess,hullhalf,1,"[Worried] Hull's at fifty percent, darling."
+Duchess,hullhalf,2,"[Alert, clipped] We've lost half the hull, dear."
+Duchess,hullhalf,3,[Dry] Fifty percent hull. I've stopped enjoying this.
+Duchess,hullhalf,4,"[Worried] Fifty percent, love. Shall we leave them to it?"
+Duchess,hullquarter,1,"[Urgent, clipped] Twenty-five percent hull, darling. Leave."
+Duchess,hullquarter,2,"[Worried] She's coming apart, love."
+Duchess,hullquarter,3,"[Urgent, clipped] Hull's at twenty-five percent. Go, dear."
+Duchess,hullquarter,4,"[Grave] Darling, please. Get us out."
+Duchess,targeted,1,"[Alert, clipped] We're being targeted, darling."
+Duchess,targeted,2,"[Dry] Somebody's staring, dear."
+Duchess,targeted,3,"[Alert, clipped] They're aiming at us, love."
+Duchess,targeted,4,[Clipped] We've been targeted.
+Duchess,targeted,5,"[Dry] We've caught someone's eye, darling."
+Duchess,missilelock,1,"[Clipped] We're missile locked, darling."
+Duchess,missilelock,2,"[Dry] They've a missile lock on us, dear."
+Duchess,missilelock,3,"[Alert, clipped] Missile lock, love."
+Duchess,missilelock,4,[Polished] We appear to be missile locked.
+Duchess,missilelock,5,"[Dry] That's a missile lock, darling."
+Duchess,missile,1,"[Urgent, clipped] Missile, darling!"
+Duchess,missile,2,"[Urgent, clipped] Missile incoming."
+Duchess,missile,3,"[Urgent, clipped] Missile, love. Turn."
+Duchess,missile,4,[Alarmed] Good heavens. Missile.
+Duchess,missile,5,"[Urgent, clipped] Incoming missile. Countermeasures, dear."
+Duchess,missile,6,"[Urgent, clipped] Missile. Do dodge it, darling."
+Duchess,fuellow,1,"[Composed] Hydrogen's under twenty-five percent, darling."
+Duchess,fuellow,2,"[Warm] We're low on hydrogen, love."
+Duchess,fuellow,3,"[Dry] Hydrogen's low, dear. I refuse to hitchhike."
+Duchess,fuellow,4,[Polished] We ought to find some hydrogen soon.
+Duchess,fuelcritical,1,"[Alert, clipped] Hydrogen's at ten percent, darling."
+Duchess,fuelcritical,2,"[Worried] Ten percent hydrogen, love. We need fuel now."
+Duchess,fuelcritical,3,[Dry] Hydrogen's nearly gone. This is how scandals start.
+Duchess,qfuellow,1,"[Composed] Quantum fuel's under twenty-five percent, darling."
+Duchess,qfuellow,2,"[Warm] We're low on quantum fuel, love."
+Duchess,qfuellow,3,"[Dry] Quantum fuel's low, dear. No grand tours."
+Duchess,qfuellow,4,[Polished] We ought to find some quantum fuel soon.
+Duchess,qfuelcritical,1,"[Alert, clipped] Quantum fuel's at ten percent, darling."
+Duchess,qfuelcritical,2,"[Worried] Ten percent quantum fuel, love. Fill up first."
+Duchess,qfuelcritical,3,[Dry] Quantum fuel's nearly gone. I hope the neighbours are nice.
+Duchess,foodlow,1,"[Warm] You need feeding, love."
+Duchess,foodlow,2,"[Composed] Your food's under twenty-five percent, darling."
+Duchess,foodlow,3,"[Dry] A biscuit isn't lunch, dear."
+Duchess,foodlow,4,"[Bright] Time for a bite, I think."
+Duchess,foodlow,5,"[Gentle] When did you last eat, darling?"
+Duchess,foodcritical,1,"[Alert, clipped] Food's at ten percent. Eat, darling."
+Duchess,foodcritical,2,"[Worried] You're starving, love."
+Duchess,foodcritical,3,"[Brisk] Eat something this minute, dear."
+Duchess,waterlow,1,"[Warm] Have some water, love."
+Duchess,waterlow,2,"[Composed] Your water's under twenty-five percent, darling."
+Duchess,waterlow,3,"[Dry] Champagne is not hydration, dear. Sadly."
+Duchess,waterlow,4,[Bright] Time for a drink. A sensible one.
+Duchess,waterlow,5,"[Gentle] You're looking parched, darling."
+Duchess,watercritical,1,"[Alert, clipped] Water's at ten percent. Drink, darling."
+Duchess,watercritical,2,"[Worried] You're badly dehydrated, love."
+Duchess,watercritical,3,"[Brisk] Drink something this minute, dear."
+Duchess,oxygen,1,"[Urgent, clipped] Darling, you're losing air."
+Duchess,oxygen,2,"[Alert, clipped] Oxygen's falling, love. Helmet."
+Duchess,oxygen,3,"[Urgent, clipped] Your oxygen's dropping. Check your helmet, dear."
+Duchess,oxygen,4,"[Alarmed] Your air's going, darling."
+Duchess,oxygenfalling,1,"[Urgent, clipped] Helmet, darling."
+Duchess,oxygenfalling,2,"[Worried] It's still falling, love."
+Duchess,oxygenfalling,3,"[Urgent, clipped] Helmet. Never mind your hair."
+Duchess,oxygenfalling,4,"[Worried] You need air, dear."
+Duchess,oxygenfalling,5,"[Urgent, clipped] Put it on, darling."
+Duchess,oxygenfalling,6,"[Grave] I'm not being funny now, love."
+Duchess,oxygenfalling,7,"[Urgent, clipped] Air. Quickly."
+Duchess,oxygenfalling,8,"[Worried] Still dropping, darling."
+Duchess,oxygenfalling,9,"[Urgent, clipped] Do as you're told. Helmet."
+Duchess,oxygenfalling,10,"[Grave] Please, darling."
+Duchess,oxygencritical,1,"[Grave] Oxygen's critical, darling."
+Duchess,oxygencritical,2,"[Worried] Stay with me, love."
+Duchess,oxygencritical,3,"[Urgent, clipped] There's hardly any air left."
+Duchess,oxygencritical,4,"[Grave] Don't you dare, darling."
+Duchess,oxygencritical,5,"[Worried] Open your eyes, love."
+Duchess,oxygenstable,1,"[Relieved] Oh, thank heavens. Oxygen's stable."
+Duchess,oxygenstable,2,"[Warm] That's it, love. Breathe."
+Duchess,oxygenstable,3,"[Relieved] You're steady, darling."
+Duchess,oxygenstable,4,"[Dry] I've aged ten years, dear."
+Duchess,oxygenstable,5,[Composed] Your air's holding. Good.
+Duchess,toohot,1,"[Alert, clipped] It's dangerously hot, darling. Mind your suit."
+Duchess,toohot,2,"[Dry] Ghastly heat, dear. Be quick."
+Duchess,toohot,3,"[Warm] You'll roast out here, love. Don't linger."
+Duchess,toocold,1,"[Alert, clipped] It's dangerously cold, darling. Mind your suit."
+Duchess,toocold,2,"[Dry] Positively arctic, dear. Keep moving."
+Duchess,toocold,3,"[Warm] You'll catch your death, love. I mean it."
+Duchess,radiation,1,"[Alert, clipped] There's radiation here, darling. Be quick."
+Duchess,radiation,2,"[Dry] Radiation, dear. Hell on the skin."
+Duchess,radiation,3,"[Warm] That's radiation, love. Come back in."
+Duchess,crimeone,1,[Amused] CrimeStat one. You rascal.
+Duchess,crimeone,2,"[Dry] A CrimeStat of one, dear. Everyone has a past."
+Duchess,crimeone,3,"[Warm] CrimeStat one, darling. We'll say no more."
+Duchess,crimetwo,1,"[Amused] CrimeStat two. Darling, really."
+Duchess,crimetwo,2,"[Dry] CrimeStat two, dear. People will talk."
+Duchess,crimetwo,3,"[Polished] CrimeStat two. A little discretion, love."
+Duchess,crimethree,1,"[Alert, clipped] CrimeStat three. There's a bounty on you, darling."
+Duchess,crimethree,2,"[Dry] They've put a price on you, dear. I'd have gone higher."
+Duchess,crimethree,3,[Amused] A bounty. How thrilling.
+Duchess,crimethree,4,"[Worried] CrimeStat three, love. They'll come looking."
+Duchess,crimefour,1,"[Worried] CrimeStat four, darling. Do be careful."
+Duchess,crimefour,2,[Dry] CrimeStat four. That's the club membership gone.
+Duchess,crimefour,3,"[Polished] CrimeStat four, dear. No cities for a while."
+Duchess,crimefive,1,"[Grave] CrimeStat five. Everyone's after you, darling."
+Duchess,crimefive,2,"[Dry] CrimeStat five. Well, you never did do things by halves."
+Duchess,crimefive,3,"[Warm] CrimeStat five. I've always liked a bad one, love."
+Duchess,crimefive,4,"[Worried] CrimeStat five, dear. Trust no one but me."
+Duchess,crimeclear,1,"[Bright, posh] CrimeStat's cleared, darling."
+Duchess,crimeclear,2,[Amused] Respectable again. What a pity.
+Duchess,crimeclear,3,"[Warm] All forgiven, love."
+Duchess,crimeclear,4,"[Polished] Clean as a whistle, dear."
+Duchess,undock,1,"[Polished] I'd really rather not, darling. My tea's still hot. [short pause] [Amused] Oh, go on then. Off we go."
 Tactical,confirmed,1,[Clipped] Copy.
 Tactical,confirmed,2,"[Tactical, terse] Roger."
 Tactical,confirmed,3,[Clipped] Wilco.
@@ -440,3 +2141,489 @@ Tactical,aborted,2,[Terse] Scrubbed.
 Tactical,aborted,3,[Tactical] Cancel. Halting.
 Tactical,aborted,4,[Flat] Belay. Stopped.
 Tactical,aborted,5,[Clipped] Knock it off.
+Tactical,morning,1,[Clipped] Morning. Systems green.
+Tactical,morning,2,"[Terse] Good morning. Radio check, good."
+Tactical,morning,3,[Flat] Oh-dark-thirty. Ready.
+Tactical,morning,4,[Tactical] Morning. Standing by for tasking.
+Tactical,morning,5,[Clipped] Good morning. Weapons and comms are up.
+Tactical,afternoon,1,[Clipped] Good afternoon. Green across the board.
+Tactical,afternoon,2,[Terse] Afternoon. Ready to move.
+Tactical,afternoon,3,[Flat] Afternoon. No traffic.
+Tactical,afternoon,4,[Tactical] Good afternoon. Awaiting tasking.
+Tactical,afternoon,5,[Clipped] Afternoon. Comms are up.
+Tactical,evening,1,[Clipped] Good evening. Systems green.
+Tactical,evening,2,[Terse] Evening. Ready to roll.
+Tactical,evening,3,[Flat] Evening. Sector's quiet.
+Tactical,evening,4,[Tactical] Good evening. Standing by.
+Tactical,evening,5,[Clipped] Evening. You're on the clock.
+Tactical,night,1,[Clipped] Night ops. Ready.
+Tactical,night,2,[Terse] Late shift. Copy.
+Tactical,night,3,[Flat] Dark out. Good cover.
+Tactical,night,4,[Tactical] Night watch. All quiet.
+Tactical,night,5,[Clipped] Sleep's for the reserves.
+Tactical,welcomeback,1,[Clipped] Welcome back.
+Tactical,welcomeback,2,[Tactical] Operator's back on station.
+Tactical,welcomeback,3,[Terse] Back in the seat. Good.
+Tactical,welcomeback,4,[Flat] You're back. No contacts.
+Tactical,welcomeback,5,[Clipped] Got you. Ready to move.
+Tactical,welcomeback,6,[Tactical] Good to have eyes on you.
+Tactical,welcomeback,7,[Terse] Back on comms.
+Tactical,welcomeback,8,[Flat] Nothing to report.
+Tactical,welcomeback,9,[Clipped] Seat's yours.
+Tactical,welcomeback,10,[Tactical] Welcome back. Picking up where we left off.
+Tactical,respawn,1,[Flat] You were K.I.A. Not anymore.
+Tactical,respawn,2,[Clipped] You're back up.
+Tactical,respawn,3,[Terse] Took a dirt nap. You're good.
+Tactical,respawn,4,"[Tactical] Man down, now man up. Move."
+Tactical,respawn,5,[Flat] New body. Same mission.
+Tactical,respawn,6,[Clipped] Shake it off. Back in the fight.
+Tactical,qtundertwo,1,[Clipped] Under two mikes.
+Tactical,qtundertwo,2,[Tactical] E.T.A. under two minutes.
+Tactical,qtundertwo,3,[Terse] Short hop. Under two.
+Tactical,qtundertwo,4,[Flat] Less than two minutes out.
+Tactical,qtunderthree,1,[Clipped] Under three mikes.
+Tactical,qtunderthree,2,[Tactical] E.T.A. under three minutes.
+Tactical,qtunderthree,3,[Terse] Less than three. Check gear.
+Tactical,qtunderthree,4,[Flat] Less than three minutes out.
+Tactical,qtunderfour,1,[Clipped] Under four mikes.
+Tactical,qtunderfour,2,[Tactical] E.T.A. under four minutes.
+Tactical,qtunderfour,3,[Terse] Less than four. Load up.
+Tactical,qtunderfour,4,[Flat] Less than four minutes out.
+Tactical,qtundersix,1,[Clipped] Under six mikes.
+Tactical,qtundersix,2,[Tactical] E.T.A. under six minutes.
+Tactical,qtundersix,3,[Terse] Long haul. Under six.
+Tactical,qtundersix,4,[Flat] Less than six. Rack out if you can.
+Tactical,qtfive,1,[Clipped] Five mikes.
+Tactical,qtfive,2,[Tactical] E.T.A. five minutes.
+Tactical,qtfive,3,[Terse] Five minutes out.
+Tactical,qtfive,4,[Flat] Five minutes. On course.
+Tactical,qtfive,5,[Clipped] Five mikes. Stay frosty.
+Tactical,qtthree,1,[Clipped] Three mikes.
+Tactical,qtthree,2,[Tactical] E.T.A. three minutes.
+Tactical,qtthree,3,[Terse] Three minutes out.
+Tactical,qtthree,4,[Flat] Three minutes. No contacts.
+Tactical,qtthree,5,[Clipped] Three mikes. Gear check.
+Tactical,qtone,1,[Clipped] One mike.
+Tactical,qtone,2,[Tactical] E.T.A. one minute.
+Tactical,qtone,3,[Terse] One minute out.
+Tactical,qtone,4,[Flat] One minute. Look alive.
+Tactical,qtone,5,[Clipped] One mike. Weapons ready.
+Tactical,arrived,1,[Clipped] On station.
+Tactical,arrived,2,[Tactical] Objective reached.
+Tactical,arrived,3,[Terse] We're here.
+Tactical,arrived,4,[Flat] Quantum complete.
+Tactical,arrived,5,[Clipped] In position.
+Tactical,arrived,6,[Tactical] On target. Eyes up.
+Tactical,arrived,7,[Terse] Arrived. Check your six.
+Tactical,arrived,8,[Flat] A.O. reached.
+Tactical,landed,1,[Clipped] Wheels down.
+Tactical,landed,2,[Tactical] Touchdown.
+Tactical,landed,3,[Terse] We're down.
+Tactical,landed,4,[Flat] On the deck.
+Tactical,landed,5,[Clipped] Down. Engines cool.
+Tactical,landed,6,[Tactical] Good landing. Any landing.
+Tactical,landedport,1,[Clipped] At base. Resupply.
+Tactical,landedport,2,[Tactical] Friendly ground. Weapons safe.
+Tactical,landedport,3,[Terse] We're in. Restock.
+Tactical,landedport,4,[Flat] In port. Chow's that way.
+Tactical,landedport,5,[Clipped] Base secure. Take ten.
+Tactical,landedport,6,[Tactical] We're in. I've got the ship.
+Tactical,landedwild,1,[Clipped] L.Z. is cold. Watch it.
+Tactical,landedwild,2,[Tactical] Boots on the ground.
+Tactical,landedwild,3,"[Terse] Helmet, then door."
+Tactical,landedwild,4,[Flat] No friendlies in range.
+Tactical,landedwild,5,[Clipped] Down in the field. Stay low.
+Tactical,landedwild,6,[Tactical] Move with purpose out there.
+Tactical,needrepair,1,[Clipped] At base. Hull needs repair.
+Tactical,needrepair,2,[Tactical] We're in. Patch the hull.
+Tactical,needrepair,3,[Terse] Down. Hull's chewed up. Fix it.
+Tactical,needrepair,4,[Flat] Repairs before the next sortie.
+Tactical,needfuel,1,[Clipped] At base. Fuel's under half.
+Tactical,needfuel,2,[Tactical] We're in. Refuel.
+Tactical,needfuel,3,[Terse] Down. Top off the tanks.
+Tactical,needfuel,4,[Flat] Refuel before the next sortie.
+Tactical,needboth,1,[Clipped] At base. Repair and refuel.
+Tactical,needboth,2,[Tactical] We're in. Hull and fuel need work.
+Tactical,needboth,3,[Terse] Down. Patch it. Gas it.
+Tactical,backport,1,[Clipped] Back from base. Good.
+Tactical,backport,2,[Tactical] Resupply complete?
+Tactical,backport,3,[Terse] You're back. Let's move.
+Tactical,backport,4,[Flat] Liberty's over.
+Tactical,backport,5,[Clipped] Loaded up? Rolling.
+Tactical,backwild,1,[Clipped] Back inside the wire.
+Tactical,backwild,2,[Tactical] Patrol recovered.
+Tactical,backwild,3,[Terse] You're in. Door shut.
+Tactical,backwild,4,[Flat] No contacts while you were out.
+Tactical,shieldhit,1,[Sharp] Contact. Shields hit.
+Tactical,shieldhit,2,[Sharp] Taking fire.
+Tactical,shieldhit,3,"[Tactical, urgent] Contact, contact."
+Tactical,shieldhit,4,[Sharp] Shields hit. Evade.
+Tactical,shieldhit,5,"[Tactical, urgent] Under fire. Return fire."
+Tactical,shieldhit,6,[Sharp] Hostile fire. Shields taking it.
+Tactical,shielddown,1,"[Urgent, terse] Shields down."
+Tactical,shielddown,2,"[Urgent, terse] Shields down, shields down."
+Tactical,shielddown,3,[Sharp] No shields. Break off.
+Tactical,shielddown,4,"[Urgent, terse] Lost shields. Move."
+Tactical,shielddown,5,[Sharp] Shields zero.
+Tactical,shielddown,6,"[Urgent, terse] Shields out. Get to cover."
+Tactical,hullhit,1,[Sharp] Hull hit.
+Tactical,hullhit,2,"[Urgent, terse] Taking hull damage."
+Tactical,hullhit,3,[Sharp] We're hit. Hull damage.
+Tactical,hullhit,4,"[Tactical, urgent] Hits on the hull."
+Tactical,hullhit,5,[Sharp] Hull's taking rounds.
+Tactical,hullhit,6,"[Urgent, terse] Hull hit. Jink."
+Tactical,hullthreequarters,1,"[Sharp] Hull, seventy-five percent."
+Tactical,hullthreequarters,2,[Tactical] Seventy-five percent hull. In the fight.
+Tactical,hullthreequarters,3,[Flat] Hull at seventy-five. Still good.
+Tactical,hullhalf,1,"[Sharp] Hull, fifty percent."
+Tactical,hullhalf,2,"[Urgent, terse] Half hull. Break off."
+Tactical,hullhalf,3,"[Tactical, urgent] Fifty percent hull. Watch it."
+Tactical,hullhalf,4,[Sharp] Hull at fifty. Reposition.
+Tactical,hullquarter,1,"[Urgent, terse] Hull critical. Twenty-five percent."
+Tactical,hullquarter,2,"[Urgent, terse] Twenty-five percent hull. Bug out."
+Tactical,hullquarter,3,[Sharp] Hull's failing. Disengage.
+Tactical,hullquarter,4,"[Urgent, terse] Mayday territory. Get out."
+Tactical,targeted,1,[Terse] We're targeted.
+Tactical,targeted,2,[Tactical] Hostile's painting us.
+Tactical,targeted,3,[Clipped] Eyes on us.
+Tactical,targeted,4,[Terse] Targeted. Heads up.
+Tactical,targeted,5,[Tactical] We're in their sights.
+Tactical,missilelock,1,[Terse] We're missile locked.
+Tactical,missilelock,2,[Tactical] Missile lock on us.
+Tactical,missilelock,3,[Clipped] Hostile has missile lock.
+Tactical,missilelock,4,[Terse] Missile lock confirmed.
+Tactical,missilelock,5,[Tactical] Be advised. Missile locked.
+Tactical,missile,1,"[Urgent, terse] Missile, missile."
+Tactical,missile,2,"[Urgent, terse] Missile inbound."
+Tactical,missile,3,"[Sharp] Missile. Flares, flares."
+Tactical,missile,4,"[Urgent, terse] Missile. Break, break."
+Tactical,missile,5,[Sharp] Inbound. Evade.
+Tactical,missile,6,"[Urgent, terse] Missile. Defend."
+Tactical,fuellow,1,[Clipped] Hydrogen below twenty-five percent.
+Tactical,fuellow,2,[Tactical] Joker fuel. Hydrogen's low.
+Tactical,fuellow,3,[Terse] Low hydrogen.
+Tactical,fuellow,4,[Flat] Hydrogen low. Plan a tanker.
+Tactical,fuelcritical,1,[Sharp] Bingo fuel. Hydrogen at ten percent.
+Tactical,fuelcritical,2,"[Urgent, terse] Ten percent hydrogen. Refuel now."
+Tactical,fuelcritical,3,[Sharp] Hydrogen critical. R.T.B.
+Tactical,qfuellow,1,[Clipped] Quantum fuel below twenty-five percent.
+Tactical,qfuellow,2,[Tactical] Quantum fuel low. Short hops only.
+Tactical,qfuellow,3,[Terse] Low quantum.
+Tactical,qfuellow,4,[Flat] Quantum's low. Watch your range.
+Tactical,qfuelcritical,1,[Sharp] Quantum critical. Ten percent.
+Tactical,qfuelcritical,2,"[Urgent, terse] Ten percent quantum. Refuel first."
+Tactical,qfuelcritical,3,[Sharp] Bingo quantum. No more jumps.
+Tactical,foodlow,1,[Clipped] Food below twenty-five percent.
+Tactical,foodlow,2,[Tactical] Chow time.
+Tactical,foodlow,3,[Terse] Eat.
+Tactical,foodlow,4,[Flat] You're low on calories.
+Tactical,foodlow,5,[Clipped] Break out a ration.
+Tactical,foodcritical,1,"[Sharp] Food, ten percent. Eat now."
+Tactical,foodcritical,2,"[Urgent, terse] You're starving. Eat."
+Tactical,foodcritical,3,"[Sharp] No chow, no fight. Eat."
+Tactical,waterlow,1,[Clipped] Water below twenty-five percent.
+Tactical,waterlow,2,[Tactical] Hydrate.
+Tactical,waterlow,3,[Terse] Drink water.
+Tactical,waterlow,4,[Flat] Canteen. Use it.
+Tactical,waterlow,5,[Clipped] Water's low. Drink up.
+Tactical,watercritical,1,"[Sharp] Water, ten percent. Drink now."
+Tactical,watercritical,2,"[Urgent, terse] You're dehydrated. Drink."
+Tactical,watercritical,3,[Sharp] Water. Now.
+Tactical,oxygen,1,"[Urgent, terse] Oxygen dropping. Helmet."
+Tactical,oxygen,2,[Sharp] You're losing air. Mask up.
+Tactical,oxygen,3,"[Urgent, terse] O-two falling. Helmet on."
+Tactical,oxygen,4,[Sharp] Oxygen warning. Check your helmet.
+Tactical,oxygenfalling,1,"[Urgent, terse] Helmet."
+Tactical,oxygenfalling,2,[Sharp] Still dropping.
+Tactical,oxygenfalling,3,"[Urgent, terse] Air. Now."
+Tactical,oxygenfalling,4,"[Sharp] Helmet, helmet."
+Tactical,oxygenfalling,5,"[Urgent, terse] O-two still falling."
+Tactical,oxygenfalling,6,[Sharp] Get to air.
+Tactical,oxygenfalling,7,"[Urgent, terse] Seal it up."
+Tactical,oxygenfalling,8,"[Sharp] Move, move."
+Tactical,oxygenfalling,9,"[Urgent, terse] Running dry."
+Tactical,oxygenfalling,10,[Sharp] Helmet on. Do it.
+Tactical,oxygencritical,1,"[Urgent, terse] Oxygen critical."
+Tactical,oxygencritical,2,[Sharp] Stay awake.
+Tactical,oxygencritical,3,"[Urgent, terse] Almost out of air."
+Tactical,oxygencritical,4,[Sharp] Eyes open. Stay with me.
+Tactical,oxygencritical,5,"[Urgent, terse] Respond. Respond."
+Tactical,oxygenstable,1,[Flat] Oxygen stable.
+Tactical,oxygenstable,2,[Tactical] O-two is good.
+Tactical,oxygenstable,3,[Clipped] Good air. Breathe.
+Tactical,oxygenstable,4,[Terse] Holding steady.
+Tactical,oxygenstable,5,[Flat] Stable. Too close.
+Tactical,toohot,1,[Sharp] Extreme heat. Watch your suit.
+Tactical,toohot,2,[Tactical] Heat's critical. Move fast.
+Tactical,toohot,3,[Flat] Hot zone. The other kind.
+Tactical,toocold,1,[Sharp] Extreme cold. Watch your suit.
+Tactical,toocold,2,[Tactical] Cold's critical. Keep moving.
+Tactical,toocold,3,[Flat] Freezing. Don't stop.
+Tactical,radiation,1,[Sharp] Radiation. Limit exposure.
+Tactical,radiation,2,[Tactical] Rads at your position.
+Tactical,radiation,3,[Flat] Hot zone. Radiation. Clear out.
+Tactical,crimeone,1,[Clipped] CrimeStat one.
+Tactical,crimeone,2,[Flat] CrimeStat one. Minor heat.
+Tactical,crimeone,3,[Tactical] CrimeStat one. Didn't see it.
+Tactical,crimetwo,1,[Clipped] CrimeStat two.
+Tactical,crimetwo,2,[Flat] CrimeStat two. Heat's rising.
+Tactical,crimetwo,3,[Tactical] CrimeStat two. Go quiet.
+Tactical,crimethree,1,[Sharp] CrimeStat three. Bounty's active.
+Tactical,crimethree,2,[Tactical] You're a target. Bounty issued.
+Tactical,crimethree,3,[Flat] CrimeStat three. Hunters inbound.
+Tactical,crimethree,4,[Clipped] Bounty on you. Check your six.
+Tactical,crimefour,1,[Sharp] CrimeStat four. Go dark.
+Tactical,crimefour,2,[Tactical] CrimeStat four. Avoid patrols.
+Tactical,crimefour,3,[Flat] CrimeStat four. Major heat.
+Tactical,crimefive,1,[Sharp] CrimeStat five. Max heat.
+Tactical,crimefive,2,[Tactical] CrimeStat five. Everyone's hostile.
+Tactical,crimefive,3,[Flat] CrimeStat five. Priority target. You.
+Tactical,crimefive,4,[Clipped] CrimeStat five. Still with you.
+Tactical,crimeclear,1,[Clipped] CrimeStat clear.
+Tactical,crimeclear,2,[Tactical] Heat's off.
+Tactical,crimeclear,3,[Terse] You're clean.
+Tactical,crimeclear,4,[Flat] Record's clear. Out.
+Tactical,undock,1,[Clipped] Negative. Hold position. [short pause] [Flat] Kidding. Clear to launch.
+Burnout,morning,1,[Sleepy] Morning… already?
+Burnout,morning,2,"[Drowsy] Good morning, man. Or, like… is it?"
+Burnout,morning,3,"[Mellow] Morning, dude. I never went to bed."
+Burnout,morning,4,[Yawning] Mmm. Morning. Gimme a sec.
+Burnout,morning,5,[Relaxed] Hey… good morning. What were we doing?
+Burnout,afternoon,1,"[Sleepy] Afternoon, man. I just got up."
+Burnout,afternoon,2,"[Mellow] Oh, hey. It's, like… afternoon."
+Burnout,afternoon,3,"[Relaxed] Good afternoon, dude. Big day of nothing."
+Burnout,afternoon,4,"[Drowsy] Afternoon. Prime nap hours, man."
+Burnout,afternoon,5,"[Hazy] Hey. Did we have, like… plans?"
+Burnout,evening,1,"[Mellow] Evening, man. Couch weather."
+Burnout,evening,2,"[Relaxed] Good evening, dude. I'm finally awake."
+Burnout,evening,3,[Sleepy] Evening… where'd the day go?
+Burnout,evening,4,[Drowsy] Hey. Good evening. Did you eat?
+Burnout,evening,5,"[Mellow] Evening, man. Let's, like… ease into it."
+Burnout,night,1,"[Hazy] Whoa. It's super late, dude."
+Burnout,night,2,"[Mellow] Late night, man. My hours."
+Burnout,night,3,"[Sleepy] Can't sleep either, huh?"
+Burnout,night,4,"[Relaxed] Middle of the night, dude. Snack run?"
+Burnout,night,5,"[Drowsy] It's late, man. Or, like… really early."
+Burnout,welcomeback,1,[Sleepy] Oh… hey. You left?
+Burnout,welcomeback,2,"[Mellow] Oh, sweet. You're back."
+Burnout,welcomeback,3,[Hazy] Whoa. You were gone?
+Burnout,welcomeback,4,"[Relaxed] Hey, dude. Sit down, chill."
+Burnout,welcomeback,5,[Drowsy] Mm? Oh. It's you. Cool.
+Burnout,welcomeback,6,[Amused] You came back. Righteous.
+Burnout,welcomeback,7,"[Mellow] Hey, man. I forgot what I was gonna tell you."
+Burnout,welcomeback,8,"[Sleepy] Welcome back, dude. I was resting my eyes."
+Burnout,welcomeback,9,"[Relaxed] There you are, man. I was, like… right here."
+Burnout,welcomeback,10,[Hazy] Hey. I drew a circle around your chair. In my mind.
+Burnout,respawn,1,"[Hazy] Whoa, dude. You, like… died."
+Burnout,respawn,2,"[Mellow] Bad trip, man. You're back now."
+Burnout,respawn,3,"[Drowsy] You died. That's a bummer, dude."
+Burnout,respawn,4,"[Relaxed] Okay… new body. Weird, right?"
+Burnout,respawn,5,"[Gentle] Take it slow, man. You were dead."
+Burnout,respawn,6,"[Hazy] What was it like, dude? Actually… don't tell me."
+Burnout,qtundertwo,1,"[Relaxed] Less than two minutes, man."
+Burnout,qtundertwo,2,"[Hazy] Under two minutes. That's, like… nothing."
+Burnout,qtundertwo,3,"[Mellow] Less than two minutes, dude. Blink a lot."
+Burnout,qtundertwo,4,[Drowsy] We're there in under two… I think.
+Burnout,qtunderthree,1,"[Relaxed] Less than three minutes, man."
+Burnout,qtunderthree,2,[Hazy] Under three minutes. Whoa… look at the tunnel.
+Burnout,qtunderthree,3,"[Mellow] We're there in under three, dude."
+Burnout,qtunderthree,4,[Drowsy] Less than three minutes. Micro nap.
+Burnout,qtunderfour,1,"[Relaxed] Less than four minutes, man."
+Burnout,qtunderfour,2,[Hazy] Under four minutes. What even is a minute?
+Burnout,qtunderfour,3,"[Mellow] We're there in under four, dude. Chill."
+Burnout,qtunderfour,4,[Drowsy] Less than four minutes. Wake me up.
+Burnout,qtundersix,1,"[Relaxed] Less than six minutes, man."
+Burnout,qtundersix,2,[Hazy] Under six minutes. I'm gonna forget we left.
+Burnout,qtundersix,3,"[Mellow] We're there in under six, dude. Sink into it."
+Burnout,qtundersix,4,[Drowsy] Less than six minutes… g'night.
+Burnout,qtfive,1,"[Relaxed] Five minutes, man."
+Burnout,qtfive,2,[Hazy] Five minutes left. Five of… something.
+Burnout,qtfive,3,"[Mellow] Five more minutes, dude."
+Burnout,qtfive,4,[Drowsy] Mmm… five more minutes.
+Burnout,qtfive,5,[Amused] Five minutes. That's what I say every morning.
+Burnout,qtthree,1,"[Relaxed] Three minutes, man."
+Burnout,qtthree,2,[Hazy] Three minutes. Wait… yeah. Three.
+Burnout,qtthree,3,"[Mellow] Three more minutes, dude."
+Burnout,qtthree,4,[Drowsy] Three minutes. Don't make me get up.
+Burnout,qtthree,5,"[Relaxed] Three minutes left. We're, like… going so fast."
+Burnout,qtone,1,[Relaxed] Like… one minute.
+Burnout,qtone,2,[Hazy] Whoa. One minute already?
+Burnout,qtone,3,"[Mellow] One more minute, dude."
+Burnout,qtone,4,[Drowsy] One minute. Okay… I'm up.
+Burnout,qtone,5,"[Relaxed] One minute left. Do we, like… need pants?"
+Burnout,arrived,1,"[Relaxed] Okay, so… we're here."
+Burnout,arrived,2,[Hazy] Whoa… we're somewhere.
+Burnout,arrived,3,"[Mellow] Dude. We, like… made it."
+Burnout,arrived,4,[Drowsy] Mm? Are we there? Oh. We're there.
+Burnout,arrived,5,[Amused] We did it. I did nothing.
+Burnout,arrived,6,"[Hazy] This is it, man. Why'd we come here?"
+Burnout,arrived,7,"[Mellow] Quantum's done, dude. My ears are ringing."
+Burnout,arrived,8,[Relaxed] We're here. Righteous.
+Burnout,landed,1,"[Relaxed] We stopped moving, man."
+Burnout,landed,2,[Hazy] Whoa. Ground.
+Burnout,landed,3,"[Mellow] Landed, dude."
+Burnout,landed,4,[Drowsy] Did we stop? Cool.
+Burnout,landed,5,"[Amused] Down. And, like… alive."
+Burnout,landed,6,[Relaxed] Okay… that's a landing.
+Burnout,landedport,1,"[Relaxed] We're parked, man. Snacks?"
+Burnout,landedport,2,"[Hazy] We're in. So many people, dude."
+Burnout,landedport,3,"[Mellow] Parked. I'll, like… stay here."
+Burnout,landedport,4,"[Drowsy] We're in, man. Find a bench."
+Burnout,landedport,5,"[Amused] Parked, dude. Remember which one's ours."
+Burnout,landedport,6,"[Relaxed] We're in. Get, like… supplies."
+Burnout,landedwild,1,"[Hazy] Whoa. There's nobody out here, man."
+Burnout,landedwild,2,"[Mellow] We're down, dude. Don't get lost."
+Burnout,landedwild,3,[Relaxed] Down in the middle of nowhere. Peaceful.
+Burnout,landedwild,4,"[Drowsy] Helmet, man. Before the door."
+Burnout,landedwild,5,[Hazy] That rock looks like a guy.
+Burnout,landedwild,6,"[Mellow] We're down, man. Stay where I can, like… see you."
+Burnout,needrepair,1,"[Mellow] We're parked, man. Ship's kinda… crunchy."
+Burnout,needrepair,2,"[Relaxed] We're in, dude. Hull needs fixing."
+Burnout,needrepair,3,[Hazy] Parked. Were those dents always there? Get repairs.
+Burnout,needrepair,4,"[Drowsy] We're in. Let somebody fix the hull, man."
+Burnout,needfuel,1,"[Mellow] We're parked. Tank's, like… under half."
+Burnout,needfuel,2,"[Relaxed] We're in, dude. Get gas before we forget."
+Burnout,needfuel,3,[Hazy] Parked. We needed something… fuel. It was fuel.
+Burnout,needfuel,4,"[Drowsy] We're in, man. Fill it up."
+Burnout,needboth,1,"[Mellow] We're parked, man. Needs repairs and gas."
+Burnout,needboth,2,"[Hazy] We're in. Two things, dude. Fix it… and fuel."
+Burnout,needboth,3,"[Drowsy] Parked. Repairs, fuel, nap."
+Burnout,backport,1,"[Relaxed] Hey, man. Did you get snacks?"
+Burnout,backport,2,"[Hazy] You're back. You forgot something, didn't you?"
+Burnout,backport,3,"[Mellow] Welcome back, dude. People are loud, huh?"
+Burnout,backport,4,"[Drowsy] Oh, hey. I didn't move."
+Burnout,backport,5,"[Amused] Found the ship, man. Nice work."
+Burnout,backwild,1,"[Relaxed] Hey, you're not dead. Nice."
+Burnout,backwild,2,"[Hazy] Dude, I heard a noise. It was me."
+Burnout,backwild,3,"[Mellow] Welcome back, man. Nature's a lot."
+Burnout,backwild,4,"[Drowsy] You were out there forever, dude. Or a minute."
+Burnout,shieldhit,1,"[Alarmed] Whoa. We're getting shot, dude."
+Burnout,shieldhit,2,"[Alert] Shields got hit, man."
+Burnout,shieldhit,3,[Alarmed] Dude. Lasers.
+Burnout,shieldhit,4,"[Alert] They're shooting us, man."
+Burnout,shieldhit,5,[Upset] Hey… not cool. Shields are hit.
+Burnout,shieldhit,6,"[Alert] Shields are taking it, dude."
+Burnout,shielddown,1,"[Alarmed] Shields are gone, man."
+Burnout,shielddown,2,"[Urgent, low] Shields are down, dude."
+Burnout,shielddown,3,[Alarmed] Whoa. No shields.
+Burnout,shielddown,4,"[Urgent, low] Shields just quit, man. Go."
+Burnout,shielddown,5,[Worried] Dude. We don't have shields.
+Burnout,shielddown,6,"[Urgent, low] No shields, man. Run."
+Burnout,hullhit,1,"[Alarmed] Dude, that hit the ship."
+Burnout,hullhit,2,"[Alert] Hull damage, man."
+Burnout,hullhit,3,[Worried] Whoa. Something fell off.
+Burnout,hullhit,4,"[Alert] They're hitting the hull, dude."
+Burnout,hullhit,5,"[Worried] That was a bad crunch, man."
+Burnout,hullhit,6,"[Upset] Ow. I live here, dude."
+Burnout,hullthreequarters,1,"[Alert] Dude, the hull's at seventy-five percent."
+Burnout,hullthreequarters,2,"[Hazy] Seventy-five percent hull. That's, like… a C."
+Burnout,hullthreequarters,3,"[Mellow] We've got seventy-five percent hull, dude."
+Burnout,hullhalf,1,[Worried] Uh… hull's at fifty percent.
+Burnout,hullhalf,2,"[Worried] Where'd half the hull go, man?"
+Burnout,hullhalf,3,[Hazy] Fifty percent hull. That's half a ship.
+Burnout,hullhalf,4,"[Serious] We're at fifty percent, man. Can we leave?"
+Burnout,hullquarter,1,"[Alarmed] Twenty-five percent hull, dude."
+Burnout,hullquarter,2,"[Urgent, low] Hull's at twenty-five percent, man. Go."
+Burnout,hullquarter,3,"[Alarmed] We're falling apart, dude."
+Burnout,hullquarter,4,"[Serious] I'm awake now, man. Get us out."
+Burnout,targeted,1,"[Alert] Dude, somebody's targeting us."
+Burnout,targeted,2,"[Hazy] Uh, we're being targeted, man."
+Burnout,targeted,3,"[Mellow] They're aiming at us, dude."
+Burnout,targeted,4,"[Alert] We've been targeted, man."
+Burnout,targeted,5,"[Hazy] Somebody's, like, looking at us."
+Burnout,missilelock,1,"[Mellow] We're missile locked, dude."
+Burnout,missilelock,2,"[Hazy] Uh, we're, like, missile locked."
+Burnout,missilelock,3,"[Alert] Missile lock, man."
+Burnout,missilelock,4,"[Mellow] They got a missile lock on us, dude."
+Burnout,missilelock,5,"[Hazy] Oh. That's a missile lock, man."
+Burnout,missile,1,"[Alarmed] Missile, dude!"
+Burnout,missile,2,"[Urgent] Missile, man. Missile."
+Burnout,missile,3,"[Urgent] Uh, missile. Missile coming."
+Burnout,missile,4,[Alarmed] Whoa. Dodge that missile.
+Burnout,missile,5,[Urgent] Dude. Flares. Missile.
+Burnout,missile,6,"[Alarmed] That's a missile, man!"
+Burnout,fuellow,1,"[Mellow] Hydrogen's, like… under twenty-five percent."
+Burnout,fuellow,2,"[Relaxed] Low on hydrogen, dude."
+Burnout,fuellow,3,"[Hazy] We're low on, like… the regular fuel. Hydrogen."
+Burnout,fuellow,4,[Drowsy] Hydrogen's low. I meant to tell you.
+Burnout,fuelcritical,1,"[Worried] Hydrogen's at ten percent, man."
+Burnout,fuelcritical,2,"[Serious] Ten percent hydrogen, dude. Gas. Now."
+Burnout,fuelcritical,3,[Hazy] We're about out of hydrogen. I am not pushing.
+Burnout,qfuellow,1,"[Mellow] Quantum fuel's, like… under twenty-five percent."
+Burnout,qfuellow,2,"[Relaxed] Low on quantum fuel, dude."
+Burnout,qfuellow,3,[Hazy] We're low on the other fuel. The zoomy one. Quantum.
+Burnout,qfuellow,4,"[Drowsy] Quantum's low, man. Stay close."
+Burnout,qfuelcritical,1,"[Worried] Uh, dude. Quantum fuel's at ten percent."
+Burnout,qfuelcritical,2,"[Serious] Ten percent quantum, dude. Fill up first."
+Burnout,qfuelcritical,3,"[Hazy] Quantum's almost gone. Guess we, like… live here."
+Burnout,foodlow,1,"[Relaxed] I could eat. You could too, man."
+Burnout,foodlow,2,"[Mellow] Your food's, like… under twenty-five percent."
+Burnout,foodlow,3,"[Hazy] Munchies, man."
+Burnout,foodlow,4,[Drowsy] Did we have dinner? Go have dinner.
+Burnout,foodlow,5,"[Relaxed] You're hungry, dude. Trust me, I know hungry."
+Burnout,foodcritical,1,"[Worried] Food's at ten percent, man. Eat."
+Burnout,foodcritical,2,"[Serious] You're starving, dude. Like, actually."
+Burnout,foodcritical,3,"[Serious] Eat anything, man. Anything."
+Burnout,waterlow,1,"[Relaxed] Drink something, man."
+Burnout,waterlow,2,"[Mellow] Your water's, like… under twenty-five percent."
+Burnout,waterlow,3,"[Hazy] Cottonmouth, man. Water."
+Burnout,waterlow,4,"[Drowsy] Dude. Water. It's, like… free."
+Burnout,waterlow,5,"[Relaxed] Hydrate, man. It helps everything."
+Burnout,watercritical,1,"[Worried] Dude, your water's at ten percent. Drink."
+Burnout,watercritical,2,"[Serious] You're a raisin, dude. Drink water."
+Burnout,watercritical,3,"[Serious] Water, man. Now."
+Burnout,oxygen,1,[Alarmed] Dude. You're losing air.
+Burnout,oxygen,2,"[Alert] Oxygen's dropping, man. Helmet."
+Burnout,oxygen,3,[Alarmed] Whoa. Your air's going down.
+Burnout,oxygen,4,"[Alert] Helmet, dude. Check your helmet."
+Burnout,oxygenfalling,1,[Alert] Dude. Helmet.
+Burnout,oxygenfalling,2,"[Worried] Still dropping, dude."
+Burnout,oxygenfalling,3,"[Urgent, low] Air, man."
+Burnout,oxygenfalling,4,[Worried] Dude. The helmet.
+Burnout,oxygenfalling,5,"[Urgent, low] Go get some air, dude."
+Burnout,oxygenfalling,6,"[Serious] Even I put mine on, man."
+Burnout,oxygenfalling,7,"[Urgent, low] Whoa, it's still dropping."
+Burnout,oxygenfalling,8,"[Worried] You're gonna pass out, dude."
+Burnout,oxygenfalling,9,"[Urgent, low] Helmet. Please, man."
+Burnout,oxygenfalling,10,[Serious] Dude. Focus. Air.
+Burnout,oxygencritical,1,[Alarmed] Dude. Oxygen's critical.
+Burnout,oxygencritical,2,[Serious] Dude. Stay awake.
+Burnout,oxygencritical,3,"[Worried] That's my thing, man. Don't you sleep."
+Burnout,oxygencritical,4,"[Alarmed] There's no air left, dude."
+Burnout,oxygencritical,5,"[Serious] Hey. Hey. Come back, man."
+Burnout,oxygenstable,1,"[Relieved sigh] Whew… oxygen's stable, man."
+Burnout,oxygenstable,2,"[Relieved] You're good, dude. Breathe."
+Burnout,oxygenstable,3,"[Mellow] Air's steady. Oh, man."
+Burnout,oxygenstable,4,"[Relieved chuckle] Heh… my heart, dude."
+Burnout,oxygenstable,5,[Relaxed] Okay… okay. We're chill again.
+Burnout,toohot,1,"[Alert] It's dangerously hot out here, man. Watch your suit."
+Burnout,toohot,2,"[Hazy] Dude, my face is melting. Yours too, probably."
+Burnout,toohot,3,"[Mellow] Way too hot, man. In and out."
+Burnout,toocold,1,"[Alert] It's dangerously cold out here, man. Watch your suit."
+Burnout,toocold,2,"[Hazy] So cold, dude. I can't feel my, like… anything."
+Burnout,toocold,3,"[Mellow] Too cold, man. Keep moving."
+Burnout,radiation,1,"[Alert] There's radiation here, man. Don't hang out."
+Burnout,radiation,2,"[Hazy] Dude. The air's, like… spicy. Radiation."
+Burnout,radiation,3,"[Mellow] That's radiation, man. We should not."
+Burnout,crimeone,1,"[Amused] CrimeStat one. Busted, dude."
+Burnout,crimeone,2,"[Mellow] That's a CrimeStat of one, man. It's cool."
+Burnout,crimeone,3,[Hazy] CrimeStat one. Was that us?
+Burnout,crimetwo,1,"[Mellow] CrimeStat two, man. Act normal."
+Burnout,crimetwo,2,"[Hazy] CrimeStat two. Dude, are they watching us?"
+Burnout,crimetwo,3,[Amused] CrimeStat two. Whoops.
+Burnout,crimethree,1,"[Worried] CrimeStat three. That's, like… a bounty, dude."
+Burnout,crimethree,2,[Hazy] Dude. Somebody's paying to find you.
+Burnout,crimethree,3,"[Mellow] CrimeStat three. Don't answer the door, man."
+Burnout,crimethree,4,"[Relaxed] Bounty's out, dude. Let's, like… lay low."
+Burnout,crimefour,1,"[Worried] CrimeStat four, man. I'm getting paranoid."
+Burnout,crimefour,2,"[Hazy] CrimeStat four. What did we do, dude?"
+Burnout,crimefour,3,"[Mellow] CrimeStat four. No cities, man."
+Burnout,crimefive,1,"[Alarmed] CrimeStat five, dude. Five."
+Burnout,crimefive,2,"[Worried] CrimeStat five, man. Everybody's coming."
+Burnout,crimefive,3,"[Hazy] CrimeStat five. That's, like… all of them."
+Burnout,crimefive,4,"[Mellow] CrimeStat five. Never met you, man. Kidding."
+Burnout,crimeclear,1,"[Relaxed] CrimeStat's gone, man."
+Burnout,crimeclear,2,"[Relieved sigh] Oh… we're clean, dude."
+Burnout,crimeclear,3,[Hazy] They forgot about it. So did I.
+Burnout,crimeclear,4,"[Mellow] All clear, man. Righteous."
+Burnout,undock,1,"[Drowsy] Undock? Dude… we just sat down. [short pause] [Amused] Heh. Okay, okay. Going."

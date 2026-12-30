@@ -41,7 +41,7 @@ BATCH = 0  # lines per paste file; 0 = one file per clip (set by a cast's cast.j
 TAG = re.compile(r"\[[^\]]*\]\s*")
 REPLIES = ("confirmed", "repeat", "unavailable", "aborted")
 CALLOUTS = tuple(MOMENTS)  # what the voice says about the game on its own
-SPECIAL = (UNDOCK,)  # replies to one command, for the guide voice only
+SPECIAL = (UNDOCK,)  # replies to one command
 CLIPS = REPLIES + CALLOUTS + SPECIAL
 AUDIO_EXT = (".mp3", ".wav", ".ogg", ".flac")
 BREAK = '<break time="1.5s" />'
@@ -238,15 +238,18 @@ def cmd_generate(args) -> None:
 
 NUMBERS = {
     "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "10": "ten",
-    "25": "twenty five", "50": "fifty", "75": "seventy five", "900": "nine hundred",
+    "25": "twenty five", "30": "thirty", "50": "fifty", "75": "seventy five", "900": "nine hundred",
     "%": "percent",
 }  # fmt: skip
 
 
 def spoken(text: str) -> list[str]:
     """The words as they sound, so "25%" and "twenty-five percent" match."""
+    text = text.lower().replace("’", "'")
+    text = re.sub(r"\b(?:[a-z]\.){2,}", lambda m: m[0].replace(".", "") + " ", text)  # E.T.A.
+    text = text.replace("crimestat", "crime stat").replace("alright", "all right")
     out = []
-    for w in re.findall(r"\d+|%|[a-z']+", text.lower().replace("’", "'")):
+    for w in re.findall(r"\d+|%|[a-z']+", text):
         out += NUMBERS.get(w, w).replace("'", "").split()
     return out
 
@@ -314,6 +317,33 @@ def drop_lead_noise(audio, rate: int):
     return pp.trim(audio[end - int(0.02 * rate) :], rate)
 
 
+def pick_gaps(gaps: list, joins: list[float], texts: list[str]) -> list:
+    """One pause for each join between two lines: long, and near where the words change.
+    Each is used once, in order, so a one-word line can't end up with no sound."""
+    near = 1.5  # the word times can be this far off
+    none = float("-inf")
+    best = [0.0] * (len(gaps) + 1)  # the joins so far, using only the first k pauses
+    picked = []
+    for join, text in zip(joins, texts, strict=False):
+        row, took = [none], [False]
+        for k, (a, b) in enumerate(gaps):
+            off = max(a - join, join - b, 0.0)
+            score = best[k] + (b - a) - 2 * off if off <= near else none
+            took.append(score > row[k])
+            row.append(max(score, row[k]))
+        if row[-1] == none:
+            sys.exit(f"There's no pause after this line, so nothing was written: {text}")
+        best = row
+        picked.append(took)
+    out, k = [], len(gaps)
+    for took in reversed(picked):
+        while not took[k]:
+            k -= 1
+        k -= 1
+        out.append(gaps[k])
+    return out[::-1]
+
+
 def split_on_words(audio, texts: list[str], words, rate: int) -> list:
     """Cut a take at the pause between each line's last word and the next line's first.
     Unlike the longest pauses, this holds up when a voice lingers inside a line."""
@@ -328,15 +358,9 @@ def split_on_words(audio, texts: list[str], words, rate: int) -> list:
         if len(hits) < max(1, len(line) * 0.6):
             sys.exit(f"Couldn't hear this line, so nothing was written: {text}")
         spans.append((hits[0], hits[-1]))
-    middle = [(s + e) / 2 for _w, s, e in words]
     gaps = [(a * pp.FRAME_S, b * pp.FRAME_S) for a, b in pp._gaps(audio, rate)]
-    cuts = []
-    for (_a, last), (first, _b), text in zip(spans, spans[1:], texts, strict=False):
-        between = [g for g in gaps if g[0] < middle[first] and g[1] > middle[last]]
-        if not between:
-            sys.exit(f"There's no pause after this line, so nothing was written: {text}")
-        a, b = max(between, key=lambda g: g[1] - g[0])
-        cuts.append(int((a + b) / 2 * rate))
+    joins = [(words[a[1]][2] + words[b[0]][1]) / 2 for a, b in zip(spans, spans[1:], strict=False)]
+    cuts = [int((a + b) / 2 * rate) for a, b in pick_gaps(gaps, joins, texts)]
     bounds = [0, *cuts, len(audio)]
     pieces = [audio[a:b] for a, b in zip(bounds, bounds[1:], strict=False)]
     return [drop_lead_noise(pp.trim(p, rate), rate) for p in pieces]
@@ -438,6 +462,8 @@ def cmd_import(args) -> None:
         dest = packs_dir / slug(pack + (" radio" if args.radio else ""))
         clips_out: dict[str, list] = {}
         for clip in CLIPS:
+            if args.add and (dest / f"{clip}.ogg").is_file():
+                continue
             expected = clips.get(clip, [])
             singles = _per_line(src, clip)
             batch_files = {p.stem.lower()[len(clip) :]: p for p in _batch_takes(src, clip)}
@@ -491,10 +517,12 @@ def cmd_import(args) -> None:
                         problems.append(f"{pack}/{clip}: no recording found")
                     continue
             clips_out[clip] = [pp.process(t, radio_filter=args.radio) for t in takes]
-        if not clips_out.get("confirmed") or not clips_out.get("repeat"):
+        if args.add and not clips_out:
+            continue
+        if not args.add and not (clips_out.get("confirmed") and clips_out.get("repeat")):
             problems.append(f"{pack}: needs at least confirmed and repeat; skipped")
             continue
-        if dest.exists():
+        if dest.exists() and not args.add:
             for old in (*dest.glob("*.wav"), *dest.glob("*.ogg")):
                 old.unlink()
         for clip, audios in clips_out.items():
@@ -511,6 +539,9 @@ def cmd_import(args) -> None:
                 made += 1
         name = pack + (" (Radio)" if args.radio else "")
         captions = {}
+        if args.add and (dest / "pack.json").is_file():
+            was = json.loads((dest / "pack.json").read_text(encoding="utf-8"))
+            captions = was.get("captions", {})
         for clip, audios in clips_out.items():
             texts = [t for _, t in clips.get(clip, [])]
             if len(texts) == len(audios):  # only when every line lined up
@@ -574,7 +605,9 @@ WHEN = {
     "hullthreequarters": "Hull falls to 75%",
     "hullhalf": "Hull falls to 50%",
     "hullquarter": "Hull falls to 25%",
-    "missile": "The ship warns of a missile",
+    "targeted": "Someone targets the ship. Once, until it's been clear for 30 seconds",
+    "missilelock": "Someone has a missile lock on the ship",
+    "missile": "A missile is in the air, every 6 seconds",
     "fuellow": "Hydrogen falls to 25%",
     "fuelcritical": "Hydrogen falls to 10%",
     "qfuellow": "Quantum fuel falls to 25%",
@@ -639,12 +672,11 @@ def record_text(ideas: str = "") -> str:
     )
     out += head + "".join(row(c) for c in REPLIES)
     out += (
-        "\n## Callouts\n\nWhat a voice says on its own as you play. Only the guide voice "
-        "(`GUIDE_VOICE` in `dudecmd/telemetry/callouts.py`) makes them for now, so open that up "
-        "when a second voice has them. Three lines or more of each keeps them fresh.\n\n"
+        "\n## Callouts\n\nWhat a voice says on its own as you play. A voice speaks up "
+        "about whatever it has lines for. Three lines or more of each keeps them fresh.\n\n"
     )
     out += head + "".join(row(c) for c in CALLOUTS)
-    out += "\n## Special Replies\n\nSaid to one command, by the guide voice only. "
+    out += "\n## Special Replies\n\nSaid to one command. "
     out += "One line is enough.\n\n"
     out += head + "".join(row(c) for c in SPECIAL)
     out += "\n## Still to Record\n\n"
@@ -655,6 +687,8 @@ def record_text(ideas: str = "") -> str:
             if missing == [*CALLOUTS, *SPECIAL]:
                 names = "every callout and special reply"
             out += f"- **{v}:** {names}\n"
+    if out.endswith("Still to Record\n\n"):
+        out += "Nothing right now.\n"
     return out + "\n" + IDEAS + (ideas or "\nTypes of line to consider next.\n")
 
 
@@ -681,6 +715,9 @@ def main() -> None:
     c.add_argument("--new", action="store_true", help="it's a recording of new.txt")
     sub.add_parser("record", help="update docs/VOICE_LINES.md, the list of every line type")
     i = sub.add_parser("import", help="build voice packs from voice-lines/recordings")
+    i.add_argument(
+        "--add", action="store_true", help="only add kinds of line a pack doesn't have yet"
+    )
     i.add_argument("--radio", action="store_true", help="add a light radio filter")
     i.add_argument("--recordings", help=f"read from here instead of {REC_DIR}")
     i.add_argument("--out", help=f"write packs here instead of {PACKS_DIR}")
