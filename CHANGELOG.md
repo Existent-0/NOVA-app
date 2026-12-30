@@ -2,15 +2,21 @@
 
 What's new in each version of NOVA, newest first.
 
-## Unreleased
+## 0.16.6 · December 29, 2026
+
+Mining Signatures no longer skips scans near other HUD numbers, and the command overlay no longer gets stuck on screen.
+
+### Highlights
+
+- **Mining Signatures shows more of your scans.** It used to skip a scan value close to another number on your HUD, like the compass or the pitch ladder. With the Advanced HUD on, that covered much of the middle of the screen.
+- **The command overlay no longer gets stuck on screen.** It could stay up if you muted while talking, tapped push-to-talk while voice commands were paused, or a command failed.
+- **See why a scan isn't showing.** The new **Mining Signatures** line in **Diagnostics › Game Link** shows the last value NOVA read, a number it doesn't know, or what's stopping it from reading the screen.
 
 ### Fixes
 
-- **Mining Signatures works with the Advanced HUD.** It skipped a scan value that was close to the compass, the pitch ladder, or another HUD number. It also looks further to each side on 16:9 screens.
-- **Mining Signatures works on slower PCs.** If reading the screen took more than 3 seconds, a value never showed.
-- **Mining Signatures keeps up better on 4K screens** when the value moves.
-- **Mining Signatures tells you when it can't read the screen.** Its line in **Diagnostics › Game Link** says what went wrong, the last value it read, or a number it doesn't know.
-- **The command overlay no longer stays on screen.** It could get stuck if you muted while talking, tapped push-to-talk while voice commands were paused, or a command failed.
+- Mining Signatures looks further to each side on 16:9 screens.
+- On slower PCs, where reading the screen could take more than 3 seconds, a scan value never showed.
+- On 4K screens, a scan value that moved was missed too easily.
 
 ## 0.16.5 · December 29, 2026
 
