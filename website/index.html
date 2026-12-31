@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA: Free Voice Commands for Star Citizen</title>
+<meta name="claude:search" content="An infographic overview of NOVA, a free, open-source voice command and overlay app for Star Citizen. It shows how a command runs, a flight told through spoken callouts, the overlays, live macro pad readings, voices, keybind tools, a full feature list, and how to install it. Dark violet page with game scenes; pictures open larger when clicked.">
+<meta name="description" content="Control Star Citizen with your voice. NOVA is a free, open-source app for Windows and Linux with voice commands, overlays for hauling, mining, and prices, and keybind and HOTAS setup.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://existent-0.github.io/NOVA-app/">
+<meta property="og:url" content="https://existent-0.github.io/NOVA-app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NOVA: free voice commands for Star Citizen">
+<meta property="og:description" content="Control Star Citizen with your voice. Free and open source, with overlays for hauling, mining, and prices.">
+<meta property="og:image" content="https://raw.githubusercontent.com/Existent-0/NOVA-app/main/docs/images/brand/social-card-1200x630.png">
+<meta property="og:site_name" content="NOVA">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NOVA, voice commands for Star Citizen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e0c14">
+<link rel="icon" href="images/nova-logo.webp">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "@id": "https://existent-0.github.io/NOVA-app/#app", "name": "NOVA", "alternateName": ["Neural Onboard Voice Assistant", "NOVA for Star Citizen"], "url": "https://existent-0.github.io/NOVA-app/", "description": "Free, open-source voice commands and overlays for Star Citizen on Windows and Linux.", "applicationCategory": "GameApplication", "operatingSystem": "Windows 10, Windows 11, Linux", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://github.com/Existent-0/NOVA-app/releases/latest", "license": "https://opensource.org/license/mit", "sameAs": ["https://github.com/Existent-0/NOVA-app"], "image": "https://existent-0.github.io/NOVA-app/images/nova-star-citizen-voice-commands.webp", "screenshot": ["https://existent-0.github.io/NOVA-app/images/star-citizen-voice-commands-list.webp", "https://existent-0.github.io/NOVA-app/images/star-citizen-contract-board-hauling-route.webp", "https://existent-0.github.io/NOVA-app/images/star-citizen-mining-signature-overlay.webp", "https://existent-0.github.io/NOVA-app/images/star-citizen-uex-price-lookup.webp", "https://existent-0.github.io/NOVA-app/images/star-citizen-keybind-builder.webp"], "featureList": ["Voice commands from your own Star Citizen keybinds", "Spoken callouts from game telemetry", "Contract Board with hauling route planning", "Mining signature overlay", "UEX price lookup", "Keybind Builder and HOTAS setup guide", "Stream Deck and Stream Dock plug-ins"], "author": {"@type": "Person", "name": "Existent_0"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is NOVA free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. NOVA is free and open source under the MIT License, with no account, no ads, and no paid tiers."}}, {"@type": "Question", "name": "Does it work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Speech recognition runs on your own PC, so voice commands don't need a cloud service. UEX prices and updates need the internet."}}, {"@type": "Question", "name": "Will it change my Star Citizen keybinds?", "acceptedAnswer": {"@type": "Answer", "text": "Not unless you ask it to. NOVA reads the binds you already have. The Keybind Builder and Suggest a Keybind can change them, and NOVA saves a backup first."}}, {"@type": "Question", "name": "Does it work with a joystick or HOTAS?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can use a stick button for push-to-talk. Voice commands press keyboard and mouse binds, so an action that's only on your stick needs a keyboard bind too."}}, {"@type": "Question", "name": "Does NOVA run on Linux?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as an AppImage next to Star Citizen in Wine or Proton. Linux support is best effort for now. Macro pad plug-ins are only for Windows."}}, {"@type": "Question", "name": "Why don't the overlays show?", "acceptedAnswer": {"@type": "Answer", "text": "Star Citizen has to be in Borderless or Windowed mode. Exclusive Fullscreen hides them."}}]}]}
+</script>
+<style>
+@font-face{font-family:Saira;font-weight:700;font-display:swap;src:url(fonts/SairaSemiCondensed-Bold.woff2)}
+@font-face{font-family:Lato;font-weight:400;font-display:swap;src:url(fonts/Lato-Regular.woff2)}
+@font-face{font-family:Lato;font-weight:700;font-display:swap;src:url(fonts/Lato-Bold.woff2)}
+:root{--bg:#0e0c14;--panel:#17141f;--raise:#221d2e;--line:#3a3150;--ink:#ece8f4;--dim:#b3abc4;--violet:#4a2788;--lilac:#bfa2f2;--hot:#ff7a66;--ok:#5fd0a6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:17px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Saira,Lato,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}
+p{margin:0}a{color:var(--lilac)}img{display:block;max-width:100%}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.band>*{max-width:1240px;margin-inline:auto}
+.lead{color:var(--dim);max-width:1240px;margin-top:12px}.lead span{display:block;max-width:66ch}
+.violet{background:var(--violet)}.violet .lead{color:#e0d4f8}
+.panel{background:var(--panel)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+
+.hero img{width:100%;height:auto}
+.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 56px;align-items:center}
+.intro p{font-size:19px;margin-top:14px;color:var(--dim)}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--ink);color:#1b1230}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--lilac)}
+.go small{flex-basis:100%;font-size:15px;color:var(--dim)}
+
+.run{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}
+.run li{position:relative}
+.run .see{height:118px;display:grid;place-items:center;border-radius:14px;background:var(--panel);margin-bottom:16px;font-family:Saira,sans-serif;font-size:24px;text-align:center;padding:8px}
+.run li+li::before{content:"";position:absolute;left:-27px;top:50px;width:16px;height:16px;border:solid var(--lilac);border-width:3px 3px 0 0;transform:rotate(45deg)}
+.run p{color:var(--dim);margin-top:6px}
+.wave{display:flex;align-items:center;gap:5px;height:64px}.wave i{width:6px;border-radius:3px;background:var(--lilac)}
+kbd{font:700 34px Saira,sans-serif;display:grid;place-items:center;width:66px;height:62px;border-radius:12px;background:var(--ink);color:#1b1230;box-shadow:0 6px 0 #8d7fb0}
+.yes{color:var(--ok)}
+
+.trip{list-style:none;padding:0;margin-top:44px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.trip li{position:relative;padding-top:44px}
+.trip li::before{content:"";position:absolute;top:11px;left:0;right:-20px;height:4px;background:var(--lilac)}
+.trip li:last-child::before{right:0}
+.trip li::after{content:"";position:absolute;top:0;left:0;width:26px;height:26px;border-radius:50%;background:var(--ink);border:6px solid var(--violet);box-shadow:0 0 0 3px var(--ink)}
+.trip .bad::after{background:var(--hot);box-shadow:0 0 0 3px var(--hot)}
+.trip q{display:block;margin-top:10px;padding:12px 14px;border-radius:12px;background:#2c1557;font-size:16px;line-height:1.4}
+.trip .bad q{background:var(--hot);color:#2a0a05;font-weight:700}
+.kinds{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none;margin-top:36px}
+.kinds li{padding:7px 14px;border-radius:99px;background:#2c1557}
+.note{margin-top:26px;color:#e0d4f8;font-size:16px}
+
+.scenes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 24px;margin-top:36px}
+figure{margin:0;grid-column:span 2}figure.w{grid-column:span 3}
+figure button{all:unset;display:block;width:100%;cursor:zoom-in;border-radius:12px;overflow:hidden}
+figure img{width:100%;height:auto}
+figcaption{margin-top:12px;color:var(--dim)}figcaption h3{color:var(--ink);margin-bottom:4px}
+
+.pad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px 64px;align-items:center}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:22px;border-radius:26px;background:#050409}
+.key{aspect-ratio:1;border-radius:14px;background:var(--raise);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;font-size:14px;line-height:1.15;color:var(--dim);padding:6px}
+.key b{font:700 clamp(18px,2.3vw,28px)/1 Saira,sans-serif;color:var(--ink)}
+.key.g b{color:var(--ok)}.key.r{background:var(--hot);color:#2a0a05}.key.r b{color:#2a0a05}
+.key i{width:64%;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--c,var(--lilac)) var(--v),#0e0c14 var(--v))}
+.pad small{display:block;margin-top:12px;font-size:14px;color:var(--dim)}
+.pad ul{margin:20px 0 0;padding-left:20px}.pad li{margin:8px 0}
+
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.nums .big{font-size:clamp(48px,7vw,84px);line-height:.95}.nums p{margin-top:8px;color:#e0d4f8}
+
+.cast{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 24px;margin:36px auto 0;padding:0;list-style:none}
+.cast p{color:var(--dim);font-size:16px;margin-top:4px}
+.cast .on h3{color:var(--lilac)}
+
+.all{columns:3;column-gap:48px;margin-top:36px}
+.all section{break-inside:avoid;margin-bottom:34px}
+.all h3{color:var(--lilac)}.all ul{margin:10px 0 0;padding:0;list-style:none}.all li{padding:7px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.4}
+
+.start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px;padding:0;list-style:none}
+.start p{color:#e0d4f8;margin-top:8px}.start .btn{margin-top:18px}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;margin-top:36px}.faq p{color:var(--dim);margin-top:8px}
+.path{margin-top:36px;padding:22px 24px;border-radius:14px;background:#2c1557}
+footer{font-size:15px;color:var(--dim)}footer p+p{margin-top:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 28px;margin-bottom:22px;font-size:17px}footer nav a{padding:10px 0}
+
+dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog::backdrop{background:#050409ee}
+dialog img{max-width:96vw;max-height:84vh;border-radius:10px}
+dialog button{display:block;margin:12px auto 0;min-height:44px;padding:0 18px;border:0;border-radius:10px;font:700 16px Lato,sans-serif;background:var(--ink);color:#1b1230;cursor:pointer}
+
+@media(max-width:980px){
+.intro,.pad{grid-template-columns:minmax(0,1fr)}
+.run{grid-template-columns:repeat(2,minmax(0,1fr))}.run li:nth-child(3)::before{display:none}
+.trip{grid-template-columns:minmax(0,1fr);gap:0}.trip li{padding:0 0 26px 46px}
+.trip li::before,.trip li:last-child::before{top:12px;bottom:-12px;left:11px;right:auto;width:4px;height:auto}.trip li:last-child::before{display:none}
+.trip q{display:inline-block}
+figure,figure.w{grid-column:span 3}.cast{grid-template-columns:repeat(3,minmax(0,1fr))}.all{columns:2}}
+@media(max-width:620px){
+.run,.start,.all,.faq{grid-template-columns:minmax(0,1fr);columns:1}.run{gap:44px}
+.run li+li::before,.run li:nth-child(3)::before{display:block;left:calc(50% - 8px);top:-34px;transform:rotate(135deg)}
+figure,figure.w{grid-column:1/-1}.nums,.cast{grid-template-columns:repeat(2,minmax(0,1fr))}
+.keys{gap:8px;padding:12px;border-radius:18px}.key{font-size:13px;gap:4px;padding:3px}.key b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<picture><source media="(max-width:700px)" srcset="images/nova-star-citizen-voice-commands.webp"><img src="images/nova-star-citizen-voice-assistant.webp" width="2000" height="667" fetchpriority="high" alt="NOVA, Neural Onboard Voice Assistant: a black hole logo over a dust storm with a ship flying in"></picture>
+</header>
+
+<main>
+<div class="band panel" style="padding-block:clamp(32px,4vw,56px)"><div class="intro">
+<div><h1>Free voice commands for Star Citizen</h1>
+<p>Hold a key, say what you want, and NOVA presses the right keybind. It also puts your contracts, mining scans, and prices over the game, and reads the game live.</p></div>
+<div class="go"><a class="btn" href="https://github.com/Existent-0/NOVA-app/releases/latest">Download NOVA</a><a class="btn alt" href="https://discord.gg/bW486EkgCq">Join the Discord</a>
+<small>Windows 10 and 11, or Linux. Open source, no account, no ads, no paid tiers.</small></div>
+</div></div>
+
+<section class="band"><h2>How voice commands work in Star Citizen</h2>
+<p class="lead"><span>NOVA reads your keybinds from the game, so there's nothing to rebind. Speech recognition runs on your own PC and works offline.</span></p>
+<ol class="run">
+<li><div class="see">“landing gear”</div><h3>You say it</h3><p>Hold push-to-talk, use Open Mic, or start with “NOVA”.</p></li>
+<li><div class="see"><span class="wave" aria-hidden="true"><i style="height:30%"></i><i style="height:62%"></i><i style="height:100%"></i><i style="height:48%"></i><i style="height:82%"></i><i style="height:36%"></i><i style="height:70%"></i><i style="height:92%"></i><i style="height:44%"></i><i style="height:24%"></i></span></div><h3>NOVA finds the action</h3><p>Matching forgives small slips, and you can make it stricter.</p></li>
+<li><div class="see"><kbd>N</kbd></div><h3>It presses your bind</h3><p>Whatever key you use. Change it in the game and NOVA keeps up.</p></li>
+<li><div class="see"><span><span class="yes">✓</span> Landing Gear</span></div><h3>You see and hear it</h3><p>A small overlay shows the result, and a voice answers.</p></li>
+</ol></section>
+
+<section class="band violet"><h2>Spoken callouts as you fly</h2>
+<p class="lead"><span>With Star Citizen 5.0's telemetry on, the C-H4L voice watches your ship and speaks up on its own. Here's one flight, in lines it really says.</span></p>
+<ol class="trip">
+<li><h3>Take the controls</h3><q>Good evening, Captain. The ship is yours.</q></li>
+<li><h3>In quantum</h3><q>One minute to arrival, Captain.</q></li>
+<li><h3>Arrive</h3><q>We have arrived, Captain.</q></li>
+<li class="bad"><h3>Get hit</h3><q>Shields are taking damage, Captain.</q></li>
+<li class="bad"><h3>It gets worse</h3><q>Missile incoming, Captain.</q></li>
+<li><h3>Touch down</h3><q>We've landed. The hull is damaged, Captain. This is a good place to repair it.</q></li>
+</ol>
+<ul class="kinds" aria-label="Everything C-H4L calls out"><li>Quantum travel</li><li>Landing</li><li>Shields</li><li>Hull damage</li><li>Missiles</li><li>Low fuel</li><li>Food and water</li><li>Falling oxygen</li><li>Repairs and refueling</li><li>Extreme heat and cold</li><li>Radiation</li><li>CrimeStat</li><li>Greetings</li></ul>
+<p class="note">Callouts are experimental, and only C-H4L makes them for now. Each one has its own switch.</p></section>
+
+<section class="band"><h2>Overlays for hauling, mining, and trading</h2>
+<p class="lead"><span>Overlays leave your keys with the game while you fly. Move them, fade them, and save your layout. Click a picture to see it larger.</span></p>
+<div class="scenes">
+<figure class="w"><button><img loading="lazy" width="1280" height="720" srcset="images/star-citizen-contract-board-hauling-route-800.webp 800w, images/star-citizen-contract-board-hauling-route.webp 1600w" sizes="(max-width:620px) 92vw, 46vw" src="images/star-citizen-contract-board-hauling-route.webp" alt="The Contract Board planning stops, over ships flying at night"></button><figcaption><h3>Contract Board</h3>Every stop from every contract in one order, with the time and distance for the run. Say “next stop” to see where to go.</figcaption></figure>
+<figure class="w"><button><img loading="lazy" width="1280" height="720" srcset="images/star-citizen-mining-signature-overlay-800.webp 800w, images/star-citizen-mining-signature-overlay.webp 1600w" sizes="(max-width:620px) 92vw, 46vw" src="images/star-citizen-mining-signature-overlay.webp" alt="A mining laser on a rock, with NOVA showing Ice times 6, signature 25,800"></button><figcaption><h3>Mining Signatures</h3>Reads the scan and says what's in it, and how many rocks.</figcaption></figure>
+<figure><button><img loading="lazy" width="1280" height="720" srcset="images/star-citizen-uex-price-lookup-800.webp 800w, images/star-citizen-uex-price-lookup.webp 1600w" sizes="(max-width:620px) 92vw, 46vw" src="images/star-citizen-uex-price-lookup.webp" alt="UEX Lookup showing quantainium prices over the game"></button><figcaption><h3>UEX Lookup</h3>Where to buy and sell commodities, items, and ships. Ask “price check quantainium”.</figcaption></figure>
+<figure><button><img loading="lazy" width="1280" height="720" srcset="images/star-citizen-notes-overlay-800.webp 800w, images/star-citizen-notes-overlay.webp 1600w" sizes="(max-width:620px) 92vw, 46vw" src="images/star-citizen-notes-overlay.webp" alt="A checklist note over a sunset in the game"></button><figcaption><h3>Notes</h3>Routes, prices, and checklists. Say “note” to add a line.</figcaption></figure>
+<figure><button><img loading="lazy" width="1280" height="720" srcset="images/star-citizen-voice-command-overlay-800.webp 800w, images/star-citizen-voice-command-overlay.webp 1600w" sizes="(max-width:620px) 92vw, 46vw" src="images/star-citizen-voice-command-overlay.webp" alt="The Command Overlay confirming flight ready during a battle"></button><figcaption><h3>Command Overlay</h3>What NOVA heard, and whether it worked.</figcaption></figure>
+</div></section>
+
+<section class="band panel"><div class="pad"><div><h2>Star Citizen on your Stream Deck</h2>
+<p class="lead"><span>Plug-ins for Elgato Stream Deck and VSD Stream Dock, on Windows. Live Status keys change as the game does.</span></p>
+<ul><li>Keys for any keybind, Sequence, or overlay</li><li>Each key gets its own symbol and name</li><li>Keybind and Sequence keys work even while NOVA is closed</li></ul></div>
+<div><div class="keys" role="img" aria-label="Example Live Status keys: quantum time, shields, hull, hydrogen, quantum fuel, decoys, noise, oxygen, food, water, contract time, and a landing gear key">
+<div class="key"><b>2:48</b>Quantum</div>
+<div class="key g"><b>100%</b><i style="--v:100%;--c:var(--ok)"></i>Shields</div>
+<div class="key g"><b>92%</b><i style="--v:92%;--c:var(--ok)"></i>Hull</div>
+<div class="key"><b>64%</b><i style="--v:64%"></i>Hydrogen</div>
+<div class="key"><b>71%</b><i style="--v:71%"></i>Qt Fuel</div>
+<div class="key"><b>24</b>Decoys</div>
+<div class="key"><b>6</b>Noise</div>
+<div class="key r"><b>18%</b><i style="--v:18%;--c:#2a0a05"></i>Oxygen</div>
+<div class="key"><b>80%</b><i style="--v:80%"></i>Food</div>
+<div class="key"><b>55%</b><i style="--v:55%"></i>Water</div>
+<div class="key"><b>31:20</b>Contract</div>
+<div class="key"><b>Gear</b>Keybind</div>
+</div><small>Drawing with example readings.</small></div></div></section>
+
+<section class="band"><h2>Keybind and HOTAS setup</h2>
+<p class="lead"><span>Binds and sticks are the confusing part of getting started, so NOVA walks you through them. NOVA saves a backup before it changes any bind.</span></p>
+<div class="scenes">
+<figure class="w"><button><img loading="lazy" width="1280" height="720" srcset="images/star-citizen-voice-commands-list-800.webp 800w, images/star-citizen-voice-commands-list.webp 1600w" sizes="(max-width:620px) 92vw, 46vw" src="images/star-citizen-voice-commands-list.webp" alt="The Commands page listing actions, keybinds, and spoken commands"></button><figcaption><h3>Commands</h3>Give any action in the game as many phrases as you like.</figcaption></figure>
+<figure class="w"><button><img loading="lazy" width="1280" height="720" srcset="images/star-citizen-command-sequences-800.webp 800w, images/star-citizen-command-sequences.webp 1600w" sizes="(max-width:620px) 92vw, 46vw" src="images/star-citizen-command-sequences.webp" alt="The Sequence Editor with the steps of combat ready"></button><figcaption><h3>Sequences</h3>Chain up to 30 actions under one command. Build them step by step, or press Record.</figcaption></figure>
+<figure class="w"><button><img loading="lazy" width="1280" height="720" srcset="images/star-citizen-keybind-builder-800.webp 800w, images/star-citizen-keybind-builder.webp 1600w" sizes="(max-width:620px) 92vw, 46vw" src="images/star-citizen-keybind-builder.webp" alt="The Keybind Builder on its ship combat page"></button><figcaption><h3>Keybind Builder (Beta)</h3>Goes through every bind a page at a time, and shows each change before it saves.</figcaption></figure>
+<figure class="w"><button><img loading="lazy" width="1280" height="720" srcset="images/star-citizen-hotas-stick-setup-800.webp 800w, images/star-citizen-hotas-stick-setup.webp 1600w" sizes="(max-width:620px) 92vw, 46vw" src="images/star-citizen-hotas-stick-setup.webp" alt="The Stick Setup Guide making a starter profile"></button><figcaption><h3>Stick Setup Guide (Beta)</h3>Walks you through Joystick Gremlin, vJoy, and HidHide, so every stick button gets a second job.</figcaption></figure>
+</div></section>
+
+<section class="band violet"><div class="nums">
+<div><div class="big">$0</div><p>Free, and always will be</p></div>
+<div><div class="big">3</div><p>ways to talk: Push-to-Talk, Open Mic, Voice Activated</p></div>
+<div><div class="big">11</div><p>live readings for your macro pad</p></div>
+<div><div class="big">30</div><p>actions in one Sequence</p></div>
+</div></section>
+
+<section class="band"><h2>Ten voices to answer you</h2>
+<p class="lead"><span>Or pick Beeps, Cockpit, or Radio tones, or make a voice from your own recordings.</span></p>
+<ul class="cast">
+<li class="on"><h3>C-H4L</h3><p>A serene ship's computer. Makes callouts too.</p></li>
+<li><h3>Vanguard</h3><p>A deep, heavy warrior's voice.</p></li>
+<li><h3>Jeeves</h3><p>A refined English gentleman, quietly witty.</p></li>
+<li><h3>Duchess</h3><p>A warm English lady with a dry sense of humor.</p></li>
+<li><h3>Officer</h3><p>Crisp and composed. Keeps it short.</p></li>
+<li><h3>Tactical</h3><p>Clipped radio talk. Copy, roger, out.</p></li>
+<li><h3>Joe</h3><p>An everyday guy. Says it and moves on.</p></li>
+<li><h3>Driftwood</h3><p>A laid-back stoner, never in a hurry.</p></li>
+<li><h3>Haze</h3><p>Dreamy, giggly, and happy to help, eventually.</p></li>
+<li><h3>Burnout</h3><p>Sleepy, and never worked up.</p></li>
+</ul></section>
+
+<section class="band panel"><h2>Everything else it does</h2>
+<div class="all">
+<section><h3>Voice</h3><ul><li>Push-to-talk on a key, mouse button, or joystick button</li><li>A speed test picks the right speech model for your PC</li><li>Risky actions like Self Destruct can ask you to say “confirm”</li><li>Test Mode, to practice without sending keys</li><li>A different reply for any single command</li></ul></section>
+<section><h3>Keybinds</h3><ul><li>Imports every action, in your game's language</li><li>Commands follow the action, so they survive a rebind</li><li>Knows taps from holds</li><li>Suggest a Keybind finds a free combo</li></ul></section>
+<section><h3>Joysticks and HOTAS</h3><ul><li>Make a Starter Profile for your own sticks</li><li>Match the Profile to Your Sticks, for one made on another PC</li><li>Which Button Is Which, to see every press</li></ul></section>
+<section><h3>Sequences</h3><ul><li>Adjust every hold and wait</li><li>Click Text and Wait for Text on screen</li><li>Folders, and sharing with friends</li></ul></section>
+<section><h3>From the game</h3><ul><li>Location shows where you are as you arrive, with the stardate</li><li>Mining Signatures knows when you're scanning</li><li>UEX Lookup starts on the system you're in, and names better prices elsewhere</li><li>Exact cargo amounts read from your mobiGlas</li><li>Can keep MrKraken's StarStrings up to date</li></ul></section>
+<section><h3>Day to day</h3><ul><li>Guided setup, tours, and a full guide on F1</li><li>Quick Search with Ctrl+K</li><li>Undo and Redo for your commands and Sequences</li><li>Diagnostics shows what it heard and what it matched</li><li>Command sets to keep, swap, and share</li><li>Signed updates with one-click rollback, on Windows</li></ul></section>
+<section><h3>Accessibility</h3><ul><li>Interface scale and larger text</li><li>High contrast and reduced motion</li><li>Captions and a visual-only mode</li><li>Screen reader labels and full keyboard control</li></ul></section>
+</div></section>
+
+<section class="band"><h2>Common questions</h2>
+<div class="faq">
+<div><h3>Is NOVA free?</h3><p>Yes. NOVA is free and open source under the MIT License, with no account, no ads, and no paid tiers.</p></div>
+<div><h3>Does it work offline?</h3><p>Speech recognition runs on your own PC, so voice commands don't need a cloud service. UEX prices and updates need the internet.</p></div>
+<div><h3>Will it change my Star Citizen keybinds?</h3><p>Not unless you ask it to. NOVA reads the binds you already have. The Keybind Builder and Suggest a Keybind can change them, and NOVA saves a backup first.</p></div>
+<div><h3>Does it work with a joystick or HOTAS?</h3><p>Yes. You can use a stick button for push-to-talk. Voice commands press keyboard and mouse binds, so an action that's only on your stick needs a keyboard bind too.</p></div>
+<div><h3>Does NOVA run on Linux?</h3><p>Yes, as an AppImage next to Star Citizen in Wine or Proton. Linux support is best effort for now. Macro pad plug-ins are only for Windows.</p></div>
+<div><h3>Why don't the overlays show?</h3><p>Star Citizen has to be in Borderless or Windowed mode. Exclusive Fullscreen hides them.</p></div>
+</div></section>
+
+<section class="band violet"><h2>Install NOVA</h2>
+<ol class="start">
+<li><h3>Download it</h3><p>An installer for Windows, or an AppImage for Linux. Each release page has checksums and VirusTotal scans.</p></li>
+<li><h3>Run the setup</h3><p>Pick your game folder, microphone, push-to-talk key, and voice. Windows may warn that the app isn't signed: click More info, then Run anyway.</p></li>
+<li><h3>Talk to your ship</h3><p>Play in Borderless or Windowed mode so the overlays can show. Then hold your key and say “landing gear”.</p></li>
+</ol>
+<div class="path"><h3>Turn on Game Telemetry</h3><p style="margin-top:8px">Callouts, Live Status, and Location need it. In Star Citizen, open <b>Options › Comms, FOIP, VR &amp; Head Tracking</b>, scroll near the bottom to <b>Game Telemetry</b>, and set it to <b>Yes</b>.</p></div>
+<p style="margin-top:28px"><a class="btn" href="https://github.com/Existent-0/NOVA-app/releases/latest">Download NOVA</a></p></section>
+</main>
+
+<footer class="band"><nav aria-label="Links"><a href="https://github.com/Existent-0/NOVA-app">GitHub</a><a href="https://github.com/Existent-0/NOVA-app/blob/main/docs/FEATURES.md">Full feature list</a><a href="https://discord.gg/bW486EkgCq">Discord</a><a href="https://github.com/Existent-0/NOVA-app/blob/main/docs/PRIVACY_POLICY.md">Privacy policy</a><a href="https://ko-fi.com/existent_0">Ko-fi</a></nav>
+<p>Linux support is best effort for now. UEX prices are reported by players and can be out of date. Character voices were generated with ElevenLabs.</p>
+<p>NOVA is an unofficial fan-made tool. It isn't affiliated with, endorsed by, or supported by Cloud Imperium Games or Roberts Space Industries. Star Citizen® is a trademark of Cloud Imperium Rights LLC. NOVA is free under the MIT License.</p></footer>
+
+<dialog id="view" aria-label="Larger picture"><img alt=""><button>Close</button></dialog>
+<script>
+{
+const view=document.getElementById('view'),big=view.querySelector('img');
+for(const b of document.querySelectorAll('figure button'))b.addEventListener('click',()=>{const i=b.querySelector('img');big.src=i.src;big.alt=i.alt;view.showModal()});
+view.addEventListener('click',()=>view.close());
+}
+</script>
+</body>
+</html>
