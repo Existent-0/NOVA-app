@@ -473,9 +473,9 @@ class TryPage(_Page):
         self.sliders: dict[str, QSlider] = {}
         row = QHBoxLayout()
         for name, text, lo, hi in (
-            ("left_right", "Left and right", 0.3, 1.5),
-            ("up", "Up", 0.3, 1.5),
-            ("down", "Down", 0.3, 1.5),
+            ("left_right", "Look left and right", 0.3, 1.5),
+            ("up", "Look up", 0.3, 1.5),
+            ("down", "Look down", 0.3, 1.5),
         ):
             col = QVBoxLayout()
             col.addWidget(label(text, "rowHint"))

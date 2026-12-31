@@ -255,7 +255,9 @@ def run(
                 # The camera stays ready, so switching back on is instant.
                 p.output.set(0.0, 0.0, 0.0, track.frame_seconds)
                 face, box, cover.retake = None, None, True
-                status.update(state=PAUSED, view=(0.0, 0.0, 0.0), source="", resting=False)
+                status.update(
+                    state=PAUSED, view=(0.0, 0.0, 0.0), lean=0.0, source="", resting=False
+                )
                 status.pop("picture", None)
                 pictures += 1
                 if now - last_report >= report_every:
@@ -289,7 +291,13 @@ def run(
             read_far = None
             if p.far is not None and far_box is not None and not rested:
                 read_far = lambda f=frame, b=far_box: p.far.read(f, b)  # noqa: E731
-            r = track.frame(t, face.rotation if face is not None else None, read_far, covered)
+            r = track.frame(
+                t,
+                face.rotation if face is not None else None,
+                read_far,
+                covered,
+                face.distance if face is not None else None,
+            )
 
             if r.source != tracker.NONE:
                 seen_t = t
@@ -299,14 +307,15 @@ def run(
                 box, cover.retake = face.box, False
             if r.state != tracker.FINDING_CENTER:
                 view = (0.0, 0.0, 0.0) if paused else (r.yaw, r.pitch, r.roll)
-                p.output.set(*view, track.frame_seconds)
+                p.output.set(*view, track.frame_seconds, 0.0 if paused else r.lean)
             if r.said:
                 status["said"].append(r.said)
             fresh = not rested
             rested = True  # until the models run again
             if fresh:
                 tracked = r.state == shape.TRACKING and r.source == tracker.MESH
-                idle.pose(t, r.raw if tracked else None, profile.noise)
+                away = (face.distance or 0.0) if profile.lean > 0 and face is not None else 0.0
+                idle.pose(t, r.raw if tracked else None, profile.noise, away)
                 if learner is not None and tracked:
                     note = learner.add(t, r.raw)
                     if note:
@@ -325,6 +334,7 @@ def run(
                 resting=idle.resting and not covered,
                 cover=cover.changed,
                 view=(r.yaw, r.pitch, r.roll),
+                lean=r.lean,
                 source=r.source,
                 raw=r.raw,
                 noise=profile.noise,

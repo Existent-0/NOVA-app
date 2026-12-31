@@ -540,3 +540,12 @@ def test_the_linux_bridge_carries_poses_to_opentracks_dll(tmp_path):
         finally:
             pass
     assert bridge.wait(timeout=15) == 0  # it ends by itself once NOVA stops writing
+
+
+def test_leaning_in_is_written_where_opentracks_dll_reads_forward_and_back():
+    """Millimeters, and nearer is negative, the way opentrack's own trackers send it."""
+    memory = bytearray(output.SIZE)
+    output.write_pose(memory, 0.0, 0.0, 0.0, lean=8.0)
+    assert struct.unpack_from("<3f", memory, 24) == (0.0, 0.0, -80.0)
+    output.clear(memory)
+    assert struct.unpack_from("<3f", memory, 24) == (0.0, 0.0, 0.0)

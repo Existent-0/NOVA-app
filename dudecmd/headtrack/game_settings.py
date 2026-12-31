@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 import shutil
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from xml.sax.saxutils import quoteattr
 
@@ -102,16 +102,27 @@ ROLL = Option(
     "0",
     "Head roll while seated",
     "Off",
-    "Matches NOVA's Roll slider: off keeps the horizon level.",
+    "Matches NOVA's Head tilt slider: off keeps the horizon level.",
 )
 
 
-def options(roll: float = 0.0) -> list[Option]:
-    """The suggested set. Roll in the seat follows NOVA's own Roll slider."""
+LEAN = "HeadtrackingEnableSeatPositionOffset"
+
+
+def options(roll: float = 0.0, lean: float = 0.0) -> list[Option]:
+    """The suggested set. Roll in the seat follows NOVA's own Head tilt slider. Off is
+    always the suggestion for leaning, but it isn't ticked for a player using Lean to zoom:
+    applying it would stop their zoom."""
     seat_roll = ROLL
     if roll > 0:
-        seat_roll = Option(ROLL.attr, "1", ROLL.name, "On", "You have NOVA's Roll slider up.")
-    return [*OPTIONS[:2], seat_roll, *OPTIONS[2:]]
+        seat_roll = Option(ROLL.attr, "1", ROLL.name, "On", "You have NOVA's Head tilt slider up.")
+    rest = [
+        replace(o, kind=YOUR_CALL, why="NOVA's Lean to zoom only works with this on.")
+        if o.attr == LEAN and lean > 0
+        else o
+        for o in OPTIONS[2:]
+    ]
+    return [*OPTIONS[:2], seat_roll, *rest]
 
 
 def attributes_path(channel) -> Path | None:

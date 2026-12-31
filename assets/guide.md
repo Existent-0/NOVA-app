@@ -500,7 +500,7 @@ Turn your head and your character's head turns. NOVA does this with an ordinary 
 2. **Find Your Center.** Sit the way you play, look at the middle of the screen and click **Measure**.
 3. **Look Around.** Turn your head as far as is comfortable each way while you can still read the screen. Each side is measured by itself, so a camera off to one side still gives an even view.
 4. **Your Habits** (optional). Say a command, then lift a cup to your mouth. NOVA learns to tell the two apart on your camera, and holds the view while your mouth is covered.
-5. **In Star Citizen.** A list of the game's own head tracking options with a suggested value for each, beside what you have now. Untick any you'd like to keep, then click **Use These**. NOVA only changes them while the game is closed, keeps a copy of your options first, and **Put Mine Back** restores it. Two are needed for head tracking to work at all: the source set to **TrackIR**, and **FOIP** off.
+5. **In Star Citizen.** A list of the game's own head tracking options with a suggested value for each, beside what you have now. Untick any you'd like to keep, then click **Apply Settings**. Each one the game has shows a green check and **(already set)**. NOVA only changes them while the game is closed, keeps a copy of your options first, and **Restore My Settings** brings it back. Two are needed for head tracking to work at all: the source set to **TrackIR**, and **FOIP** off.
 6. **Try It.** A head on the right turns the way your view will. Move the sliders until it feels right, then click **Turn On Head Tracking**.
 
 Then restart Star Citizen. The game looks for head tracking only when it starts.
@@ -512,7 +512,7 @@ Then restart Star Citizen. The game looks for head tracking only when it starts.
 - **Sitting still** rests the tracker, so it uses very little of your PC until you move.
 - **As you play**, NOVA adjusts steadiness to the light and widens a range you keep turning past. **Keep my settings as they are** stops that.
 
-**The sliders.** **Left and right**, **Up** and **Down** set how far the view turns for a turn of your head. **Roll** tips the view when you tilt your head; at 0 the horizon stays level. **Steadiness** trades a little speed for a calmer view. **Still zone** is how far your head can move before the view does.
+**The sliders.** **Look left and right**, **Look up** and **Look down** set how far the view moves for the same head movement. **Head tilt (roll)** tips the view when you tilt your head. All the way left, the horizon stays level. **Lean to zoom** brings the view closer when you lean toward the screen. It's off all the way left, and best left off unless you want that effect. To use it, turn it up, then set **Use Position Offsets in Cockpits** to **Yes** in the game's **Options › Comms, FOIP, VR & Head Tracking**. **Smoothing** trades a little speed for a steadier view. **Deadzone** is how far your head can move before the view does.
 
 **Getting the best from your camera.** Light on your face matters more than the camera: a lamp behind the monitor helps, and a bright window behind you hurts. A camera centered above or below the screen tracks best. Many webcams slow to 15 pictures a second in a dim room, which makes the view feel late. **Low-light boost** lifts a dark picture, but it can't add detail the camera never captured. A webcam trails a fast head turn slightly; infrared trackers don't.
 
@@ -602,7 +602,7 @@ Changes are saved as you go, so there's no need to press Save unless you want to
 
 **Head tracking does nothing in the game.** Restart Star Citizen after turning it on: the game only looks at startup. In the game's options, set the head tracking source to **TrackIR** and turn **FOIP** off. Close opentrack if it's running. The Status line in **Settings › Head Tracking** says whether the game is reading it.
 
-**The view shakes or drifts.** Add light on your face first. Then raise **Steadiness** or **Still zone** in Settings › Head Tracking, and press your recenter key while looking at the middle of the screen.
+**The view shakes or drifts.** Add light on your face first. Then raise **Smoothing** or **Deadzone** in Settings › Head Tracking, and press your recenter key while looking at the middle of the screen.
 
 **Head tracking says the camera is in use.** Another app has the camera: a video call, OBS, or the game's own FOIP. Close it, then click **Show Camera** to try again.
 

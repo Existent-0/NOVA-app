@@ -154,6 +154,7 @@ class Result:
     source: str = NONE  # which model read this picture
     said: str = ""  # something worth telling the player, once
     covered: bool = False  # held because something is over part of the face
+    lean: float = 0.0  # centimeters closer than at center, after the slider
 
 
 @dataclass
@@ -164,6 +165,7 @@ class Tracker:
 
     def __post_init__(self):
         self.shaper: shape.Shaper | None = None
+        self.lean = shape.Lean(self.profile)
         self._recenter = False
 
     @property
@@ -185,9 +187,11 @@ class Tracker:
         mesh: np.ndarray | None,
         read_far: Callable[[], np.ndarray | None] | None = None,
         covered: bool = False,
+        distance: float | None = None,
     ) -> Result:
         """One camera picture. covered: something is over part of the face, so the
-        reading isn't to be believed (gate.Cover)."""
+        reading isn't to be believed (gate.Cover). distance: how far the face is from the
+        camera, in centimeters."""
         if self.shaper is None:
             found = self.centering.add(t, mesh)
             if found is None:
@@ -195,6 +199,7 @@ class Tracker:
             center, noise = found
             self.profile.noise = noise
             self.shaper = shape.Shaper(self.profile, center)
+            self.lean.recenter(distance)
             self._recenter = False
             yaw, pitch, tilt = shape.look_angles(center)
             return Result(
@@ -211,8 +216,9 @@ class Tracker:
         said = ""
         if self._recenter and rotation is not None and not covered:
             self.shaper.recenter(rotation)
+            self.lean.recenter(distance)
             self._recenter, said = False, "Recentered."
         out = self.shaper.update(rotation, t, trust)
-        return Result(
-            out.state, out.yaw, out.pitch, out.roll, out.raw, source, said, covered=covered
-        )
+        near = distance if out.state == shape.TRACKING and source == MESH else None
+        lean = self.lean.update(near, out.raw, t)
+        return Result(out.state, out.yaw, out.pitch, out.roll, out.raw, source, said, covered, lean)

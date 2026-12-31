@@ -2,6 +2,20 @@
 
 What's new in each version of NOVA, newest first.
 
+## 0.17.2 · December 31, 2026
+
+Lean to zoom for Head Tracking, and clearer settings.
+
+### Improvements
+
+- **Lean to zoom.** Head tracking can bring the view closer when you lean toward the screen. It's off unless you turn up **Lean to zoom** in **Settings › Head Tracking** and set **Use Position Offsets in Cockpits** to **Yes** in the game's options.
+- **Head Tracking's sliders** have clearer names, and each one says what higher and lower do.
+- **Head Tracking's game settings** show a green check and **(already set)** once they're applied. They used to turn back into empty boxes, as if nothing had been saved.
+
+### Fixes
+
+- **Settings › Head Tracking** no longer comes up empty when its saved settings came from a newer version of NOVA.
+
 ## 0.17.1 · December 31, 2026
 
 Fixes for Head Tracking when you look down, and words cut off in Settings on some Windows PCs.

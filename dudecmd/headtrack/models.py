@@ -155,6 +155,7 @@ class Face:
     rotation: np.ndarray
     box: tuple[float, float, float, float]  # x0, y0, x1, y1 in pixels
     points: object = None  # Face Mesh's landmarks, for drawing the mask
+    distance: float | None = None  # from the camera, in centimeters, roughly
 
 
 class FaceMesh:
@@ -198,6 +199,7 @@ class FaceMesh:
             head_rotation(found.facial_transformation_matrixes[0]),
             (min(xs), min(ys), max(xs), max(ys)),
             points,
+            abs(float(found.facial_transformation_matrixes[0][2][3])),
         )
 
     def close(self) -> None:

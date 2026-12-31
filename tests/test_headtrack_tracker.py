@@ -432,8 +432,9 @@ class FakeOutput:
     def stop(self):
         self.stopped = True
 
-    def set(self, yaw, pitch, roll=0.0, frame_seconds=0.0):
+    def set(self, yaw, pitch, roll=0.0, frame_seconds=0.0, lean=0.0):
         self.views.append((yaw, pitch, roll))
+        self.leans = [*getattr(self, "leans", []), lean]
 
     def game_reading(self):
         return True
@@ -1063,3 +1064,61 @@ def test_every_report_brings_a_picture_while_the_page_shows_the_camera(fps):
     )
     live = [s for s in statuses if s["state"] in (worker.FINDING_CENTER, worker.TRACKING)]
     assert len(live) > 20 and all(s.get("picture") for s in live)
+
+
+# -- lean to zoom --
+
+
+def _leaned(amount, distances, yaw=0.0):
+    """Centers at 60 cm, then sits at each of the distances for a second in turn."""
+    track = tracker.Tracker(shape.Profile(lean=amount), far_turns=None)
+    ahead, turned = shape.rotation_from_angles(0, 0), shape.rotation_from_angles(yaw, 0)
+    out, t = [], 0.0
+    for i, d in enumerate([60.0, *distances]):
+        for _ in range(90 if i == 0 else 30):
+            t += 1 / 30
+            r = track.frame(t, turned if i else ahead, distance=d)
+        out.append(r.lean)
+    return out[1:]
+
+
+def test_leaning_does_nothing_until_the_slider_is_up():
+    assert shape.Profile().lean == 0.0
+    assert _leaned(0.0, [40.0, 80.0]) == [0.0, 0.0]
+
+
+def test_leaning_in_moves_the_view_closer_and_sitting_back_moves_it_away():
+    near, back, far = _leaned(1.0, [48.0, 60.0, 70.0])
+    assert 6.0 < near < 12.0
+    assert abs(back) < 1.0
+    assert -shape.LEAN_BACK < far < -3.0
+
+
+def test_leaning_right_up_to_the_camera_has_a_limit():
+    assert _leaned(2.0, [10.0])[0] <= shape.LEAN_IN
+
+
+def test_a_turned_head_never_zooms_by_itself():
+    assert abs(_leaned(1.0, [45.0], yaw=40.0)[0]) < 0.5
+
+
+def test_recentering_makes_the_place_you_sit_the_new_middle():
+    track = tracker.Tracker(shape.Profile(lean=1.0), far_turns=None)
+    ahead, t = shape.rotation_from_angles(0, 0), 0.0
+    for i in range(240):
+        t += 1 / 30
+        if i == 150:
+            assert track.frame(t, ahead, distance=48.0).lean > 5.0
+            track.recenter()
+        r = track.frame(t, ahead, distance=60.0 if i < 90 else 48.0)
+    assert abs(r.lean) < 0.5
+
+
+def test_a_slow_lean_keeps_the_models_awake():
+    from dudecmd.headtrack import gate
+
+    idle = gate.Idle()
+    for i in range(90):
+        t = i / 30
+        idle.pose(t, (0.0, 0.0, 0.0), 0.1, 60.0 - 4.0 * t)
+        assert not idle.skip(t, np.full((4, 4), 100))

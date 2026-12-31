@@ -21,6 +21,7 @@ from dudecmd import system
 SIZE = 108
 DATA_ID_AT = 0  # counts up with each write
 ANGLES_AT = 12  # yaw, pitch, roll: three floats, radians
+Z_AT = 32  # after x and y, in millimeters: farther from the screen is positive
 GAME_AT = 92  # the DLL writes the game's ID here when the game registers
 KEY_AT = 96  # the key the game expects poses scrambled with
 CONFIRMED_AT = 104  # we write the ID here once the key is in place
@@ -43,9 +44,11 @@ def prepare(memory) -> None:
     struct.pack_into("<i", memory, CONFIRMED_AT, STAR_CITIZEN)
 
 
-def write_pose(memory, yaw: float, pitch: float, roll: float, count: int = 0) -> None:
-    """Degrees in NOVA's own sense (right, up and right-ear-down are positive). The
-    TrackIR interface has all three the other way round."""
+def write_pose(
+    memory, yaw: float, pitch: float, roll: float, count: int = 0, lean: float = 0.0
+) -> None:
+    """Degrees in NOVA's own sense (right, up and right-ear-down are positive), and lean in
+    centimeters toward the screen. The TrackIR interface has all four the other way round."""
     struct.pack_into(
         "<3f",
         memory,
@@ -54,12 +57,14 @@ def write_pose(memory, yaw: float, pitch: float, roll: float, count: int = 0) ->
         -math.radians(pitch),
         -math.radians(roll),
     )
+    struct.pack_into("<f", memory, Z_AT, -10.0 * lean)
     struct.pack_into("<I", memory, DATA_ID_AT, count & 0x7FFFFFFF)
 
 
 def clear(memory) -> None:
     """Exactly zero: the DLL reports no tracking and the game centers the view."""
     struct.pack_into("<3f", memory, ANGLES_AT, 0.0, 0.0, 0.0)
+    struct.pack_into("<f", memory, Z_AT, 0.0)
 
 
 def game_reading(memory) -> bool:
@@ -72,12 +77,12 @@ class Smoother:
     frame; two give a view that starts and stops moving gently."""
 
     def __init__(self):
-        self.first = [0.0, 0.0, 0.0]
-        self.value = [0.0, 0.0, 0.0]
+        self.first = [0.0, 0.0, 0.0, 0.0]  # yaw, pitch, roll, lean
+        self.value = [0.0, 0.0, 0.0, 0.0]
 
     def step(self, goal, dt: float, seconds: float) -> list[float]:
         g = 1.0 - math.exp(-dt / seconds) if seconds > 0 and dt > 0 else 1.0
-        for i in range(3):
+        for i in range(4):
             self.first[i] += (goal[i] - self.first[i]) * g
             self.value[i] += (self.first[i] - self.value[i]) * g
         return self.value
@@ -98,22 +103,30 @@ class PoseOutput:
     def __init__(self, memory=None, smoothing: float = SMOOTHING):
         self._memory = memory if memory is not None else system.head_pose_memory()
         self.smoothing = smoothing
-        self._goal = (0.0, 0.0, 0.0)
+        self._goal = (0.0, 0.0, 0.0, 0.0)
         self._frame_seconds = 0.0
         self._smoother = Smoother()
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
         self.writes = 0
 
-    def set(self, yaw: float, pitch: float, roll: float = 0.0, frame_seconds: float = 0.0):
-        """The newest view, in degrees. frame_seconds is the time between camera
-        frames: the smoothing follows it, so a slow camera doesn't show as steps."""
-        self._goal = (yaw, pitch, roll)
+    def set(
+        self,
+        yaw: float,
+        pitch: float,
+        roll: float = 0.0,
+        frame_seconds: float = 0.0,
+        lean: float = 0.0,
+    ):
+        """The newest view, in degrees, and lean in centimeters. frame_seconds is the
+        time between camera frames: the smoothing follows it, so a slow camera doesn't
+        show as steps."""
+        self._goal = (yaw, pitch, roll, lean)
         self._frame_seconds = frame_seconds
 
     def view(self) -> tuple[float, float, float]:
         """What the game is being given right now."""
-        return tuple(self._smoother.value)
+        return tuple(self._smoother.value[:3])
 
     def game_reading(self) -> bool:
         return game_reading(self._memory)
@@ -143,9 +156,9 @@ class PoseOutput:
     def step(self, dt: float) -> None:
         """One write. The thread calls this; tests call it with their own clock."""
         seconds = max(self.smoothing, OF_A_FRAME * self._frame_seconds)
-        yaw, pitch, roll = self._smoother.step(self._goal, dt, seconds)
+        yaw, pitch, roll, lean = self._smoother.step(self._goal, dt, seconds)
         self.writes += 1
-        write_pose(self._memory, yaw, pitch, roll, self.writes)
+        write_pose(self._memory, yaw, pitch, roll, self.writes, lean)
 
     def _run(self) -> None:
         pause = 1.0 / WRITES_A_SECOND
@@ -157,7 +170,7 @@ class PoseOutput:
                 # Ease to center, then let go. Half a second at most.
                 if ending is None:
                     ending = now
-                    self._goal = (0.0, 0.0, 0.0)
+                    self._goal = (0.0, 0.0, 0.0, 0.0)
                 if self._smoother.at_rest() or now - ending > 0.5:
                     break
             self.step(now - last)

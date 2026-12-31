@@ -146,6 +146,8 @@ class Profile:
     down: float = 0.7
     roll: float = 0.0  # 0 keeps the horizon level; 1 tips the view as far as the head
     roll_zone: float = 2.0  # degrees of head tilt that don't tip the view
+    lean: float = 0.0  # 0 ignores leaning; 1 moves the view as far as the head
+    lean_zone: float = 1.5  # centimeters of leaning that don't move the view
     steadiness: float = 1.0  # 1 is the fitted amount; higher is steadier and slower
     zone: float | None = None  # still zone in degrees; None sizes it from the noise
     drift_seconds: float = 20.0  # how slowly center follows a player who settles
@@ -165,6 +167,60 @@ class Profile:
 
     def zone_size(self) -> float:
         return self.zone if self.zone is not None else max(0.4, 3.0 * self.noise)
+
+
+LEAN_IN, LEAN_BACK = 25.0, 12.0  # centimeters: the furthest the view moves each way
+LEAN_FACING = (25.0, 18.0)  # degrees of yaw and pitch within which distance is believed
+
+
+class Lean:
+    """How far the player leans in, in centimeters from where they sat at center, for
+    the zoom. Positive is closer to the screen.
+
+    A turned head reads as nearer or farther than it is, so past a small turn the last
+    good amount is kept: looking at a side panel never zooms by itself."""
+
+    def __init__(self, profile: Profile):
+        self.profile = profile
+        self._filter = OneEuro(0.8, 0.05)
+        self._center: float | None = None
+        self._bias = 0.0
+        self._t: float | None = None
+        self._seen_t: float | None = None
+        self.value = 0.0
+
+    def recenter(self, distance: float | None) -> None:
+        """Sitting here is not leaning, from now on. None: the next good reading is."""
+        self._center, self._bias = distance, 0.0
+        self._filter.reset(0.0 if distance is not None else None)
+
+    def update(self, distance: float | None, raw: tuple[float, float, float], t: float) -> float:
+        """One picture. distance is None with no face, or one that can't be believed."""
+        p = self.profile
+        dt = 0.0 if self._t is None else t - self._t
+        self._t = t
+        if p.lean <= 0:
+            self.recenter(None)  # switched on later, it starts from where they sit then
+            self.value = 0.0
+            return 0.0
+        if distance is None:
+            if self._seen_t is not None and t - self._seen_t > p.rest_seconds and dt > 0:
+                self.value *= 1.0 - min(1.0, dt / 0.5)  # nobody there: ease back
+            return self.value
+        self._seen_t = t
+        if abs(raw[0]) > LEAN_FACING[0] or abs(raw[1]) > LEAN_FACING[1]:
+            return self.value
+        if self._center is None:
+            self.recenter(distance)
+        near = self._filter.update(self._center - distance, dt)
+        if abs(near - self._bias) < 2 * p.lean_zone and dt > 0 and p.drift_seconds > 0:
+            self._bias += (near - self._bias) * min(1.0, dt / p.drift_seconds)
+        goal = still_zone(near - self._bias, p.lean_zone) * p.lean
+        most = LEAN_IN if goal > 0 else LEAN_BACK
+        goal = most * math.tanh(goal / most)  # slows to a stop, with no wall to hit
+        # Eased, so coming back from a turn or a covered face doesn't jump.
+        self.value += (goal - self.value) * (1.0 - math.exp(-dt / 0.1) if dt > 0 else 0.0)
+        return self.value
 
 
 @dataclass

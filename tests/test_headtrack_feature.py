@@ -364,6 +364,47 @@ def test_applying_game_settings_changes_only_those_and_can_be_put_back(tmp_path)
     assert path.read_bytes() == ATTRIBUTES.encode() and not gs.has_backup(path)
 
 
+def test_applied_game_settings_show_a_check_instead_of_an_empty_box(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from PySide6.QtWidgets import QApplication, QLabel
+
+    from dudecmd.headtrack import game_settings as gs
+    from dudecmd.ui.headtrack_page import GameSettingsBox
+
+    path = tmp_path / "attributes.xml"
+    path.write_bytes(ATTRIBUTES.encode())
+    monkeypatch.setattr(gs, "attributes_path", lambda channel: path)
+    monkeypatch.setattr(system, "game_running", lambda: False)
+    monkeypatch.setenv("QT_QPA_PLATFORM", "offscreen")  # never on the real desktop
+    app = QApplication.instance() or QApplication([])
+    assert app.platformName() == "offscreen"
+    box = GameSettingsBox(SimpleNamespace(config={}))
+
+    def marked() -> int:
+        rows = [box.rows.itemAt(i).widget() for i in range(box.rows.count())]
+        return sum("(already set)" in [x.text() for x in r.findChildren(QLabel)] for r in rows)
+
+    total, before, picked = box.rows.count(), marked(), len(box.chosen())
+    assert before == 1 and picked > 1 and box.use.isEnabled()  # head bob was 0 already
+    box.apply()
+    assert box.rows.count() == total and marked() == before + picked
+    assert box.said.text().startswith(f"✓ {picked} settings applied.")
+    # Only the player's own calls still have a box, with nothing to apply until one is ticked.
+    assert [o.kind for _b, o in box.boxes] == [gs.YOUR_CALL] * len(box.boxes)
+    assert not box.use.isEnabled()
+    box.boxes[0][0].setChecked(True)
+    assert box.use.isEnabled()
+    box.restore()
+    assert marked() == before and len(box.chosen()) == picked
+
+    # Lean to zoom goes up: applying the list mustn't turn off the option it needs.
+    box.service.config["head_tracking"] = {"profile": {"lean": 1.0}}
+    box.follow()
+    assert gs.LEAN not in {o.attr for o in box.chosen()}
+    assert gs.LEAN in {o.attr for _b, o in box.boxes}
+
+
 def test_the_wizard_fits_a_range_for_each_direction():
     from dudecmd.headtrack import calibration as cal
 
@@ -505,6 +546,41 @@ def test_show_camera_runs_the_camera_only_while_its_pressed_and_draws_the_mask(u
     assert FakeProcess.made[0].sent[-1] == "find center"
     page.show_camera.setChecked(False)
     assert not f.preview and page.camera_view.image is None
+    d.close()
+
+
+def test_setup_turns_off_the_settings_picture_and_never_opens_the_camera_twice(
+    ui_service, monkeypatch
+):
+    """Some webcams can't be opened twice at once."""
+    from dudecmd.ui.headtrack_wizard import HeadTrackWizard
+    from dudecmd.ui.settings import SettingsDialog
+
+    d = SettingsDialog(ui_service.service, None, "Head Tracking")
+    d.show()
+    page, f = d.headtrack_page, ui_service.feature
+    page.show_camera.setChecked(True)
+    f.tick(now=0.0)
+    assert len(FakeProcess.made) == 1
+    seen = {}
+
+    def opened(wizard):  # in place of the wizard's window
+        f.tick(now=0.1)
+        page.refresh()
+        seen.update(
+            pressed=page.show_camera.isChecked(),
+            picture=page.camera_view.image,
+            preview=f.preview,
+            running=[p for p in FakeProcess.made if not p.stopped],
+        )
+        wizard.reject()
+
+    monkeypatch.setattr(HeadTrackWizard, "exec", opened)
+    page.setup.click()
+    assert not seen["pressed"] and seen["picture"] is None  # Settings let go of it
+    assert seen["preview"] and len(seen["running"]) == 1  # and only setup has it
+    f.tick(now=0.2)
+    assert not f.preview and all(p.stopped for p in FakeProcess.made)
     d.close()
 
 
@@ -767,3 +843,13 @@ def test_the_games_on_off_key_pauses_nova_and_then_closes_the_camera(nova, monke
     nova.service.config["head_tracking"]["follow_game_key"] = False
     f.apply()
     assert nova.service.source.observer is None
+
+
+def test_leaning_is_always_suggested_off_but_never_forced_on_someone_using_it():
+    from dudecmd.headtrack import game_settings as gs
+
+    off = {o.attr: o for o in gs.options()}
+    on = {o.attr: o for o in gs.options(lean=1.0)}
+    assert off[gs.LEAN].value == on[gs.LEAN].value == "0"
+    assert off[gs.LEAN].kind != gs.YOUR_CALL and on[gs.LEAN].kind == gs.YOUR_CALL
+    assert all(on[k] == off[k] for k in off if k != gs.LEAN)

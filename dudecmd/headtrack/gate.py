@@ -101,18 +101,26 @@ class Idle:
     after: float = 1.0  # seconds without movement before the models rest
     every: float = 0.1  # seconds between looks while resting: the most a slow start waits
     still: float = 0.3  # degrees, plus the noise, that count as not moving
+    still_lean: float = 1.0  # centimeters nearer or farther that count as not moving
     wake: float = 1.5  # brightness steps (of 255) the picture must change by, plus noise
 
     def __post_init__(self):
-        self._anchor: tuple[float, float] | None = None
+        self._anchor: tuple[float, float, float] | None = None
         self._still_since: float | None = None
         self._ran = -math.inf
         self._ref = None
         self._floor = 0.0
         self.resting = False
 
-    def pose(self, t: float, raw: tuple[float, float, float] | None, noise: float) -> None:
-        """The newest reading from the models (None: no face)."""
+    def pose(
+        self,
+        t: float,
+        raw: tuple[float, float, float] | None,
+        noise: float,
+        distance: float = 0.0,
+    ) -> None:
+        """The newest reading from the models (None: no face). distance: centimeters from
+        the camera, when leaning matters."""
         if raw is None:
             self._anchor = self._still_since = None
             return
@@ -120,8 +128,9 @@ class Idle:
         if (
             self._anchor is None
             or math.hypot(raw[0] - self._anchor[0], raw[1] - self._anchor[1]) > limit
+            or abs(distance - self._anchor[2]) > self.still_lean
         ):
-            self._anchor, self._still_since = (raw[0], raw[1]), t
+            self._anchor, self._still_since = (raw[0], raw[1], distance), t
 
     def skip(self, t: float, thumb) -> bool:
         """thumb: a tiny grayscale copy of the picture. True: leave the models alone

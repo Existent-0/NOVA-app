@@ -25,11 +25,18 @@ CAMERAS = 4
 
 # (profile field, row name, hint, lowest, highest), in hundredths on the slider
 SENSITIVITY = (
-    ("left_right", "Left and right", "How far the view turns for a turn of your head.", 0.3, 1.5),
-    ("up", "Up", "", 0.3, 1.5),
-    ("down", "Down", "", 0.3, 1.5),
-    ("roll", "Roll", "0 keeps the horizon level.", 0.0, 1.5),
-    ("steadiness", "Smoothing", "Lower responds faster. Higher is steadier.", 0.5, 2.5),
+    (
+        "left_right",
+        "Look left and right",
+        "Higher turns the view further for the same head movement.",
+        0.3,
+        1.5,
+    ),
+    ("up", "Look up", "Higher raises the view further.", 0.3, 1.5),
+    ("down", "Look down", "Higher lowers the view further.", 0.3, 1.5),
+    ("roll", "Head tilt (roll)", "Tips the view with your head. Lowest keeps it level.", 0.0, 1.5),
+    ("lean", "Lean to zoom", "Moves the view closer as you lean in. Lowest is off.", 0.0, 2.0),
+    ("steadiness", "Smoothing", "Higher is steadier. Lower responds faster.", 0.5, 2.5),
 )
 
 LIMITS = (
@@ -115,7 +122,8 @@ SUGGESTED_TEXT = "These settings are suggested for first-time players to get use
 
 
 class GameSettingsBox(QWidget):
-    """The suggested game options beside the player's own, with a tick for each."""
+    """The suggested game options beside the player's own: a tick box for each one NOVA can
+    set, and a green check in its place once the game has it."""
 
     def __init__(self, service, parent=None) -> None:
         super().__init__(parent)
@@ -146,36 +154,77 @@ class GameSettingsBox(QWidget):
     def _path(self):
         return gs.attributes_path(self.service.config.get("active_channel"))
 
-    def _roll(self) -> float:
+    def _sliders(self) -> tuple[float, float]:
+        """NOVA's Head tilt and Lean to zoom, which two of the game's options go with."""
         profile = (self.service.config.get("head_tracking") or {}).get("profile") or {}
-        return float(profile.get("roll", 0.0))
+        return float(profile.get("roll", 0.0)), float(profile.get("lean", 0.0))
+
+    def follow(self) -> None:
+        """A slider was moved to or from 0: the list goes with it."""
+        if tuple(v > 0 for v in self._sliders()) != self._shown:
+            self._say("")
+            self.refresh()
 
     def refresh(self) -> None:
         while self.rows.count():
             item = self.rows.takeAt(0)
             if item.widget() is not None:
+                item.widget().hide()  # now: deleting waits, and the new rows go on top
                 item.widget().deleteLater()
         self.boxes = []
         path = self._path()
-        wanted = gs.options(self._roll())
+        wanted = gs.options(*self._sliders())
+        self._shown = tuple(v > 0 for v in self._sliders())
         mine = gs.read(path, wanted) if path else {}
         for o in wanted:
             done = path is not None and gs.same(mine.get(o.attr), o.value)
             now = mine.get(o.attr)
-            yours = "already set" if done else f"yours: {now if now is not None else 'default'}"
+            if done:
+                self.rows.addWidget(self._set_row(o))
+                continue
+            yours = f"yours: {now if now is not None else 'default'}"
             box = QCheckBox(f"{o.name}: {o.shows}  ({o.kind}, {yours})")
             box.setToolTip(o.why)
-            box.setChecked(not done and o.kind != gs.YOUR_CALL)
-            box.setEnabled(not done and path is not None)
+            box.setChecked(o.kind != gs.YOUR_CALL)
+            box.setEnabled(path is not None)
+            box.toggled.connect(self._offer)
             self.rows.addWidget(box)
             self.boxes.append((box, o))
         if path is None:
-            self.said.setText(
+            self._say(
                 "NOVA couldn't find the game's options file. Set these in the game: "
                 "Options, then Comms, FOIP, VR & Head Tracking."
             )
-        self.use.setEnabled(path is not None)
+        self._offer()
         self.undo.setVisible(path is not None and gs.has_backup(path))
+
+    def _set_row(self, o: gs.Option) -> QWidget:
+        """An option the game already has. An empty box here would look like it was undone."""
+        row = QWidget()
+        row.setToolTip(o.why)
+        row.setAccessibleName(f"{o.name}: {o.shows}, already set")
+        lay = QHBoxLayout(row)
+        lay.setContentsMargins(0, 0, 0, 0)
+        lay.setSpacing(6)
+        row.setMinimumHeight(QCheckBox("X").sizeHint().height())
+        mark = label("<b>✓</b>", "okText")
+        mark.setFixedWidth(20)  # as wide as a tick box, so the names line up
+        mark.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        lay.addWidget(mark)
+        lay.addWidget(label(f"{o.name}: {o.shows}"))
+        lay.addWidget(label("(already set)", "okText"))
+        lay.addStretch(1)
+        return row
+
+    def _offer(self, *_args) -> None:
+        self.use.setEnabled(bool(self.chosen()))
+
+    def _say(self, text: str, style: str = "rowHint") -> None:
+        self.said.setText(text)
+        if self.said.objectName() != style:
+            self.said.setObjectName(style)
+            self.said.style().unpolish(self.said)
+            self.said.style().polish(self.said)
 
     def chosen(self) -> list:
         return [o for box, o in self.boxes if box.isChecked() and box.isEnabled()]
@@ -189,10 +238,14 @@ class GameSettingsBox(QWidget):
         try:
             gs.apply(path, chosen)
         except (system.SystemProblem, OSError) as e:
-            self.said.setText(str(e))
+            self._say(str(e), "warnText")
             return
         self.refresh()
-        self.said.setText("Done. They take effect the next time Star Citizen starts.")
+        if len(chosen) == 1:
+            told = "✓ 1 setting applied. It takes"
+        else:
+            told = f"✓ {len(chosen)} settings applied. They take"
+        self._say(f"{told} effect the next time Star Citizen starts.", "okText")
 
     def restore(self) -> None:
         from dudecmd import system
@@ -203,10 +256,10 @@ class GameSettingsBox(QWidget):
         try:
             gs.restore(path)
         except (system.SystemProblem, OSError) as e:
-            self.said.setText(str(e))
+            self._say(str(e), "warnText")
             return
         self.refresh()
-        self.said.setText("Your own settings are back.")
+        self._say("Your own settings are back.", "okText")
 
 
 def state_text(status: dict) -> str:
@@ -325,7 +378,7 @@ class HeadTrackPage:
         for name, title, hint, lo, hi in SENSITIVITY:
             s = _slider(lo, hi, getattr(profile, name))
             self.sliders[name] = s
-            g.row(title, hint, _width(s, SLIDER_W), keywords="sensitivity speed curve smoothing")
+            g.row(title, hint, _width(s, SLIDER_W), keywords="sensitivity speed curve")
         zone = profile.zone if profile.zone is not None else profile.zone_size()
         self.zone = _slider(0.0, 4.0, zone)
         self.zone_touched = profile.zone is not None
@@ -437,6 +490,7 @@ class HeadTrackPage:
         f = self._feature()
         status = f.status if f is not None else {"state": "Stopped", "enabled": False}
         self.status.setText(state_text(status))
+        self.game_settings.follow()
         note = status.get("note", "")
         self.note.setVisible(bool(note))
         if note:

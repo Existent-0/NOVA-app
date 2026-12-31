@@ -120,11 +120,13 @@ class ResultHead(QWidget):
         self.setMinimumSize(160, 160)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self.view = (0.0, 0.0, 0.0)
+        self.lean = 0.0
         self.live = False
         self.setAccessibleName("The view the game is given")
 
     def show_status(self, status: dict) -> None:
         self.view = tuple(status.get("view") or (0.0, 0.0, 0.0))
+        self.lean = float(status.get("lean") or 0.0)
         self.live = status.get("state") in ("Tracking", "Face lost", "Holding")
         self.update()
 
@@ -137,7 +139,7 @@ class ResultHead(QWidget):
         m = mesh()
         yaw, pitch, roll = self.view
         pts = m["points"] @ rotation_from_angles(yaw, pitch, roll).T
-        scale = min(self.width(), self.height()) / 24.0
+        scale = min(self.width(), self.height()) / 24.0 * (1.0 + self.lean / 60.0)
         cx, cy = self.width() / 2, self.height() / 2
         xs, ys, zs = cx + pts[:, 0] * scale, cy - pts[:, 1] * scale, pts[:, 2]
         color = PALETTE["accent"] if self.live else PALETTE["muted"]
@@ -155,6 +157,7 @@ class ResultHead(QWidget):
         )
         p.setPen(QColor(PALETTE["muted"]))
         text = f"{yaw:+.0f}°  {pitch:+.0f}°" + (f"  roll {roll:+.0f}°" if abs(roll) >= 0.5 else "")
+        text += f"  lean {self.lean:+.0f} cm" if abs(self.lean) >= 0.5 else ""
         p.drawText(
             QRectF(0, self.height() - 22, self.width(), 18), Qt.AlignmentFlag.AlignCenter, text
         )
