@@ -96,10 +96,42 @@ def with_symbol(status: str, text: str, config: dict) -> str:
 # -- interface scale (before the QApplication exists) --------------------------------------------
 
 
+# Qt settings other programs, or advice for fixing them, leave on a PC for every program.
+# They switch off Qt's own scaling or round it, and then text follows the monitor's
+# scaling but boxes don't: moved to a monitor at 125%, Settings cuts its words off.
+OUTSIDE_SCALING = (
+    "QT_ENABLE_HIGHDPI_SCALING",
+    "QT_AUTO_SCREEN_SCALE_FACTOR",
+    "QT_SCREEN_SCALE_FACTORS",
+    "QT_SCALE_FACTOR_ROUNDING_POLICY",
+    "QT_USE_PHYSICAL_DPI",
+    "QT_FONT_DPI",
+)
+_scale_set = {"by_nova": False}
+
+
+def ignore_outside_scaling() -> list[str]:
+    """Drop those settings for NOVA only. Returns the names of the ones that were set."""
+    found = [name for name in OUTSIDE_SCALING if name in os.environ]
+    for name in found:
+        del os.environ[name]
+    return found
+
+
 def apply_scale_env(config: dict) -> None:
     scale = int(access(config).get("scale", 100) or 100)
     if scale != 100 and "QT_SCALE_FACTOR" not in os.environ:
         os.environ["QT_SCALE_FACTOR"] = f"{scale / 100:g}"
+        _scale_set["by_nova"] = True
+
+
+def restart_env() -> dict[str, str]:
+    """The environment for a fresh copy: without the scale this one set, or the new copy
+    would keep it instead of reading the one just picked."""
+    env = dict(os.environ)
+    if _scale_set["by_nova"]:
+        env.pop("QT_SCALE_FACTOR", None)
+    return env
 
 
 # -- the stylesheet --------------------------------------------------------------------------------

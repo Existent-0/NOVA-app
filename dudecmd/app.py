@@ -366,6 +366,7 @@ def restart_self() -> None:
     import subprocess
 
     from dudecmd.system import release_single_instance
+    from dudecmd.ui.access import restart_env
 
     release_single_instance()
     if getattr(sys, "frozen", False):
@@ -374,7 +375,7 @@ def restart_self() -> None:
         args = [sys.executable, "-m", "dudecmd.app", *sys.argv[1:]]
     args = [a for a in args if a != "--minimized"]
     try:
-        subprocess.Popen(args, close_fds=True)
+        subprocess.Popen(args, close_fds=True, env=restart_env())
     except OSError:
         logging.getLogger(__name__).exception("Couldn't restart")
 

@@ -109,7 +109,10 @@ def release_single_instance() -> None:
 
 
 def prepare_process() -> None:
-    pass
+    """Before Qt and the audio library load."""
+    from dudecmd.ui.access import ignore_outside_scaling
+
+    ignore_outside_scaling()
 
 
 def app_identity(app) -> None:

@@ -32,6 +32,9 @@ from PySide6.QtWidgets import (
     QSlider,
     QSpinBox,
     QStackedWidget,
+    QStyle,
+    QStyleOptionComboBox,
+    QStylePainter,
     QVBoxLayout,
     QWidget,
 )
@@ -298,9 +301,27 @@ def scrolled(w: QWidget) -> QScrollArea:
     return area
 
 
+class DeviceBox(QComboBox):
+    """A drop-down that ends a name too long for it with "…" instead of cutting it off."""
+
+    def paintEvent(self, _e) -> None:  # noqa: N802 - Qt override
+        p = QStylePainter(self)
+        o = QStyleOptionComboBox()
+        self.initStyleOption(o)
+        p.drawComplexControl(QStyle.ComplexControl.CC_ComboBox, o)
+        room = self.style().subControlRect(
+            QStyle.ComplexControl.CC_ComboBox, o, QStyle.SubControl.SC_ComboBoxEditField, self
+        )
+        o.currentText = o.fontMetrics.elidedText(
+            o.currentText, Qt.TextElideMode.ElideRight, room.width() - 4
+        )
+        p.drawControl(QStyle.ControlElement.CE_ComboBoxLabel, o)
+
+
 def fit_devices(box: QComboBox) -> None:
     """A device list sized for a normal name, not the longest one, so a long device name
-    can't make Settings wider. The open list is still wide enough to read every name."""
+    can't make Settings wider. It grows with the text size, and the open list is still wide
+    enough to read every name."""
     box.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
     box.setMinimumContentsLength(22)
     box.view().setMinimumWidth(box.view().sizeHintForColumn(0) + 24)
@@ -1686,23 +1707,21 @@ class SettingsDialog(QDialog):
         fb = self.cfg["feedback"]
 
         g = self._group(lay, "Devices")
-        self.mic = QComboBox()
+        self.mic = DeviceBox()
         self.mic.addItem(DEFAULT, None)
         for d in list_input_devices():
             self.mic.addItem(d.name, d.name)
         self._select(self.mic, self.cfg["audio"]["input_device"])
         fit_devices(self.mic)
-        self.mic.setFixedWidth(FIELD_W + 60)
         self.meter = LevelMeter(lambda: self.service.mic.buffer.level if self.service.mic else 0)
         self.meter.setMaximumWidth(SLIDER_W)
         g.row("Microphone", self.meter, self.mic, keywords="mic input level headset")
-        self.speaker = QComboBox()
+        self.speaker = DeviceBox()
         self.speaker.addItem(DEFAULT, None)
         for _i, n in list_output_devices():
             self.speaker.addItem(n, n)
         self._select(self.speaker, self.cfg["audio"]["output_device"])
         fit_devices(self.speaker)
-        self.speaker.setFixedWidth(FIELD_W + 60)
         g.row("Audio Output", "", self.speaker, keywords="speakers headphones play through")
 
         g = self._group(lay, "Replies")

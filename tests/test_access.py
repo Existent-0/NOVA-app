@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import os
+import re
+
 import numpy as np
 from test_ui import qapp, service  # noqa: F401
 from test_voice import index, make_pipeline  # noqa: F401
@@ -10,6 +13,7 @@ from dudecmd.matching.matcher import Matcher
 from dudecmd.matching.normalize import normalize
 from dudecmd.pipeline import EXECUTE, Job
 from dudecmd.store.commands import Command, CommandSet, SequenceStep
+from dudecmd.ui import access
 
 GEAR = "ship_general/v_toggle_gear"
 DESTRUCT = "ship_general/v_self_destruct"
@@ -505,3 +509,52 @@ def test_tooltip_settings_change_without_a_restart(qapp):  # noqa: F811
     assert filt.stay and qapp.styleHints().toolTipWakeUpDelay() == 1600
     install_tooltips(qapp, {})
     assert not filt.stay and qapp.styleHints().toolTipWakeUpDelay() == 750
+
+
+def test_scaling_settings_from_outside_nova_are_ignored(monkeypatch):
+    for name in access.OUTSIDE_SCALING:
+        monkeypatch.delenv(name, raising=False)
+    assert access.ignore_outside_scaling() == []
+    monkeypatch.setenv("QT_ENABLE_HIGHDPI_SCALING", "0")
+    monkeypatch.setenv("QT_SCALE_FACTOR", "1.5")  # a size someone picked: kept
+    assert access.ignore_outside_scaling() == ["QT_ENABLE_HIGHDPI_SCALING"]
+    assert "QT_ENABLE_HIGHDPI_SCALING" not in os.environ
+    assert os.environ["QT_SCALE_FACTOR"] == "1.5"
+
+
+def test_a_restart_reads_the_new_interface_scale(monkeypatch):
+    monkeypatch.setitem(access._scale_set, "by_nova", False)
+    monkeypatch.setenv("QT_SCALE_FACTOR", "2")  # not NOVA's: the new copy keeps it
+    access.apply_scale_env({"access": {"scale": 150}})
+    assert access.restart_env()["QT_SCALE_FACTOR"] == "2"
+    monkeypatch.delenv("QT_SCALE_FACTOR")
+    access.apply_scale_env({"access": {"scale": 150}})
+    assert os.environ["QT_SCALE_FACTOR"] == "1.5"
+    assert "QT_SCALE_FACTOR" not in access.restart_env()
+
+
+def test_device_names_get_more_room_with_bigger_text(qapp):  # noqa: F811
+    from dudecmd.ui.settings import DeviceBox, fit_devices
+
+    widths = []
+    for size in (10, 13):
+        box = DeviceBox()
+        box.addItem("Microphone (A Very Long Device Name That Never Fits In The Box)")
+        fit_devices(box)
+        box.setStyleSheet(f"font-size: {size}pt;")
+        box.ensurePolished()
+        widths.append(box.sizeHint().width())
+        box.resize(box.sizeHint())
+        assert not box.grab().isNull()  # draws, with the name shortened
+    assert widths[1] > widths[0]
+
+
+def test_round_corners_fit_the_shortest_box():
+    """Qt draws square corners when the radius is over half the height. Windows makes a
+    drop-down 26 px tall at normal text size."""
+    from dudecmd.ui.theme import load_theme
+
+    qss = load_theme("nova").qss
+    for rule in (r"QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox", r"QPushButton, QToolButton"):
+        body = re.search(rf"^{rule} \{{(.*?)^\}}", qss, re.S | re.M).group(1)
+        assert int(re.search(r"border-radius: (\d+)px", body).group(1)) <= 13

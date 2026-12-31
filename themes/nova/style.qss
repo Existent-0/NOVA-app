@@ -94,7 +94,7 @@ QLabel#warnText { color: {warning}; }
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox {
     background: {raised};
     border: 1px solid {field_border};
-    border-radius: 14px;
+    border-radius: 13px;  /* over half the height, Qt draws square corners: Windows makes these 26 px */
     padding: 4px 10px;
     selection-background-color: {accent_deep};
     selection-color: #FFFFFF;
@@ -154,7 +154,7 @@ QPushButton, QToolButton {
     font-family: "{font}";
     background: {raised};
     border: 1px solid {border};
-    border-radius: 14px;
+    border-radius: 13px;
     padding: 5px 14px;
 }
 QPushButton:hover, QToolButton:hover { border-color: {accent}; }
