@@ -13,6 +13,7 @@ Fixes for Head Tracking when you look down, and words cut off in Settings on som
 ### Fixes
 
 - **Head Tracking:** looking far down could swing the view sideways or back up, most often with a beanie on, because NOVA read a face into the hat. Now the view holds still instead.
+- **Show Camera** in **Settings › Head Tracking** sometimes tracked your head without ever showing the camera picture.
 - On some Windows PCs, words in Settings were cut off on a monitor with display scaling, like 125%. It happened when another program's settings had switched off the scaling NOVA uses.
 - Some drop-downs and buttons had square corners instead of round ones.
 - **Restart Now** kept the old **Interface scale** if you'd already changed it once.

@@ -176,7 +176,7 @@ def run(
     face, seen_t, searched = None, 0.0, -10.0  # seen_t: the last reading from either model
     recorder = trace.Recorder(settings.record) if settings.record else None
     status = {"state": STARTING_CAMERA, "view": (0.0, 0.0, 0.0), "source": "", "said": []}
-    preview, shown = settings.preview, -1.0
+    preview = settings.preview
     pictures, work, last_report, notes_told, t0, box = 0, 0.0, clock(), 0, None, None
     rested, far_box = False, None
     came: deque[float] = deque()  # when the newest pictures came
@@ -332,8 +332,10 @@ def run(
                 boost=boosted,
             )
             status.pop("picture", None)
-            if preview and now - shown >= PREVIEW_EVERY:
-                shown = now
+            due = now - last_report >= (PREVIEW_EVERY if preview else report_every)
+            if preview and due:
+                # Made for the report that takes it. On a clock of its own, a picture could
+                # always fall between two reports, and the page never showed one.
                 status["picture"], status["points"] = _picture(frame, face)
             ms = (clock() - now) * 1000
             pictures, work = pictures + 1, work + ms
@@ -345,7 +347,7 @@ def run(
                     return 0
                 if key == "c":
                     track.recenter()
-            if now - last_report >= (PREVIEW_EVERY if preview else report_every):
+            if due:
                 tell(now)
     finally:
         p.camera.stop()

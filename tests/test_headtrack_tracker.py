@@ -1046,3 +1046,19 @@ def test_the_self_test_starts_head_tracking_in_its_own_process():
     works, said = check()
     assert works, said
     assert "camera library loaded" in said
+
+
+@pytest.mark.parametrize("fps", [15, 24, 30, 60])
+def test_every_report_brings_a_picture_while_the_page_shows_the_camera(fps):
+    """Pictures had a clock of their own, and at 24 fps every one could fall between two
+    reports: the head moved and the camera picture never came."""
+    camera, statuses = FakeCamera([shape.rotation_from_angles(0, 0)] * fps * 3, fps), []
+    worker.run(
+        worker.Settings(preview=True),
+        statuses.append,
+        lambda: "stop" if camera.i >= len(camera.poses) else None,
+        worker.Parts(camera=camera, mesh=FakeMesh(camera), output=FakeOutput()),
+        clock=lambda: camera.i / fps,
+    )
+    live = [s for s in statuses if s["state"] in (worker.FINDING_CENTER, worker.TRACKING)]
+    assert len(live) > 20 and all(s.get("picture") for s in live)
