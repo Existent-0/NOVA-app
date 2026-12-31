@@ -4,7 +4,7 @@ What's new in each version of NOVA, newest first.
 
 ## 0.17.1 · December 31, 2026
 
-Fixes for words cut off in Settings on some Windows PCs.
+Fixes for Head Tracking when you look down, and words cut off in Settings on some Windows PCs.
 
 ### Improvements
 
@@ -12,6 +12,7 @@ Fixes for words cut off in Settings on some Windows PCs.
 
 ### Fixes
 
+- **Head Tracking:** looking far down could swing the view sideways or back up, most often with a beanie on, because NOVA read a face into the hat. Now the view holds still instead.
 - On some Windows PCs, words in Settings were cut off on a monitor with display scaling, like 125%. It happened when another program's settings had switched off the scaling NOVA uses.
 - Some drop-downs and buttons had square corners instead of round ones.
 - **Restart Now** kept the old **Interface scale** if you'd already changed it once.

@@ -127,12 +127,27 @@ def test_the_far_turn_model_only_runs_when_the_head_is_turned():
     assert calls == 0
 
 
-def test_looking_far_down_is_covered_too():
+def test_looking_far_up_is_covered_too():
     f = tracker.FarTurns()
     for i in range(10):
-        assert f.update(i / 30, rot(0, -25), lambda: rot(0, -25))[1] == tracker.MESH
-    got, source = f.update(10 / 30, None, lambda: rot(0, -32))
-    assert source == tracker.FAR and shape.look_angles(got)[1] == pytest.approx(-32, abs=0.5)
+        assert f.update(i / 30, rot(0, 25), lambda: rot(0, 25))[1] == tracker.MESH
+    got, source = f.update(10 / 30, None, lambda: rot(0, 32))
+    assert source == tracker.FAR and shape.look_angles(got)[1] == pytest.approx(32, abs=0.5)
+
+
+def test_a_beanie_seen_from_above_isnt_read_as_a_face():
+    """Head down, Face Mesh loses the face, and the far-turn model reads one into the
+    hat. The view holds, looking down, instead of following it."""
+    t = tracker.Tracker(shape.Profile(drift_seconds=0), centering=tracker.Centering(count=4))
+    for i in range(40):
+        t.frame(i / 30, rot(0, 0))
+    for i in range(10):
+        r = t.frame((40 + i) / 30, rot(0, -3.0 * i), lambda: rot(0, -27))
+    for i in range(30):
+        r = t.frame((50 + i) / 30, None, lambda: rot(-25, -30))  # the hat
+        assert r.source == tracker.NONE and abs(r.yaw) < 1 and r.pitch < -30
+    r = t.frame(80 / 30, rot(0, -27))
+    assert r.source == tracker.MESH and r.state == shape.TRACKING
 
 
 def test_a_cup_in_front_of_a_face_looking_ahead_gets_no_reading():

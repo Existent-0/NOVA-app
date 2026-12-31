@@ -83,10 +83,14 @@ class FarTurns:
 
     The far-turn model can't say "that isn't a face", so it's only trusted where a lost
     face is expected: after a far turn, and for readings that carry on from the last
-    one. A cup in front of a face that was looking ahead gets no reading, and holds."""
+    one. A cup in front of a face that was looking ahead gets no reading, and holds.
+
+    Nor does a face lost looking down, past the keyboard. What the camera sees then is
+    the top of a head, and the far-turn model reads a face into a beanie or hair: the
+    view swung sideways or back up. It holds instead, as for any other lost face."""
 
     use_from_yaw: float = 30.0  # degrees from facing the camera, at the last good reading
-    use_from_pitch: float = 20.0
+    use_from_pitch: float = 20.0  # looking up only
     learn_from_yaw: float = 22.0
     learn_from_pitch: float = 15.0
     learn_every: int = 3  # pictures: measuring the difference costs a model run
@@ -103,7 +107,7 @@ class FarTurns:
 
     def _far(self, rotation: np.ndarray) -> bool:
         yaw, pitch, _ = shape.look_angles(rotation)
-        return abs(yaw) >= self.use_from_yaw or abs(pitch) >= self.use_from_pitch
+        return abs(yaw) >= self.use_from_yaw or pitch >= self.use_from_pitch
 
     def update(
         self, t: float, mesh: np.ndarray | None, read_far: Callable[[], np.ndarray | None] | None
