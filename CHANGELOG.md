@@ -2,6 +2,20 @@
 
 What's new in each version of NOVA, newest first.
 
+## 0.17.1 · December 31, 2026
+
+Fixes for words cut off in Settings on some Windows PCs.
+
+### Improvements
+
+- **Microphone** and **Audio Output** in **Settings › Sound** get wider with bigger text, and a name that's still too long ends in "…".
+
+### Fixes
+
+- On some Windows PCs, words in Settings were cut off on a monitor with display scaling, like 125%. It happened when another program's settings had switched off the scaling NOVA uses.
+- Some drop-downs and buttons had square corners instead of round ones.
+- **Restart Now** kept the old **Interface scale** if you'd already changed it once.
+
 ## 0.17.0 · December 30, 2026
 
 Head tracking with an ordinary webcam, and commands that work with no key bound.
