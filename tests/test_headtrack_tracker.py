@@ -1052,6 +1052,7 @@ def test_the_self_test_starts_head_tracking_in_its_own_process():
 def test_every_report_brings_a_picture_while_the_page_shows_the_camera(fps):
     """Pictures had a clock of their own, and at 24 fps every one could fall between two
     reports: the head moved and the camera picture never came."""
+    pytest.importorskip("cv2")  # makes the pictures
     camera, statuses = FakeCamera([shape.rotation_from_angles(0, 0)] * fps * 3, fps), []
     worker.run(
         worker.Settings(preview=True),
