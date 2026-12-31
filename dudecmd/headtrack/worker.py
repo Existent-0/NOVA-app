@@ -168,7 +168,7 @@ def run(
 
     from dudecmd.headtrack import install, models, trace
 
-    profile = shape.Profile(**settings.profile)
+    profile = shape.Profile.saved(settings.profile)
     track = tracker.Tracker(profile, tracker.FarTurns() if p.far is not None else None)
     cover = gate.Cover()
     idle = gate.Idle()

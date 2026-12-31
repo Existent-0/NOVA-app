@@ -71,6 +71,6 @@ int main(int argc, char **argv)
         Sleep(4);
     }
     timeEndPeriod(1);
-    memset((void *)(dst + ANGLES_AT), 0, 12); /* exactly zero: not tracking, view centers */
+    memset((void *)(dst + ANGLES_AT), 0, 24); /* angles and position exactly zero: not tracking */
     return 0;
 }

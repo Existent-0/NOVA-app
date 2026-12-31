@@ -12,7 +12,7 @@ replayed through it exactly.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 
 import numpy as np
 
@@ -158,6 +158,13 @@ class Profile:
     rest_seconds: float = 3.0  # with no face for this long, the view eases to center
     cover_lower: float = 12.0  # how much the lower face must change to count as covered
     cover_upper: float = 6.0  # and how little the eye region (gate.Cover)
+
+    @classmethod
+    def saved(cls, values: dict | None) -> Profile:
+        """From the settings file. One written by a newer NOVA can hold fields this one
+        doesn't have; they're left out."""
+        known = {f.name for f in fields(cls)}
+        return cls(**{k: v for k, v in (values or {}).items() if k in known})
 
     def filter_settings(self) -> tuple[float, float]:
         """(min_cutoff, beta): steadier for a noisier picture."""

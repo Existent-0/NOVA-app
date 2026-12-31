@@ -302,7 +302,7 @@ class HeadTrackPage:
         from dudecmd.ui.settings import SLIDER_W, _width, page
 
         d, cfg = self.dlg, self._cfg()
-        profile = shape.Profile(**cfg["profile"])
+        profile = shape.Profile.saved(cfg["profile"])
         w, lay = page(
             "Head Tracking",
             "Turn your head and your character's head turns. A webcam is all it needs.",
@@ -567,7 +567,7 @@ class HeadTrackPage:
         """The wizard changed the settings: show them."""
         self.dlg.cfg["head_tracking"] = dict(self.dlg.service.config.get("head_tracking") or {})
         cfg = self._cfg()
-        profile = shape.Profile(**cfg["profile"])
+        profile = shape.Profile.saved(cfg["profile"])
         self.enabled.setChecked(bool(cfg["enabled"]))
         self.setup.setText("Redo Setup" if cfg["set_up"] else "Set Up")
         self.camera.show_saved(cfg)

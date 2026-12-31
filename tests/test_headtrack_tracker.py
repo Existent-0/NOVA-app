@@ -1122,3 +1122,14 @@ def test_a_slow_lean_keeps_the_models_awake():
         t = i / 30
         idle.pose(t, (0.0, 0.0, 0.0), 0.1, 60.0 - 4.0 * t)
         assert not idle.skip(t, np.full((4, 4), 100))
+
+
+def test_settings_saved_by_a_newer_version_still_load():
+    """A field this version doesn't know stopped the tracker and emptied the Settings page."""
+    p = shape.Profile.saved({"lean": 0.5, "from_the_future": 3})
+    assert p.lean == 0.5 and not hasattr(p, "from_the_future")
+    code, statuses, _out, _camera = _loop(
+        [shape.rotation_from_angles(0, 0)] * 60,
+        settings=worker.Settings(profile={"drift_seconds": 0, "from_the_future": 3}),
+    )
+    assert code == 0 and statuses[-1]["state"] == worker.STOPPED
