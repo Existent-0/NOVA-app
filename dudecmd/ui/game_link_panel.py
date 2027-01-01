@@ -4,7 +4,7 @@ says right now."""
 from __future__ import annotations
 
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtWidgets import QFrame, QGridLayout, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QFrame, QGridLayout, QPushButton, QVBoxLayout, QWidget
 
 from dudecmd.telemetry import client, situation
 from dudecmd.ui.widgets import metrics
@@ -31,6 +31,12 @@ class GameLinkPanel(QFrame):
         self.grid.setVerticalSpacing(6)
         self.grid.setColumnStretch(1, 1)
         lay.addWidget(self.rows)
+        self.all = QPushButton("Show All Readings")
+        self.all.setToolTip("Everything the game reports, like gravity, air pressure and speed")
+        self.all.setMinimumHeight(metrics.CTL)
+        self.all.clicked.connect(self._show_all)
+        lay.addWidget(self.all, 0, Qt.AlignmentFlag.AlignLeft)
+        self._window = None
         lay.addStretch(1)
         self._shown: list[tuple[str, str]] = []
         self.timer = QTimer(self)
@@ -46,6 +52,15 @@ class GameLinkPanel(QFrame):
     def hideEvent(self, event) -> None:  # noqa: N802
         self.timer.stop()
         super().hideEvent(event)
+
+    def _show_all(self) -> None:
+        if self._window is None:
+            from dudecmd.ui.readings_window import ReadingsWindow
+
+            self._window = ReadingsWindow(self.service, self.window())
+        self._window.show()
+        self._window.raise_()
+        self._window.activateWindow()
 
     def refresh(self) -> None:
         link = self.service.game_link

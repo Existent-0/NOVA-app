@@ -9,6 +9,9 @@ The game's numbers need some care, and the recordings show where:
 - Fuel reads zero until a cold ship has power.
 - A landing can bounce.
 - CrimeStat is the one for the space you're in, so crossing a border changes it.
+- In a seat, gravity reads 1 G whatever is outside. Altitude is what tells: at Bloom it's
+  reported from 48,000 m down, exactly where the air and the gravity begin.
+- Radar altitude is the height above sea level until the ground is a few hundred meters off.
 """
 
 from __future__ import annotations
@@ -35,6 +38,14 @@ KINDS = (
     ),
     ("missilelock", "Missile lock", "When someone has a missile lock on you, before they fire."),
     ("missile", "Incoming missile", "When a missile is on its way to you."),
+    ("falling", "Falling", "Leaving your seat in the air, or dropping too fast."),
+    ("height", "Altitude", "Your height above the ground as you come down."),
+    ("gear", "Landing gear", "When you come in low and slow with the gear up."),
+    ("doors", "Doors", "Flying with a door open, or leaving the ship unlocked."),
+    ("trouble", "Ship trouble", "When power, cooling, or the thrusters have a fault."),
+    ("pods", "Countermeasures", "When decoys or noise run low, and when they're gone."),
+    ("gravity", "Gravity", "When you enter or leave a planet or moon's gravity."),
+    ("armistice", "Armistice zones", "When you fly into one, and when you leave."),
     ("fuel", "Low fuel", "Hydrogen and quantum, at 25% and 10%."),
     ("vitals", "Low food and water", "At 25% and 10%."),
     ("oxygen", "Oxygen dropping", "Repeats until your oxygen holds steady."),
@@ -44,6 +55,7 @@ KINDS = (
         "When you leave your seat without it, or can't breathe where you are.",
     ),
     ("outside", "Extreme conditions", "Dangerous heat, cold, or radiation when you step out."),
+    ("contract", "Contract progress", "When you finish an objective."),
     ("crime", "CrimeStat", "When it goes up, and when it's cleared."),
     ("greeting", "Greetings", "When you board a ship, and after you die."),
 )
@@ -94,6 +106,31 @@ MOMENTS: dict[str, tuple[str, int]] = {
     "targeted": ("targeted", WARNING),
     "missilelock": ("missilelock", WARNING),
     "missile": ("missile", DANGER),
+    "fall": ("falling", DANGER),
+    "sinking": ("falling", WARNING),
+    "pullup": ("falling", DANGER),
+    "heightkilometer": ("height", WARNING),
+    "heightfivehundred": ("height", WARNING),
+    "heightthreehundred": ("height", WARNING),
+    "heighthundred": ("height", WARNING),
+    "gearup": ("gear", WARNING),
+    "doorsopen": ("doors", WARNING),
+    "unlocked": ("doors", ROUTINE),
+    "powertrouble": ("trouble", WARNING),
+    "coolingtrouble": ("trouble", WARNING),
+    "thrustertrouble": ("trouble", WARNING),
+    "decoyslow": ("pods", WARNING),
+    "decoysout": ("pods", WARNING),
+    "noiselow": ("pods", WARNING),
+    "noiseout": ("pods", WARNING),
+    "gravityin": ("gravity", WARNING),
+    "gravityinplanet": ("gravity", WARNING),
+    "gravityinmoon": ("gravity", WARNING),
+    "gravityout": ("gravity", WARNING),
+    "gravityoutplanet": ("gravity", WARNING),
+    "gravityoutmoon": ("gravity", WARNING),
+    "armisticein": ("armistice", WARNING),
+    "armisticeout": ("armistice", WARNING),
     "fuellow": ("fuel", WARNING),
     "fuelcritical": ("fuel", WARNING),
     "qfuellow": ("fuel", WARNING),
@@ -111,6 +148,9 @@ MOMENTS: dict[str, tuple[str, int]] = {
     "toohot": ("outside", WARNING),
     "toocold": ("outside", WARNING),
     "radiation": ("outside", WARNING),
+    "objectivedone": ("contract", ROUTINE),
+    "contractten": ("contract", WARNING),
+    "contracttwo": ("contract", WARNING),
     "crimeone": ("crime", WARNING),
     "crimetwo": ("crime", WARNING),
     "crimethree": ("crime", WARNING),
@@ -125,6 +165,10 @@ ALSO = {
     "landedwild": "landed",
     "backport": "welcomeback",
     "backwild": "welcomeback",
+    "gravityinplanet": "gravityin",
+    "gravityinmoon": "gravityin",
+    "gravityoutplanet": "gravityout",
+    "gravityoutmoon": "gravityout",
 }
 
 # Said on its own, or as this other line until it has been recorded.
@@ -185,6 +229,53 @@ NOTICES: tuple[Notice, ...] = (
     *_notices("missilelock", ("missilelock", "Missile lock", ())),
     *_notices("missile", ("missile", "Incoming missile", ())),
     *_notices(
+        "falling",
+        ("fall", "Leaving your seat in the air", (), "In gravity, when you haven't landed."),
+        ("sinking", "Dropping too fast", (), "Little room left for your ship to slow down."),
+        ("pullup", "About to hit the ground", (), "Under four seconds away."),
+    ),
+    *_notices(
+        "height",
+        ("heightkilometer", "1 kilometer", ()),
+        ("heightfivehundred", "500 meters", ()),
+        ("heightthreehundred", "300 meters", (), "", False),
+        ("heighthundred", "100 meters", ()),
+    ),
+    *_notices("gear", ("gearup", "Landing gear is up", (), "Under 150 meters, the first time.")),
+    *_notices(
+        "doors",
+        ("doorsopen", "Flying with a door open", ()),
+        ("unlocked", "Leaving it unlocked", (), "Away from stations and cities."),
+    ),
+    *_notices(
+        "trouble",
+        ("powertrouble", "Power", ()),
+        ("coolingtrouble", "Cooling", ()),
+        ("thrustertrouble", "Thrusters", ()),
+    ),
+    *_notices(
+        "pods",
+        ("decoyslow", "Decoys low", (), "A quarter left."),
+        ("decoysout", "Out of decoys", ()),
+        ("noiselow", "Noise low", (), "A quarter left."),
+        ("noiseout", "Out of noise", ()),
+    ),
+    *_notices(
+        "gravity",
+        ("gravityin", "Entering gravity", ("gravityin", "gravityinplanet", "gravityinmoon")),
+        (
+            "gravityout",
+            "Leaving gravity",
+            ("gravityout", "gravityoutplanet", "gravityoutmoon"),
+            "Silent when you leave by quantum travel.",
+        ),
+    ),
+    *_notices(
+        "armistice",
+        ("armisticein", "Entering", ()),
+        ("armisticeout", "Leaving", ()),
+    ),
+    *_notices(
         "fuel",
         ("fuellow", "Hydrogen at 25%", ()),
         ("fuelcritical", "Hydrogen at 10%", ()),
@@ -215,6 +306,12 @@ NOTICES: tuple[Notice, ...] = (
         ("toohot", "Heat", (), "60 °C or more."),
         ("toocold", "Cold", (), "-50 °C or less."),
         ("radiation", "Radiation", ()),
+    ),
+    *_notices(
+        "contract",
+        ("objectivedone", "Objective done", ()),
+        ("contractten", "10 minutes left", (), "", False),
+        ("contracttwo", "2 minutes left", (), "", False),
     ),
     *_notices(
         "crime",
@@ -307,6 +404,55 @@ TIMINGS: tuple[Timing, ...] = (
         6,
         60,
         least=2,
+    ),
+    Timing(
+        "height",
+        "height",
+        _AGAIN,
+        "Each height stays quiet this long after it plays.",
+        30,
+        600,
+    ),
+    Timing(
+        "gear",
+        "gear",
+        "Time away from the ground",
+        "Plays once you've been well clear of the ground this long.",
+        60,
+        900,
+    ),
+    Timing(
+        "doors",
+        "doors",
+        _AGAIN,
+        "“Leaving it unlocked” stays quiet this long after it plays.",
+        900,
+        7200,
+        True,
+    ),
+    Timing(
+        "trouble",
+        "trouble",
+        _AGAIN,
+        "Plays again after the warning light has been out this long.",
+        60,
+        900,
+    ),
+    Timing(
+        "gravity",
+        "gravity",
+        _AGAIN,
+        "“Leaving gravity” waits this long after the last one.",
+        30,
+        600,
+    ),
+    Timing(
+        "armistice",
+        "armistice",
+        _AGAIN,
+        "Waits this long after the last one.",
+        30,
+        600,
     ),
     Timing(
         "oxygen",
@@ -409,6 +555,49 @@ CRIME_SETTLE_S = 2.0  # crossing a border, the level can lag behind the name
 DAY_AWAY_S = 4 * 3600.0  # and this long before it's a "good morning" again
 GREET_S = 2.0  # sat down this long
 RESPAWN_S = 3.0
+GRAVITY_IN_S = 0.5  # altitude reported this long: you're in it
+GRAVITY_OUT_S = 3.0  # and gone this long: you're out
+GRAVITY_SETTLE_S = 2.0  # readings can lag behind the end of a jump
+# Altitude ending where gravity does was measured at Bloom. Airless moons are taken to work the
+# same way, unmeasured. If one doesn't, _got_up still warns of the pull you feel outside.
+NO_RADAR_M = 1e30  # nothing below
+GROUND_M = 350.0  # from here down the radar has the real ground
+PULL_UP_MPS = 20.0
+PULL_UP_S, PULL_UP_SLOW_S, SLOW_MPS = 4.0, 3.0, 40.0  # a slower drop takes less to stop
+# How hard you'd have to brake to stop in time, in G: speed squared over twice the height. The
+# game doesn't say what a ship can do (a Perseus was seen at 1.6, a Hornet at 4.5), so it's
+# watched, and the warning comes at half the best seen, within these.
+SINK_MPS = 40.0
+SINK_G, SINK_MOST_G = 0.6, 1.5
+BRAKED_S = 1.0  # held this long to count
+G_MPS2 = 9.81
+# Above the last few hundred meters this is the height over the sea, so the ground can only be
+# closer: the lines say "under".
+HEIGHTS = (
+    (100.0, "heighthundred"),
+    (300.0, "heightthreehundred"),
+    (500.0, "heightfivehundred"),
+    (1000.0, "heightkilometer"),
+)
+HEIGHT_MPS = 2.0  # coming down at least this fast, not skimming a hill
+GROUND_CLEAR_S, SINK_CLEAR_S = 3.0, 15.0  # out of danger this long: the next one is new
+JUST_LANDED_S = 2.0  # a parked ship can rock off its gear
+SEAT_OUT_S = 0.5  # no reports from the ship this long: you're getting up
+STEPPED_OUT_S = 30.0  # this soon after getting up, gravity outside means you're falling
+SHIP_G = 0.99  # a ship or a station makes its own 1 G
+ARMISTICE_S = 1.0
+GEAR_M, GEAR_CLEAR_M = 150.0, 500.0  # this near the ground, after being this far from it
+GEAR_MPS = 60.0  # slow enough to be landing, not passing over
+GEAR_S = 1.0
+DOOR_MPS = 10.0  # hovering with the ramp down is fine
+DOOR_S = 3.0
+UNLOCKED_S = 20.0  # out of the seat this long, and not gone back to it
+TROUBLE_S = 3.0
+POWERED_S = 10.0  # lights come on red while a ship starts up
+TRAVEL_CLEAR_S = 5.0  # the thruster light is red around every quantum trip
+PODS_S = 2.0  # a ship's pods are counted one at a time as you sit down
+# Off to start with: contracts don't run out in the game yet.
+CONTRACT_MARKS = ((120.0, "contracttwo"), (600.0, "contractten"))
 
 CRIMES = ("crimeone", "crimetwo", "crimethree", "crimefour", "crimefive")
 # The one missile light: steady red while someone has a missile lock on you, flashing once a
@@ -464,6 +653,11 @@ def kind_of_place(location) -> str:
     if nodes and _PLANET.match(nodes[-1].id):
         return WILD
     return ""
+
+
+def body_of(location) -> str:
+    """The planet or moon you're at, by the game's id ("Pyro3"), or ""."""
+    return next((n.id for n in reversed(location.hierarchy) if _PLANET.match(n.id)), "")
 
 
 def helmet_fits(text: str, helmet: bool | None) -> bool:
@@ -540,6 +734,76 @@ class _Lock:
         return True
 
 
+class _Gravity:
+    """Whether the ship is in a planet or moon's gravity, and what's been said about it.
+
+    Getting this wrong kills people: in doubt, it's gravity, and nothing says you're out."""
+
+    def __init__(self) -> None:
+        self.inside: bool | None = None  # None: not known yet
+        self.body = ""
+        self.said: str | None = None  # "in" or "out"
+        self.said_at = float("-inf")
+        self.leaving = False  # out, and that hasn't been said yet
+        self._near: float | None = None  # altitude reported since
+        self._gone: float | None = None  # or missing since
+        self._jumped = False
+        self._quiet_until = float("-inf")
+
+    def pause(self) -> None:
+        """Out of the seat: nothing is known about how you got to wherever you sit next."""
+        self.inside, self.leaving = None, False
+        self._near = self._gone = None
+        self._jumped = False
+
+    def update(self, instruments, body: str, traveling: bool, now: float, gap: float) -> str | None:
+        if traveling:
+            self._jumped, self._near, self._gone = True, None, None
+            self.leaving = False
+            return None
+        if self._jumped:
+            self._jumped, self._quiet_until = False, now + GRAVITY_SETTLE_S
+        if now < self._quiet_until:
+            return None
+        jumped = self._quiet_until > float("-inf")
+        if instruments.HasField("altitude"):
+            self._gone, self.leaving = None, False
+            if self._near is None:
+                self._near = now
+            if now - self._near < GRAVITY_IN_S:
+                return None
+            self._quiet_until = float("-inf")
+            known, was, before = self.inside is not None, self.inside, self.body
+            self.inside, self.body = True, body or before
+            new_body = jumped and body and before and body != before
+            if not known or (was and not new_body):
+                return None
+            if self.said == "in" and now - self.said_at < gap and not new_body:
+                return None
+            return self._say("in", now)
+        self._near = None
+        if self._gone is None:
+            self._gone = now
+        if jumped:  # the jump took you out: you know
+            self._quiet_until = float("-inf")
+            self.inside = False
+            return None
+        if now - self._gone < GRAVITY_OUT_S:
+            return None
+        if self.inside:
+            self.leaving = True
+        self.inside = False
+        if not self.leaving or now - self.said_at < gap:
+            return None
+        self.leaving = False
+        return self._say("out", now)
+
+    def _say(self, way: str, now: float) -> str:
+        self.said, self.said_at = way, now
+        kind = "" if not self.body else "moon" if self.body[-1].isalpha() else "planet"
+        return f"gravity{way}{kind}"
+
+
 class _Ship:
     """What's remembered about the ship you're in. A different ship starts fresh."""
 
@@ -568,6 +832,19 @@ class _Ship:
         self.eta: float | None = None
         self.levels: dict[str, float] = {}  # each fuel, as last reported with the power on
         self.still_since: float | None = None
+        self.falls: list[tuple[float, float]] = []  # (when, fall speed) over the last second
+        self.brakes = 0.0  # the hardest it has been seen to slow a fall, in G
+        self.clear_since: float | None = None  # well away from the ground
+        self.gear_due = False
+        self.gear_since: float | None = None
+        self.door_since: float | None = None
+        self.door_said = False
+        self.powered_since: float | None = None
+        self.travel_at = -1e9
+        self.trouble = {c: _Lock(TROUBLE_S) for c in ("pwr", "cool", "thr")}
+        self.pods: dict[str, tuple[int, float]] = {}  # kind -> (left, since when)
+        self.pods_said: dict[str, str] = {}
+        self.most_pods: dict[str, int] = {}
 
 
 class Callouts:
@@ -596,10 +873,25 @@ class Callouts:
         self._no_air_at: float | None = None
         self._no_air_said = False
         self._helmet_said_at = float("-inf")
+        self.gravity = _Gravity()
+        self._down_seen = float("-inf")  # the ship was last on the ground
+        self._up_in_air = False  # at the controls, in gravity, not landed
+        self._flew_at: float | None = None  # the last report from a ship that's off the ground
+        self._fall_said = False
+        self._pull_at = self._sink_at = float("-inf")
+        self._pull_said = self._sink_said = False
+        self._height: float | None = None
+        self._armistice: bool | None = None  # as last settled
+        self._armistice_seen: tuple[bool, float] | None = None
+        self._armistice_due = False
+        self._armistice_at = float("-inf")
         self._crime: dict[str, int] = {}  # by jurisdiction
         self._crime_now: tuple[str, int] | None = None
         self._crime_since = 0.0
         self._dead = False
+        self._unlocked: tuple[float, bool] | None = None  # (last report, unlocked on the ground)
+        self._contract: tuple[str, int] | None = None  # (which, objectives done)
+        self._contract_left: float | None = None
         self._respawns: int | None = None
         self._woke_at: float | None = None
 
@@ -612,10 +904,11 @@ class Callouts:
         wall: float | None = None,
         helmet: bool | None = None,
         times: dict | None = None,
+        contract=None,
     ) -> list[Callout]:
         """The moments to speak about now. respawns: how many the game has reported so far.
         helmet: on, off, or None when it isn't known (gamelog.helmet). times: the player's own
-        timings, by Timing.key."""
+        timings, by Timing.key. contract: the tracked one's details (client.Link.contract)."""
         self.times = times or {}
         if frame is None or game_state(frame) != "in_game" or not frame.HasField("actor"):
             self._pause(now)
@@ -636,8 +929,14 @@ class Callouts:
             self._place = ""  # wanted here: no time to freshen up
         if frame.HasField("vehicle"):
             self._vehicle(frame.vehicle.state, now, wall, out)
+            if alive:
+                self._flying(frame.vehicle.state, actor.state.location, now, out)
+                self._upkeep(frame, now, out)
         else:
             self._leave()
+            self._got_up(actor, alive, now, out)
+            self._walked_off(actor, alive, now, out)
+        self._progress(contract, now, wall, out)
         if alive:
             self._conditions(actor, frame.HasField("vehicle"), now, out)
         return [Callout(c, helmet) for c in out]
@@ -665,6 +964,264 @@ class Callouts:
         self._crime_now = None
         self._outside = None
         self._helmet_reset()
+        self._flew_at, self._up_in_air = None, False
+        self._ground_reset()
+        self._unlocked = self._contract = self._contract_left = None
+
+    def steady(self, now: float) -> bool:
+        """The ship's warning lights mean something: it isn't starting up, or near a jump."""
+        s = self.ship
+        return (
+            s is not None
+            and s.powered_since is not None
+            and now - s.powered_since >= POWERED_S
+            and now - s.travel_at >= TRAVEL_CLEAR_S
+        )
+
+    # -- looking after the ship --
+
+    def _upkeep(self, frame, now: float, out: list[str]) -> None:
+        """Gear, doors, warning lights, and countermeasures."""
+        from dudecmd.telemetry.status import pods
+
+        s, v = self.ship, frame.vehicle.state
+        if s is None or not v.HasField("flight"):
+            return
+        landed = v.flight.state.is_landed
+        if s.traveling or _enum(v.quantum_travel, "state", "QUANTUM_TRAVEL_STATE_") in (
+            "aligning",
+            "traveling",
+            "cooldown",
+        ):
+            s.travel_at = now
+        if _enum(v, "type", "VEHICLE_TYPE_") in ("spaceship", "unspecified"):
+            self._gear(s, v.flight, landed, now, out)
+            self._doors(s, v, landed, now, out)
+        self._unlocked = None
+        if landed and v.HasField("doors"):
+            lock = _enum(v.doors, "lock_state", "DOOR_LOCK_STATE_")
+            self._unlocked = (now, lock == "unlocked")
+
+        on = v.power.powerplants and (landed or v.power.engines)
+        if not on:
+            s.powered_since = None
+        elif s.powered_since is None:
+            s.powered_since = now
+        steady = s.powered_since is not None and now - s.powered_since >= POWERED_S
+        thrusting = not landed and now - s.travel_at >= TRAVEL_CLEAR_S
+        for light, clip, look in (
+            ("pwr", "powertrouble", steady),
+            ("cool", "coolingtrouble", steady),
+            ("thr", "thrustertrouble", steady and thrusting),
+        ):
+            lit = look and _light(v, light).startswith("major")
+            if s.trouble[light].update(lit, now, self._time("trouble")):
+                out.append(clip)
+
+        for kind, name in (("decoy", "decoys"), ("noise", "noise")):
+            left = pods(frame, kind)
+            if left is None:
+                continue
+            if kind not in s.pods or s.pods[kind][0] != left:
+                s.pods[kind] = (left, now)
+            if now - s.pods[kind][1] < PODS_S:
+                continue
+            most = s.most_pods[kind] = max(left, s.most_pods.get(kind, 0))
+            state = "out" if left == 0 else "low" if left <= most * LOW else ""
+            if state and most and s.pods_said.get(kind) not in (state, "out"):
+                out.append(name + state)
+            s.pods_said[kind] = state
+
+    def _gear(self, s: _Ship, flight, landed: bool, now: float, out: list[str]) -> None:
+        """Once, as you first come near the ground after a good while away from it."""
+        i, st = flight.instruments, flight.state
+        height = i.radar_altitude
+        if landed or not st.HasField("gear"):
+            s.clear_since, s.gear_due, s.gear_since = None, False, None
+            return
+        if height > GEAR_CLEAR_M:
+            s.clear_since = now if s.clear_since is None else s.clear_since
+            s.gear_due = s.gear_due or now - s.clear_since >= self._time("gear")
+        else:
+            s.clear_since = None
+        up = _enum(st, "gear", "VEHICLE_COMPONENT_DEPLOYMENT_STATE_") == "retracted"
+        if not s.gear_due or height > GEAR_M or abs(i.speed) > GEAR_MPS:
+            s.gear_since = None
+            return
+        if not up:
+            s.gear_due = False
+            return
+        s.gear_since = now if s.gear_since is None else s.gear_since
+        if now - s.gear_since >= GEAR_S:
+            s.gear_due, s.gear_since = False, None
+            out.append("gearup")
+
+    def _doors(self, s: _Ship, v, landed: bool, now: float, out: list[str]) -> None:
+        if landed:
+            s.door_since, s.door_said = None, False
+            return
+        opened = v.HasField("doors") and (
+            _enum(v.doors, "open_state", "DOOR_OPEN_STATE_") == "opened"
+        )
+        if not opened or s.traveling or abs(v.flight.instruments.speed) < DOOR_MPS:
+            s.door_since = None
+            return
+        s.door_since = now if s.door_since is None else s.door_since
+        if not s.door_said and now - s.door_since >= DOOR_S:
+            s.door_said = True
+            out.append("doorsopen")
+
+    def _walked_off(self, actor, alive: bool, now: float, out: list[str]) -> None:
+        """Up from a ship that's on the ground and unlocked, somewhere anyone can find it."""
+        if self._unlocked is None:
+            return
+        since, unlocked = self._unlocked
+        if not alive or not unlocked or self._place != WILD:
+            self._unlocked = None
+        elif _enum(actor.state, "locomotion", "ACTOR_LOCOMOTION_STATE_") == "seated":
+            return
+        elif now - since >= UNLOCKED_S:
+            self._unlocked = None
+            if self._again("unlocked", "doors", now):
+                out.append("unlocked")
+
+    def _progress(self, contract, now: float, wall: float, out: list[str]) -> None:
+        """The tracked contract. Objectives can appear as others are done, so this never says
+        the contract itself is finished."""
+        if contract is None:
+            self._contract = self._contract_left = None
+            return
+        which = contract.contract_id or contract.title
+        done = contract.objectives_completed
+        before, self._contract = self._contract, (which, done)
+        same = before is not None and before[0] == which
+        if same and done > before[1]:
+            out.append("objectivedone")
+        left = None
+        if contract.HasField("ends_at_unix_ms"):
+            left = contract.ends_at_unix_ms / 1000 - wall
+        was, self._contract_left = self._contract_left if same else None, left
+        if left is not None and was is not None:
+            self._add(out, next((c for m, c in CONTRACT_MARKS if was > m >= left > 0), None))
+
+    # -- gravity and the ground --
+
+    def _ground_reset(self) -> None:
+        self.gravity.pause()
+        self._pull_said = self._sink_said = False
+        self._height = None
+        self._armistice = self._armistice_seen = None
+        self._armistice_due = False
+
+    def _flying(self, v, location, now: float, out: list[str]) -> None:
+        if _enum(v, "type", "VEHICLE_TYPE_") not in ("spaceship", "unspecified"):
+            self._flew_at, self._up_in_air = None, False
+            return
+        if not v.HasField("flight"):
+            return
+        traveling = self.ship is not None and self.ship.traveling
+        i = v.flight.instruments
+        if v.flight.state.is_landed:
+            self._down_seen = now
+        down = now - self._down_seen < JUST_LANDED_S
+        self._add(
+            out,
+            self.gravity.update(i, body_of(location), traveling, now, self._time("gravity")),
+        )
+        self._flew_at = None if down or traveling else now
+        self._up_in_air = not down and not traveling and self.gravity.inside is True
+        self._fall_said = False
+        self._ground(i, down or traveling, now, out)
+        self._armistices(location, traveling, now, out)
+
+    def _got_up(self, actor, alive: bool, now: float, out: list[str]) -> None:
+        """The ship's reports stop a few seconds before you're out of the seat: time enough to
+        say you'd fall. Once outside, the gravity you feel is the real one."""
+        if not alive:
+            self._flew_at, self._up_in_air = None, False
+            self._ground_reset()
+            return
+        if self._flew_at is None:
+            self._ground_reset()
+            return
+        since = now - self._flew_at
+        if since > STEPPED_OUT_S:
+            self._flew_at, self._up_in_air = None, False
+            return
+        if since < SEAT_OUT_S:
+            return
+        self._ground_reset()
+        seated = _enum(actor.state, "locomotion", "ACTOR_LOCOMOTION_STATE_") == "seated"
+        pulled = not seated and 0 < actor.vitals.gravity < SHIP_G
+        if not self._fall_said and (self._up_in_air or pulled):
+            self._fall_said = True
+            out.append("fall")
+
+    def _ground(self, i, safe: bool, now: float, out: list[str]) -> None:
+        """Dropping toward the ground faster than there's room for."""
+        fall, height = -i.vertical_speed_indicator, i.radar_altitude
+        left = height / fall if fall > 0 and height < NO_RADAR_M else float("inf")
+        if safe or not i.HasField("altitude"):
+            left = float("inf")
+        if (
+            height < GROUND_M
+            and fall > PULL_UP_MPS
+            and left < (PULL_UP_S if fall > SLOW_MPS else PULL_UP_SLOW_S)
+        ):
+            self._pull_at = now
+            if not self._pull_said:
+                self._pull_said = self._sink_said = True
+                out.append("pullup")
+        elif now - self._pull_at >= GROUND_CLEAR_S:
+            self._pull_said = False
+        known = not safe and i.HasField("altitude") and height < NO_RADAR_M
+        self._heights(height if known else None, fall, now, out)
+        if fall > SINK_MPS and fall / left / 2 > self._room(fall, safe, now) * G_MPS2:
+            self._sink_at = now
+            if not self._sink_said:
+                self._sink_said = True
+                out.append("sinking")
+        elif now - max(self._sink_at, self._pull_at) >= SINK_CLEAR_S:
+            self._sink_said = False
+
+    def _room(self, fall: float, safe: bool, now: float) -> float:
+        """How much braking to leave room for with this ship, in G."""
+        s = self.ship
+        if s is None or safe:
+            return SINK_G
+        s.falls = [(t, x) for t, x in s.falls if now - t <= BRAKED_S + 0.5] + [(now, fall)]
+        t, before = s.falls[0]
+        if now - t >= BRAKED_S and fall > 0:
+            s.brakes = max(s.brakes, (before - fall) / (now - t) / G_MPS2)
+        return min(max(s.brakes / 2, SINK_G), SINK_MOST_G)
+
+    def _heights(self, height: float | None, fall: float, now: float, out: list[str]) -> None:
+        """Passing a mark on the way down. Two at once: only the lower one."""
+        before, self._height = self._height, height
+        if height is None or before is None or fall < HEIGHT_MPS or "pullup" in out:
+            return
+        clip = next((c for mark, c in HEIGHTS if height <= mark < before), None)
+        if clip and now - self._pull_at >= GROUND_CLEAR_S and self._again(clip, "height", now):
+            out.append(clip)
+
+    def _armistices(self, location, traveling: bool, now: float, out: list[str]) -> None:
+        if traveling or not location.hierarchy:
+            # A jump takes you somewhere else: whatever wasn't said yet is old news.
+            self._armistice = self._armistice_seen = None
+            self._armistice_due = False
+            return
+        zone = location.armistice_zone
+        if self._armistice_seen is None or self._armistice_seen[0] != zone:
+            self._armistice_seen = (zone, now)
+        if now - self._armistice_seen[1] < ARMISTICE_S:
+            return
+        before, self._armistice = self._armistice, zone
+        if before is not None and before != zone:
+            # Back where you were before the last change was said: no news after all.
+            self._armistice_due = not self._armistice_due
+        if self._armistice_due and now - self._armistice_at >= self._time("armistice"):
+            self._armistice_due, self._armistice_at = False, now
+            out.append("armisticein" if zone else "armisticeout")
 
     # -- you --
 

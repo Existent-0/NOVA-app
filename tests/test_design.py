@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 
 import pytest
+from test_ui import index, qapp, service  # noqa: F401
 
 from dudecmd.ui.access import HIGH_CONTRAST
 from dudecmd.ui.theme import contrast_ratio, derived_colors, load_theme
@@ -66,3 +67,83 @@ def test_dialogs_never_get_panel_boxes_behind_their_labels():
     # opened from that panel, giving every label a square box.
     qss = load_theme("nova").qss
     assert not re.search(r">\s*QWidget\s*>\s*QWidget\s*\{", qss)
+
+
+LOOKS = {
+    "normal": {},
+    "high contrast": {"access": {"high_contrast": "on", "text_size": "larger"}},
+}
+
+
+def _cut_off(slider) -> str:
+    """Draws a slider with its circle at the low end. What's wrong with the circle, or ""."""
+    from dudecmd.ui.widgets.common import PALETTE
+
+    slider.blockSignals(True)
+    slider.setValue(slider.minimum())
+    image = slider.grab().toImage()
+    name = f"{slider.accessibleName() or slider.objectName()} ({slider.height()} px high)"
+    seen = [
+        (x, y)
+        for y in range(image.height())
+        for x in range(min(40, image.width()))
+        if image.pixelColor(x, y).name() == PALETTE["accent_light"].lower()
+    ]
+    if not seen:
+        return f"{name}: no circle found"
+    xs, ys = {x for x, _y in seen}, {y for _x, y in seen}
+    if min(ys) < 1 or max(ys) > image.height() - 2:
+        return f"{name}: the circle touches the edge"
+    wide, tall = max(xs) - min(xs) + 1, max(ys) - min(ys) + 1
+    return f"{name}: the circle is {wide} by {tall}" if abs(wide - tall) > 1 else ""
+
+
+@pytest.mark.parametrize("look", list(LOOKS))
+def test_slider_circles_are_never_cut_off(look, service, qapp, tmp_path):  # noqa: F811
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import QSlider, QVBoxLayout, QWidget
+
+    from dudecmd.store.notes import Note
+    from dudecmd.ui.access import apply_appearance
+    from dudecmd.ui.headtrack_page import _slider
+    from dudecmd.ui.overlays.note import NoteOverlay
+    from dudecmd.ui.settings import SettingsDialog
+    from dudecmd.ui.widgets.common import MOTION
+
+    before, font, shown = qapp.styleSheet(), qapp.font(), []
+    try:
+        apply_appearance(qapp, load_theme("nova"), LOOKS[look])
+        box = QWidget()
+        lay = QVBoxLayout(box)
+        for s in (QSlider(Qt.Orientation.Horizontal), _slider(0.0, 1.0, 0.5)):
+            lay.addWidget(s)
+        small = QSlider(Qt.Orientation.Horizontal)  # as in the overlays' title bars
+        small.setFixedSize(140, 26)
+        lay.addWidget(small)
+        note = NoteOverlay(service, Note(name="Test"), tmp_path)
+        settings = SettingsDialog(service)
+        shown = [box, note, settings]
+        for w in shown:
+            w.show()
+        settings.ensure_all()
+        wrong, seen = [], set()
+        for page in range(settings.stack.count()):
+            settings.stack.setCurrentIndex(page)
+            qapp.processEvents()
+            for s in settings.findChildren(QSlider):
+                if s.isVisible() and s not in seen:
+                    seen.add(s)
+                    wrong.append(_cut_off(s))
+        every = settings.findChildren(QSlider)
+        assert len(every) >= 11 and len(seen) >= len(every) - 1, "sliders were left unchecked"
+        for w in (box, note):
+            wrong += [_cut_off(s) for s in w.findChildren(QSlider)]
+        assert [w for w in wrong if w] == []
+    finally:
+        for w in shown:
+            w.close()
+            w.deleteLater()
+        apply_appearance(qapp, load_theme("nova"), {})
+        MOTION["reduced"] = False  # apply_appearance takes it from the PC: later tests animate
+        qapp.setStyleSheet(before)
+        qapp.setFont(font)

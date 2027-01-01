@@ -382,9 +382,9 @@ class VoicePage(_Page):
     def __init__(self, wiz) -> None:
         super().__init__(
             wiz,
-            "Voice",
-            "NOVA can answer you out loud when it hears a command, so you never have "
-            "to look away from the game.",
+            "Who Do You Want to Hear?",
+            "Characters answer your commands and tell you what's happening as you play. "
+            "Tones only answer.",
         )
         from dudecmd.feedback.custom import is_custom
         from dudecmd.feedback.packs import CONFIRMED, REPEAT, discover_packs
@@ -405,6 +405,9 @@ class VoicePage(_Page):
         self.pack.changed.connect(self._changed)
         self.out.currentIndexChanged.connect(self._changed)
         self.lay.addWidget(self.pack)
+        self.about = label("", wrap=True)  # who the picked one is
+        self.lay.addWidget(self.about)
+        self._describe()
         self.lay.addWidget(label("Audio output", "muted"))
         self.lay.addWidget(self.out)
         b1 = QPushButton("\u25b6  Confirmed")
@@ -412,7 +415,14 @@ class VoicePage(_Page):
         b2 = QPushButton("\u25b6  Say Again")
         b2.clicked.connect(lambda: self.service.feedback.test(REPEAT))
         self.lay.addLayout(row(b1, b2))
-        self.lay.addWidget(label("You can change the voice any time in Settings › Sound.", "muted"))
+        self.lay.addWidget(
+            label(
+                "To hear what's happening, set Game Telemetry to Yes in Star Citizen's options. "
+                "You can change the voice any time in Settings › Sound.",
+                "muted",
+                wrap=True,
+            )
+        )
         self.lay.addStretch(1)
 
     def _hear(self, name: str) -> None:
@@ -421,7 +431,12 @@ class VoicePage(_Page):
         if path is not None:
             self.service.feedback.play_file(path)
 
+    def _describe(self) -> None:
+        pack = self._packs.get(self.pack.current() or "")
+        self.about.setText(f"{pack.name}: {pack.description}" if pack else "")
+
     def _changed(self, *_args) -> None:
+        self._describe()
         self.wiz.cfg["feedback"]["pack"] = self.pack.current()
         self.wiz.cfg["audio"]["output_device"] = self.out.currentData()
         self.wiz.apply()

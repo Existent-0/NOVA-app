@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import logging
 import re
-import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -12,6 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
+from dudecmd.feedback.output import OUTPUT
 from dudecmd.feedback.packs import (
     ABORTED,
     CONFIRMED,
@@ -23,6 +23,7 @@ from dudecmd.feedback.packs import (
     read_clip,
 )
 
+REPORT_PAIR_S, REPORT_GAP_S = 0.08, 0.32  # inside "Shields: down", and after it
 SILENT = "silent"  # a command's reply: say nothing
 # A command's reply in another voice: "pack:<voice name>" for any of its recognized lines,
 # or "pack:<voice name>|<file>" for one line in particular, e.g. "pack:Jeeves|confirmed_7.ogg".
@@ -98,15 +99,25 @@ def _prompt_tone(rate: int = 48000) -> Clip:
     return Clip(np.concatenate(parts).astype(np.float32), rate)
 
 
+ASKED_S = 10.0  # after a voice command, callouts about the same thing keep quiet this long
+# What each of those callouts is about, as the game's action names spell it. None of them
+# warns of danger: those always speak.
+ABOUT = {
+    "gearup": ("landing_system",),
+    "doorsopen": ("door", "all_port"),
+    "unlocked": ("door", "all_port"),
+}
+
+
 class FeedbackPlayer:
     def __init__(self, settings: FeedbackSettings) -> None:
         self.settings = settings
         self._cache: dict[Path, Clip] = {}
-        self._lock = threading.Lock()
         self._packs: dict[str, VoicePack] = {}  # by name, for per-command voices
         self.on_played: Callable[[str], None] = lambda text: None  # captions
         self._ends = 0.0  # when what's playing now is over
         self.docked = False  # kept current from the game's reports, for "undock"
+        self._asked: dict[str, float] = {}  # game actions asked for by voice, and when
         self._danger_ends = 0.0  # the same, for a danger callout: nothing cuts it off
 
     def pack_named(self, name: str) -> VoicePack | None:
@@ -170,6 +181,20 @@ class FeedbackPlayer:
         pack = self.settings.pack
         return pack is not None and bool(lines_for(clip, pack.clips.get))
 
+    def answered(self, actions: set[str]) -> None:
+        """A voice command was just answered. Callouts about the same thing keep quiet for a
+        moment (asked_lately), so one command never gets two replies."""
+        now = time.monotonic()
+        recent = {a: t for a, t in self._asked.items() if now - t < ASKED_S}
+        self._asked = recent | dict.fromkeys(actions, now)
+
+    def asked_lately(self, clip: str, now: float) -> bool:
+        """The player's own voice command is what this callout is about."""
+        about = ABOUT.get(clip, ())
+        return any(
+            now - t < ASKED_S and any(word in a for word in about) for a, t in self._asked.items()
+        )
+
     def quiet_for(self, now: float) -> float:
         """Seconds since the last clip ended; negative while one plays."""
         return now - self._ends
@@ -194,6 +219,41 @@ class FeedbackPlayer:
             self._play_clip(self._load(path), clip, danger=danger)
         except Exception as exc:
             log.warning("Couldn't read %s: %s", path, exc)
+
+    def say_together(self, groups: list[tuple[str, ...]]) -> bool:
+        """Short clips as one line: "Shields: down. Hydrogen: low." A group with a clip this
+        voice doesn't have is left out. False: nothing to say."""
+        pack = self.settings.pack
+        parts, words, rate = [], [], 0
+        for group in groups:
+            if not all(self.has(c) for c in group):
+                continue
+            paths = [pack.pick_from(c) for c in group]
+            try:
+                clips = [self._load(p) for p in paths]
+            except Exception as exc:
+                log.warning("Couldn't read %s: %s", paths, exc)
+                continue
+            rate = rate or clips[0].rate
+            if any(c.rate != rate for c in clips):
+                continue
+            for n, c in enumerate(clips, 1):
+                mono = c.samples if c.samples.ndim == 1 else c.samples.mean(axis=1)
+                gap = REPORT_GAP_S if n == len(clips) else REPORT_PAIR_S
+                parts += [mono, np.zeros(int(gap * rate), dtype=np.float32)]
+            said = [
+                (pack.caption(p, c) or "").strip().rstrip(".:,")
+                for p, c in zip(paths, group, strict=True)
+            ]
+            words.append(": ".join(w for w in said if w) + ".")
+        if not parts:
+            return False
+        try:
+            self.on_played(" ".join(words))
+        except Exception:
+            log.exception("Caption listener failed")
+        self._play_clip(Clip(np.concatenate(parts[:-1]), rate), "status report")
+        return True
 
     def prompt(self) -> None:
         """A risky command is waiting for "confirm"."""
@@ -259,17 +319,10 @@ class FeedbackPlayer:
             return
         if volume is None:
             volume = self.settings.volume
-        try:
-            import sounddevice as sd
-
-            with self._lock:
-                sd.play(
-                    clip.samples * float(volume),
-                    clip.rate,
-                    device=find_output_device(self.settings.output_device),
-                )
-        except Exception as exc:  # a missing device must never break commands
-            log.warning("Couldn't play %s: %s", name, exc)
+        device = self.settings.output_device
+        OUTPUT.play(
+            clip.samples * float(volume), clip.rate, name, lambda: find_output_device(device)
+        )
 
     def test(self, name: str = REPEAT) -> None:
         self.play(name)

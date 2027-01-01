@@ -20,6 +20,14 @@ def _enum(msg, field: str, prefix: str) -> str:
     return value.name.removeprefix(prefix).lower()
 
 
+def tidy(name: str) -> str:
+    """ "RSI_Perseus_Pilot_990900679575" without the number the game adds, and with spaces
+    so it can wrap."""
+    head, _, tail = name.rpartition("_")
+    text = head if head and tail.isdigit() and len(tail) > 6 else name
+    return text.replace("_", " ").strip()
+
+
 def place(frame) -> str:
     """'Stanton › Hurston › Lorville', or ''."""
     if not frame.HasField("actor") or not frame.actor.state.HasField("location"):
@@ -65,7 +73,7 @@ def summary(frame) -> list[tuple[str, str]]:
         on = {"on_foot": "On foot", "eva": "EVA", "seated": "Seated"}.get(moving, "")
         if moving == "seated":
             role = _enum(a, "crew_role", "ACTOR_CREW_ROLE_")
-            seat = a.seat_name or role.title()
+            seat = tidy(a.seat_name) or role.title()
             on = f"Seated: {seat}"
             if a.HasField("operator_mode"):
                 mode = _enum(a, "operator_mode", "ACTOR_OPERATOR_MODE_").replace("_", " ")

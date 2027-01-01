@@ -146,7 +146,8 @@ QComboBox, QLineEdit, QSpinBox, QDoubleSpinBox { min-height: 32px; }
 QTreeWidget::item, QListWidget::item { padding: 7px 4px; }
 QScrollBar:vertical { width: 16px; }
 QScrollBar:horizontal { height: 16px; }
-QSlider::handle:horizontal { width: 22px; margin: -8px 0; }
+QSlider:horizontal { min-height: 28px; }
+QSlider::handle:horizontal { width: 22px; margin: -9px 0; border-radius: 11px; }
 """
 
 EXTRA_FOCUS = """

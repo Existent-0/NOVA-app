@@ -454,11 +454,16 @@ class MainWindow(QMainWindow):
         from dudecmd.telemetry.callouts import Callouts
 
         self.callouts = Callouts()
+        self.flight_log = None  # telemetry.flightlog, while it's on
         self.speaker = Speaker(service.feedback) if service.feedback is not None else None
         self.callout_timer = QTimer(self)  # what the voice speaks up about on its own
         self.callout_timer.setInterval(PLACE_CHECK_MS)
         self.callout_timer.timeout.connect(self._check_callouts)
         self.callout_timer.start()
+        self.log_timer = QTimer(self)
+        self.log_timer.setInterval(PLACE_CHECK_MS)
+        self.log_timer.timeout.connect(self._check_flight_log)
+        self.log_timer.start()
         from dudecmd.ui.starstrings_watch import StarStringsWatch
 
         self.starstrings = StarStringsWatch(service, self)  # does nothing until turned on
@@ -1023,6 +1028,40 @@ class MainWindow(QMainWindow):
         if place is not None:
             self.location_title.show_place(place)
 
+    def _check_flight_log(self) -> None:
+        if not self.service.config.get("flight_log", {}).get("enabled", True):
+            if self.flight_log is not None:
+                self.flight_log.close()
+                self.flight_log = None
+            return
+        if self.flight_log is None:
+            from dudecmd.telemetry.flightlog import FlightLog
+
+            self.flight_log = FlightLog()
+        try:
+            self.flight_log.update(self.service.game_frame(), time.monotonic(), time.time())
+        except Exception:  # a report that reads oddly never takes the app down
+            logging.getLogger(__name__).exception("Flight log")
+            self.log_timer.stop()
+
+    def _status_report(self) -> None:
+        """What's wrong right now: on the overlay with numbers, and out loud."""
+        from dudecmd.telemetry import status
+
+        ship, now = self.callouts.ship, time.monotonic()
+        found = status.report(
+            self.service.game_frame(),
+            ship.most_pods if ship else None,
+            steady=self.callouts.steady(now),
+        )
+        self.overlay.show_message(status.text(found), name="Status report")
+        spoken = status.clips(found)
+        player = self.service.feedback
+        if spoken and self.speaker is not None:
+            self.speaker.add_report(spoken, now)
+        elif player is not None and player.has("statusgood"):
+            player.acknowledge()  # the command left the answer to the report (pipeline._app)
+
     def _check_callouts(self) -> None:
         """Callouts: the voice says what the game reports, over any window."""
         player = self.service.feedback
@@ -1044,6 +1083,7 @@ class MainWindow(QMainWindow):
                 respawns=link.respawns if link is not None else 0,
                 helmet=self.log_watch.helmet.worn() if self.log_watch is not None else None,
                 times=fb.get("callout_times"),
+                contract=link.contract if link is not None else None,
             )
             player.docked = self.callouts.docked
             self.speaker.add(
@@ -1499,6 +1539,8 @@ class MainWindow(QMainWindow):
             self.board.start_editing()
         elif name == "hide_contracts":
             self.board.stop_editing()
+        elif name == "status":
+            self._status_report()
         elif name == "next_stop":
             from dudecmd.contracts.board import summary
 
@@ -1698,6 +1740,8 @@ class MainWindow(QMainWindow):
                 if box.bar is not None:
                     box.bar.close()
             save_config(self.service.config)
+            if self.flight_log is not None:
+                self.flight_log.close()
             self.service.shutdown()
             self.tray.hide()
             self.update_banner.apply_on_exit()

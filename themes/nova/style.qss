@@ -397,9 +397,12 @@ QProgressBar {
     background: {raised}; border: 1px solid {border}; border-radius: 6px; text-align: center;
 }
 QProgressBar::chunk { background: {accent}; border-radius: 5px; }
+/* The circle is the groove (4) and the margins (5 + 5), so 14 each way. Qt leaves the
+   margins out of the slider's own height, so it needs room of its own (DESIGN.md, 3). */
+QSlider:horizontal { min-height: 20px; }
 QSlider::groove:horizontal { height: 4px; background: {border}; border-radius: 2px; }
 QSlider::handle:horizontal {
-    background: {accent_light}; width: 14px; margin: -6px 0; border-radius: 7px;
+    background: {accent_light}; width: 14px; margin: -5px 0; border-radius: 7px;
 }
 
 QFrame#updateBanner {

@@ -1,6 +1,6 @@
 # Cast 3: C-H4L
 
-One character, 338 lines: 95 replies (42 affirmative, 29 misunderstood, 12 aborted, and 12 no keybind), 242 callouts, which he says on his own as you play, and one special reply to "undock".
+One character, 341 lines: 95 replies (42 affirmative, 29 misunderstood, 12 aborted, and 12 no keybind), 245 callouts, which he says on his own as you play, and one special reply to "undock".
 
 C-H4L is a serene ship's computer: cold, courteous, and oddly fond of you. The lines are original, except the reply to "undock", which quotes HAL on purpose. Some of them nod to other famous machines (see Tributes). He never raises his voice, and the jokes only work if he doesn't seem to know they're jokes.
 
@@ -55,7 +55,7 @@ The callouts take HAL 9000 as their baseline, with some GERTY and TARS: calm, co
 | Similarity | 75% |
 | Enhance | off. The tags are already written |
 
-There are only six tags, all about how the voice sounds. If one gets read aloud, generate that take again.
+There are only a few tags, all about how the voice sounds. The newest lines are all marked calm or grave. If one gets read aloud, generate that take again.
 
 Save each download as `recordings/C-H4L/callouts_1.mp3` and so on, and cut it with its number:
 

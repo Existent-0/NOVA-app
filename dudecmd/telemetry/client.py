@@ -32,6 +32,14 @@ WRONG_PASSPHRASE = "wrong_passphrase"
 CONNECTED = "connected"  # frames are arriving
 
 RETRY_S = (1.0, 2.0, 3.0, 5.0)  # waits between tries, then the last one over and over
+EVENTS = {
+    "GAME_EVENT_TYPE_ACTOR_SPAWN": "Spawned",
+    "GAME_EVENT_TYPE_ACTOR_DEAD": "Died",
+    "GAME_EVENT_TYPE_ACTOR_ENTER_SEAT": "Sat down",
+    "GAME_EVENT_TYPE_ACTOR_LEAVE_SEAT": "Left a seat",
+    "GAME_EVENT_TYPE_ACTOR_RESPAWN": "Respawned",
+    "GAME_EVENT_TYPE_ACTOR_DOWNED": "Downed",
+}
 STALE_S = 2.0  # no frame for this long while connected: the game has stalled or closed
 TRIGGER_TIMEOUT_S = 0.5
 
@@ -101,6 +109,7 @@ class Link:
         self.channel_name = ""  # LIVE, PTU: where the passphrase came from
         self.frame = None  # the newest TelemetryStreamResponse
         self.contract = None  # the tracked contract's details, kept across frames
+        self.last_event: tuple[str, float] | None = None  # (what, when)
         self.respawns = 0  # times the player has come back from dying
         self.frames = 0
         self.connected_at = 0.0
@@ -246,11 +255,22 @@ class Link:
         if not self._stop.is_set():
             raise _Stale
 
+    def event_text(self) -> str:
+        """The last thing that happened to the player: "Left a seat, 12 s ago", or ""."""
+        if self.last_event is None:
+            return ""
+        what, at = self.last_event
+        ago = max(0, round(time.monotonic() - at))
+        return f"{what}, {ago} s ago" if ago < 60 else f"{what}, {ago // 60} min ago"
+
     def _take(self, frame) -> None:
         self.frame = frame
         self.frames += 1
         self.last_frame_at = time.monotonic()
         for e in frame.events.events:  # an event is in one frame only
+            kind = e.GameEventType.Name(e.type) if e.type in e.GameEventType.values() else ""
+            if kind in EVENTS:
+                self.last_event = (EVENTS[kind], self.last_frame_at)
             if e.type == e.GAME_EVENT_TYPE_ACTOR_RESPAWN:
                 self.respawns += 1
         if frame.HasField("actor") and frame.actor.state.HasField("tracked_contract"):

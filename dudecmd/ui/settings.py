@@ -145,6 +145,7 @@ RESET = {
         ("updates", "check_on_start"),
         ("starstrings", "enabled"),
         ("game_link", "actions"),
+        ("flight_log", "enabled"),
     ],
     "Hotkeys": [
         ("behavior", k)
@@ -991,6 +992,15 @@ class SettingsDialog(QDialog):
             "Actions on in the game.",
             self.game_actions_on,
             keywords="game link telemetry actions trigger keybind press",
+        )
+        self.flight_log_on = Switch(
+            "Flight Log", bool((self.cfg.get("flight_log") or {}).get("enabled", True))
+        )
+        g.row(
+            "Flight Log",
+            "Keeps your ships, places, landings, and earnings on this PC. Needs Use Telemetry.",
+            self.flight_log_on,
+            keywords="history sessions journal money earned auec",
         )
         self._starstrings_row(g)
         self.folders_row = g.row(
@@ -3180,6 +3190,7 @@ class SettingsDialog(QDialog):
         c["active_channel"] = self.active.currentData() or None
         c.setdefault("game_link", {})["enabled"] = self.game_link_on.isChecked()
         c["game_link"]["actions"] = self.game_actions_on.isChecked()
+        c.setdefault("flight_log", {})["enabled"] = self.flight_log_on.isChecked()
         c.setdefault("starstrings", {})["enabled"] = self.starstrings_on.isChecked()
         c.setdefault("binds", {})["reuse_across_situations"] = self.reuse_keys.isChecked()
         c["audio"]["input_device"] = self.mic.currentData()

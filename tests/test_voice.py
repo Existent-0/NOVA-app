@@ -353,6 +353,12 @@ class FakeFeedback:
     def play(self, name):
         self.played.append(name)
 
+    def has(self, _clip):
+        return True
+
+    def answered(self, actions):
+        self.asked = actions
+
     def acknowledge(self, reply=None):
         if reply != "silent":
             self.played.append(reply or "confirmed")
@@ -858,3 +864,15 @@ def test_a_command_heard_twice_still_matches(heard):
     # A phrase saved with a doubled word still matches as saved.
     assert m.match("fire fire").command_id == "c_03"
     assert collapse_repeats("power on power on") == "power on"
+
+
+@pytest.mark.parametrize("voice_has_it", [True, False])
+def test_status_report_is_its_own_answer(index, tmp_path, voice_has_it):
+    """No "Done." in front of the spoken report. A voice that can't say it still replies."""
+    p, _sender, fb = make_pipeline(index, "status report", CommandSet([]), tmp_path)
+    fb.has = lambda _clip: voice_has_it
+    asked = []
+    p.on_app = asked.append
+    p.process(np.zeros(16000, np.float32), 0.0)
+    assert asked == ["status"]
+    assert fb.played == ([] if voice_has_it else ["confirmed"])

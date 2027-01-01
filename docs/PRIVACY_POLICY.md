@@ -107,6 +107,7 @@ it or close the window.
 | Voices you make from your own sound files | `%APPDATA%\NOVA\voices` | `~/.config/NOVA/voices` |
 | Contracts from the game's log, mobiGlas pages, and your edits; the last 20 finished contracts; and your stop order | `%APPDATA%\NOVA\contracts.json` | `~/.config/NOVA/contracts.json` |
 | UEX prices, commodity, item, vehicle, and location lists, and distances, with the time each was fetched, so they work offline | `%APPDATA%\NOVA\market.sqlite` | `~/.config/NOVA/market.sqlite` |
+| Flight Log: each session's ships, places, landings, deaths, quantum trips, top speed, contract titles, CrimeStat rises, and aUEC balance and changes | `%APPDATA%\NOVA\flight_log` | `~/.config/NOVA/flight_log` |
 | Update downloads, the update log, and a single rollback backup | `%LOCALAPPDATA%\NOVA\updates` | A partial download beside the AppImage while updating |
 | Macro Pad connection files | `%LOCALAPPDATA%\NOVA` | Not used |
 | StarStrings: when it last checked, the copy of the game's text it replaced, and a download waiting for the game to close | `%APPDATA%\NOVA\starstrings.json` and `starstrings` | `~/.config/NOVA/starstrings.json` and `starstrings` |
@@ -214,7 +215,9 @@ and later. You can turn Game Link off in **Settings › General › Use Telemetr
   (such as lights, landing gear, power, shields, and quantum drive), weapon settings, your
   character's vital signs, and the contract you are tracking. The game's reports also
   include your CrimeStat rating, your player handle, your aUEC balance, and performance
-  statistics; NOVA does not show or use the handle or balance.
+  statistics. **Diagnostics › Game Link › Show All Readings** shows all of this on your
+  screen, with your handle and balance hidden until you turn them on. The Flight Log keeps
+  your balance and how it changes. NOVA never saves your handle.
 - **Purpose.** To make NOVA's own features more accurate: Mining Signatures uses it
   to know when your ship is in scanning mode and when you are in an armistice zone, UEX
   Lookup to know which star system you are in, and the Location overlay to show the name of the

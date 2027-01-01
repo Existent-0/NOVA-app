@@ -12,7 +12,7 @@ The first time you open NOVA, a short setup walks you through the essentials:
 2. **Push-to-talk.** Pick the key or button you'll hold while speaking. Keyboard keys, mouse buttons, and joystick or HOTAS buttons all work.
 3. **Microphone.** Choose your mic and say "landing gear" to check it can hear you.
 4. **Speech model.** A quick speed test picks the model that keeps commands snappy on your PC.
-5. **Voice.** Choose the voice that replies when a command is recognized.
+5. **Who do you want to hear?** Choose a character, or tones. Jeeves is picked to start with. Characters also make [callouts](#callouts) as you play.
 6. **Your commands.** Choose how you'd like to set up your voice commands (see *Mapping Modes* below).
 
 You can change any of these later in **Settings**.
@@ -293,6 +293,8 @@ Star Citizen 5.0 and later can tell apps on your PC what's happening in the game
 
 **Turn it on in the game. You have to do this yourself.** Star Citizen keeps it off until you change it, and NOVA can't read anything until you do. In the game, open **Options › Comms, FOIP, VR & Head Tracking**, scroll near the bottom of that menu to **Game Telemetry**, and set it to **Yes**. That's all: NOVA is already set up, finds the game's passphrase in your profile, and connects on its own. The **Game Link** panel on the **Diagnostics** page says **Connected**, and shows where you are and what you're flying. If you regenerate the passphrase in the game, NOVA picks up the new one by itself.
 
+**Show All Readings**, in the same panel, opens a window with everything the game reports, as it changes: gravity, air pressure, temperature, radiation, speed, height, fuel, power, weapons, and more. Search it at the top, and move it to another screen if you have one. A dash means the game isn't saying right now. Your name and balance stay hidden until you turn on **Show My Name and Balance**. Two readings are easy to misread: your seat always has the ship's own 1 G, and the air pressure around you is the ship's own air while you're inside. **Gravity Outside the Ship** is the one to check before you step out.
+
 What it changes:
 
 - **Mining Signatures** knows the moment you switch to scanning mode, without reading the HUD label, and looks for the scan a few times a second while you scan.
@@ -377,6 +379,15 @@ Every character voice watches your ship and speaks up as you play, each in their
 | Target lock | When someone targets your ship. Once, until you've been clear for 30 seconds, and not when you're already being hit |
 | Missile lock | When someone has a missile lock on you, before they fire |
 | Incoming missile | When a missile is on its way to you, and again until it's gone |
+| Falling | When you leave your seat in gravity without landing, when you're dropping too fast to slow down comfortably, and when you're about to hit the ground. NOVA watches how hard your ship brakes, so a heavy ship is warned earlier |
+| Altitude | As you come down through 1 kilometer, 500 meters, and 100 meters. A call at 300 meters is off to start with. The game only sees the real ground from about 350 to 500 meters up. Higher than that it goes by sea level, so over high ground the 1 kilometer call comes late or not at all |
+| Gravity | When you enter a planet or moon's gravity, and when you fly out of it. Leaving by quantum travel is silent |
+| Armistice zones | When you fly into one, and when you leave. Off to start with |
+| Landing gear | When you come within 150 meters of the ground, slowly, with the gear up. Once, after at least a minute well clear of the ground, so flying low doesn't set it off |
+| Doors | When you fly off with a door open, and when you leave a landed ship without locking it, away from stations and cities |
+| Ship trouble | When the warning light for power, cooling, or the thrusters turns red and stays on |
+| Countermeasures | When a quarter of your decoys or noise is left, and when they're gone |
+| Contract progress | When an objective of the contract you're tracking is done. Calls at 10 and 2 minutes left are off to start with, because contracts don't run out in the game |
 | Low fuel | Hydrogen and quantum fuel, at 25% and 10% |
 | Low food and water | At 25% and 10% |
 | Oxygen dropping | As soon as it falls, then every few seconds until it holds steady |
@@ -385,7 +396,13 @@ Every character voice watches your ship and speaks up as you play, each in their
 | CrimeStat | When it goes up, and when it's cleared |
 | Greetings | When you take the controls of a ship, by the time of day on your PC, and after you die. It leaves you alone if you were in a ship within the last 15 minutes |
 
+When you've just used a voice command for your landing gear or doors, the callouts about them keep quiet, so you only hear one reply. Warnings of danger always speak.
+
 **Minimum time before repeating** sets how long a callout waits before it says the same thing again. The line under it says what the wait is counted from: for **Shields**, for example, it's how long you go without a hit. **Minimum travel time**, under **Quantum travel**, sets the shortest trip it speaks about. The times in the table are the ones NOVA starts with. **Reset This Page** puts back only the callout you have open.
+
+**Stepping out in space:** 0.000 atmosphere on your HUD doesn't mean zero gravity. Gravity near the edge is too weak to notice at first, and it still pulls you down. **Falling** warns you there too. It doesn't watch for mountains ahead of you, only for how fast you're dropping.
+
+Say **"status report"** to hear what needs attention, like "Shields: Down. Hydrogen: Low.", and see it on the overlay with the numbers. Parts that are fine aren't mentioned. It works with any reply voice, though only characters say it out loud. **Status Report** is also a button for the NOVA action on a macro pad.
 
 Each character also has an answer of their own when you say "undock" while docked. The command still runs.
 
@@ -472,7 +489,7 @@ Put your keybinds, Sequences, and NOVA's own controls on macro pad buttons. NOVA
    - **Keybinds**: or choose **Categorized** or **In-Game** (the same two views as the Commands page), then a category and a keybind. The line under it shows the key it presses.
    - **Sequences**: or choose a Sequence. They're listed under the same folders as the Sequences page.
    - **Overlays**: choose what the button does to your overlays: open or close the Contract Board, show or hide it, next stop, open or close UEX Lookup, show or hide notes with one button, edit, show or hide notes, Overlay Focus, hide or show all overlays, or switch to one of your saved overlay layouts.
-   - **Live Status**: choose a reading, and the key shows it as it changes: quantum time left and where you're headed, shields, hull, hydrogen or quantum fuel, decoys, noise, oxygen, food, water, or the time left on your tracked contract. These need NOVA open and **Game Telemetry** on in the game, and show a dash when there's nothing to read. Pressing one does nothing.
+   - **Live Status**: choose a reading, and the key shows it as it changes: quantum time left and where you're headed, shields, hull, hydrogen or quantum fuel, decoys, noise, gravity, oxygen, food, water, or the time left on your tracked contract. **Gravity** shows whether you'd fall if you stepped out, and **Unsure** when the game doesn't say enough. These need NOVA open and **Game Telemetry** on in the game, and show a dash when there's nothing to read. Pressing one does nothing.
    - **NOVA**: mute or unmute, show NOVA, open Settings, or open a page.
    - A button does the same as saying it. Overlays and NOVA buttons need NOVA open.
    - Button presses don't show on the Command Overlay. To see them there, turn on **Show presses on the Command Overlay** in Settings › Macro Pad.
@@ -625,7 +642,7 @@ On Wayland desktops, NOVA can't tell which window is in front, so **Only execute
 
 The full privacy policy is in the menu under the logo: **Privacy Policy**.
 
-Game Link reads what Star Citizen reports about your character and ship through the game's own telemetry service, only on your PC. It keeps only the latest report, in memory, and never sends it anywhere. With **Use game actions** on, it also asks the game to do what you tell NOVA to do. Turning off **Game Telemetry** in the game stops it.
+Game Link reads what Star Citizen reports about your character and ship through the game's own telemetry service, only on your PC. It keeps only the latest report, in memory, and never sends it anywhere. The **Flight Log** is the exception: it keeps a short record of each session in `%APPDATA%\NOVA\flight_log`, on your PC only, with your ships, places, landings, deaths, quantum trips, contracts, and aUEC balance, but never your name. Turn it off with **Flight Log** in **Settings › General**, and delete that folder to clear it. With **Use game actions** on, it also asks the game to do what you tell NOVA to do. Turning off **Game Telemetry** in the game stops it.
 
 NOVA listens only while you hold push-to-talk, or all the time if you pick Open Mic or Voice Activated. Audio is checked in memory and thrown away straight after. Nothing you say is recorded or sent anywhere, and the text it hears is only saved where you put it, like a note you dictate. NOVA goes online to check for updates, which you can turn off in Settings › General, and, while UEX Lookup is on, to ask UEX for prices while UEX Lookup is open or when you ask for one, and for the distances between your Contract Board stops. A request names only the commodity, item, or vehicle, or the places your contracts go to.
 

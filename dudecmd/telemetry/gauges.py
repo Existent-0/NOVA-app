@@ -10,7 +10,7 @@ import math
 import time
 from dataclasses import dataclass
 
-from dudecmd.telemetry.situation import _enum
+from dudecmd.telemetry.situation import _enum, quantum_traveling
 
 # (group, [(id, name, short name for the key)])
 LIVE = (
@@ -24,6 +24,7 @@ LIVE = (
             ("qfuel", "Quantum Fuel", "Qt Fuel"),
             ("decoys", "Decoys Left", "Decoys"),
             ("noise", "Noise Left", "Noise"),
+            ("gravity", "Gravity", "Gravity"),
         ],
     ),
     (
@@ -96,6 +97,35 @@ def _pods(frame, kind: str) -> Gauge:
     return Gauge(str(n), look=BAD if n == 0 else CAUTION if n <= 5 else READY)
 
 
+def _gravity(frame) -> Gauge:
+    """Whether you'd fall. "Zero G" only where the game itself says so: outside, with exactly
+    none, or in open space. A tiny pull still counts, and never rounds down to zero."""
+    from dudecmd.telemetry.callouts import NO_RADAR_M, SHIP_G
+
+    if not frame.HasField("actor") or quantum_traveling(frame):
+        return NONE
+    a = frame.actor
+    if not frame.HasField("vehicle"):
+        where = _enum(a.state, "locomotion", "ACTOR_LOCOMOTION_STATE_")
+        g = a.vitals.gravity
+        if where == "seated" or g >= SHIP_G:  # a ship or a station makes its own
+            return NONE
+        if g <= 0:
+            return Gauge("Zero G", look=GOOD) if where == "eva" else NONE
+        return Gauge(f"{g:.2f} G" if g >= 0.01 else "Low G", look=CAUTION)
+    flight = frame.vehicle.state.flight
+    if flight.state.is_landed:
+        return Gauge("Landed", look=GOOD)
+    i = flight.instruments
+    if i.HasField("altitude"):
+        return Gauge("Gravity", "Fall risk", look=CAUTION)
+    places = a.state.location.hierarchy
+    # The system and its star, and nothing else near: no planet or moon to fall to.
+    if 0 < len(places) <= 2 and i.radar_altitude >= NO_RADAR_M:
+        return Gauge("Zero G", look=GOOD)
+    return Gauge("Unsure", look=OFF)
+
+
 def read(item: str, frame, contract=None, wall: float | None = None) -> Gauge:
     """What a live key shows for this frame (None: the game isn't telling)."""
     if frame is None:
@@ -114,6 +144,8 @@ def read(item: str, frame, contract=None, wall: float | None = None) -> Gauge:
         vitals = frame.actor.vitals
         g = {"oxygen": vitals.oxygen, "food": vitals.hunger, "water": vitals.thirst}[item]
         return _level(g.current / g.max) if g.max > 0 else NONE
+    if item == "gravity":
+        return _gravity(frame)
     if item in ("decoys", "noise"):
         if not frame.HasField("weapons"):
             return NONE

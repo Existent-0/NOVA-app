@@ -57,7 +57,9 @@ Every feature in one place. For how to use each one, press **F1** in the app for
 
 ## Game Data
 
-- **Game Link** reads Star Citizen 5.0's own telemetry on your PC, so Mining Signatures and UEX Lookup know when you're scanning and where you are.
+- **Game Link** reads Star Citizen 5.0's own telemetry on your PC, so Mining Signatures and UEX Lookup know when you're scanning and where you are. **Show All Readings** lists everything the game reports, live.
+- **Status report.** Say "status report" to hear and see only what's wrong with your ship and you.
+- **Flight Log** keeps each session's ships, places, landings, and earnings on your PC.
 - The game's log, for the Contract Board.
 - Text on screen (OCR), for mining scans and sequences.
 - Optional: keeps MrKraken's StarStrings up to date in your LIVE folder.

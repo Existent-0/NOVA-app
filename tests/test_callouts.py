@@ -36,6 +36,9 @@ WALL = datetime(2026, 12, 28, 19, 0).timestamp()
 ROOT = Path(__file__).resolve().parents[1]
 
 
+from dudecmd.telemetry.status import STATUS_CLIPS  # noqa: E402
+
+
 class Flight:
     """A made-up session: change the frame, let time pass, and see what's said."""
 
@@ -585,6 +588,8 @@ def test_undock_has_its_own_answer_only_while_docked():
             match=SimpleNamespace(phrase=phrase),
             sequence=None,
             command=SimpleNamespace(reply=reply),
+            action=None,
+            then=[],
         )
         VoicePipeline._acknowledge(SimpleNamespace(feedback=p), decision)
         return list(said)
@@ -776,7 +781,7 @@ def test_lines_that_mention_a_helmet_have_to_be_true():
     assert c.clip == "oxygen" and c.helmet is True
 
     voices = [p for p in discover_packs() if p.clips.get("oxygen")]
-    assert len(voices) == 10
+    assert len(voices) == 11
 
     def about(pack, clip, helmet):
         """The lines about a helmet that this moment can play."""
@@ -830,6 +835,9 @@ class Player:
 
     def in_danger(self, now):
         return now < self.danger
+
+    def asked_lately(self, _clip, _now):
+        return False
 
     def callout(self, clip, danger=False, helmet=None):
         self.said.append(clip)
@@ -958,6 +966,7 @@ def test_a_reply_never_cuts_off_a_danger_callout(monkeypatch):
 
     import numpy as np
 
+    from dudecmd.feedback.output import OUTPUT
     from dudecmd.feedback.packs import Clip
     from dudecmd.feedback.player import FeedbackPlayer, FeedbackSettings
 
@@ -966,8 +975,10 @@ def test_a_reply_never_cuts_off_a_danger_callout(monkeypatch):
     monkeypatch.setitem(sys.modules, "sounddevice", fake)
     p = FeedbackPlayer(FeedbackSettings(None))
     p._play_clip(Clip(np.zeros(500, np.float32), 1000), "landed")
+    assert OUTPUT.wait()
     p._play_clip(Clip(np.zeros(2000, np.float32), 1000), "missile", danger=True)
     p._play_clip(Clip(np.zeros(300, np.float32), 1000), "confirmed")
+    assert OUTPUT.wait()
     assert played == [500, 2000]
     now = time.monotonic()
     assert p.in_danger(now) and p.quiet_for(now) < 0
@@ -1029,9 +1040,9 @@ def test_every_character_has_every_callout():
     voices = [p for p in discover_packs() if p.captions and p.clips.get("morning")]
     names = {p.name for p in voices}
     assert names >= {"C-H4L", "Burnout", "Driftwood", "Haze", "Jeeves", "Officer", "Vanguard"}
-    assert names >= {"Joe", "Duchess", "Tactical"}
+    assert names >= {"Joe", "Duchess", "Tactical", "Heckle"}
     for p in voices:
-        for clip in (*MOMENTS, UNDOCK):
+        for clip in (*MOMENTS, UNDOCK, *STATUS_CLIPS):
             assert p.clips.get(clip), f"{p.name}: {clip}"
             assert all(p.captions.get(f.name) for f in p.clips[clip]), f"{p.name}: {clip}"
 
@@ -1056,8 +1067,24 @@ def test_callout_settings_unlock_with_a_character_voice(service, qapp):  # noqa:
     assert g.is_dim() and not g.body.isEnabled()
     d.pack.set_current("Joe")
     assert not g.is_dim() and g.body.isEnabled() and d.guide_use.isHidden()
-    assert all(d.result_config()["feedback"]["callouts"].values())  # your switches are kept
+    kept = d.result_config()["feedback"]["callouts"]
+    assert kept == DEFAULTS["feedback"]["callouts"]  # your switches are kept
+    assert [k for k, on in kept.items() if not on] == ["armistice"]  # the one off to start with
     d.close()
+
+
+@pytest.mark.parametrize("saved", [None, {"feedback": {"pack": "Joe"}}])
+def test_telemetry_starts_on_for_new_and_updating_players(saved, tmp_path):
+    """The game has its own switch, off until the player turns it on. Ours never adds another."""
+    from dudecmd.store.config import load_config
+
+    path = tmp_path / "config.json"
+    if saved:
+        path.write_text(json.dumps(saved), "utf-8")
+    c = load_config(path)
+    assert c["feedback"]["pack"] == ("Joe" if saved else "Jeeves")  # a voice with callouts
+    assert c["game_link"]["enabled"] and c["game_link"]["actions"] and c["flight_log"]["enabled"]
+    assert [k for k, on in c["feedback"]["callouts"].items() if not on] == ["armistice"]
 
 
 def test_every_callout_has_a_switch_and_lines():
@@ -1119,7 +1146,7 @@ def test_settings_switches(service, qapp):  # noqa: F811
     d = SettingsDialog(service)
     d.nav_to("Sound")
     assert set(d.callout_switches) == {k for k, *_ in KINDS}
-    assert all(s.isChecked() for s in d.callout_switches.values())
+    assert [k for k, s in d.callout_switches.items() if not s.isChecked()] == ["armistice"]
     # A callout's own page is only made when it's opened.
     assert not {n for _k, n, _h in KINDS} & set(d.subs)
     d.callouts_group.rows[1].chevron.click()
@@ -1152,6 +1179,223 @@ def test_settings_switches(service, qapp):  # noqa: F811
     for kind, *_ in KINDS:
         d._open_callout(kind)
     d.close()
+
+
+# -- gravity and the ground ----------------------------------------------------------------
+
+
+def at(s, body="Pyro3", altitude=None, air=0.0, fall=0.0, radar=3.4e38):
+    """Put the ship somewhere. altitude None: out of every planet's reach."""
+    h = s.f.actor.state.location.hierarchy
+    del h[:]
+    for i in ("PyroSolarSystem", "PyroStar", body):
+        if i:
+            h.add(id=i, display_name=i)
+    i = s.v.flight.instruments
+    i.ClearField("altitude")
+    if altitude is not None:
+        i.altitude = altitude
+    i.atmospheric_density, i.vertical_speed_indicator, i.radar_altitude = air, -fall, radar
+    s.f.actor.vitals.gravity = 1.0003  # always, in a seat
+
+
+def in_air(body="Pyro3", air=(0.5, 0.3)):
+    s = flying()
+    for density, said in zip(air, (1, 0), strict=True):
+        at(s, body, 9000, density)
+        assert len(s.go(20)) == said  # entering it
+    return s
+
+
+def get_up(s, gravity=0.0, seconds=4.0):
+    """As recorded: the ship's reports stop, and you're out a few seconds later."""
+    s.leave()
+    s.f.actor.state.locomotion = t.ACTOR_LOCOMOTION_STATE_SEATED
+    got = s.go(seconds)
+    s.f.actor.state.locomotion = t.ACTOR_LOCOMOTION_STATE_EVA
+    s.f.actor.vitals.gravity = gravity
+    return got, s.go(3)
+
+
+@pytest.mark.parametrize("altitude", [9000, 47880, 47999.9])
+def test_leaving_the_seat_in_gravity_warns_before_youre_out(altitude):
+    s = in_air()
+    at(s, altitude=altitude)  # however little gravity there is
+    s.go(1)
+    assert get_up(s, gravity=0.000009) == (["fall"], [])
+
+
+def test_no_fall_warning_when_landed_jumping_or_clear_of_gravity():
+    s = in_air()
+    s.v.flight.state.is_landed = True
+    s.go(5)
+    s.v.flight.state.is_landed = False  # rocks off its gear for a moment
+    s.go(0.5)
+    assert get_up(s) == ([], [])
+    s = in_air()
+    _travel_now(s)
+    assert get_up(s) == ([], [])
+    s = in_air()
+    at(s)
+    assert s.go(4) == ["gravityoutplanet"]
+    assert get_up(s) == ([], [])
+
+
+def _travel_now(s):
+    s.v.quantum_travel.state = t.QUANTUM_TRAVEL_STATE_TRAVELING
+    s.go(3)
+
+
+def test_gravity_outside_still_warns_where_altitude_said_nothing():
+    """If altitude ends below where the gravity does, the pull you feel outside gives it away."""
+    s = flying()
+    at(s, "Stanton2b")
+    s.go(5)
+    assert get_up(s, gravity=0.02) == ([], ["fall"])
+
+
+def test_leaving_gravity_waits_to_be_sure():
+    s = in_air()
+    at(s)
+    assert s.go(2.5) == []
+    at(s, altitude=47999)  # back over the line
+    assert s.go(5) == []
+    at(s)
+    assert s.go(4) == ["gravityoutplanet"]
+    at(s, altitude=47990)
+    assert s.go(2) == ["gravityinplanet"]  # never held back: it's the one that matters
+    at(s)
+    assert s.go(20) == []  # too soon to say again
+    assert s.go(15) == ["gravityoutplanet"]
+
+
+def test_a_moon_without_air_works_the_same():
+    s = in_air("Stanton2b", air=(0.0, 0.0))
+    at(s, "Stanton2b")
+    assert s.go(4) == ["gravityoutmoon"]
+    at(s, "Stanton2b", 9000)
+    assert s.go(1) == ["gravityinmoon"]
+    assert get_up(s, gravity=0.02) == (["fall"], [])
+
+
+def test_gravity_and_quantum_travel():
+    def jump(s, body, altitude):
+        q = s.v.quantum_travel
+        q.state = t.QUANTUM_TRAVEL_STATE_TRAVELING
+        at(s, body)  # altitude goes as you leave
+        got = s.go(10)
+        q.state = t.QUANTUM_TRAVEL_STATE_IDLE
+        got += s.go(0.5)
+        at(s, body, altitude)  # and comes back a little late
+        return got + s.go(5)
+
+    s = in_air()
+    assert jump(s, "Pyro3", 20000) == []  # around the same planet
+    assert jump(s, "", None) == []  # out: the trip says it
+    assert jump(s, "Pyro2", 20000) == ["gravityinplanet"]
+    assert jump(s, "Stanton2b", 9000) == ["gravityinmoon"]
+
+
+def test_pull_up_and_dropping_fast():
+    s = in_air()
+    at(s, altitude=7000, radar=7000, fall=285)
+    assert s.go(1) == []  # a light ship has room
+    at(s, altitude=4000, radar=4000, fall=285)
+    assert s.go(1) == ["sinking"]
+    at(s, altitude=900, radar=300, fall=90)
+    assert s.go(1) == ["pullup"]
+    at(s, altitude=900, radar=300, fall=-50)
+    assert s.go(5) == []
+    at(s, altitude=900, radar=300, fall=90)
+    assert s.go(1) == ["pullup"]
+
+
+def test_an_ordinary_landing_is_left_alone():
+    s = in_air()
+    at(s, altitude=3286, radar=3286, fall=26)
+    assert s.go(1) == []
+    got = []
+    for height, fall in ((329, 25), (263, 22), (120, 13), (98, 25), (58, 14), (22, 8), (2, 1)):
+        at(s, altitude=2933 + height, radar=height, fall=fall)
+        got += s.go(1)
+    assert got == ["heightfivehundred", "heightthreehundred", "heighthundred"]
+
+
+def test_which_heights_are_said_to_start_with():
+    clips = ("heightkilometer", "heightfivehundred", "heightthreehundred", "heighthundred")
+    assert [bool(said_as(c, {}, {})) for c in clips] == [True, True, False, True]
+    assert said_as("heightthreehundred", {}, {"heightthreehundred": True})
+
+
+def test_heights_are_said_once_on_the_way_down():
+    s = in_air()
+    at(s, altitude=1010, radar=1010, fall=50)
+    s.go(1)
+    at(s, altitude=990, radar=990, fall=50)
+    assert s.go(1) == ["heightkilometer"]
+    at(s, altitude=520, radar=520, fall=10)
+    s.go(1)
+    at(s, altitude=495, radar=495, fall=10)
+    assert s.go(1) == ["heightfivehundred"]
+    at(s, altitude=520, radar=520, fall=-10)
+    assert s.go(1) == []
+    at(s, altitude=490, radar=490, fall=10)
+    assert s.go(1) == []  # too soon
+    at(s, altitude=3000, radar=3000, fall=0)
+    s.go(40)
+    at(s, altitude=3000, radar=90, fall=10)  # the ground turns up late
+    assert s.go(1) == ["heighthundred"]
+
+
+def test_the_braking_warning_learns_what_the_ship_can_do():
+    def dive(s):
+        at(s, altitude=4000, radar=4000, fall=230)  # needs 0.7 G
+        return s.go(1)
+
+    assert dive(in_air()) == ["sinking"]
+    s = in_air()
+    for fall in (200, 190, 180, 170, 160, 150, 140):  # 4 G, seen well clear of the ground
+        at(s, altitude=40000, radar=40000, fall=fall)
+        s.go(0.25)
+    assert dive(s) == []
+
+
+def test_armistice_zones_are_said_from_the_ship():
+    s = flying()
+    at(s, "")
+    s.go(5)
+    zone = s.f.actor.state.location
+    zone.armistice_zone = True
+    assert s.go(2) == ["armisticein"]
+    zone.armistice_zone = False
+    assert s.go(5) == []  # too soon
+    zone.armistice_zone = True
+    assert s.go(60) == []  # and back in: no news
+    zone.armistice_zone = False
+    assert s.go(2) == ["armisticeout"]
+    s.go(40)
+    zone.armistice_zone = True
+    _travel_now(s)  # a jump makes it old news
+    s.v.quantum_travel.state = t.QUANTUM_TRAVEL_STATE_IDLE
+    assert s.go(60) == []
+
+
+def test_the_gravity_key_never_calls_a_small_pull_zero():
+    s = in_air()
+    read = lambda: gauges.read("gravity", s.f).value  # noqa: E731
+    assert read() == "Gravity"
+    at(s)
+    assert read() == "Unsure"  # by a planet, with no altitude
+    at(s, "")
+    assert read() == "Zero G"
+    s.v.flight.state.is_landed = True
+    assert read() == "Landed"
+    s.leave()
+    a = s.f.actor
+    a.state.locomotion = t.ACTOR_LOCOMOTION_STATE_EVA
+    for g, shown in ((0.0, "Zero G"), (0.000009, "Low G"), (0.45, "0.45 G"), (1.0003, "–")):
+        a.vitals.gravity = g
+        assert read() == shown
 
 
 # -- live keys -----------------------------------------------------------------------------

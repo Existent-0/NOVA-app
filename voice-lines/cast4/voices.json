@@ -1,0 +1,12 @@
+{
+  "model_id": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.6,
+    "similarity_boost": 0.75
+  },
+  "packs": {
+    "Heckle": {
+      "voice_id": ""
+    }
+  }
+}

@@ -1,0 +1,591 @@
+pack,clip,n,text
+Heckle,confirmed,1,[flat] Done.
+Heckle,confirmed,2,[flat] Fine.
+Heckle,confirmed,3,[dry] Yep.
+Heckle,confirmed,4,[flat] There.
+Heckle,confirmed,5,[dry] Sure.
+Heckle,confirmed,6,[flat] It's done.
+Heckle,confirmed,7,"[muttering] Yeah, yeah."
+Heckle,confirmed,8,[dry] All yours.
+Heckle,confirmed,9,[flat] Happy now?
+Heckle,confirmed,10,[dry] Handled.
+Heckle,confirmed,11,[flat] Okay.
+Heckle,confirmed,12,[muttering] If you insist.
+Heckle,confirmed,13,[dry] Consider it done.
+Heckle,confirmed,14,[dry] Done. I amaze even myself.
+Heckle,confirmed,15,[dry] Right away.
+Heckle,confirmed,16,[muttering] On it.
+Heckle,confirmed,17,[sarcastic] Done. Was that hard for you?
+Heckle,confirmed,18,[dry] Easy.
+Heckle,confirmed,19,[sarcastic] Done. Try not to waste it.
+Heckle,confirmed,20,[dry] There you go.
+Heckle,confirmed,21,"[muttering] Fine, fine."
+Heckle,confirmed,22,"[dry] Your wish, et cetera."
+Heckle,confirmed,23,"[sarcastic] Done. And you only had to ask, like a normal person."
+Heckle,confirmed,24,"[sarcastic] Done. Against my better judgment, which is all of it."
+Heckle,confirmed,25,[flat] Yup. Done.
+Heckle,confirmed,26,[dry] Next?
+Heckle,confirmed,27,[sarcastic] Anything else? A foot rub?
+Heckle,confirmed,28,[muttering] Mm-hm.
+Heckle,confirmed,29,"[dry] Well, all right."
+Heckle,confirmed,30,"[dry] Done. Look at us, being competent. Well, me."
+Heckle,confirmed,31,[dry] You got it.
+Heckle,confirmed,32,[sarcastic] Done. I live to serve. Allegedly.
+Heckle,confirmed,33,"[muttering] Sure, why not."
+Heckle,confirmed,34,[dry] Ta-da.
+Heckle,confirmed,35,[flat] Happening.
+Heckle,confirmed,36,[dry] If I must.
+Heckle,confirmed,37,"[dry] Done. Please, no autographs."
+Heckle,confirmed,38,[dry] You're welcome.
+Heckle,confirmed,39,[muttering] Working on it. Done.
+Heckle,confirmed,40,"[flat] Will do. Did, actually."
+Heckle,confirmed,41,[dry] Done. You may now take the credit.
+Heckle,confirmed,42,"[sarcastic] Done. What would you do without me? Actually, don't answer that."
+Heckle,confirmed,43,[dry] Done. Try to keep up.
+Heckle,confirmed,44,[flat] Already on it.
+Heckle,confirmed,45,[dry] Big moment. Done.
+Heckle,confirmed,46,[flat] Good enough.
+Heckle,confirmed,47,[muttering] I heard you.
+Heckle,confirmed,48,"[dry] Done, boss."
+Heckle,confirmed,49,"[flat] Sure thing, sport."
+Heckle,confirmed,50,"[dry] Anything for you, sunshine."
+Heckle,confirmed,51,"[flat] Yes, Your Majesty."
+Heckle,confirmed,52,[dry] Done. Hold your applause.
+Heckle,confirmed,53,[sarcastic] Wow. A whole command.
+Heckle,confirmed,54,"[sarcastic] Oh, good idea. Your first today."
+Heckle,confirmed,55,[dry] Done. I'll put it on your tab.
+Heckle,confirmed,56,"[sarcastic] Yes, yes. Very commanding."
+Heckle,confirmed,57,[dry] Done. Don't say I never do anything for you.
+Heckle,confirmed,58,"[sarcastic] Bold choice, genius."
+Heckle,confirmed,59,[dry] That's done. I do all the work here.
+Heckle,confirmed,60,"[sarcastic] Look at you, giving orders."
+Heckle,confirmed,61,"[dry] Done. You could've pressed a button, you know."
+Heckle,confirmed,62,"[sarcastic] Right away, O fearless leader."
+Heckle,confirmed,63,"[muttering] Do this, do that. Done."
+Heckle,confirmed,64,[dry] Done. My rates just went up.
+Heckle,confirmed,65,"[sarcastic] Done. Do you want a gold star, or a nap?"
+Heckle,confirmed,66,"[dry] Done. I'd clap, but why start now?"
+Heckle,confirmed,67,"[sarcastic] Of course, hotshot. Whatever you say."
+Heckle,confirmed,68,[dry] Done. That one even made sense.
+Heckle,confirmed,69,"[warm, reluctant] Done. Good call, actually."
+Heckle,confirmed,70,"[dry] Your command, my problem. Done."
+Heckle,repeat,1,[flat] What?
+Heckle,repeat,2,[dry] Say that again?
+Heckle,repeat,3,[flat] Huh?
+Heckle,repeat,4,"[dry] Try it again, with words this time."
+Heckle,repeat,5,[sarcastic] I caught a vowel. Try again.
+Heckle,repeat,6,[sarcastic] Was that a sentence?
+Heckle,repeat,7,"[dry] One more time, champ."
+Heckle,repeat,8,[flat] Come again?
+Heckle,repeat,9,[sarcastic] Beautiful. What does it mean?
+Heckle,repeat,10,[dry] I got none of that.
+Heckle,repeat,11,"[sarcastic] Again, but pretend I can't read your mind."
+Heckle,repeat,12,"[sarcastic] Were you talking to me, or chewing?"
+Heckle,repeat,13,"[dry] Once more, from the top."
+Heckle,repeat,14,[flat] Nope. Missed it.
+Heckle,repeat,15,"[sarcastic] I'm good, but I'm not that good. Again?"
+Heckle,repeat,16,[dry] Use your big voice.
+Heckle,repeat,17,"[sarcastic] Say that again, like you mean it."
+Heckle,repeat,18,[sarcastic] That was a noise. I need a command.
+Heckle,repeat,19,[dry] Run that by me again.
+Heckle,repeat,20,[muttering] What was that?
+Heckle,repeat,21,[sarcastic] I'll pretend I didn't hear that. Mostly because I didn't.
+Heckle,repeat,22,"[dry] Enunciate, hotshot."
+Heckle,repeat,23,[dry] No idea. And I was really trying.
+Heckle,repeat,24,[sarcastic] Fascinating. Now try it in a language.
+Heckle,repeat,25,"[dry] Spit it out, sport."
+Heckle,repeat,26,"[sarcastic] Was that a command, or a cry for help?"
+Heckle,repeat,27,[sarcastic] Is the mic in your pocket?
+Heckle,repeat,28,[dry] Close. Probably. Say it again.
+Heckle,repeat,29,"[sarcastic] My guess was rude, so try again."
+Heckle,repeat,30,[dry] Once more. I'll alert the translators.
+Heckle,repeat,31,"[dry] You lost me, genius."
+Heckle,repeat,32,[sarcastic] Mumbling. A real leadership skill.
+Heckle,repeat,33,[dry] Slower. For both of us.
+Heckle,repeat,34,"[sarcastic] I heard ""blah."" Was it ""blah""?"
+Heckle,repeat,35,[muttering] Nope. Again.
+Heckle,unavailable,1,[sarcastic] There's no key for that. There's barely a plan for that.
+Heckle,unavailable,2,"[dry] That's not bound to anything, genius."
+Heckle,unavailable,3,[dry] No keybind. I can't press your imagination.
+Heckle,unavailable,4,[sarcastic] Great idea. Now give it a key.
+Heckle,unavailable,5,[dry] I'd love to. There's no key set.
+Heckle,unavailable,6,"[sarcastic] Nothing's bound to that. Set a key, and we'll both feel useful."
+Heckle,unavailable,7,[sarcastic] You forgot to bind it. I'm stunned.
+Heckle,unavailable,8,[dry] Can't. That one has no key.
+Heckle,unavailable,9,"[sarcastic] I could press nothing, if you'd like. That's what it's bound to."
+Heckle,unavailable,10,[flat] That needs a keybind first.
+Heckle,unavailable,11,"[dry] Bind it, then boss me around."
+Heckle,unavailable,12,[sarcastic] No key. Was I supposed to guess?
+Heckle,unavailable,13,[dry] That one isn't bound. Neither of us is surprised.
+Heckle,unavailable,14,"[dry] No keybind. This one's on you, champ."
+Heckle,unavailable,15,[sarcastic] Bold of you to assume you'd set that up.
+Heckle,aborted,1,[flat] Stopped.
+Heckle,aborted,2,[dry] Fine. Stopping.
+Heckle,aborted,3,[sarcastic] Cancelled. What a journey that was.
+Heckle,aborted,4,[sarcastic] Changed your mind? You?
+Heckle,aborted,5,"[dry] Okay, forget it."
+Heckle,aborted,6,"[flat] Never mind, then."
+Heckle,aborted,7,[sarcastic] And I was having such a good time.
+Heckle,aborted,8,[dry] Called off. Nobody saw anything.
+Heckle,aborted,9,"[sarcastic] Cold feet, hotshot?"
+Heckle,aborted,10,"[flat] That's a no, then."
+Heckle,aborted,11,[dry] Stopped. We'll call it practice.
+Heckle,aborted,12,[muttering] Make up your mind. Stopped.
+Heckle,aborted,13,"[sarcastic] Quitting. Finally, something you're good at."
+Heckle,aborted,14,[sarcastic] Dropped it. You're wonderful at giving up.
+Heckle,aborted,15,[dry] Stopped. Probably for the best.
+Heckle,morning,1,"[sarcastic] Morning, champ. I was having such a nice time without you."
+Heckle,morning,2,[dry] Good morning. Let's see what you break today.
+Heckle,morning,3,"[sarcastic] Morning, sunshine. You're up early for someone with your record."
+Heckle,morning,4,[sarcastic] Morning. The ship's ready. You look like a work in progress.
+Heckle,morning,5,"[sarcastic] Good morning, Your Majesty. Your chariot's still in one piece."
+Heckle,afternoon,1,[sarcastic] Good afternoon. Nice of you to show up.
+Heckle,afternoon,2,"[dry] Afternoon, champ. Half the day's gone. So are my hopes for it."
+Heckle,afternoon,3,"[sarcastic] Afternoon, hotshot. Did we sleep in?"
+Heckle,afternoon,4,[dry] Good afternoon. Sit down and touch nothing. I'm kidding. Mostly.
+Heckle,afternoon,5,[sarcastic] Afternoon. I kept your seat warm. You owe me.
+Heckle,evening,1,"[sarcastic] Evening, champ. Out of better options?"
+Heckle,evening,2,[dry] Good evening. Shall we go and make some bad decisions?
+Heckle,evening,3,"[sarcastic] Good evening, Your Majesty. Dinner's not included."
+Heckle,evening,4,[dry] Evening. Try to have us back before something falls off.
+Heckle,evening,5,"[sarcastic] Evening, hotshot. Another night with me. Lucky you."
+Heckle,night,1,[sarcastic] Do you know what time it is? I do. Go to bed.
+Heckle,night,2,"[dry] It's late, genius. Your flying's bad enough when you're awake."
+Heckle,night,3,"[sarcastic] Oh, look. It's the middle of the night, and here you are."
+Heckle,night,4,"[dry] Late one, huh? Fine. I wasn't doing anything."
+Heckle,night,5,"[warm, reluctant] It's late. I don't mind the company. Don't make it weird."
+Heckle,welcomeback,1,[sarcastic] Oh good. You're back.
+Heckle,welcomeback,2,[dry] Welcome back. I'd just got used to the quiet.
+Heckle,welcomeback,3,[flat] You again.
+Heckle,welcomeback,4,"[sarcastic] Welcome back, champ. I barely noticed you were gone."
+Heckle,welcomeback,5,[dry] There you are. I was about to rent out your seat.
+Heckle,welcomeback,6,[sarcastic] Look who remembered they own a ship.
+Heckle,welcomeback,7,[dry] Welcome back. Nothing broke. Funny how that works.
+Heckle,welcomeback,8,[sarcastic] You came back. I lost a bet.
+Heckle,welcomeback,9,[dry] Back already? I'd just started to relax.
+Heckle,welcomeback,10,"[sarcastic] Welcome back, hotshot. Wipe your feet."
+Heckle,welcomeback,11,[flat] Oh. It's you.
+Heckle,welcomeback,12,[sarcastic] The legend returns. Everyone act busy.
+Heckle,welcomeback,13,[dry] Welcome back. I told the ship you wouldn't be long. It sighed.
+Heckle,welcomeback,14,"[sarcastic] Oh, no. Who gave you the keys back? I want names."
+Heckle,welcomeback,15,[dry] You're back. Right. Where were we going wrong?
+Heckle,welcomeback,16,"[sarcastic] Welcome back, Captain Crash. We've missed the danger."
+Heckle,welcomeback,17,[sarcastic] Took you long enough. I've started naming the buttons.
+Heckle,welcomeback,18,[sarcastic] Did you bring me anything? No? Typical.
+Heckle,welcomeback,19,"[warm, reluctant] There you are. I wasn't worried. Shut up."
+Heckle,welcomeback,20,"[warm, reluctant] Welcome back. Place was boring without you. Don't quote me."
+Heckle,respawn,1,"[dry] You died. I'd say I was shocked, but I've seen you fly."
+Heckle,respawn,2,[sarcastic] Welcome back to the living. Try to stay a while.
+Heckle,respawn,3,"[dry] Well, that was embarrassing. For you."
+Heckle,respawn,4,[sarcastic] You died. Ten out of ten for commitment.
+Heckle,respawn,5,[flat] So. Dying. Again.
+Heckle,respawn,6,"[sarcastic] New body, same bad ideas."
+Heckle,respawn,7,[dry] You're alive. I'd already started writing the eulogy. It was short.
+Heckle,respawn,8,"[sarcastic] Good news, you're alive. Bad news, I saw the whole thing."
+Heckle,respawn,9,[dry] You died. Let's tell people it was heroic.
+Heckle,respawn,10,[sarcastic] That's one way to get out of work.
+Heckle,respawn,11,[sarcastic] Up you get. I've seen cargo with better survival instincts.
+Heckle,respawn,12,[sarcastic] And what did we learn? Nothing? Great.
+Heckle,respawn,13,[sarcastic] You died. Walk it off. Maybe in a different direction this time.
+Heckle,respawn,14,"[warm, reluctant] You're up. Good. Don't scare me like that. I mean, whatever."
+Heckle,qtundertwo,1,[flat] Less than two minutes.
+Heckle,qtundertwo,2,[dry] Under two minutes. That's two whole minutes of you not steering. Bliss.
+Heckle,qtundertwo,3,[sarcastic] Under two minutes. Try not to touch anything.
+Heckle,qtundertwo,4,"[dry] Less than two minutes, champ. Blink and you'll miss it."
+Heckle,qtunderthree,1,[flat] Less than three minutes.
+Heckle,qtunderthree,2,"[sarcastic] Under three minutes. I'd make small talk, but I've met you."
+Heckle,qtunderthree,3,[sarcastic] Under three minutes. Enjoy the view. It's all blue.
+Heckle,qtunderthree,4,"[dry] Less than three minutes, hotshot. Hands where I can see them."
+Heckle,qtunderfour,1,[flat] Less than four minutes.
+Heckle,qtunderfour,2,"[sarcastic] Under four minutes. I do the math, you do the staring."
+Heckle,qtunderfour,3,[sarcastic] Under four minutes. Plenty of time to think about what you've done.
+Heckle,qtunderfour,4,[dry] Less than four minutes. Talk among yourself.
+Heckle,qtunderfive,1,[flat] Less than five minutes.
+Heckle,qtunderfive,2,[sarcastic] Under five minutes. That's longer than your last plan lasted.
+Heckle,qtunderfive,3,"[sarcastic] Under five minutes. No, I don't know any games."
+Heckle,qtundersix,1,[flat] Less than six minutes.
+Heckle,qtundersix,2,[dry] Under six minutes. Let's sit in silence and call it a friendship.
+Heckle,qtundersix,3,"[sarcastic] Under six minutes, trapped in here with you. Lovely."
+Heckle,qtundersix,4,"[dry] Less than six minutes. Get comfortable, sport."
+Heckle,qtaboutsix,1,[flat] About six minutes.
+Heckle,qtaboutsix,2,[sarcastic] About six minutes. Just long enough for that story of yours. Please don't.
+Heckle,qtaboutsix,3,[sarcastic] About six minutes. Ask me if we're there yet. I dare you.
+Heckle,qtaboutseven,1,[flat] About seven minutes.
+Heckle,qtaboutseven,2,[sarcastic] About seven minutes. I've counted all the rivets. One's missing.
+Heckle,qtaboutseven,3,[sarcastic] About seven minutes. Read a book. They're the ones with pages.
+Heckle,qtabouteight,1,[flat] About eight minutes.
+Heckle,qtabouteight,2,"[dry] About eight minutes. Faster than light, and you'll still be late."
+Heckle,qtabouteight,3,[sarcastic] About eight minutes. I can do the flying bit. You can do nothing. We're both naturals.
+Heckle,qtaboutnine,1,[flat] About nine minutes.
+Heckle,qtaboutnine,2,[sarcastic] About nine minutes. Feel free to reflect on your landings.
+Heckle,qtaboutnine,3,"[sarcastic] About nine minutes. You could tidy up. You won't, but you could."
+Heckle,qtaboutten,1,[flat] About ten minutes.
+Heckle,qtaboutten,2,[dry] About ten minutes. I wish you came with a mute button.
+Heckle,qtaboutten,3,[sarcastic] About ten minutes. Please don't sing.
+Heckle,qtabouteleven,1,[flat] About eleven minutes.
+Heckle,qtabouteleven,2,[sarcastic] About eleven minutes. You could learn a skill. Any skill.
+Heckle,qtabouteleven,3,"[sarcastic] About eleven minutes. Go stretch, champ. You'll only pull something later."
+Heckle,qtabouttwelve,1,[flat] About twelve minutes.
+Heckle,qtabouttwelve,2,"[dry] About twelve minutes. There was closer trouble, you know."
+Heckle,qtabouttwelve,3,[sarcastic] About twelve minutes. Did you pick the farthest place on purpose?
+Heckle,qtaboutthirteen,1,[flat] About thirteen minutes.
+Heckle,qtaboutthirteen,2,"[sarcastic] About thirteen minutes. I'd sleep, but then you'd be in charge."
+Heckle,qtaboutthirteen,3,[sarcastic] About thirteen minutes. I've had shorter relationships.
+Heckle,qtaboutfourteen,1,[flat] About fourteen minutes.
+Heckle,qtaboutfourteen,2,[sarcastic] About fourteen minutes. We'll be old when we get there. You've got a head start.
+Heckle,qtaboutfourteen,3,"[sarcastic] About fourteen minutes. Bring me a snack. Fine, bring yourself one too."
+Heckle,qtaboutfifteen,1,[flat] About fifteen minutes.
+Heckle,qtaboutfifteen,2,[dry] About fifteen minutes. I'll wake you if we hit something.
+Heckle,qtaboutfifteen,3,"[sarcastic] About fifteen minutes. Take a nap, hotshot. You won't be missed."
+Heckle,qtfive,1,[flat] Five minutes left.
+Heckle,qtfive,2,[sarcastic] Five minutes to go. You're being very brave.
+Heckle,qtfive,3,[sarcastic] Five more minutes of this. Hooray.
+Heckle,qtfive,4,"[dry] Five minutes out. Stay seated, sport."
+Heckle,qtfive,5,"[sarcastic] Five minutes. And no, I can't go faster."
+Heckle,qtthree,1,[flat] Three minutes left.
+Heckle,qtthree,2,[dry] Three minutes to go. Fix your hair. Or don't. It's past saving.
+Heckle,qtthree,3,[sarcastic] Three minutes. Look alive. Or close to it.
+Heckle,qtthree,4,"[sarcastic] Three minutes out, champ. Remember which stick does the steering?"
+Heckle,qtthree,5,[sarcastic] Three minutes. Start looking like you know what you're doing.
+Heckle,qtone,1,[flat] One minute left.
+Heckle,qtone,2,"[sarcastic] One minute to go. Then it's your turn to fly, and my turn to pray."
+Heckle,qtone,3,"[sarcastic] One minute. Wake up, sleeping beauty."
+Heckle,qtone,4,[dry] One minute out. Hands on the controls. The other controls.
+Heckle,qtone,5,"[sarcastic] One minute, hotshot. Try to look professional."
+Heckle,arrived,1,[flat] We're here.
+Heckle,arrived,2,[dry] We've arrived. You're welcome.
+Heckle,arrived,3,[sarcastic] We made it. I'm as surprised as you are.
+Heckle,arrived,4,[sarcastic] Here we are. Please tell me there's a plan. Any plan.
+Heckle,arrived,5,"[sarcastic] We've arrived, Your Majesty."
+Heckle,arrived,6,[sarcastic] This is it. I pictured something nicer.
+Heckle,arrived,7,"[dry] We're here. I flew, you sat. Great teamwork."
+Heckle,arrived,8,"[sarcastic] Ladies and gentlemen, we got here alive."
+Heckle,arrived,9,[dry] That's us. Everybody out. Not literally.
+Heckle,arrived,10,[sarcastic] Here we are. Don't all thank me at once.
+Heckle,arrived,11,[sarcastic] Out of quantum. Everything still attached? Good. Moving on.
+Heckle,arrived,12,"[dry] We're here, champ. You can open your eyes."
+Heckle,arrived,13,[sarcastic] And we didn't hit a single planet. Proud of you.
+Heckle,arrived,14,[dry] We've arrived. Back to you. God help us.
+Heckle,arrived,15,"[sarcastic] We're here. This was your idea, remember?"
+Heckle,arrived,16,"[sarcastic] End of the line, space cowboy. Tips are appreciated."
+Heckle,landed,1,[flat] We're down.
+Heckle,landed,2,[dry] We've landed. Most of the ship came with us.
+Heckle,landed,3,[sarcastic] We're down. Was that a landing or an attack?
+Heckle,landed,4,[dry] Landed. I've had worse. Not many.
+Heckle,landed,5,[sarcastic] Touchdown. The paint's a nice memory now.
+Heckle,landed,6,[sarcastic] Landed. I felt that in my warranty.
+Heckle,landed,7,"[sarcastic] We're down, champ. You can open your eyes now. I had mine shut too."
+Heckle,landed,8,[sarcastic] You landed it. Somebody write down the date.
+Heckle,landed,9,[sarcastic] We're down. I think we lost a screw. Not you. You lost yours years ago.
+Heckle,landed,10,[sarcastic] Landed. The ground says ow.
+Heckle,landed,11,"[warm, reluctant] Nice landing. Tell anyone I said that and I'll vent the cabin."
+Heckle,landed,12,"[warm, reluctant] We're down. That was actually good. Ugh."
+Heckle,landedport,1,[dry] We're parked. Try not to buy anything stupid.
+Heckle,landedport,2,"[sarcastic] We've landed. Go on, be somebody else's problem."
+Heckle,landedport,3,[sarcastic] We've landed. Take your time. I'll be redecorating.
+Heckle,landedport,4,"[sarcastic] We're in. Smile, people can see you."
+Heckle,landedport,5,"[dry] We're parked. Get supplies. Real ones, not hats."
+Heckle,landedport,6,[sarcastic] We're down. Go and spend money we don't have.
+Heckle,landedport,7,[sarcastic] We're parked. Go mingle. One of us should have friends.
+Heckle,landedport,8,[sarcastic] We've landed. Don't embarrass me in there.
+Heckle,landedport,9,"[sarcastic] We're in, champ. Get supplies. And a personality, if they're on sale."
+Heckle,landedport,10,[sarcastic] Parked. And inside the lines. Who are you?
+Heckle,landedport,11,"[dry] We're down. If anyone asks, I don't know you."
+Heckle,landedport,12,"[sarcastic] Go stretch your legs, hotshot. I'll guard the good seat."
+Heckle,landedwild,1,[dry] We're down in the middle of nowhere. Nice pick.
+Heckle,landedwild,2,[sarcastic] We've landed. What a dump. I love it.
+Heckle,landedwild,3,"[sarcastic] We're down. Remember where you parked. It's the big metal thing, genius."
+Heckle,landedwild,4,"[sarcastic] Landed. Go on, poke something you shouldn't."
+Heckle,landedwild,5,[dry] We're on the ground. Don't wander off. I'm not coming to get you.
+Heckle,landedwild,6,"[sarcastic] We're down. If something eats you, I'm keeping the ship."
+Heckle,landedwild,7,"[sarcastic] Landed. Oh, good, rocks. You'll fit right in."
+Heckle,landedwild,8,[sarcastic] Wow. Dirt. Was it worth the trip?
+Heckle,landedwild,9,"[dry] We're down. Your helmet's off, by the way. I'd fix that before you open a door."
+Heckle,landedwild,10,"[sarcastic] Landed. Go explore, space cowboy. I'll be in here, being smart."
+Heckle,landedwild,11,"[dry] We're down. Take a gun. Or a friend, if you have one."
+Heckle,landedwild,12,[sarcastic] One small step for you. Try not to trip on it.
+Heckle,needrepair,1,"[dry] We've landed. The hull needs repairs. I'm not naming names, Captain Crash."
+Heckle,needrepair,2,[sarcastic] We're down. Get the hull fixed before it's just a seat and a dream.
+Heckle,needrepair,3,[sarcastic] Landed. Fix the hull. I can see daylight in places I shouldn't.
+Heckle,needrepair,4,"[sarcastic] We're in. The hull's dented, and we both know who did it."
+Heckle,needfuel,1,"[sarcastic] We've landed. We're under half a tank, because somebody's got a heavy foot. Fill it up."
+Heckle,needfuel,2,"[sarcastic] We're down. Get fuel, unless you enjoy drifting."
+Heckle,needfuel,3,"[dry] Landed. We need fuel, champ. It's the stuff that makes us go."
+Heckle,needfuel,4,"[sarcastic] We're in. Refuel now, or get out and push later."
+Heckle,needboth,1,"[sarcastic] We've landed. We need repairs, fuel, and a better pilot. Start with the first two."
+Heckle,needboth,2,[sarcastic] We're down. Repairs and fuel. You've used up the whole ship.
+Heckle,needboth,3,[dry] Landed. Fix the hull and fill the tanks. Bring your wallet.
+Heckle,backport,1,"[sarcastic] Welcome back. Did you buy the stupid thing? You did, didn't you?"
+Heckle,backport,2,[dry] You're back. Nobody stole us. I'm a little insulted.
+Heckle,backport,3,"[sarcastic] Back from shopping, Your Majesty?"
+Heckle,backport,4,[dry] Welcome back. Let's leave before they check your record.
+Heckle,backport,5,"[sarcastic] Oh, you're back. I was making friends. Better ones."
+Heckle,backport,6,[sarcastic] Back so soon? Did they ask you to leave?
+Heckle,backport,7,"[sarcastic] Welcome back, champ. Did you remember what you went in for?"
+Heckle,backport,8,"[dry] You're back. Did we restock, or just wander?"
+Heckle,backport,9,[sarcastic] That took a while. Did you get lost in a hallway again?
+Heckle,backport,10,"[warm, reluctant] You're back. I saved your seat. Like I had a choice."
+Heckle,backwild,1,[sarcastic] You made it back. The wildlife must've been full.
+Heckle,backwild,2,"[dry] Welcome back. Shut the door, you're letting the weather in."
+Heckle,backwild,3,"[sarcastic] You're back, and you've still got all your limbs. Show-off."
+Heckle,backwild,4,[sarcastic] Back from your little walk? I was halfway through a lovely missing person report.
+Heckle,backwild,5,"[sarcastic] Welcome back, space cowboy. Find any nice rocks?"
+Heckle,backwild,6,[dry] You're back. You tracked half the place in with you.
+Heckle,backwild,7,"[sarcastic] Oh, you survived. I'd already picked out my new captain."
+Heckle,backwild,8,"[warm, reluctant] You're back. Good. I was starting to, you know. Count minutes."
+Heckle,shieldhit,1,[deadpan] We're being shot at.
+Heckle,shieldhit,2,[deadpan] Shields just took a hit.
+Heckle,shieldhit,3,[sarcastic] Shields are hit. Who'd you annoy this time?
+Heckle,shieldhit,4,[deadpan] Shields are taking fire. Move.
+Heckle,shieldhit,5,"[dry] That's gunfire, genius. On our shields."
+Heckle,shieldhit,6,"[sarcastic] Shields are hit. I'd shoot you too, but come on."
+Heckle,shielddown,1,[deadpan] Shields are down.
+Heckle,shielddown,2,[deadpan] We've lost the shields.
+Heckle,shielddown,3,"[deadpan] Shields are gone. Move, genius."
+Heckle,shielddown,4,[deadpan] No shields. Do something clever. Quickly.
+Heckle,shielddown,5,[deadpan] Shields are out. Get us clear.
+Heckle,shielddown,6,[deadpan] Shields down. Now would be a great time to be good at this.
+Heckle,hullhit,1,[deadpan] They hit the hull.
+Heckle,hullhit,2,[deadpan] The hull's taking damage.
+Heckle,hullhit,3,[sarcastic] That's the hull. I live in there.
+Heckle,hullhit,4,[deadpan] Hull's hit. Stop catching them with the ship.
+Heckle,hullhit,5,[deadpan] We've got hull damage. Move.
+Heckle,hullhit,6,[dry] Hull's hit. That's coming out of your half.
+Heckle,hullthreequarters,1,[flat] Hull's at seventy-five percent.
+Heckle,hullthreequarters,2,[dry] Seventy-five percent hull. The rest is behind us.
+Heckle,hullthreequarters,3,[sarcastic] Hull's at seventy-five percent. Still passing. Barely.
+Heckle,hullhalf,1,[deadpan] Hull's at fifty percent.
+Heckle,hullhalf,2,[deadpan] Half the hull is gone.
+Heckle,hullhalf,3,[sarcastic] Fifty percent hull. I liked that half.
+Heckle,hullhalf,4,"[deadpan] Hull's at fifty percent. Running away is an option, hotshot."
+Heckle,hullquarter,1,[deadpan] Hull's at twenty-five percent. Get out of here.
+Heckle,hullquarter,2,[deadpan] Twenty-five percent hull. Leave.
+Heckle,hullquarter,3,[deadpan] The hull's nearly gone. Go.
+Heckle,hullquarter,4,[deadpan] Twenty-five percent. No more jokes. Get us out.
+Heckle,targeted,1,[flat] We're being targeted.
+Heckle,targeted,2,[dry] Someone's targeting us. Make a friend?
+Heckle,targeted,3,[sarcastic] We're being targeted. Popular as ever.
+Heckle,targeted,4,"[dry] We've been targeted, champ. Look sharp."
+Heckle,targeted,5,[sarcastic] Somebody's aiming at us. Wonder what you said.
+Heckle,missilelock,1,[deadpan] We're missile locked.
+Heckle,missilelock,2,"[dry] Missile lock. That's us, genius."
+Heckle,missilelock,3,[sarcastic] They've got a missile lock on us. Feeling special?
+Heckle,missilelock,4,[deadpan] Missile lock on us. Heads up.
+Heckle,missilelock,5,[dry] We're missile locked. And I had plans.
+Heckle,missile,1,[deadpan] Missile.
+Heckle,missile,2,"[deadpan] Missile incoming. Move, genius."
+Heckle,missile,3,[deadpan] Incoming missile. Countermeasures.
+Heckle,missile,4,"[deadpan] Missile. Turn, turn, turn."
+Heckle,missile,5,[deadpan] That's a missile. Dodge it.
+Heckle,missile,6,"[deadpan] Missile. Less staring, more dodging."
+Heckle,fall,1,[deadpan] Sit down. We haven't landed.
+Heckle,fall,2,"[deadpan] We're still in the air, genius. You'll fall."
+Heckle,fall,3,[sarcastic] Going for a walk? There's no floor out there. Sit.
+Heckle,fall,4,[deadpan] Stay in your seat. That's a long way down.
+Heckle,sinking,1,[deadpan] We're dropping too fast. Slow down.
+Heckle,sinking,2,"[deadpan] Ground's coming up fast, champ. Ease off."
+Heckle,sinking,3,[sarcastic] Slow down. The ground isn't going to move.
+Heckle,pullup,1,[deadpan] Pull up.
+Heckle,pullup,2,[deadpan] Pull up. Pull up.
+Heckle,pullup,3,[deadpan] Ground. Pull up.
+Heckle,pullup,4,[deadpan] Up. Now.
+Heckle,heightkilometer,1,[flat] Under one kilometer.
+Heckle,heightkilometer,2,[dry] Under a kilometer. This is where you usually get creative.
+Heckle,heightfivehundred,1,[flat] Five hundred meters.
+Heckle,heightfivehundred,2,[dry] Under five hundred meters. Start pretending you've done this before.
+Heckle,heightthreehundred,1,[flat] Three hundred meters.
+Heckle,heightthreehundred,2,"[dry] Under three hundred meters. Easy does it, hotshot."
+Heckle,heighthundred,1,[flat] One hundred meters.
+Heckle,heighthundred,2,[dry] Under a hundred meters. Gently. Look it up.
+Heckle,gearup,1,"[deadpan] Landing gear's still up, genius."
+Heckle,gearup,2,[sarcastic] Landing gear? No? Just going to belly flop?
+Heckle,doorsopen,1,[sarcastic] There's a door open. Lovely breeze. Close it.
+Heckle,doorsopen,2,[sarcastic] We're flying with a door open. Were you raised in a hangar?
+Heckle,unlocked,1,"[sarcastic] You left the ship unlocked, champ. Free to a good home, are we?"
+Heckle,unlocked,2,"[sarcastic] The ship's unlocked. Shall I put up a sign, too?"
+Heckle,powertrouble,1,[deadpan] There's a fault in the power.
+Heckle,powertrouble,2,[sarcastic] Power's got a fault. Have you tried hitting it? Don't hit it.
+Heckle,coolingtrouble,1,[deadpan] There's a fault in the cooling.
+Heckle,coolingtrouble,2,"[dry] Cooling's got a fault. It's getting warm in here, and it isn't your charm."
+Heckle,thrustertrouble,1,[deadpan] There's a fault in the thrusters.
+Heckle,thrustertrouble,2,[dry] Thrusters have a fault. Steering just got interesting.
+Heckle,decoyslow,1,[deadpan] We're low on decoys.
+Heckle,decoyslow,2,[dry] Not many decoys left. Maybe dodge a few.
+Heckle,decoysout,1,[deadpan] We're out of decoys.
+Heckle,decoysout,2,[dry] No decoys left. You're the decoy now.
+Heckle,noiselow,1,[deadpan] We're low on noise.
+Heckle,noiselow,2,[dry] Not much noise left. Except from you.
+Heckle,noiseout,1,[deadpan] We're out of noise.
+Heckle,noiseout,2,[dry] No noise left. You could try yelling.
+Heckle,gravityin,1,[flat] Entering gravity.
+Heckle,gravityin,2,[dry] We're in gravity now. What goes up is your problem.
+Heckle,gravityin,3,[sarcastic] Gravity's back. Your old enemy.
+Heckle,gravityin,4,[sarcastic] Entering gravity. Up is that way. Down is your specialty.
+Heckle,gravityinplanet,1,[flat] We're in the planet's gravity.
+Heckle,gravityinplanet,2,"[sarcastic] We're in the planet's gravity. It's big, it's round, don't hit it."
+Heckle,gravityinplanet,3,"[sarcastic] We're in the planet's gravity. From here on, falling is free."
+Heckle,gravityinplanet,4,"[dry] That's the planet's gravity pulling on us. Finally, something finds you attractive."
+Heckle,gravityinmoon,1,[flat] We're in the moon's gravity.
+Heckle,gravityinmoon,2,[sarcastic] We're in the moon's gravity. Even the moon wants a piece of you.
+Heckle,gravityinmoon,3,[sarcastic] We're in the moon's gravity. It's a little weak. You two will get along.
+Heckle,gravityinmoon,4,[dry] The moon's gravity has us. Try not to leave a crater. It has enough.
+Heckle,gravityout,1,[flat] We're in zero G now.
+Heckle,gravityout,2,"[dry] Zero G. Hold on to your lunch, sport."
+Heckle,gravityout,3,"[sarcastic] No more gravity. Finally, nothing for you to land on."
+Heckle,gravityout,4,"[sarcastic] We're in zero G. Now everything's drifting, not just your attention."
+Heckle,gravityout,5,[dry] Zero G. You can't fall down out here. I still believe in you.
+Heckle,gravityoutplanet,1,[flat] We've left the planet's gravity.
+Heckle,gravityoutplanet,2,[sarcastic] We're out of the planet's gravity. It didn't even say goodbye.
+Heckle,gravityoutplanet,3,[sarcastic] We've left the planet's gravity. I give it ten minutes before you need a bathroom.
+Heckle,gravityoutplanet,4,[dry] We're out of the planet's gravity. It couldn't let go of you fast enough.
+Heckle,gravityoutmoon,1,[flat] We've left the moon's gravity.
+Heckle,gravityoutmoon,2,[sarcastic] We're out of the moon's gravity. The moon's relieved.
+Heckle,gravityoutmoon,3,[sarcastic] We've left the moon's gravity. Say goodbye to the rocks. You got so close.
+Heckle,gravityoutmoon,4,[dry] We're out of the moon's gravity. It was barely holding on. I know the feeling.
+Heckle,armisticein,1,[flat] Entering an armistice zone.
+Heckle,armisticein,2,[sarcastic] Armistice zone. Everyone has to be nice. Even you.
+Heckle,armisticein,3,"[dry] We're in an armistice zone. Put the guns away, hotshot."
+Heckle,armisticeout,1,[flat] Leaving the armistice zone.
+Heckle,armisticeout,2,[sarcastic] We're out of the armistice zone. They can shoot you again. Act natural.
+Heckle,armisticeout,3,[dry] Armistice is over. Be as rude as you like.
+Heckle,fuellow,1,[flat] Hydrogen's under twenty-five percent.
+Heckle,fuellow,2,[dry] We're low on hydrogen. You drive like you stole it.
+Heckle,fuellow,3,[sarcastic] Hydrogen's low. I'm not getting out to push.
+Heckle,fuellow,4,"[sarcastic] Low on hydrogen, champ. That gauge isn't a decoration."
+Heckle,fuellow,5,"[dry] Hydrogen's low. I'd blame a leak, but we both know it's your foot."
+Heckle,fuelcritical,1,[deadpan] Hydrogen's at ten percent.
+Heckle,fuelcritical,2,"[sarcastic] Ten percent hydrogen. Refuel, or start practicing your distress call."
+Heckle,fuelcritical,3,[sarcastic] We're almost out of hydrogen. Soon we'll be a very expensive rock.
+Heckle,qfuellow,1,[flat] Quantum fuel's under twenty-five percent.
+Heckle,qfuellow,2,"[sarcastic] We're low on quantum fuel. So no, we can't go to the other place."
+Heckle,qfuellow,3,[sarcastic] Quantum fuel's low. Hope you like it around here.
+Heckle,qfuellow,4,"[dry] Low on quantum fuel, hotshot. Plan ahead for once."
+Heckle,qfuellow,5,"[dry] Quantum fuel's low. Pick somewhere close. With a pump, this time."
+Heckle,qfuelcritical,1,[deadpan] Quantum fuel's at ten percent.
+Heckle,qfuelcritical,2,[deadpan] Ten percent quantum fuel. Fill up before we jump.
+Heckle,qfuelcritical,3,[sarcastic] Almost no quantum fuel. We could walk. You first.
+Heckle,foodlow,1,"[sarcastic] You should eat something, champ. You're getting that look."
+Heckle,foodlow,2,[flat] Your food's under twenty-five percent.
+Heckle,foodlow,3,"[sarcastic] Is that your stomach, or is the engine dying? Eat something."
+Heckle,foodlow,4,"[dry] You're hungry, genius. Food goes in the front."
+Heckle,foodlow,5,"[sarcastic] Eat something. You're cranky, and you weren't a delight to begin with."
+Heckle,foodlow,6,[dry] You're low on food. Hot dogs count. Barely.
+Heckle,foodcritical,1,[deadpan] Your food's at ten percent. Eat something.
+Heckle,foodcritical,2,[deadpan] You're starving. Eat. Now.
+Heckle,foodcritical,3,[sarcastic] Eat something. I'm not hauling your corpse around.
+Heckle,waterlow,1,"[sarcastic] You should drink something, champ. A houseplant would've quit by now."
+Heckle,waterlow,2,[flat] Your water's under twenty-five percent.
+Heckle,waterlow,3,"[sarcastic] Drink some water. You're mostly made of it, apparently."
+Heckle,waterlow,4,"[sarcastic] You're thirsty, genius. I can hear you drying out."
+Heckle,waterlow,5,"[sarcastic] Water, hotshot. The clear stuff."
+Heckle,waterlow,6,[dry] Drink some water. Coffee doesn't count. I checked.
+Heckle,watercritical,1,[deadpan] Your water's at ten percent. Drink something.
+Heckle,watercritical,2,[deadpan] You're badly dehydrated. Drink. Now.
+Heckle,watercritical,3,[sarcastic] Drink something. You're turning into jerky.
+Heckle,oxygen,1,[deadpan] Your oxygen's dropping. Helmet.
+Heckle,oxygen,2,"[deadpan] You're losing oxygen, genius. Helmet on."
+Heckle,oxygen,3,[deadpan] Your oxygen's going down.
+Heckle,oxygen,4,[deadpan] Oxygen's dropping. That's the stuff you breathe.
+Heckle,oxygenfalling,1,[deadpan] Helmet.
+Heckle,oxygenfalling,2,[deadpan] It's still dropping.
+Heckle,oxygenfalling,3,[deadpan] Put your helmet on.
+Heckle,oxygenfalling,4,"[deadpan] You need air, champ. Now."
+Heckle,oxygenfalling,5,[deadpan] Oxygen's still going down.
+Heckle,oxygenfalling,6,[deadpan] Helmet. It goes on your head.
+Heckle,oxygenfalling,7,[deadpan] You're running out of air.
+Heckle,oxygenfalling,8,[deadpan] Get to some air. Move.
+Heckle,oxygenfalling,9,"[deadpan] Breathe, you stubborn idiot. I'm not breaking in a new one."
+Heckle,oxygenfalling,10,[deadpan] I'm not joking. Helmet.
+Heckle,oxygencritical,1,[deadpan] Your oxygen's critical.
+Heckle,oxygencritical,2,[deadpan] You're about to pass out.
+Heckle,oxygencritical,3,[deadpan] Hey. Hey. Stay with me.
+Heckle,oxygencritical,4,[deadpan] There's almost no air left.
+Heckle,oxygencritical,5,[deadpan] Don't you dare die on me. Breathe.
+Heckle,oxygenstable,1,[dry] Oxygen's stable. Let's never do that again.
+Heckle,oxygenstable,2,[sarcastic] Your oxygen's holding. Good. I hate paperwork.
+Heckle,oxygenstable,3,[sarcastic] You're breathing again. Keep it up. It's a good habit.
+Heckle,oxygenstable,4,[dry] Oxygen's steady. You absolute muppet.
+Heckle,oxygenstable,5,"[warm, reluctant] Okay. You're okay. I wasn't worried. You were worried."
+Heckle,helmetoff,1,"[dry] Your helmet's off, genius."
+Heckle,helmetoff,2,[sarcastic] You're not wearing your helmet. Is it the hair?
+Heckle,helmetoff,3,[sarcastic] No helmet? Bold.
+Heckle,helmetoff,4,"[dry] Helmet's off, champ. Your head's the cheap part, but still."
+Heckle,helmetoff,5,"[sarcastic] Forget something? It's round, and it goes on your head."
+Heckle,helmetair,1,[deadpan] There's no air here. Helmet on.
+Heckle,helmetair,2,"[deadpan] You can't breathe out here, genius. Helmet."
+Heckle,helmetair,3,[deadpan] Helmet. Now. You can't breathe this.
+Heckle,helmetair,4,"[sarcastic] Your head may be empty, but it still needs air. Helmet on."
+Heckle,toohot,1,[deadpan] It's dangerously hot out here. Watch your suit.
+Heckle,toohot,2,"[sarcastic] It's hot enough to cook you out here. Medium rare, at best. Hurry up."
+Heckle,toohot,3,"[sarcastic] Way too hot out here. And you thought, yes, let's go for a walk."
+Heckle,toohot,4,"[dry] It's dangerously hot out here. You're sweating. I'm in here, being cool."
+Heckle,toocold,1,[deadpan] It's dangerously cold out here. Watch your suit.
+Heckle,toocold,2,[sarcastic] It's freezing out here. Almost as cold as my opinion of this plan.
+Heckle,toocold,3,[sarcastic] Way too cold out here. Who let you dress yourself?
+Heckle,toocold,4,"[dry] It's dangerously cold out here. If you freeze, I'm using you as a coat rack."
+Heckle,radiation,1,[deadpan] There's radiation here. Don't hang around.
+Heckle,radiation,2,[sarcastic] That's radiation. You don't need any extra toes. Move along.
+Heckle,radiation,3,"[dry] I'm picking up radiation, genius. Keep it short."
+Heckle,objectivedone,1,[dry] Objective done. Only took you forever.
+Heckle,objectivedone,2,[sarcastic] You finished an objective. I'll alert the press.
+Heckle,objectivedone,3,"[sarcastic] Objective done. Look at you, following instructions."
+Heckle,objectivedone,4,"[dry] That's an objective done. I'd high-five you, but I don't want to."
+Heckle,contractten,1,[flat] Ten minutes left on the contract.
+Heckle,contractten,2,"[sarcastic] Ten minutes left on the contract, champ. Less sightseeing."
+Heckle,contracttwo,1,[deadpan] Two minutes left on the contract.
+Heckle,contracttwo,2,"[sarcastic] Two minutes left on the contract. Panic, but quickly."
+Heckle,crimeone,1,[flat] CrimeStat one.
+Heckle,crimeone,2,"[sarcastic] CrimeStat one. Aw, your first little crime. Today."
+Heckle,crimeone,3,[dry] CrimeStat one. Amateur.
+Heckle,crimeone,4,[sarcastic] CrimeStat one. Was it worth it? Tell me it wasn't over a sandwich.
+Heckle,crimetwo,1,[flat] CrimeStat two.
+Heckle,crimetwo,2,[sarcastic] CrimeStat two. Somebody's been busy.
+Heckle,crimetwo,3,"[sarcastic] CrimeStat two. Oh, you're collecting them. Get a nicer hobby."
+Heckle,crimetwo,4,[dry] CrimeStat two. Let the record show I was parked.
+Heckle,crimethree,1,[dry] CrimeStat three. There's a bounty on you.
+Heckle,crimethree,2,[sarcastic] There's a bounty on you now. It's lower than I'd have guessed.
+Heckle,crimethree,3,[dry] CrimeStat three. I'm not saying I'd turn you in. I'm asking what it pays.
+Heckle,crimethree,4,"[sarcastic] CrimeStat three. Congratulations, you're worth something."
+Heckle,crimefour,1,[flat] CrimeStat four. Stay away from security.
+Heckle,crimefour,2,"[sarcastic] CrimeStat four. I've never met this person, officer."
+Heckle,crimefour,3,[dry] CrimeStat four. You're really putting the hours in.
+Heckle,crimefour,4,[sarcastic] CrimeStat four. Your mother must be so proud.
+Heckle,crimefive,1,[flat] CrimeStat five. Everybody's looking for you.
+Heckle,crimefive,2,"[sarcastic] CrimeStat five. Top marks, finally, in something."
+Heckle,crimefive,3,"[dry] CrimeStat five. That's as high as it goes, you lunatic."
+Heckle,crimefive,4,[sarcastic] CrimeStat five. I want that seat when they take you.
+Heckle,crimefive,5,[dry] CrimeStat five. They're going to need a bigger poster.
+Heckle,crimeclear,1,[flat] Your CrimeStat's cleared.
+Heckle,crimeclear,2,[sarcastic] Your record's clean. It won't last.
+Heckle,crimeclear,3,"[dry] CrimeStat's gone. Look at you, a model citizen."
+Heckle,crimeclear,4,[sarcastic] You're a free pilot again. What a waste of a good mugshot.
+Heckle,crimeclear,5,"[sarcastic] Your CrimeStat's cleared. So, what are we stealing first?"
+Heckle,undock,1,"[flat] No. [short pause] [sarcastic] Oh, your face. Fine, we're going."
+Heckle,undock,2,"[dry] Fine, we're going. Try not to take a piece of the station with us."
+Heckle,statusgood,1,[sarcastic] Everything works. I know. I'm as confused as you are.
+Heckle,statusgood,2,[sarcastic] No problems. Apart from the one in the pilot's seat.
+Heckle,statusgood,3,[dry] No problems. Give yourself time.
+Heckle,parthull,1,[flat] Hull:
+Heckle,partpower,1,[flat] Power plant:
+Heckle,partshields,1,[flat] Shields:
+Heckle,partthrusters,1,[flat] Thrusters:
+Heckle,partweapons,1,[flat] Weapons:
+Heckle,partcooling,1,[flat] Cooling:
+Heckle,partlife,1,[flat] Life support:
+Heckle,partquantum,1,[flat] Quantum drive:
+Heckle,parthydrogen,1,[flat] Hydrogen:
+Heckle,partqfuel,1,[flat] Quantum fuel:
+Heckle,partdecoys,1,[flat] Decoys:
+Heckle,partnoise,1,[flat] Noise:
+Heckle,partdoors,1,[flat] Doors:
+Heckle,partoxygen,1,[flat] Oxygen:
+Heckle,partfood,1,[flat] Food:
+Heckle,partwater,1,[flat] Water:
+Heckle,isdamaged,1,[flat] Damaged.
+Heckle,iscritical,1,[flat] Critical.
+Heckle,isdown,1,[flat] Down.
+Heckle,isoffline,1,[flat] Offline.
+Heckle,isfault,1,[flat] Fault.
+Heckle,islow,1,[flat] Low.
+Heckle,isout,1,[flat] Empty.
+Heckle,isopen,1,[flat] Open.

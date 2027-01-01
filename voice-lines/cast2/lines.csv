@@ -250,6 +250,71 @@ Driftwood,missile,3,"[Urgent] Missile! Pop the flares, man."
 Driftwood,missile,4,"[Urgent] Incoming missile. Dive, brother."
 Driftwood,missile,5,"[Alarmed] Whoa, whoa. Missile."
 Driftwood,missile,6,"[Urgent] Missile on our tail, dude."
+Driftwood,fall,1,"[Serious] Whoa, man. We're not landed. You'll fall."
+Driftwood,fall,2,"[Urgent, low] Don't step out, dude. It's a long drop."
+Driftwood,fall,3,"[Alert] We're still in the air, brother. Sit back down."
+Driftwood,fall,4,"[Worried] No ground out there, man. You'll fall."
+Driftwood,sinking,1,"[Alert] We're droppin' fast, man."
+Driftwood,sinking,2,"[Worried] That's a steep wave, dude. Ease up."
+Driftwood,sinking,3,"[Serious] Comin' down hard, brother."
+Driftwood,pullup,1,"[Urgent] Pull up, man!"
+Driftwood,pullup,2,"[Alarmed] Ground! Pull up, dude!"
+Driftwood,pullup,3,"[Urgent] Too low, brother. Up, up!"
+Driftwood,pullup,4,[Urgent] Pull up! Pull up!
+Driftwood,heightkilometer,1,"[Relaxed] Under a kilometer, man."
+Driftwood,heightkilometer,2,"[Mellow] Less than a kilometer to go, dude. Smooth ride."
+Driftwood,heightfivehundred,1,"[Relaxed] Under five hundred meters, man."
+Driftwood,heightfivehundred,2,"[Mellow] Five hundred meters, dude. Shore's comin' up."
+Driftwood,heightthreehundred,1,"[Relaxed] Three hundred meters, man."
+Driftwood,heightthreehundred,2,"[Easygoing] Under three hundred, dude. Ease her in."
+Driftwood,heighthundred,1,"[Alert] Hundred meters, man."
+Driftwood,heighthundred,2,"[Mellow] Under a hundred meters, brother. Nice and slow."
+Driftwood,gearup,1,"[Alert] Gear's still up, man."
+Driftwood,gearup,2,"[Easygoing] Drop the landing gear, dude."
+Driftwood,doorsopen,1,"[Alert] Door's open, man. Feel that breeze?"
+Driftwood,doorsopen,2,"[Mellow] We're flyin' with a door open, dude."
+Driftwood,unlocked,1,"[Easygoing] Ship's unlocked, man."
+Driftwood,unlocked,2,"[Mellow] You left her unlocked, dude. Somebody might borrow her."
+Driftwood,powertrouble,1,"[Serious] Power's actin' up, man."
+Driftwood,powertrouble,2,"[Worried] Somethin's wrong with the power, dude."
+Driftwood,coolingtrouble,1,"[Serious] Cooling's actin' up, man."
+Driftwood,coolingtrouble,2,"[Worried] Somethin's wrong with the coolers, dude."
+Driftwood,thrustertrouble,1,"[Serious] Thrusters are actin' up, man."
+Driftwood,thrustertrouble,2,"[Worried] Somethin's wrong with the thrusters, dude."
+Driftwood,decoyslow,1,"[Alert] Runnin' low on decoys, man."
+Driftwood,decoyslow,2,"[Mellow, alert] Not many decoys left, dude."
+Driftwood,decoysout,1,"[Serious] We're outta decoys, man."
+Driftwood,decoysout,2,"[Worried] No more decoys, dude."
+Driftwood,noiselow,1,"[Alert] Runnin' low on noise, man."
+Driftwood,noiselow,2,"[Mellow, alert] Not much noise left, dude."
+Driftwood,noiseout,1,"[Serious] We're outta noise, man."
+Driftwood,noiseout,2,"[Worried] No more noise, dude."
+Driftwood,gravityin,1,"[Relaxed] Feel that, man? Gravity."
+Driftwood,gravityin,2,"[Lazy drawl] Back in gravity, dude. Everything's heavy again."
+Driftwood,gravityin,3,"[Mellow] Gravity's got us, brother. Like an undertow."
+Driftwood,gravityinplanet,1,"[Mellow] We're in the planet's gravity now, man."
+Driftwood,gravityinplanet,2,"[Easygoing] Planet's pullin' us in, dude. Nice and slow."
+Driftwood,gravityinmoon,1,"[Mellow] We're in the moon's gravity, man."
+Driftwood,gravityinmoon,2,"[Amused] Heh. Little moon's got a little pull, dude."
+Driftwood,gravityout,1,"[Content] Ahh. Zero G, man. Just floatin'."
+Driftwood,gravityout,2,"[Relaxed] No more gravity, dude. Flat calm."
+Driftwood,gravityout,3,"[Mellow] We're weightless, brother. Best swim there is."
+Driftwood,gravityoutplanet,1,"[Easygoing] We're out of the planet's gravity, man."
+Driftwood,gravityoutplanet,2,"[Content] Planet let us go, dude. Open water."
+Driftwood,gravityoutmoon,1,"[Easygoing] We're out of the moon's gravity, man."
+Driftwood,gravityoutmoon,2,"[Mellow] Moon let go of us, dude. Floatin' free."
+Driftwood,armisticein,1,"[Relaxed] Armistice zone, man. Everybody's chill."
+Driftwood,armisticein,2,"[Mellow] No guns in here, dude. My kinda beach."
+Driftwood,armisticein,3,"[Easygoing] We're in an armistice zone, brother. Breathe easy."
+Driftwood,armisticeout,1,"[Mellow, alert] Leavin' the armistice zone, man. Eyes open."
+Driftwood,armisticeout,2,"[Alert] Armistice is over, dude. Sharks out here."
+Driftwood,armisticeout,3,"[Easygoing] That's the end of the quiet water, brother."
+Driftwood,objectivedone,1,"[Content] Objective done, man. Nice."
+Driftwood,objectivedone,2,"[Easygoing] That's one off the list, dude."
+Driftwood,contractten,1,"[Easygoing] Ten minutes left on the contract, man."
+Driftwood,contractten,2,"[Alert] Contract's up in ten minutes, dude."
+Driftwood,contracttwo,1,"[Alert] Two minutes left on the contract, man."
+Driftwood,contracttwo,2,"[Serious] Contract's up in two minutes, dude. Paddle."
 Driftwood,fuellow,1,"[Mellow] Hydrogen's under twenty-five percent, man."
 Driftwood,fuellow,2,"[Relaxed] Gettin' low on hydrogen, dude."
 Driftwood,fuellow,3,"[Lazy drawl] We're runnin' a little dry, brother. Hydrogen's low."
@@ -344,6 +409,32 @@ Driftwood,crimeclear,2,"[Mellow] Clean slate, dude."
 Driftwood,crimeclear,3,[Content sigh] Ahh. Record's all washed out.
 Driftwood,crimeclear,4,"[Easygoing] You're free and clear, brother."
 Driftwood,undock,1,"[Lazy drawl] Aw, man... but I just got comfy. [short pause] [Relaxed chuckle] Heh. Okay, let's go."
+Driftwood,statusgood,1,"[Content] All good, man. Smooth water."
+Driftwood,statusgood,2,"[Relaxed] Nothin' wrong, dude. She's happy."
+Driftwood,parthull,1,[Relaxed] Hull:
+Driftwood,partpower,1,[Relaxed] Power plant:
+Driftwood,partshields,1,[Relaxed] Shields:
+Driftwood,partthrusters,1,[Relaxed] Thrusters:
+Driftwood,partweapons,1,[Relaxed] Weapons:
+Driftwood,partcooling,1,[Relaxed] Cooling:
+Driftwood,partlife,1,[Relaxed] Life support:
+Driftwood,partquantum,1,[Relaxed] Quantum drive:
+Driftwood,parthydrogen,1,[Relaxed] Hydrogen:
+Driftwood,partqfuel,1,[Relaxed] Quantum fuel:
+Driftwood,partdecoys,1,[Relaxed] Decoys:
+Driftwood,partnoise,1,[Relaxed] Noise:
+Driftwood,partdoors,1,[Relaxed] Doors:
+Driftwood,partoxygen,1,[Relaxed] Oxygen:
+Driftwood,partfood,1,[Relaxed] Food:
+Driftwood,partwater,1,[Relaxed] Water:
+Driftwood,isdamaged,1,[Serious] Damaged.
+Driftwood,iscritical,1,[Serious] Critical.
+Driftwood,isdown,1,[Serious] Down.
+Driftwood,isoffline,1,[Serious] Offline.
+Driftwood,isfault,1,[Serious] Fault.
+Driftwood,islow,1,[Serious] Low.
+Driftwood,isout,1,[Serious] Empty.
+Driftwood,isopen,1,[Serious] Open.
 Haze,confirmed,1,"[Dreamy] Mmm, okay. Done."
 Haze,confirmed,2,"[Giggly] Hehe, got it."
 Haze,confirmed,3,"[Relaxed] Sure thing, babe."
@@ -595,6 +686,71 @@ Haze,missile,3,"[Scared] Missile! Dodge it, friend."
 Haze,missile,4,"[Urgent] There's a missile. Turn, turn."
 Haze,missile,5,[Urgent] Incoming missile. Do the sparkly things.
 Haze,missile,6,"[Scared] Babe, missile!"
+Haze,fall,1,"[Scared] Babe, no! We're still in the air."
+Haze,fall,2,"[Worried] We haven't landed, friend. You'll fall."
+Haze,fall,3,"[Urgent, soft] Don't get out, babe. There's no ground."
+Haze,fall,4,"[Serious] Space cadet, sit down. You'd fall."
+Haze,sinking,1,"[Worried] We're falling really fast, babe."
+Haze,sinking,2,"[Nervous] The ground's getting big, friend."
+Haze,sinking,3,"[Alert] Um, slow down? We're dropping."
+Haze,pullup,1,"[Urgent] Pull up, babe!"
+Haze,pullup,2,[Scared] Ground! Ground! Pull up!
+Haze,pullup,3,"[Urgent] Up, up, friend!"
+Haze,pullup,4,[Urgent] Too low! Pull up!
+Haze,heightkilometer,1,"[Mellow] Under one kilometer, babe."
+Haze,heightkilometer,2,"[Soft] We're less than a kilometer up, friend."
+Haze,heightfivehundred,1,"[Mellow] Five hundred meters, babe."
+Haze,heightfivehundred,2,"[Soft] We're under five hundred meters, friend."
+Haze,heightthreehundred,1,"[Mellow] Three hundred meters, babe."
+Haze,heightthreehundred,2,"[Playful] Under three hundred meters. Hi, ground."
+Haze,heighthundred,1,"[Alert] A hundred meters, babe."
+Haze,heighthundred,2,"[Soft] Under a hundred meters, friend. Gentle."
+Haze,gearup,1,"[Alert] Landing gear's still up, babe."
+Haze,gearup,2,"[Playful] Put the little feet down, space cadet. Landing gear."
+Haze,doorsopen,1,"[Worried] A door's open, babe."
+Haze,doorsopen,2,"[Alert] We're flying with a door open, friend."
+Haze,unlocked,1,"[Soft] The ship's unlocked, babe."
+Haze,unlocked,2,"[Worried] You didn't lock up, friend."
+Haze,powertrouble,1,"[Worried] The power's not feeling good, babe."
+Haze,powertrouble,2,"[Alert] Something's wrong with the power, friend."
+Haze,coolingtrouble,1,"[Worried] The coolers aren't feeling good, babe."
+Haze,coolingtrouble,2,"[Alert] Something's wrong with the cooling, friend."
+Haze,thrustertrouble,1,"[Worried] The thrusters aren't feeling good, babe."
+Haze,thrustertrouble,2,"[Alert] Something's wrong with the thrusters, friend."
+Haze,decoyslow,1,"[Alert] We don't have many decoys left, babe."
+Haze,decoyslow,2,"[Worried] The sparkly decoys are running low, friend."
+Haze,decoysout,1,"[Worried] No more decoys, babe."
+Haze,decoysout,2,"[Alert] The sparkly ones are gone, friend. No decoys."
+Haze,noiselow,1,"[Alert] We don't have much noise left, babe."
+Haze,noiselow,2,"[Worried] Our noise is running low, friend."
+Haze,noiseout,1,"[Worried] No more noise, babe."
+Haze,noiseout,2,"[Alert] The noise is all gone, friend."
+Haze,gravityin,1,[Mellow] Ooh. I feel heavy again.
+Haze,gravityin,2,"[Relaxed] We're in gravity now, babe."
+Haze,gravityin,3,"[Playful] Gravity's back, space cadet. Boo."
+Haze,gravityinplanet,1,"[Dreamy] The planet's giving us a hug, babe. Gravity's on."
+Haze,gravityinplanet,2,"[Soft] We're in the planet's gravity now, friend."
+Haze,gravityinmoon,1,[Giggly] Hehe. Moon gravity. It's so gentle.
+Haze,gravityinmoon,2,"[Soft] We're in the moon's gravity now, babe."
+Haze,gravityout,1,"[Dreamy] Zero G, babe. We're floating."
+Haze,gravityout,2,[Giggly] Hehe. No more gravity. Wheee.
+Haze,gravityout,3,"[Mellow] So light now, friend. Everything drifts."
+Haze,gravityoutplanet,1,"[Dreamy] Bye, planet. No more gravity."
+Haze,gravityoutplanet,2,"[Soft] We're out of the planet's gravity, babe."
+Haze,gravityoutmoon,1,"[Dreamy] Bye-bye, moon. We're floating now."
+Haze,gravityoutmoon,2,"[Soft] We're out of the moon's gravity, friend."
+Haze,armisticein,1,"[Warm] Armistice zone, babe. Nobody's allowed to be mean."
+Haze,armisticein,2,"[Relaxed] No shooting in here, friend. So nice."
+Haze,armisticein,3,[Mellow] We're in an armistice zone. Good vibes only.
+Haze,armisticeout,1,"[Worried] We're leaving the armistice zone, babe. Be careful."
+Haze,armisticeout,2,"[Soft] People can be mean again, friend. Armistice is over."
+Haze,armisticeout,3,"[Alert] No more armistice zone. Stay close, babe."
+Haze,objectivedone,1,"[Cheerful] Yay. Objective done, babe."
+Haze,objectivedone,2,"[Warm] You finished one, friend. So proud."
+Haze,contractten,1,"[Soft] Ten minutes left on the contract, babe."
+Haze,contractten,2,"[Alert] The contract ends in ten minutes, friend."
+Haze,contracttwo,1,"[Alert] Two minutes left on the contract, babe."
+Haze,contracttwo,2,"[Urgent] Two more minutes, friend. Hurry."
 Haze,fuellow,1,"[Mellow] Hydrogen's under twenty-five percent, babe."
 Haze,fuellow,2,"[Soft] We're getting low on hydrogen, friend."
 Haze,fuellow,3,[Relaxed] Low on hydrogen. We should find a fuel place.
@@ -689,6 +845,32 @@ Haze,crimeclear,2,"[Mellow] All clean, friend."
 Haze,crimeclear,3,[Giggly] Hehe. You're a good person again.
 Haze,crimeclear,4,[Relaxed] No more CrimeStat. Deep breath.
 Haze,undock,1,"[Sleepy] Mmm, no. Too cozy. [short pause] [Giggles] Hehe. Kidding, babe. Let's go."
+Haze,statusgood,1,"[Warm] Everything's good, babe."
+Haze,statusgood,2,"[Dreamy] The ship's happy, friend. All of it."
+Haze,parthull,1,[Soft] Hull:
+Haze,partpower,1,[Soft] Power plant:
+Haze,partshields,1,[Soft] Shields:
+Haze,partthrusters,1,[Soft] Thrusters:
+Haze,partweapons,1,[Soft] Weapons:
+Haze,partcooling,1,[Soft] Cooling:
+Haze,partlife,1,[Soft] Life support:
+Haze,partquantum,1,[Soft] Quantum drive:
+Haze,parthydrogen,1,[Soft] Hydrogen:
+Haze,partqfuel,1,[Soft] Quantum fuel:
+Haze,partdecoys,1,[Soft] Decoys:
+Haze,partnoise,1,[Soft] Noise:
+Haze,partdoors,1,[Soft] Doors:
+Haze,partoxygen,1,[Soft] Oxygen:
+Haze,partfood,1,[Soft] Food:
+Haze,partwater,1,[Soft] Water:
+Haze,isdamaged,1,[Worried] Damaged.
+Haze,iscritical,1,[Worried] Critical.
+Haze,isdown,1,[Worried] Down.
+Haze,isoffline,1,[Worried] Offline.
+Haze,isfault,1,[Worried] Fault.
+Haze,islow,1,[Worried] Low.
+Haze,isout,1,[Worried] Empty.
+Haze,isopen,1,[Worried] Open.
 Jeeves,confirmed,1,"[Polished] Very good, sir."
 Jeeves,confirmed,2,[Calm] Done.
 Jeeves,confirmed,3,"[Dry, courteous] Right away."
@@ -931,6 +1113,71 @@ Jeeves,missile,3,"[Alert] Missile. Countermeasures, sir."
 Jeeves,missile,4,"[Urgent, composed] Missile, sir. Do turn."
 Jeeves,missile,5,"[Dry, urgent] A missile, sir. Addressed to us."
 Jeeves,missile,6,"[Urgent, composed] Missile inbound. Evade, sir."
+Jeeves,fall,1,"[Urgent, composed] We have not landed, sir. You would fall."
+Jeeves,fall,2,"[Alert] Do sit down, sir. We are in midair."
+Jeeves,fall,3,"[Grave, composed] I must object, sir. There is no ground out there."
+Jeeves,fall,4,"[Dry, urgent] The door leads to a very long drop, sir."
+Jeeves,sinking,1,"[Composed, alert] We are falling rather quickly, sir."
+Jeeves,sinking,2,"[Dry] The ground is hurrying to meet us, sir."
+Jeeves,sinking,3,"[Alert] Our descent is somewhat brisk, sir."
+Jeeves,pullup,1,"[Urgent, composed] Pull up, sir!"
+Jeeves,pullup,2,"[Urgent, composed] The ground, sir!"
+Jeeves,pullup,3,"[Alert] Up, sir. At once."
+Jeeves,pullup,4,"[Urgent, composed] Too low, sir. Pull up."
+Jeeves,heightkilometer,1,"[Polished] Under one kilometer, sir."
+Jeeves,heightkilometer,2,"[Calm] We are less than a kilometer from the ground, sir."
+Jeeves,heightfivehundred,1,"[Polished] Five hundred meters, sir."
+Jeeves,heightfivehundred,2,"[Calm] We are under five hundred meters, sir."
+Jeeves,heightthreehundred,1,"[Polished] Three hundred meters, sir."
+Jeeves,heightthreehundred,2,"[Courteous] Under three hundred meters, sir. Gently now."
+Jeeves,heighthundred,1,"[Composed, alert] One hundred meters, sir."
+Jeeves,heighthundred,2,"[Dry] Under one hundred meters, sir. Mind the shrubbery."
+Jeeves,gearup,1,"[Composed, alert] The landing gear remains up, sir."
+Jeeves,gearup,2,"[Courteous] Might I suggest the landing gear, sir?"
+Jeeves,doorsopen,1,"[Composed, alert] A door is open, sir."
+Jeeves,doorsopen,2,"[Dry] We are flying with a door open, sir. Most bracing."
+Jeeves,unlocked,1,"[Courteous] The ship is unlocked, sir."
+Jeeves,unlocked,2,"[Dry] You have left the ship unlocked, sir. How trusting."
+Jeeves,powertrouble,1,"[Composed, alert] There is a fault in the power system, sir."
+Jeeves,powertrouble,2,"[Alert] The power plant is unwell, sir."
+Jeeves,coolingtrouble,1,"[Composed, alert] There is a fault in the cooling, sir."
+Jeeves,coolingtrouble,2,"[Alert] The coolers are unwell, sir."
+Jeeves,thrustertrouble,1,"[Composed, alert] There is a fault in the thrusters, sir."
+Jeeves,thrustertrouble,2,"[Alert] The thrusters are unwell, sir."
+Jeeves,decoyslow,1,"[Composed, alert] We are running low on decoys, sir."
+Jeeves,decoyslow,2,"[Dry] Few decoys remain, sir. Do ration them."
+Jeeves,decoysout,1,"[Alert] We are out of decoys, sir."
+Jeeves,decoysout,2,"[Composed, alert] That was the last decoy, sir."
+Jeeves,noiselow,1,"[Composed, alert] We are running low on noise, sir."
+Jeeves,noiselow,2,"[Dry] Little noise remains, sir. Do ration it."
+Jeeves,noiseout,1,"[Alert] We are out of noise, sir."
+Jeeves,noiseout,2,"[Composed, alert] That was the last of the noise, sir."
+Jeeves,gravityin,1,"[Polished] We have entered gravity, sir."
+Jeeves,gravityin,2,[Dry] Gravity has resumed. The teacups are relieved.
+Jeeves,gravityin,3,"[Refined] One feels one's weight again, sir."
+Jeeves,gravityinplanet,1,"[Polished] We are entering the planet's gravity, sir."
+Jeeves,gravityinplanet,2,"[Dry] The planet has taken hold of us, sir. Uninvited."
+Jeeves,gravityinmoon,1,"[Polished] We are entering the moon's gravity, sir."
+Jeeves,gravityinmoon,2,"[Understated] A modest pull, sir. It is only a moon."
+Jeeves,gravityout,1,"[Polished] We have entered zero G, sir."
+Jeeves,gravityout,2,[Dry] Gravity has left us. I am chasing the teacups.
+Jeeves,gravityout,3,"[Calm] We are quite weightless, sir."
+Jeeves,gravityoutplanet,1,"[Polished] We have left the planet's gravity, sir."
+Jeeves,gravityoutplanet,2,"[Refined] The planet has released us, sir. Most gracious."
+Jeeves,gravityoutmoon,1,"[Polished] We have left the moon's gravity, sir."
+Jeeves,gravityoutmoon,2,"[Dry] The moon has let go, sir. It hardly tried."
+Jeeves,armisticein,1,"[Polished] We are entering an armistice zone, sir."
+Jeeves,armisticein,2,[Dry] An armistice zone. Good manners are compulsory.
+Jeeves,armisticein,3,"[Calm] No weapons here, sir. Most civilised."
+Jeeves,armisticeout,1,"[Composed, alert] We are leaving the armistice zone, sir."
+Jeeves,armisticeout,2,"[Dry] The armistice ends here, sir. So does courtesy."
+Jeeves,armisticeout,3,"[Courteous] Weapons are permitted again, sir. Do take care."
+Jeeves,objectivedone,1,"[Polished] Objective complete, sir."
+Jeeves,objectivedone,2,"[Dry] One objective done, sir. I shall update the ledger."
+Jeeves,contractten,1,"[Courteous] Ten minutes remain on the contract, sir."
+Jeeves,contractten,2,"[Composed, alert] The contract ends in ten minutes, sir."
+Jeeves,contracttwo,1,"[Alert] Two minutes remain on the contract, sir."
+Jeeves,contracttwo,2,"[Composed, alert] The contract ends in two minutes, sir. Do hurry."
 Jeeves,fuellow,1,"[Calm] Hydrogen is below twenty-five percent, sir."
 Jeeves,fuellow,2,"[Courteous] We're low on hydrogen, sir."
 Jeeves,fuellow,3,"[Dry] Hydrogen is low. I mention it early, for once."
@@ -1025,6 +1272,32 @@ Jeeves,crimeclear,2,"[Dry] Respectable again, sir."
 Jeeves,crimeclear,3,"[Calm] Your record is spotless, sir."
 Jeeves,crimeclear,4,"[Dry wit] All forgiven, sir. How very lax of them."
 Jeeves,undock,1,"[Polished] I'm afraid I've just put the kettle on, sir. [short pause] [Dry amusement] In jest, sir. Off we go."
+Jeeves,statusgood,1,"[Polished] All is in order, sir."
+Jeeves,statusgood,2,"[Calm] Nothing to report, sir. The ship is immaculate."
+Jeeves,parthull,1,[Polished] Hull:
+Jeeves,partpower,1,[Polished] Power plant:
+Jeeves,partshields,1,[Polished] Shields:
+Jeeves,partthrusters,1,[Polished] Thrusters:
+Jeeves,partweapons,1,[Polished] Weapons:
+Jeeves,partcooling,1,[Polished] Cooling:
+Jeeves,partlife,1,[Polished] Life support:
+Jeeves,partquantum,1,[Polished] Quantum drive:
+Jeeves,parthydrogen,1,[Polished] Hydrogen:
+Jeeves,partqfuel,1,[Polished] Quantum fuel:
+Jeeves,partdecoys,1,[Polished] Decoys:
+Jeeves,partnoise,1,[Polished] Noise:
+Jeeves,partdoors,1,[Polished] Doors:
+Jeeves,partoxygen,1,[Polished] Oxygen:
+Jeeves,partfood,1,[Polished] Food:
+Jeeves,partwater,1,[Polished] Water:
+Jeeves,isdamaged,1,"[Composed, alert] Damaged."
+Jeeves,iscritical,1,"[Composed, alert] Critical."
+Jeeves,isdown,1,"[Composed, alert] Down."
+Jeeves,isoffline,1,"[Composed, alert] Offline."
+Jeeves,isfault,1,"[Composed, alert] Fault."
+Jeeves,islow,1,"[Composed, alert] Low."
+Jeeves,isout,1,"[Composed, alert] Empty."
+Jeeves,isopen,1,"[Composed, alert] Open."
 Officer,confirmed,1,[Crisp] Confirmed.
 Officer,confirmed,2,[Professional] Acknowledged.
 Officer,confirmed,3,[Brisk] Done.
@@ -1266,6 +1539,71 @@ Officer,missile,3,[Firm] Incoming missile. Countermeasures.
 Officer,missile,4,"[Urgent, controlled] Missile on us. Evade."
 Officer,missile,5,[Firm] Missile. Hard turn.
 Officer,missile,6,"[Urgent, controlled] Incoming. Brace."
+Officer,fall,1,"[Firm] Ship is not landed, Captain. You will fall."
+Officer,fall,2,"[Urgent, controlled] Remain seated, Captain. We're airborne."
+Officer,fall,3,"[Urgent, controlled] Do not exit. No ground below."
+Officer,fall,4,"[Firm] Exit is unsafe, Captain. Fall hazard."
+Officer,sinking,1,"[Firm] Descent rate is high, Captain."
+Officer,sinking,2,[Alert] We're dropping fast. Check your speed.
+Officer,sinking,3,[Professional] Rapid descent. Recommend you level off.
+Officer,pullup,1,"[Urgent, controlled] Pull up, Captain!"
+Officer,pullup,2,"[Urgent, controlled] Terrain! Pull up!"
+Officer,pullup,3,[Firm] Too low. Pull up.
+Officer,pullup,4,"[Urgent, controlled] Ground ahead. Climb!"
+Officer,heightkilometer,1,"[Crisp] Under one kilometer, Captain."
+Officer,heightkilometer,2,[Professional] Altitude under one kilometer.
+Officer,heightfivehundred,1,"[Crisp] Five hundred meters, Captain."
+Officer,heightfivehundred,2,[Professional] Altitude under five hundred meters.
+Officer,heightthreehundred,1,"[Crisp] Three hundred meters, Captain."
+Officer,heightthreehundred,2,[Professional] Altitude under three hundred meters.
+Officer,heighthundred,1,"[Firm] One hundred meters, Captain."
+Officer,heighthundred,2,[Professional] Under one hundred meters. Check your descent.
+Officer,gearup,1,"[Firm] Landing gear is up, Captain."
+Officer,gearup,2,[Professional] Recommend landing gear down.
+Officer,doorsopen,1,"[Firm] Door open in flight, Captain."
+Officer,doorsopen,2,[Alert] We have an open door. Secure it.
+Officer,unlocked,1,"[Professional] Ship is unlocked, Captain."
+Officer,unlocked,2,[Firm] The ship was left unsecured.
+Officer,powertrouble,1,"[Firm] Power system fault, Captain."
+Officer,powertrouble,2,[Alert] Major fault in the power plant.
+Officer,coolingtrouble,1,"[Firm] Cooling system fault, Captain."
+Officer,coolingtrouble,2,[Alert] Major fault in the coolers.
+Officer,thrustertrouble,1,"[Firm] Thruster fault, Captain."
+Officer,thrustertrouble,2,[Alert] Major fault in the thrusters.
+Officer,decoyslow,1,"[Firm] Decoys running low, Captain."
+Officer,decoyslow,2,[Professional] One quarter of decoys remaining.
+Officer,decoysout,1,"[Firm] Decoys depleted, Captain."
+Officer,decoysout,2,[Alert] No decoys remaining.
+Officer,noiselow,1,"[Firm] Noise running low, Captain."
+Officer,noiselow,2,[Professional] One quarter of noise remaining.
+Officer,noiseout,1,"[Firm] Noise depleted, Captain."
+Officer,noiseout,2,[Alert] No noise remaining.
+Officer,gravityin,1,"[Professional] Entering gravity, Captain."
+Officer,gravityin,2,[Crisp] We're in gravity. Adjust for weight.
+Officer,gravityin,3,[Calm] Gravity detected. We're in its hold.
+Officer,gravityinplanet,1,"[Professional] Entering the planet's gravity, Captain."
+Officer,gravityinplanet,2,[Composed] The planet has us. Gravity confirmed.
+Officer,gravityinmoon,1,"[Professional] Entering the moon's gravity, Captain."
+Officer,gravityinmoon,2,[Composed] The moon has us. Gravity confirmed.
+Officer,gravityout,1,"[Professional] We've entered zero G, Captain."
+Officer,gravityout,2,[Crisp] Zero G confirmed.
+Officer,gravityout,3,"[Calm] No gravity out here, Captain. We're drifting free."
+Officer,gravityoutplanet,1,"[Professional] We've left the planet's gravity, Captain."
+Officer,gravityoutplanet,2,[Crisp] Clear of the planet's gravity.
+Officer,gravityoutmoon,1,"[Professional] We've left the moon's gravity, Captain."
+Officer,gravityoutmoon,2,[Crisp] Clear of the moon's gravity.
+Officer,armisticein,1,"[Professional] Entering an armistice zone, Captain."
+Officer,armisticein,2,[Crisp] Armistice zone. Weapons are locked.
+Officer,armisticein,3,"[Calm] Armistice in effect. Stand easy, Captain."
+Officer,armisticeout,1,"[Firm] Leaving the armistice zone, Captain."
+Officer,armisticeout,2,[Crisp] Armistice lifted. Weapons are live.
+Officer,armisticeout,3,[Alert] We're out of the armistice zone. Stay sharp.
+Officer,objectivedone,1,"[Professional] Objective complete, Captain."
+Officer,objectivedone,2,[Crisp] Objective logged as complete.
+Officer,contractten,1,"[Professional] Ten minutes remaining on the contract, Captain."
+Officer,contractten,2,[Crisp] Contract expires in ten minutes.
+Officer,contracttwo,1,"[Firm] Two minutes remaining on the contract, Captain."
+Officer,contracttwo,2,[Alert] Contract expires in two minutes.
 Officer,fuellow,1,[Professional] Hydrogen below twenty-five percent.
 Officer,fuellow,2,"[Crisp] Low hydrogen, Captain."
 Officer,fuellow,3,[Composed] Hydrogen is low. Plan a fuel stop.
@@ -1360,6 +1698,32 @@ Officer,crimeclear,2,[Crisp] Your record is clear.
 Officer,crimeclear,3,[Composed] Charges dropped.
 Officer,crimeclear,4,"[Dry] Clean record, Captain. Let's keep it."
 Officer,undock,1,"[Firm] Negative, Captain. Permission denied. [short pause] [Dry] That was a joke. Undocking."
+Officer,statusgood,1,"[Professional] All systems normal, Captain."
+Officer,statusgood,2,[Crisp] No faults to report.
+Officer,parthull,1,[Professional] Hull:
+Officer,partpower,1,[Professional] Power plant:
+Officer,partshields,1,[Professional] Shields:
+Officer,partthrusters,1,[Professional] Thrusters:
+Officer,partweapons,1,[Professional] Weapons:
+Officer,partcooling,1,[Professional] Cooling:
+Officer,partlife,1,[Professional] Life support:
+Officer,partquantum,1,[Professional] Quantum drive:
+Officer,parthydrogen,1,[Professional] Hydrogen:
+Officer,partqfuel,1,[Professional] Quantum fuel:
+Officer,partdecoys,1,[Professional] Decoys:
+Officer,partnoise,1,[Professional] Noise:
+Officer,partdoors,1,[Professional] Doors:
+Officer,partoxygen,1,[Professional] Oxygen:
+Officer,partfood,1,[Professional] Food:
+Officer,partwater,1,[Professional] Water:
+Officer,isdamaged,1,[Firm] Damaged.
+Officer,iscritical,1,[Firm] Critical.
+Officer,isdown,1,[Firm] Down.
+Officer,isoffline,1,[Firm] Offline.
+Officer,isfault,1,[Firm] Fault.
+Officer,islow,1,[Firm] Low.
+Officer,isout,1,[Firm] Empty.
+Officer,isopen,1,[Firm] Open.
 Vanguard,confirmed,1,"[Deep, grave] It is done."
 Vanguard,confirmed,2,[Commanding] Done.
 Vanguard,confirmed,3,"[Low, firm] Acknowledged."
@@ -1605,6 +1969,71 @@ Vanguard,missile,3,"[Deep, urgent] Missile. Countermeasures."
 Vanguard,missile,4,[Low growl] A coward's weapon. Missile.
 Vanguard,missile,5,[Commanding] Incoming missile. Turn.
 Vanguard,missile,6,[Stern] Missile. Do not let it land.
+Vanguard,fall,1,[Commanding] Hold. We have not landed. You will fall.
+Vanguard,fall,2,"[Deep, urgent] Sit. There is no ground beneath us."
+Vanguard,fall,3,[Stern] Do not step out. The fall will kill you.
+Vanguard,fall,4,[Commanding] We are still in the sky. Stay seated.
+Vanguard,sinking,1,[Commanding] We fall too fast. Slow us.
+Vanguard,sinking,2,[Grim] The ground rises to meet us.
+Vanguard,sinking,3,"[Deep, urgent] Too fast. Ease the descent."
+Vanguard,pullup,1,[Commanding] Pull up!
+Vanguard,pullup,2,"[Deep, urgent] The ground! Pull up!"
+Vanguard,pullup,3,[Commanding] Climb. Now!
+Vanguard,pullup,4,"[Deep, urgent] Too low. Pull up!"
+Vanguard,heightkilometer,1,"[Deep, clear] Under one kilometer."
+Vanguard,heightkilometer,2,"[Low, firm] Less than a kilometer to the ground."
+Vanguard,heightfivehundred,1,[Deep] Five hundred meters.
+Vanguard,heightfivehundred,2,"[Low, firm] Under five hundred meters. The ground waits."
+Vanguard,heightthreehundred,1,[Deep] Three hundred meters.
+Vanguard,heightthreehundred,2,[Commanding] Under three hundred meters. Steady.
+Vanguard,heighthundred,1,[Commanding] One hundred meters.
+Vanguard,heighthundred,2,"[Low, firm] Under one hundred meters. Set her down with care."
+Vanguard,gearup,1,[Commanding] The landing gear is up. Lower it.
+Vanguard,gearup,2,"[Low, firm] We cannot stand without legs. Landing gear."
+Vanguard,doorsopen,1,[Commanding] A door stands open. Close it.
+Vanguard,doorsopen,2,[Stern] We fly with an open gate.
+Vanguard,unlocked,1,[Stern] The ship is unlocked. Guard it.
+Vanguard,unlocked,2,"[Low, firm] You left the gate open to thieves. Lock the ship."
+Vanguard,powertrouble,1,[Grave] The power plant falters.
+Vanguard,powertrouble,2,[Stern] A grave fault in our power.
+Vanguard,coolingtrouble,1,[Grave] The coolers falter.
+Vanguard,coolingtrouble,2,[Stern] A grave fault in our cooling.
+Vanguard,thrustertrouble,1,[Grave] The thrusters falter.
+Vanguard,thrustertrouble,2,[Stern] A grave fault in our thrusters.
+Vanguard,decoyslow,1,[Stern] Few decoys remain.
+Vanguard,decoyslow,2,[Commanding] Our decoys run low. Spend them well.
+Vanguard,decoysout,1,[Grave] Our decoys are spent.
+Vanguard,decoysout,2,[Commanding] No decoys remain. Trust your flying.
+Vanguard,noiselow,1,[Stern] Little noise remains.
+Vanguard,noiselow,2,[Commanding] Our noise runs low. Spend it well.
+Vanguard,noiseout,1,[Grave] Our noise is spent.
+Vanguard,noiseout,2,[Commanding] No noise remains. Trust your flying.
+Vanguard,gravityin,1,[Deep] Gravity claims us.
+Vanguard,gravityin,2,"[Low, firm] We are in gravity. Feel its weight."
+Vanguard,gravityin,3,[Stern] Gravity is upon us. Respect it.
+Vanguard,gravityinplanet,1,[Deep] We enter the planet's gravity.
+Vanguard,gravityinplanet,2,[Low growl] The planet reaches for us. Let it try.
+Vanguard,gravityinmoon,1,[Deep] We enter the moon's gravity.
+Vanguard,gravityinmoon,2,"[Low, firm] A moon's grip is weak. It still kills."
+Vanguard,gravityout,1,[Deep] We have entered zero G.
+Vanguard,gravityout,2,[Resolute] Gravity has lost its hold on us.
+Vanguard,gravityout,3,"[Low, firm] We are weightless. The void carries us."
+Vanguard,gravityoutplanet,1,[Resolute] We have left the planet's gravity.
+Vanguard,gravityoutplanet,2,[Proud] The planet could not keep us.
+Vanguard,gravityoutmoon,1,[Resolute] We have left the moon's gravity.
+Vanguard,gravityoutmoon,2,[Proud] The moon could not hold us.
+Vanguard,armisticein,1,[Commanding] An armistice zone. Sheathe your weapons.
+Vanguard,armisticein,2,"[Low, firm] We enter under truce. Honor it."
+Vanguard,armisticein,3,[Deep] No blood is shed here. Armistice holds.
+Vanguard,armisticeout,1,[Commanding] The armistice is behind us. Be ready.
+Vanguard,armisticeout,2,[Low growl] The truce ends here.
+Vanguard,armisticeout,3,[Stern] We leave the armistice zone. Guard yourself.
+Vanguard,objectivedone,1,[Proud] The objective is done.
+Vanguard,objectivedone,2,[Resolute] One task is behind us. Onward.
+Vanguard,contractten,1,[Stern] Ten minutes remain on the contract.
+Vanguard,contractten,2,[Commanding] The contract ends in ten minutes. Press on.
+Vanguard,contracttwo,1,[Commanding] Two minutes remain on the contract.
+Vanguard,contracttwo,2,"[Deep, urgent] The contract ends in two minutes. Make haste."
 Vanguard,fuellow,1,"[Low, firm] Hydrogen is below twenty-five percent."
 Vanguard,fuellow,2,[Stern] Hydrogen runs low. Plan for it.
 Vanguard,fuellow,3,[Deep] The ship grows thirsty. Hydrogen is low.
@@ -1699,6 +2128,32 @@ Vanguard,crimeclear,2,"[Low, firm] The hunt is called off."
 Vanguard,crimeclear,3,[Stern] Your name is clean. Guard it.
 Vanguard,crimeclear,4,[Grim] They have forgotten you. We could remind them.
 Vanguard,undock,1,"[Stern] No. We hold this position. [short pause] [Low, amused growl] A jest. We ride."
+Vanguard,statusgood,1,[Proud] The ship stands strong.
+Vanguard,statusgood,2,"[Low, firm] Nothing is broken. We are ready."
+Vanguard,parthull,1,[Deep] Hull:
+Vanguard,partpower,1,[Deep] Power plant:
+Vanguard,partshields,1,[Deep] Shields:
+Vanguard,partthrusters,1,[Deep] Thrusters:
+Vanguard,partweapons,1,[Deep] Weapons:
+Vanguard,partcooling,1,[Deep] Cooling:
+Vanguard,partlife,1,[Deep] Life support:
+Vanguard,partquantum,1,[Deep] Quantum drive:
+Vanguard,parthydrogen,1,[Deep] Hydrogen:
+Vanguard,partqfuel,1,[Deep] Quantum fuel:
+Vanguard,partdecoys,1,[Deep] Decoys:
+Vanguard,partnoise,1,[Deep] Noise:
+Vanguard,partdoors,1,[Deep] Doors:
+Vanguard,partoxygen,1,[Deep] Oxygen:
+Vanguard,partfood,1,[Deep] Food:
+Vanguard,partwater,1,[Deep] Water:
+Vanguard,isdamaged,1,[Stern] Damaged.
+Vanguard,iscritical,1,[Stern] Critical.
+Vanguard,isdown,1,[Stern] Down.
+Vanguard,isoffline,1,[Stern] Offline.
+Vanguard,isfault,1,[Stern] Fault.
+Vanguard,islow,1,[Stern] Low.
+Vanguard,isout,1,[Stern] Empty.
+Vanguard,isopen,1,[Stern] Open.
 Joe,confirmed,1,[Matter-of-fact] Done.
 Joe,confirmed,2,[Casual] Got it.
 Joe,confirmed,3,[Flat] Yep.
@@ -1950,6 +2405,71 @@ Joe,missile,3,"[Urgent, controlled] Incoming missile. Countermeasures."
 Joe,missile,4,"[Urgent, controlled] Missile. Break off."
 Joe,missile,5,[Firm] That's a missile. Move.
 Joe,missile,6,"[Urgent, controlled] Missile on us. Dodge it."
+Joe,fall,1,[Firm] We haven't landed. You'll fall.
+Joe,fall,2,"[Urgent, controlled] Don't get out. We're still in the air."
+Joe,fall,3,[Serious] Sit back down. There's no ground out there.
+Joe,fall,4,[Firm] Hey. That's a long drop. Stay put.
+Joe,sinking,1,[Firm] We're dropping pretty fast.
+Joe,sinking,2,[Serious] Ground's coming up. Slow down.
+Joe,sinking,3,[Matter-of-fact] That's a fast drop. Ease off.
+Joe,pullup,1,"[Urgent, controlled] Pull up."
+Joe,pullup,2,"[Urgent, controlled] Ground. Pull up!"
+Joe,pullup,3,"[Urgent, controlled] Too low. Get us up."
+Joe,pullup,4,[Firm] Up. Now.
+Joe,heightkilometer,1,[Matter-of-fact] We're under a kilometer.
+Joe,heightkilometer,2,[Neutral] Less than a kilometer to go.
+Joe,heightfivehundred,1,[Matter-of-fact] Five hundred meters.
+Joe,heightfivehundred,2,[Neutral] We're under five hundred meters.
+Joe,heightthreehundred,1,[Matter-of-fact] Three hundred meters.
+Joe,heightthreehundred,2,[Neutral] We're under three hundred meters.
+Joe,heighthundred,1,[Firm] Hundred meters.
+Joe,heighthundred,2,[Casual] Under a hundred meters. Take it easy.
+Joe,gearup,1,[Firm] Landing gear's still up.
+Joe,gearup,2,[Casual] You'll want the landing gear down.
+Joe,doorsopen,1,[Firm] Door's open.
+Joe,doorsopen,2,[Flat] We're flying with a door open.
+Joe,unlocked,1,[Casual] You left the ship unlocked.
+Joe,unlocked,2,[Flat] Ship's unlocked. Just saying.
+Joe,powertrouble,1,[Serious] Something's wrong with the power.
+Joe,powertrouble,2,[Firm] We've got a power fault.
+Joe,coolingtrouble,1,[Serious] Something's wrong with the cooling.
+Joe,coolingtrouble,2,[Firm] We've got a cooling fault.
+Joe,thrustertrouble,1,[Serious] Something's wrong with the thrusters.
+Joe,thrustertrouble,2,[Firm] We've got a thruster fault.
+Joe,decoyslow,1,[Firm] We're low on decoys.
+Joe,decoyslow,2,[Matter-of-fact] Not many decoys left.
+Joe,decoysout,1,[Firm] We're out of decoys.
+Joe,decoysout,2,[Serious] No decoys left.
+Joe,noiselow,1,[Firm] We're low on noise.
+Joe,noiselow,2,[Matter-of-fact] Not much noise left.
+Joe,noiseout,1,[Firm] We're out of noise.
+Joe,noiseout,2,[Serious] No noise left.
+Joe,gravityin,1,[Matter-of-fact] We're in gravity now.
+Joe,gravityin,2,"[Casual] Okay, gravity's back."
+Joe,gravityin,3,"[Flat] Gravity. So, things fall again."
+Joe,gravityinplanet,1,[Neutral] We're in the planet's gravity.
+Joe,gravityinplanet,2,[Casual] Planet's got us now.
+Joe,gravityinmoon,1,[Neutral] We're in the moon's gravity.
+Joe,gravityinmoon,2,[Casual] Moon's pulling on us a little.
+Joe,gravityout,1,[Matter-of-fact] We're in zero G now.
+Joe,gravityout,2,"[Casual] Okay, no more gravity."
+Joe,gravityout,3,[Flat] Zero G. Hope nobody left a coffee out.
+Joe,gravityoutplanet,1,[Neutral] We're out of the planet's gravity.
+Joe,gravityoutplanet,2,[Casual] Planet let go of us. Zero G.
+Joe,gravityoutmoon,1,[Neutral] We're out of the moon's gravity.
+Joe,gravityoutmoon,2,[Casual] Moon let go of us. Zero G.
+Joe,armisticein,1,[Matter-of-fact] This is an armistice zone.
+Joe,armisticein,2,[Casual] No shooting in here. Nice.
+Joe,armisticein,3,[Flat] Armistice zone. Guns don't work.
+Joe,armisticeout,1,[Matter-of-fact] We're leaving the armistice zone.
+Joe,armisticeout,2,[Serious] Armistice is over. Watch yourself.
+Joe,armisticeout,3,"[Flat] Okay, people can shoot us again."
+Joe,objectivedone,1,[Casual] Objective's done.
+Joe,objectivedone,2,"[Matter-of-fact] Okay, that's one done."
+Joe,contractten,1,[Matter-of-fact] Ten minutes left on the contract.
+Joe,contractten,2,[Casual] Contract's up in ten minutes.
+Joe,contracttwo,1,[Firm] Two minutes left on the contract.
+Joe,contracttwo,2,[Serious] Contract's up in two minutes. Let's go.
 Joe,fuellow,1,[Matter-of-fact] Hydrogen's under twenty-five percent.
 Joe,fuellow,2,[Casual] We're getting low on hydrogen.
 Joe,fuellow,3,[Neutral] Low on hydrogen. Find a gas station.
@@ -2044,6 +2564,32 @@ Joe,crimeclear,2,[Casual] You're clean. Nice.
 Joe,crimeclear,3,[Neutral] Your record's clear. Keep it that way.
 Joe,crimeclear,4,[Flat] CrimeStat's gone. Never happened.
 Joe,undock,1,[Flat] Nope. We live here now. [short pause] [Casual] I'm kidding. Let's go.
+Joe,statusgood,1,[Casual] Everything's fine.
+Joe,statusgood,2,[Matter-of-fact] No problems. We're good.
+Joe,parthull,1,[Matter-of-fact] Hull:
+Joe,partpower,1,[Matter-of-fact] Power plant:
+Joe,partshields,1,[Matter-of-fact] Shields:
+Joe,partthrusters,1,[Matter-of-fact] Thrusters:
+Joe,partweapons,1,[Matter-of-fact] Weapons:
+Joe,partcooling,1,[Matter-of-fact] Cooling:
+Joe,partlife,1,[Matter-of-fact] Life support:
+Joe,partquantum,1,[Matter-of-fact] Quantum drive:
+Joe,parthydrogen,1,[Matter-of-fact] Hydrogen:
+Joe,partqfuel,1,[Matter-of-fact] Quantum fuel:
+Joe,partdecoys,1,[Matter-of-fact] Decoys:
+Joe,partnoise,1,[Matter-of-fact] Noise:
+Joe,partdoors,1,[Matter-of-fact] Doors:
+Joe,partoxygen,1,[Matter-of-fact] Oxygen:
+Joe,partfood,1,[Matter-of-fact] Food:
+Joe,partwater,1,[Matter-of-fact] Water:
+Joe,isdamaged,1,[Firm] Damaged.
+Joe,iscritical,1,[Firm] Critical.
+Joe,isdown,1,[Firm] Down.
+Joe,isoffline,1,[Firm] Offline.
+Joe,isfault,1,[Firm] Fault.
+Joe,islow,1,[Firm] Low.
+Joe,isout,1,[Firm] Empty.
+Joe,isopen,1,[Firm] Open.
 Duchess,confirmed,1,"[Bright, posh] Lovely. Done."
 Duchess,confirmed,2,"[Warm] Of course, darling."
 Duchess,confirmed,3,[Crisp] Right away.
@@ -2291,6 +2837,71 @@ Duchess,missile,3,"[Urgent, clipped] Missile, love. Turn."
 Duchess,missile,4,[Alarmed] Good heavens. Missile.
 Duchess,missile,5,"[Urgent, clipped] Incoming missile. Countermeasures, dear."
 Duchess,missile,6,"[Urgent, clipped] Missile. Do dodge it, darling."
+Duchess,fall,1,"[Urgent, clipped] Sit down, darling. We haven't landed."
+Duchess,fall,2,"[Worried] You'll fall, love. We're still in the air."
+Duchess,fall,3,"[Alarmed] Good heavens, not here. There's no ground."
+Duchess,fall,4,"[Urgent, clipped] Not that door, dear. You'd fall."
+Duchess,sinking,1,"[Alert, clipped] We're dropping awfully fast, darling."
+Duchess,sinking,2,"[Dry] The ground seems very keen on us, dear."
+Duchess,sinking,3,"[Worried] Slow down, love. We're falling."
+Duchess,pullup,1,"[Urgent, clipped] Pull up, darling!"
+Duchess,pullup,2,[Alarmed] The ground! Pull up!
+Duchess,pullup,3,"[Urgent, clipped] Up, love. Up!"
+Duchess,pullup,4,"[Urgent, clipped] Too low, dear. Pull up!"
+Duchess,heightkilometer,1,"[Polished] Under one kilometer, darling."
+Duchess,heightkilometer,2,"[Brisk] Less than a kilometer to go, love."
+Duchess,heightfivehundred,1,"[Polished] Five hundred meters, darling."
+Duchess,heightfivehundred,2,"[Brisk] We're under five hundred meters, love."
+Duchess,heightthreehundred,1,"[Polished] Three hundred meters, darling."
+Duchess,heightthreehundred,2,"[Warm] Under three hundred meters, love. Gently."
+Duchess,heighthundred,1,"[Alert, clipped] One hundred meters, darling."
+Duchess,heighthundred,2,"[Brisk] Under a hundred meters, dear. Softly, softly."
+Duchess,gearup,1,"[Alert, clipped] Landing gear's still up, darling."
+Duchess,gearup,2,"[Brisk] Wheels down before we arrive, dear. Landing gear."
+Duchess,doorsopen,1,"[Alert, clipped] A door's open, darling."
+Duchess,doorsopen,2,"[Dry] We've left a door open, dear. How drafty."
+Duchess,unlocked,1,"[Warm] You've left the ship unlocked, love."
+Duchess,unlocked,2,"[Dry] The ship's unlocked, darling. Anyone might wander in."
+Duchess,powertrouble,1,"[Alert, clipped] Something's wrong with the power, darling."
+Duchess,powertrouble,2,"[Worried] The power plant's poorly, love."
+Duchess,coolingtrouble,1,"[Alert, clipped] Something's wrong with the cooling, darling."
+Duchess,coolingtrouble,2,"[Worried] The coolers are poorly, love."
+Duchess,thrustertrouble,1,"[Alert, clipped] Something's wrong with the thrusters, darling."
+Duchess,thrustertrouble,2,"[Worried] The thrusters are poorly, love."
+Duchess,decoyslow,1,"[Alert, clipped] We're low on decoys, darling."
+Duchess,decoyslow,2,"[Brisk] Not many decoys left, dear."
+Duchess,decoysout,1,"[Alert, clipped] We're out of decoys, darling."
+Duchess,decoysout,2,"[Worried] No decoys left, love."
+Duchess,noiselow,1,"[Alert, clipped] We're low on noise, darling."
+Duchess,noiselow,2,"[Brisk] Not much noise left, dear."
+Duchess,noiseout,1,"[Alert, clipped] We're out of noise, darling."
+Duchess,noiseout,2,"[Worried] No noise left, love."
+Duchess,gravityin,1,"[Polished] Gravity again, darling. Do sit up straight."
+Duchess,gravityin,2,"[Dry] We're in gravity, dear. So ageing."
+Duchess,gravityin,3,"[Warm] There's the weight again, love. We're in gravity."
+Duchess,gravityinplanet,1,"[Polished] We're in the planet's gravity now, darling."
+Duchess,gravityinplanet,2,"[Amused] The planet's rather taken with us, love. Feel it pull?"
+Duchess,gravityinmoon,1,"[Polished] We're in the moon's gravity now, dear."
+Duchess,gravityinmoon,2,"[Amused] Moon gravity, darling. Wonderful for the figure."
+Duchess,gravityout,1,"[Pleased] Zero G, darling. Simply weightless."
+Duchess,gravityout,2,"[Amused] No gravity, love. My hair will be enormous."
+Duchess,gravityout,3,"[Polished] We're weightless now, dear. Mind the crystal."
+Duchess,gravityoutplanet,1,"[Polished] We've left the planet's gravity, darling."
+Duchess,gravityoutplanet,2,"[Cheerful] Free of the planet, love. Light as a feather."
+Duchess,gravityoutmoon,1,"[Polished] We've left the moon's gravity, dear."
+Duchess,gravityoutmoon,2,"[Dry] We've outgrown the moon, darling. No more gravity."
+Duchess,armisticein,1,"[Pleased] An armistice zone, darling. How civilised."
+Duchess,armisticein,2,"[Warm] No shooting in here, love. Lovely."
+Duchess,armisticein,3,"[Dry] Armistice zone. Put the guns away, dear."
+Duchess,armisticeout,1,"[Alert, clipped] We're leaving the armistice zone, darling."
+Duchess,armisticeout,2,[Dry] The armistice is over. Back to the riffraff.
+Duchess,armisticeout,3,"[Brisk] They can shoot again, love. Chin up."
+Duchess,objectivedone,1,"[Pleased] Objective done, darling. Well played."
+Duchess,objectivedone,2,"[Brisk] That's one finished, dear."
+Duchess,contractten,1,"[Brisk] Ten minutes left on the contract, darling."
+Duchess,contractten,2,"[Polished] The contract ends in ten minutes, dear."
+Duchess,contracttwo,1,"[Alert, clipped] Two minutes left on the contract, darling."
+Duchess,contracttwo,2,"[Brisk] Two minutes, love. Chop chop."
 Duchess,fuellow,1,"[Composed] Hydrogen's under twenty-five percent, darling."
 Duchess,fuellow,2,"[Warm] We're low on hydrogen, love."
 Duchess,fuellow,3,"[Dry] Hydrogen's low, dear. I refuse to hitchhike."
@@ -2385,6 +2996,32 @@ Duchess,crimeclear,2,[Amused] Respectable again. What a pity.
 Duchess,crimeclear,3,"[Warm] All forgiven, love."
 Duchess,crimeclear,4,"[Polished] Clean as a whistle, dear."
 Duchess,undock,1,"[Polished] I'd really rather not, darling. My tea's still hot. [short pause] [Amused] Oh, go on then. Off we go."
+Duchess,statusgood,1,"[Pleased] Everything's in order, darling."
+Duchess,statusgood,2,"[Warm] Nothing wrong at all, love. She's gleaming."
+Duchess,parthull,1,[Polished] Hull:
+Duchess,partpower,1,[Polished] Power plant:
+Duchess,partshields,1,[Polished] Shields:
+Duchess,partthrusters,1,[Polished] Thrusters:
+Duchess,partweapons,1,[Polished] Weapons:
+Duchess,partcooling,1,[Polished] Cooling:
+Duchess,partlife,1,[Polished] Life support:
+Duchess,partquantum,1,[Polished] Quantum drive:
+Duchess,parthydrogen,1,[Polished] Hydrogen:
+Duchess,partqfuel,1,[Polished] Quantum fuel:
+Duchess,partdecoys,1,[Polished] Decoys:
+Duchess,partnoise,1,[Polished] Noise:
+Duchess,partdoors,1,[Polished] Doors:
+Duchess,partoxygen,1,[Polished] Oxygen:
+Duchess,partfood,1,[Polished] Food:
+Duchess,partwater,1,[Polished] Water:
+Duchess,isdamaged,1,"[Alert, clipped] Damaged."
+Duchess,iscritical,1,"[Alert, clipped] Critical."
+Duchess,isdown,1,"[Alert, clipped] Down."
+Duchess,isoffline,1,"[Alert, clipped] Offline."
+Duchess,isfault,1,"[Alert, clipped] Fault."
+Duchess,islow,1,"[Alert, clipped] Low."
+Duchess,isout,1,"[Alert, clipped] Empty."
+Duchess,isopen,1,"[Alert, clipped] Open."
 Tactical,confirmed,1,[Clipped] Copy.
 Tactical,confirmed,2,"[Tactical, terse] Roger."
 Tactical,confirmed,3,[Clipped] Wilco.
@@ -2626,6 +3263,71 @@ Tactical,missile,3,"[Sharp] Missile. Flares, flares."
 Tactical,missile,4,"[Urgent, terse] Missile. Break, break."
 Tactical,missile,5,[Sharp] Inbound. Evade.
 Tactical,missile,6,"[Urgent, terse] Missile. Defend."
+Tactical,fall,1,"[Urgent, terse] Not landed. You'll fall."
+Tactical,fall,2,[Sharp] Hold. We're airborne.
+Tactical,fall,3,"[Urgent, terse] Do not exit. No ground."
+Tactical,fall,4,[Sharp] Stay seated. That's a long drop.
+Tactical,sinking,1,[Sharp] Dropping fast.
+Tactical,sinking,2,[Terse] Sink rate's high. Ease off.
+Tactical,sinking,3,[Tactical] We're falling hot. Slow it.
+Tactical,pullup,1,"[Urgent, terse] Pull up, pull up."
+Tactical,pullup,2,"[Urgent, terse] Terrain. Pull up."
+Tactical,pullup,3,[Sharp] Too low. Climb.
+Tactical,pullup,4,"[Urgent, terse] Ground. Break high."
+Tactical,heightkilometer,1,[Clipped] Under one kilometer.
+Tactical,heightkilometer,2,[Terse] Less than a klick up.
+Tactical,heightfivehundred,1,[Clipped] Five hundred meters.
+Tactical,heightfivehundred,2,[Terse] Under five hundred.
+Tactical,heightthreehundred,1,[Clipped] Three hundred meters.
+Tactical,heightthreehundred,2,[Terse] Under three hundred.
+Tactical,heighthundred,1,[Sharp] One hundred meters.
+Tactical,heighthundred,2,[Terse] Under one hundred. Easy.
+Tactical,gearup,1,[Sharp] Gear's up.
+Tactical,gearup,2,[Clipped] Landing gear. Drop it.
+Tactical,doorsopen,1,[Sharp] Door's open.
+Tactical,doorsopen,2,[Clipped] Flying with a door open. Seal it.
+Tactical,unlocked,1,[Flat] Ship's unlocked.
+Tactical,unlocked,2,[Clipped] Vehicle not secured. Lock it.
+Tactical,powertrouble,1,[Sharp] Power fault.
+Tactical,powertrouble,2,[Terse] Power plant's failing.
+Tactical,coolingtrouble,1,[Sharp] Cooling fault.
+Tactical,coolingtrouble,2,[Terse] Coolers are failing.
+Tactical,thrustertrouble,1,[Sharp] Thruster fault.
+Tactical,thrustertrouble,2,[Terse] Thrusters are failing.
+Tactical,decoyslow,1,[Sharp] Decoys low.
+Tactical,decoyslow,2,[Terse] Low on decoys. Make them count.
+Tactical,decoysout,1,[Sharp] Decoys dry.
+Tactical,decoysout,2,[Terse] Out of decoys.
+Tactical,noiselow,1,[Sharp] Noise low.
+Tactical,noiselow,2,[Terse] Low on noise. Make it count.
+Tactical,noiseout,1,[Sharp] Noise dry.
+Tactical,noiseout,2,[Terse] Out of noise.
+Tactical,gravityin,1,[Clipped] Entering gravity.
+Tactical,gravityin,2,[Flat] Gravity's on. Watch your drop.
+Tactical,gravityin,3,[Tactical] We're in gravity. Fly heavy.
+Tactical,gravityinplanet,1,[Clipped] Entering the planet's gravity.
+Tactical,gravityinplanet,2,[Flat] Planet's got us.
+Tactical,gravityinmoon,1,[Clipped] Entering the moon's gravity.
+Tactical,gravityinmoon,2,[Flat] Moon's got us. Light pull.
+Tactical,gravityout,1,[Clipped] We're zero G.
+Tactical,gravityout,2,[Flat] No gravity. Free float.
+Tactical,gravityout,3,[Tactical] Zero G. Full freedom to maneuver.
+Tactical,gravityoutplanet,1,[Clipped] Clear of the planet's gravity.
+Tactical,gravityoutplanet,2,[Terse] Out of the planet's pull. Zero G.
+Tactical,gravityoutmoon,1,[Clipped] Clear of the moon's gravity.
+Tactical,gravityoutmoon,2,[Terse] Out of the moon's pull. Zero G.
+Tactical,armisticein,1,[Clipped] Armistice zone. Weapons cold.
+Tactical,armisticein,2,[Terse] Entering armistice. Stand down.
+Tactical,armisticein,3,[Flat] No-fire zone. Hands off the trigger.
+Tactical,armisticeout,1,[Clipped] Leaving armistice. Weapons hot.
+Tactical,armisticeout,2,[Terse] Out of the armistice zone. Eyes up.
+Tactical,armisticeout,3,[Tactical] Armistice is over. Check your sectors.
+Tactical,objectivedone,1,[Clipped] Objective complete.
+Tactical,objectivedone,2,[Flat] One down. Next.
+Tactical,contractten,1,[Clipped] Ten mikes on the contract.
+Tactical,contractten,2,[Terse] Contract ends in ten minutes.
+Tactical,contracttwo,1,[Sharp] Two mikes on the contract.
+Tactical,contracttwo,2,[Terse] Contract ends in two minutes. Move.
 Tactical,fuellow,1,[Clipped] Hydrogen below twenty-five percent.
 Tactical,fuellow,2,[Tactical] Joker fuel. Hydrogen's low.
 Tactical,fuellow,3,[Terse] Low hydrogen.
@@ -2722,6 +3424,32 @@ Tactical,crimeclear,2,[Tactical] Heat's off.
 Tactical,crimeclear,3,[Terse] You're clean.
 Tactical,crimeclear,4,[Flat] Record's clear. Out.
 Tactical,undock,1,[Clipped] Negative. Hold position. [short pause] [Flat] Kidding. Clear to launch.
+Tactical,statusgood,1,[Clipped] All systems green.
+Tactical,statusgood,2,[Flat] No faults. Good to go.
+Tactical,parthull,1,[Clipped] Hull:
+Tactical,partpower,1,[Clipped] Power plant:
+Tactical,partshields,1,[Clipped] Shields:
+Tactical,partthrusters,1,[Clipped] Thrusters:
+Tactical,partweapons,1,[Clipped] Weapons:
+Tactical,partcooling,1,[Clipped] Cooling:
+Tactical,partlife,1,[Clipped] Life support:
+Tactical,partquantum,1,[Clipped] Quantum drive:
+Tactical,parthydrogen,1,[Clipped] Hydrogen:
+Tactical,partqfuel,1,[Clipped] Quantum fuel:
+Tactical,partdecoys,1,[Clipped] Decoys:
+Tactical,partnoise,1,[Clipped] Noise:
+Tactical,partdoors,1,[Clipped] Doors:
+Tactical,partoxygen,1,[Clipped] Oxygen:
+Tactical,partfood,1,[Clipped] Food:
+Tactical,partwater,1,[Clipped] Water:
+Tactical,isdamaged,1,[Terse] Damaged.
+Tactical,iscritical,1,[Terse] Critical.
+Tactical,isdown,1,[Terse] Down.
+Tactical,isoffline,1,[Terse] Offline.
+Tactical,isfault,1,[Terse] Fault.
+Tactical,islow,1,[Terse] Low.
+Tactical,isout,1,[Terse] Empty.
+Tactical,isopen,1,[Terse] Open.
 Burnout,morning,1,[Sleepy] Morning… already?
 Burnout,morning,2,"[Drowsy] Good morning, man. Or, like… is it?"
 Burnout,morning,3,"[Mellow] Morning, dude. I never went to bed."
@@ -2913,6 +3641,71 @@ Burnout,missile,3,"[Urgent] Uh, missile. Missile coming."
 Burnout,missile,4,[Alarmed] Whoa. Dodge that missile.
 Burnout,missile,5,[Urgent] Dude. Flares. Missile.
 Burnout,missile,6,"[Alarmed] That's a missile, man!"
+Burnout,fall,1,"[Alarmed] Dude, no! We're, like… in the sky."
+Burnout,fall,2,"[Serious] We didn't land, man. You'll fall."
+Burnout,fall,3,"[Urgent] Sit down, dude. There's no ground."
+Burnout,fall,4,"[Alert] Whoa, man. Don't get out. Long way down."
+Burnout,sinking,1,"[Alert] Dude, we're falling really fast."
+Burnout,sinking,2,"[Hazy] Is the ground… getting bigger, man?"
+Burnout,sinking,3,"[Worried] We're dropping, dude. Like, a lot."
+Burnout,pullup,1,"[Alarmed] Pull up, dude!"
+Burnout,pullup,2,"[Urgent] Ground, man! Ground!"
+Burnout,pullup,3,[Alarmed] Whoa! Up! Go up!
+Burnout,pullup,4,"[Urgent] Pull up, man! Pull up!"
+Burnout,heightkilometer,1,"[Mellow] Under a kilometer, man."
+Burnout,heightkilometer,2,"[Hazy] Uh, less than a kilometer up, dude."
+Burnout,heightfivehundred,1,"[Mellow] Five hundred meters, man."
+Burnout,heightfivehundred,2,"[Hazy] Uh, under five hundred meters, dude."
+Burnout,heightthreehundred,1,"[Mellow] Three hundred meters, man."
+Burnout,heightthreehundred,2,"[Hazy] Under three hundred, dude. I see, like… dirt."
+Burnout,heighthundred,1,"[Alert] Hundred meters, dude."
+Burnout,heighthundred,2,"[Mellow] Under a hundred meters, man. Easy."
+Burnout,gearup,1,"[Alert] Dude, landing gear's still up."
+Burnout,gearup,2,"[Hazy] We need, like… feet, man. Landing gear."
+Burnout,doorsopen,1,"[Alert] Dude, a door's open."
+Burnout,doorsopen,2,"[Hazy] Is it windy? Oh. Door's open, man."
+Burnout,unlocked,1,"[Mellow] You left it unlocked, man."
+Burnout,unlocked,2,[Hazy] Dude. Did we lock the ship? We did not.
+Burnout,powertrouble,1,"[Alert] Something's wrong with the power, dude."
+Burnout,powertrouble,2,"[Worried] The power's being weird, man."
+Burnout,coolingtrouble,1,"[Alert] Something's wrong with the coolers, dude."
+Burnout,coolingtrouble,2,"[Worried] The cooling's being weird, man."
+Burnout,thrustertrouble,1,"[Alert] Something's wrong with the thrusters, dude."
+Burnout,thrustertrouble,2,"[Worried] The thrusters are being weird, man."
+Burnout,decoyslow,1,"[Alert] We're low on decoys, dude."
+Burnout,decoyslow,2,"[Mellow] Not a lot of decoys left, man."
+Burnout,decoysout,1,"[Worried] We're out of decoys, man."
+Burnout,decoysout,2,"[Hazy] Decoys are gone, dude. Like, all of them."
+Burnout,noiselow,1,"[Alert] We're low on noise, dude."
+Burnout,noiselow,2,"[Mellow] Not a lot of noise left, man."
+Burnout,noiseout,1,"[Worried] We're out of noise, man."
+Burnout,noiseout,2,"[Hazy] Noise is gone, dude. So quiet."
+Burnout,gravityin,1,"[Hazy] Whoa. Gravity. I feel, like… heavy."
+Burnout,gravityin,2,"[Mellow] We're in gravity again, man. Bummer."
+Burnout,gravityin,3,[Drowsy] Mm. My snacks just landed. Gravity.
+Burnout,gravityinplanet,1,"[Hazy] The planet's, like, pulling on us, man."
+Burnout,gravityinplanet,2,"[Mellow] We're in the planet's gravity, dude."
+Burnout,gravityinmoon,1,[Hazy] Dude. The moon's got its own gravity. Wild.
+Burnout,gravityinmoon,2,"[Mellow] We're in the moon's gravity, man."
+Burnout,gravityout,1,[Hazy] Whoa… zero G. I can't feel my chair.
+Burnout,gravityout,2,"[Mellow] No more gravity, man. So floaty."
+Burnout,gravityout,3,"[Relaxed] We're weightless, dude. Righteous."
+Burnout,gravityoutplanet,1,"[Mellow] We're out of the planet's gravity, man."
+Burnout,gravityoutplanet,2,"[Hazy] Planet let go of us, dude. Rude."
+Burnout,gravityoutmoon,1,"[Mellow] We're out of the moon's gravity, man."
+Burnout,gravityoutmoon,2,"[Hazy] Later, moon. We're, like… floating."
+Burnout,armisticein,1,"[Relaxed] Armistice zone, man. Nobody can shoot us."
+Burnout,armisticein,2,"[Mellow] It's a no-guns place, dude. I love it here."
+Burnout,armisticein,3,"[Hazy] Armistice zone. Like a nap, but for everybody."
+Burnout,armisticeout,1,"[Alert] We're leaving the armistice zone, dude."
+Burnout,armisticeout,2,"[Hazy] Uh, people can shoot us again, man."
+Burnout,armisticeout,3,"[Mellow] Armistice is over, dude. Harsh."
+Burnout,objectivedone,1,"[Relaxed] Objective done, man. Righteous."
+Burnout,objectivedone,2,"[Amused] We did a thing, dude. Objective done."
+Burnout,contractten,1,"[Mellow] Ten minutes left on the contract, man."
+Burnout,contractten,2,"[Alert] Contract's done in ten minutes, dude."
+Burnout,contracttwo,1,"[Alert] Two minutes left on the contract, dude."
+Burnout,contracttwo,2,"[Serious] Two minutes, man. We should, like… run."
 Burnout,fuellow,1,"[Mellow] Hydrogen's, like… under twenty-five percent."
 Burnout,fuellow,2,"[Relaxed] Low on hydrogen, dude."
 Burnout,fuellow,3,"[Hazy] We're low on, like… the regular fuel. Hydrogen."
@@ -3007,3 +3800,29 @@ Burnout,crimeclear,2,"[Relieved sigh] Oh… we're clean, dude."
 Burnout,crimeclear,3,[Hazy] They forgot about it. So did I.
 Burnout,crimeclear,4,"[Mellow] All clear, man. Righteous."
 Burnout,undock,1,"[Drowsy] Undock? Dude… we just sat down. [short pause] [Amused] Heh. Okay, okay. Going."
+Burnout,statusgood,1,"[Relaxed] Everything's fine, man. I think. Yeah."
+Burnout,statusgood,2,"[Mellow] All good, dude. Nothing's on fire."
+Burnout,parthull,1,[Mellow] Hull:
+Burnout,partpower,1,[Mellow] Power plant:
+Burnout,partshields,1,[Mellow] Shields:
+Burnout,partthrusters,1,[Mellow] Thrusters:
+Burnout,partweapons,1,[Mellow] Weapons:
+Burnout,partcooling,1,[Mellow] Cooling:
+Burnout,partlife,1,[Mellow] Life support:
+Burnout,partquantum,1,[Mellow] Quantum drive:
+Burnout,parthydrogen,1,[Mellow] Hydrogen:
+Burnout,partqfuel,1,[Mellow] Quantum fuel:
+Burnout,partdecoys,1,[Mellow] Decoys:
+Burnout,partnoise,1,[Mellow] Noise:
+Burnout,partdoors,1,[Mellow] Doors:
+Burnout,partoxygen,1,[Mellow] Oxygen:
+Burnout,partfood,1,[Mellow] Food:
+Burnout,partwater,1,[Mellow] Water:
+Burnout,isdamaged,1,[Alert] Damaged.
+Burnout,iscritical,1,[Alert] Critical.
+Burnout,isdown,1,[Alert] Down.
+Burnout,isoffline,1,[Alert] Offline.
+Burnout,isfault,1,[Alert] Fault.
+Burnout,islow,1,[Alert] Low.
+Burnout,isout,1,[Alert] Empty.
+Burnout,isopen,1,[Alert] Open.

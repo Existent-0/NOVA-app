@@ -104,6 +104,7 @@ APP_BUTTONS = (
         "NOVA",
         [
             ("mute_toggle", "Mute or Unmute"),
+            ("status", "Status Report"),
             ("show", "Show NOVA"),
             ("settings", "Open Settings"),
         ],

@@ -95,7 +95,7 @@ The first time you open NOVA, a short setup walks you through:
 2. **Microphone**, with a level meter to check it hears you.
 3. **Push-to-talk** key or button.
 4. **Speech model.** A quick speed test picks the right one for your PC.
-5. **Voice** that answers you.
+5. **Who you want to hear.** Jeeves, another character, or tones.
 6. **Commands.** Start from a ready-made set or from scratch.
 
 Then a quick tour shows you around. Press **F1** any time for the full guide.

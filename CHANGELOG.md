@@ -2,6 +2,30 @@
 
 What's new in each version of NOVA, newest first.
 
+## 0.18.0 · January 1, 2027
+
+Your voice now watches your flying and your ship, a sarcastic new character joins, and you can ask for a status report.
+
+### Highlights
+
+- **Heckle, a new voice.** A deadpan smartass who insults your flying and would never admit he likes you. He has 590 lines, more than anyone else, and makes every callout.
+- **Flying callouts (Experimental).** Hear your height at 1 kilometer, 500 meters, and 100 meters as you come down, and when you enter or leave a planet or moon's gravity. Your voice also warns you when you're falling too fast, or leave your seat in gravity without landing.
+- **Ship callouts (Experimental).** Hear it when you come in to land with the gear still up, or fly off with a door open. There are also callouts for ship trouble, countermeasures, and contract progress. Each has its own switch in **Settings › Sound**.
+- **Status report.** Say "status report" to hear and see only what's wrong with your ship and you.
+- **Flight Log.** NOVA keeps each session's ships, places, landings, and earnings on your PC. There's no page for it yet. Turn it off in **Settings › General**.
+
+### Improvements
+
+- **Jeeves answers new players.** Setup asks who you want to hear and says who each character is. If you already use NOVA, your voice stays the same.
+- **Armistice zone callout (Experimental).** Hear when you fly into one, and when you leave. Off to start with.
+- **Gravity key.** A new Live Status key for your macro pad shows whether you'd fall if you stepped out.
+- **Show All Readings.** A new window in **Diagnostics › Game Link** with everything the game reports, live, from air pressure to server frame rate.
+
+### Fixes
+
+- NOVA no longer freezes when a headset or other sound device stops answering. You miss the sound, and everything else keeps working.
+- The circles on sliders were cut off along the top. They're whole and round again.
+
 ## 0.17.2 · December 31, 2026
 
 Lean to zoom for Head Tracking, and clearer settings.

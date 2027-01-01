@@ -537,7 +537,8 @@ class Overlay(QWidget):
         self.msg_color = color or str(self.cfg.get("color") or PALETTE["text"])
         line = f"{icon} {text}".strip() if icon else text
         self._show(MESSAGE, name or "Sequence", "", line)
-        self.linger.start(int(float(self.cfg.get("linger_s", 4)) * 1000))
+        more = 1.5 * line.count("\n")  # a list takes longer to read
+        self.linger.start(int((float(self.cfg.get("linger_s", 4)) + more) * 1000))
 
     def show_scan(self, scan) -> None:
         """What the mining scan value on screen means (Settings › Optical Character
@@ -846,7 +847,8 @@ class Overlay(QWidget):
         if message:  # one big line in the message's own color
             f = QFont(title_font, self._message_sizes()[1])
             f.setWeight(QFont.Weight.DemiBold)
-            lines.append((command, f, QColor(accent if not self.arranging else text_color)))
+            c = QColor(accent if not self.arranging else text_color)
+            lines += [(line, f, c) for line in command.split("\n")]
             return lines
         # What was heard: always on a miss, where it's the thing to go on.
         if heard and (show in ("both", "heard") or note):

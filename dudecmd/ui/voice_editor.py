@@ -39,6 +39,7 @@ from dudecmd.feedback.custom import (
     save_voice,
     words_from_file,
 )
+from dudecmd.feedback.output import OUTPUT
 from dudecmd.feedback.packs import VoicePack
 from dudecmd.ui.widgets.common import PALETTE, label
 from dudecmd.ui.widgets.confirm import confirm
@@ -55,12 +56,7 @@ def play_file(path: Path, parent: QWidget | None = None) -> None:
     except VoiceError as exc:
         QMessageBox.warning(parent, "Play", str(exc))
         return
-    try:
-        import sounddevice as sd
-
-        sd.play(samples.astype("float32") / 32768.0, RATE)
-    except Exception:  # no output device: nothing to hear, nothing to break
-        pass
+    OUTPUT.play(samples.astype("float32") / 32768.0, RATE, path.name)
 
 
 def _audio_paths(mime) -> list[Path]:

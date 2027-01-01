@@ -84,6 +84,12 @@ Rules that came from real bugs:
   the dialog background, never in a box.
 - Focus outlines add a border; tick boxes keep a transparent one so focusing never changes
   their size or clips their label.
+- **A slider's circle is whole and round.** Qt leaves the handle's margins out of a slider's
+  height, so a circle taller than the slider gets its edge sliced off. The style gives every
+  slider a `min-height` at least 4 px more than its circle, and the circle's width equals
+  the groove plus both margins. Change one and change the other, in `style.qss` and in
+  `EXTRA_BIG_TARGETS` (`access.py`). Never give a slider a fixed height under 26 px.
+  `test_slider_circles_are_never_cut_off` draws them and measures.
 - Tables draw their rows with `TableRow` (`widgets/rows.py`). The style's own selection
   painted a solid magenta bar instead of the `accent_tint` every list uses.
 - Widgets that paint themselves read colors from `PALETTE`, which includes the derived

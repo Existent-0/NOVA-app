@@ -31,7 +31,7 @@ DEFAULTS: dict = {
         "fillers": ["uh", "um", "please", "okay"],
     },
     "feedback": {
-        "pack": "Beeps",
+        "pack": "Jeeves",  # to start with: setup asks who you want
         "volume": 0.8,
         "repeat_volume": None,  # "didn't catch that" replies; None = same as volume
         "confirmed_on": True,  # a command was recognized
@@ -47,11 +47,20 @@ DEFAULTS: dict = {
             "targeted": True,
             "missilelock": True,
             "missile": True,
+            "falling": True,
+            "height": True,
+            "gear": True,
+            "doors": True,
+            "trouble": True,
+            "pods": True,
+            "gravity": True,
+            "armistice": False,  # off to start with
             "fuel": True,
             "vitals": True,
             "oxygen": True,
             "helmet": True,
             "outside": True,
+            "contract": True,
             "crime": True,
             "greeting": True,
         },
@@ -146,6 +155,8 @@ DEFAULTS: dict = {
     # actions: ask the game to do what you say, where it can, instead of pressing the key.
     # actions_told: the player has clicked Got It on the banner about them.
     "game_link": {"enabled": True, "actions": True, "actions_told": False},
+    # Keeps each session's ships, places, landings and earnings on this PC (telemetry.flightlog).
+    "flight_log": {"enabled": True},
     # Head tracking from a webcam (dudecmd/headtrack). Off until the player turns it on:
     # it uses the camera. profile holds only what differs from the fitted defaults.
     "head_tracking": {

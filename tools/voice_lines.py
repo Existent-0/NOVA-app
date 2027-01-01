@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from dudecmd.telemetry.callouts import MOMENTS, UNDOCK  # noqa: E402
+from dudecmd.telemetry.status import PARTS, STATES, STATUS_CLIPS  # noqa: E402
 
 DEFAULT_CAST = "cast2"
 LINES_DIR = ROOT / "voice-lines" / DEFAULT_CAST
@@ -41,7 +42,7 @@ BATCH = 0  # lines per paste file; 0 = one file per clip (set by a cast's cast.j
 TAG = re.compile(r"\[[^\]]*\]\s*")
 REPLIES = ("confirmed", "repeat", "unavailable", "aborted")
 CALLOUTS = tuple(MOMENTS)  # what the voice says about the game on its own
-SPECIAL = (UNDOCK,)  # replies to one command
+SPECIAL = (UNDOCK, *STATUS_CLIPS)  # replies to one command
 CLIPS = REPLIES + CALLOUTS + SPECIAL
 AUDIO_EXT = (".mp3", ".wav", ".ogg", ".flac")
 BREAK = '<break time="1.5s" />'
@@ -628,6 +629,31 @@ WHEN = {
     "targeted": "Someone targets the ship. Once, until it's been clear for 30 seconds",
     "missilelock": "Someone has a missile lock on the ship",
     "missile": "A missile is in the air, every 6 seconds",
+    "fall": "Leaving your seat in gravity without having landed",
+    "sinking": "Falling over 40 m/s with little room left for the ship to stop",
+    "pullup": "About to hit the ground: under 4 seconds, or 3 in a slow drop",
+    "heightkilometer": "Coming down through 1 kilometer",
+    "heightfivehundred": "Coming down through 500 meters",
+    "heightthreehundred": "Coming down through 300 meters",
+    "heighthundred": "Coming down through 100 meters",
+    "gearup": "Under 150 meters and slow with the gear up, after a minute well clear of the ground",
+    "doorsopen": "Flying over 10 m/s with a door open for 3 seconds",
+    "unlocked": "Up from a landed, unlocked ship for 20 seconds, away from stations and cities",
+    "powertrouble": "The power warning light is red for 3 seconds",
+    "coolingtrouble": "The cooling warning light is red for 3 seconds",
+    "thrustertrouble": "The thruster warning light is red for 3 seconds, away from quantum travel",
+    "decoyslow": "A quarter of the decoys left",
+    "decoysout": "No decoys left",
+    "noiselow": "A quarter of the noise left",
+    "noiseout": "No noise left",
+    "gravityin": "Entering gravity, except when a jump stays at the same planet",
+    "gravityinplanet": "The same, at a planet (mixed with `gravityin`)",
+    "gravityinmoon": "The same, at a moon (mixed with `gravityin`)",
+    "gravityout": "Out of gravity for 3 seconds, not by quantum travel, where there's air",
+    "gravityoutplanet": "The same, at a planet (mixed with `gravityout`)",
+    "gravityoutmoon": "The same, at a moon (mixed with `gravityout`)",
+    "armisticein": "Flying into an armistice zone",
+    "armisticeout": "Flying out of an armistice zone",
     "fuellow": "Hydrogen falls to 25%",
     "fuelcritical": "Hydrogen falls to 10%",
     "qfuellow": "Quantum fuel falls to 25%",
@@ -645,6 +671,9 @@ WHEN = {
     "toohot": "On foot in 60 °C or more for 3 seconds",
     "toocold": "On foot in -50 °C or less for 3 seconds",
     "radiation": "On foot in radiation for 3 seconds",
+    "objectivedone": "An objective of the tracked contract is done",
+    "contractten": "10 minutes left on the tracked contract",
+    "contracttwo": "2 minutes left on the tracked contract",
     "crimeone": "CrimeStat goes up to 1",
     "crimetwo": "CrimeStat goes up to 2",
     "crimethree": "CrimeStat goes up to 3: a bounty",
@@ -652,6 +681,9 @@ WHEN = {
     "crimefive": "CrimeStat goes up to 5",
     "crimeclear": "CrimeStat is cleared",
     "undock": 'You say "undock" while docked, instead of `confirmed`',
+    "statusgood": 'You say "status report" and nothing is wrong',
+    **{c: f"Status report, joined with a state: “{name}: …”" for c, name in PARTS.items()},
+    **{c: f"Status report, joined with a part: “…: {name}”" for c, name in STATES.items()},
 }
 
 

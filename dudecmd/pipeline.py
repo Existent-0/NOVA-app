@@ -65,6 +65,7 @@ APP_PHRASES = {
     "app:hide_contracts": ["hide contracts"],
     "app:next_stop": ["next stop"],
     "app:prices": ["uex lookup", "price check"],
+    "app:status": ["status report"],
 }
 APP_LABELS = {
     "app:release": "Let go of held keys",
@@ -87,6 +88,7 @@ APP_LABELS = {
     "app:hide_contracts": "Hide the Contract Board",
     "app:next_stop": "Say the next stop",
     "app:prices": "Open UEX Lookup",
+    "app:status": "Status report",
 }
 CONFIRM_S = 10.0  # how long a risky command waits for "confirm"
 WAKE_TRIES = 3  # after the wake phrase, how many misses in a row can be retried
@@ -108,6 +110,7 @@ FEATURE_PHRASES = {
     "app:show_contracts",
     "app:hide_contracts",
     "app:next_stop",
+    "app:status",
 }
 EXACT_SCORE = 95.0  # a phrase said in full, not just close
 
@@ -191,6 +194,17 @@ def reply_for(decision) -> str | None:
 def is_undock(decision) -> bool:
     """Asked to undock, not to dock: the game has one key for both, so go by the phrase."""
     return bool(re.search(r"\bun-?dock", decision.match.phrase or "", re.IGNORECASE))
+
+
+def asked_for(decision) -> set[str]:
+    """Every game action a command sets off, by ID."""
+    out: set[str] = set()
+    for d in [decision, *decision.then]:
+        if d.action is not None:
+            out.add(d.action.id)
+        if d.sequence is not None:
+            out |= {s.step.action_id for s in d.sequence.steps if s.step.action_id}
+    return out
 
 
 @dataclass
@@ -950,6 +964,7 @@ class VoicePipeline:
         )
 
     def _acknowledge(self, decision: Decision) -> None:
+        self.feedback.answered(asked_for(decision))
         reply = reply_for(decision)
         if reply is None and is_undock(decision) and self.feedback.acknowledge_undock():
             return
@@ -1009,15 +1024,16 @@ class VoicePipeline:
             else:
                 try:
                     self._submit(Job(last, t_release, transcript, recognized_ms))
+                    self.feedback.answered(asked_for(last))
                     outcome = f"repeating {last.label}"
                 except queue.Full:
                     ok, outcome = False, "still busy with the last command"
         else:
             self.on_app(app_id[len(APP) :])
-        if ok:
-            self.feedback.acknowledge(None)
-        else:
+        if not ok:
             self.feedback.play(REPEAT)
+        elif app_id != "app:status" or not self.feedback.has("statusgood"):
+            self.feedback.acknowledge(None)  # a spoken report is its own answer
         self._log_app(match, label, outcome, ok=ok, **info)
         if not (app_id == "app:repeat" and ok):
             self.on_state(IDLE)

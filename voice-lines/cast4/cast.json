@@ -1,0 +1,11 @@
+{
+  "batch": 0,
+  "separator": "\n[long pause]\n",
+  "packs": {
+    "Heckle": {
+      "description": "A sarcastic pain in the neck. Insults your flying, and would never admit he likes you.",
+      "look_for": "Dry, deadpan, quick, smug. Human or robot. Never shouts.",
+      "max_s": 5.0
+    }
+  }
+}

@@ -834,9 +834,10 @@ def test_splash_steps_and_fades_out(qapp):
     s.advance("Reading your keybinds…")
     assert s.step == 1 and s.message == "Reading your keybinds…"
     assert not s.grab().isNull()
-    s.finish()
+    done = s.finish()
     loop = QEventLoop()
-    QTimer.singleShot(700, loop.quit)
+    done.finished.connect(loop.quit)
+    QTimer.singleShot(10_000, loop.quit)  # a busy PC takes longer than the fade's own 0.4 s
     loop.exec()
     assert not s.isVisible()
 
@@ -1816,10 +1817,16 @@ def test_setup_wizard_on_the_builder_shell(service, qapp):
         assert wiz.index == was + 1
     assert titles[0] == ("Step 1 of 6", "Game Folder")
     assert [t for _s, t in titles] == [
-        "Game Folder", "How Do You Want to Talk?", "Microphone", "Speech Model", "Voice",
-        "Your Commands",
+        "Game Folder", "How Do You Want to Talk?", "Microphone", "Speech Model",
+        "Who Do You Want to Hear?", "Your Commands",
     ]  # fmt: skip
     assert wiz.next_btn.text() == "Start"
+    voice = wiz.pages[4]
+    assert voice.pack.current() == service.config["feedback"]["pack"] == "Jeeves"
+    assert voice.about.text().startswith("Jeeves: ")
+    voice.pack.set_current("Heckle")
+    assert voice.about.text().startswith("Heckle: ")
+    assert service.config["feedback"]["pack"] == "Heckle"
     wiz.reject()  # never asks: settings already applied as you went
     assert not wiz.isVisible()
 
