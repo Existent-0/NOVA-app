@@ -11,6 +11,10 @@ Landing at a station sounds fresh for much longer.
 - **More station landing lines.** Every character voice now has 30 lines for landing at a station or city. Most had 6.
 - **Lines take turns.** Your voice goes through every line it has for a callout, in a shuffled order, before any repeats. It picks up where it left off when you restart NOVA.
 
+### Improvements
+
+- The privacy policy now lists the small file on your PC that keeps track of which lines have played. It never leaves your PC.
+
 ## 0.18.1 · January 1, 2027
 
 Callouts tell time better, and they're quieter when you land in a hangar.
