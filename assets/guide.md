@@ -379,11 +379,11 @@ Every character voice watches your ship and speaks up as you play, each in their
 | Target lock | When someone targets your ship. Once, until you've been clear for 30 seconds, and not when you're already being hit |
 | Missile lock | When someone has a missile lock on you, before they fire |
 | Incoming missile | When a missile is on its way to you, and again until it's gone |
-| Falling | When you leave your seat in gravity without landing, when you're dropping too fast to slow down comfortably, and when you're about to hit the ground. NOVA watches how hard your ship brakes, so a heavy ship is warned earlier |
-| Altitude | As you come down through 1 kilometer, 500 meters, and 100 meters. A call at 300 meters is off to start with. The game only sees the real ground from about 350 to 500 meters up. Higher than that it goes by sea level, so over high ground the 1 kilometer call comes late or not at all |
+| Falling | When you leave your seat in gravity without landing, when you're dropping too fast to slow down comfortably, and when you're about to hit the ground. NOVA watches how hard your ship brakes, so a heavy ship is warned earlier. Coming in to a hangar, it only speaks up when you're about to crash |
+| Altitude | As you come down through 1 kilometer, 500 meters, and 100 meters. A call at 300 meters is off to start with. The game only sees the real ground from about 350 to 500 meters up. Higher than that it goes by sea level, so over high ground the 1 kilometer call comes late or not at all. Silent as you come in to a hangar |
 | Gravity | When you enter a planet or moon's gravity, and when you fly out of it. Leaving by quantum travel is silent |
-| Armistice zones | When you fly into one, and when you leave. Off to start with |
-| Landing gear | When you come within 150 meters of the ground, slowly, with the gear up. Once, after at least a minute well clear of the ground, so flying low doesn't set it off |
+| Armistice zones | When you fly into one, and when you've flown well clear of it. Flying into your hangar doesn't count |
+| Landing gear | When you come within 50 meters of the ground, slowly, with the gear up. Once, after at least a minute well clear of the ground, so flying low doesn't set it off |
 | Doors | When you fly off with a door open, and when you leave a landed ship without locking it, away from stations and cities |
 | Ship trouble | When the warning light for power, cooling, or the thrusters turns red and stays on |
 | Countermeasures | When a quarter of your decoys or noise is left, and when they're gone |
@@ -391,7 +391,7 @@ Every character voice watches your ship and speaks up as you play, each in their
 | Low fuel | Hydrogen and quantum fuel, at 25% and 10% |
 | Low food and water | At 25% and 10% |
 | Oxygen dropping | As soon as it falls, then every few seconds until it holds steady |
-| Helmet off | Each time you leave your seat in a ship or vehicle with your helmet off, and anywhere you can't breathe without it. NOVA finds your helmet in the game's log, and stays quiet if it isn't sure |
+| Helmet off | Every time you take the controls of a ship with your helmet off, right after any greeting. Each time you leave your seat with it off, except in a hangar at a station or city. And anywhere you can't breathe without it. NOVA finds your helmet in the game's log, and stays quiet if it isn't sure |
 | Extreme conditions | When you've stepped out into dangerous heat, cold, or radiation, at most every 15 minutes for each |
 | CrimeStat | When it goes up, and when it's cleared |
 | Greetings | When you take the controls of a ship, by the time of day on your PC, and after you die. It leaves you alone if you were in a ship within the last 15 minutes |

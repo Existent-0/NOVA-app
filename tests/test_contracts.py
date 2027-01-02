@@ -3,6 +3,7 @@ place and cargo names, the model's merge rules, the store, and the board's views
 
 from __future__ import annotations
 
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from dudecmd.contracts.board import (
@@ -572,6 +573,26 @@ def test_armistice_zones_from_the_log(tmp_path):
     log.write_text("", encoding="utf-8")  # the game started again: a new log
     w.poll()
     assert seen == [True, False, True, False] and not w.armistice
+
+
+def test_a_hangar_you_were_just_given(tmp_path):
+    """By the log's own time, so an old one isn't taken for news when NOVA opens."""
+    from dudecmd.contracts.live import LogWatch
+
+    channel = tmp_path / "LIVE"
+    channel.mkdir()
+    (channel / "Game.log").write_text(
+        "<2026-12-01T06:01:00.000Z> [Notice] <SHUDEvent_OnNotification> Added notification "
+        '"Hangar Request Completed: " [1] to queue. New queue size: 1\n',
+        "utf-8",
+    )
+    w = LogWatch(channel, ContractStore(tmp_path / "c.json"), game())
+    given = datetime(2026, 12, 1, 6, 1, tzinfo=UTC)
+    assert not w.hangar_given(given)
+    w.poll()
+    assert w.hangar_given(given + timedelta(seconds=60))
+    assert not w.hangar_given(given + timedelta(minutes=10))
+    assert not w.hangar_given()
 
 
 def test_a_cargo_total_with_an_unknown_leg_is_unknown():

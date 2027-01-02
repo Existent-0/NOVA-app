@@ -54,7 +54,7 @@ DEFAULTS: dict = {
             "trouble": True,
             "pods": True,
             "gravity": True,
-            "armistice": False,  # off to start with
+            "armistice": True,
             "fuel": True,
             "vitals": True,
             "oxygen": True,
@@ -287,6 +287,11 @@ def load_config(path: Path | None = None) -> dict:
         config["ui"]["features_on_2026_12"] = True
         config["prices"]["enabled"] = True
         config["screen"]["scan"] = True
+    if not config["ui"].get("armistice_on_2027_01"):
+        # It started off in 0.18.0, and a saved "off" can't be told from one the player chose.
+        # On once; after that their choice stands.
+        config["ui"]["armistice_on_2027_01"] = True
+        fb["callouts"]["armistice"] = True
     # Gone: the box breakdown (the log says how much, not which boxes) and the strip
     # (pin the board instead).
     for gone in ("show_boxes", "box_sizes", "strip_on", "strip"):

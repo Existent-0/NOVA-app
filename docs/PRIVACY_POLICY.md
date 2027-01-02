@@ -194,8 +194,8 @@ language is set. It never changes any other game file.
 **The game's log.** NOVA reads the game's log file as you play: the Contract Board
 finds the contracts you accept, UEX Lookup learns which star system you are in so prices
 start there, Mining Signatures learns when you enter and leave armistice zones, and Callouts
-learn whether your helmet is on. It only reads the log; it never changes it or writes to its
-folder. What it finds stays on your PC, except the stops the Contract Board asks UEX about, as
+learn whether your helmet is on and when you're given a hangar. It only reads the log; it never
+changes it or writes to its folder. What it finds stays on your PC, except the stops the Contract Board asks UEX about, as
 described above.
 
 Game Link, described below, reads what the game reports through its own telemetry service.

@@ -2,6 +2,26 @@
 
 What's new in each version of NOVA, newest first.
 
+## 0.18.1 · January 1, 2027
+
+Callouts tell time better, and they're quieter when you land in a hangar.
+
+### Highlights
+
+- **Closer trip times.** A quantum trip of 3:05 is now "about three minutes", not "less than four". Every character voice has 15 new lines for trips of one to five minutes.
+- **Quieter hangar landings.** As you come in to a hangar, the height and "dropping too fast" callouts are silent, and "pull up" plays only when you're about to crash.
+- **Helmet reminder.** Every time you take the controls of a ship with your helmet off, your voice mentions it, right after any greeting. Leaving your seat in a hangar at a station or city no longer does.
+- **Armistice zones are on.** This callout started off in 0.18.0. It turns on once with this update. If you turn it off after that, it stays off.
+
+### Improvements
+
+- The landing gear reminder waits until you're within 50 meters of the ground. It used to play at 150.
+- Tactical says "minutes" instead of "mikes", in shorter, more direct lines.
+
+### Fixes
+
+- Flying into your own hangar no longer announces that you've left the armistice zone. You hear that only once you've flown about 500 meters clear of it.
+
 ## 0.18.0 · January 1, 2027
 
 Your voice now watches your flying and your ship, a sarcastic new character joins, and you can ask for a status report.

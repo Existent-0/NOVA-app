@@ -48,6 +48,7 @@ class Flight:
         self.said = []
         self.respawns = 0
         self.helmet = None
+        self.hangar = False
         self.times = {}
         f = self.f = api_pb2.TelemetryStreamResponse()
         f.game.state = t.GAME_STATE_IN_GAME
@@ -91,6 +92,7 @@ class Flight:
                     self.now,
                     respawns=self.respawns,
                     helmet=self.helmet,
+                    hangar=self.hangar,
                     times=self.times,
                     wall=WALL + self.now,
                 )
@@ -129,27 +131,47 @@ def test_a_quantum_trip_gets_its_length_and_its_arrival():
     assert _travel(s, 12) == _travel(s, 89) == []  # under 90 seconds: silent
     for seconds, clip in (
         (90, "qtundertwo"),
-        (150, "qtunderthree"),
-        (210.5, "qtunderfour"),
-        (299, "qtunderfive"),
-        (301, "qtundersix"),
-        (365, "qtaboutsix"),
+        (125, "qtabouttwo"),
+        (160, "qtunderthree"),
+        (185, "qtaboutthree"),
+        (211, "qtunderfour"),
+        (240, "qtaboutfour"),
+        (280, "qtunderfive"),
+        (299, "qtaboutfive"),
+        (340, "qtundersix"),
+        (352, "qtaboutsix"),
         (425, "qtaboutseven"),
         (900, "qtaboutfifteen"),
     ):
         assert _heard(_travel(s, seconds)) == [clip, "arrived"], seconds
     assert _heard(_travel(s, 1000)) == ["arrived"]  # longer than any line says
-    assert _heard(_travel(s, 150, stop_at=70)) == ["qtunderthree"]  # pulled out: no arrival
+    assert _heard(_travel(s, 160, stop_at=70)) == ["qtunderthree"]  # pulled out: no arrival
+
+
+def test_a_trip_length_is_never_far_off():
+    from dudecmd.telemetry.callouts import QT_LEAVING, QT_SHORTEST_S
+
+    names = "one two three four five six seven eight nine ten eleven twelve thirteen".split()
+    minutes = {n: 60 * m for m, n in enumerate([*names, "fourteen", "fifteen"], 1)}
+    start = QT_SHORTEST_S
+    for end, clip in QT_LEAVING:
+        if clip.startswith("qtabout"):
+            said = minutes[clip.removeprefix("qtabout")]
+            assert said - 30 <= start and end <= said + 30, clip
+        else:  # "less than": true, and close
+            said = minutes[clip.removeprefix("qtunder")]
+            assert said - 35 <= start and end < said, clip
+        start = end
 
 
 def test_quantum_timings_are_the_players():
     s = flying()
     s.times = {"trip": 0}
     assert _travel(s, 12) == ["arrived"]  # too short to say how long
-    assert _travel(s, 70) == ["qtundertwo", "arrived"]
+    assert _travel(s, 70) == ["qtaboutone", "arrived"]
     s.times = {"trip": 300}
     assert _travel(s, 250) == []
-    assert _heard(_travel(s, 305)) == ["qtundersix", "arrived"]
+    assert _heard(_travel(s, 305)) == ["qtaboutfive", "arrived"]
     s.times = {"quantum": 600}
     assert _travel(s, 100) == []  # both were said less than 10 minutes ago
     s.go(600)
@@ -157,8 +179,8 @@ def test_quantum_timings_are_the_players():
     # The countdown is there for whoever wants it.
     s.times = {}
     on = {"qtone": True, "qtthree": True}
-    assert _heard(_travel(s, 205), on) == ["qtunderfour", "qtone", "arrived"]
-    assert _heard(_travel(s, 260), on) == ["qtunderfive", "qtthree", "qtone", "arrived"]
+    assert _heard(_travel(s, 205), on) == ["qtaboutthree", "qtone", "arrived"]
+    assert _heard(_travel(s, 260), on) == ["qtaboutfour", "qtthree", "qtone", "arrived"]
 
 
 def test_a_landing_is_said_once_even_if_it_bounces():
@@ -708,7 +730,7 @@ def test_leaving_the_seat_without_a_helmet_is_said_every_time():
         stand(s)
         assert s.go(20) == ["helmetoff"]
         sit(s)
-        assert s.go(5) == []
+        assert s.go(5) == ["helmetboard"]
 
 
 def test_nothing_about_a_helmet_that_is_on_or_not_known():
@@ -732,7 +754,7 @@ def test_nothing_about_a_helmet_that_is_on_or_not_known():
     stand(s)  # just changing seats
     assert s.go(0.5) == []
     sit(s)
-    assert s.go(10) == []
+    assert s.go(10) == ["helmetboard"]
 
 
 def test_a_bench_in_a_station_is_no_ship_seat():
@@ -768,6 +790,111 @@ def test_dying_in_the_seat_says_nothing_about_a_helmet():
     s.go(2)
     s.f.actor.vitals.health.current = 100
     assert s.go(20) == ["respawn"]
+
+
+def parked_at(place, air, helmet=False):
+    """In the seat of a landed ship. air: the density around it, in kg/m³."""
+    s = Flight()
+    s.helmet = helmet
+    s.f.actor.state.location.hierarchy.add(id=place, display_name=place)
+    s.f.actor.state.locomotion = t.ACTOR_LOCOMOTION_STATE_SEATED
+    s.f.actor.environment.breathable_atmosphere = True  # in the cockpit
+    s.v.flight.instruments.atmospheric_density = air
+    s.go(5)
+    return s
+
+
+def test_leaving_the_seat_in_a_hangar_says_nothing_about_a_helmet():
+    s = parked_at("RR_P2_L4", 1.2)  # Checkmate, as recorded there
+    stand(s)
+    assert s.go(20) == []
+    s.f.actor.environment.breathable_atmosphere = False  # but no air is still no air
+    assert s.go(5) == ["helmetair"]
+    s = parked_at("RR_P2_L4", 0.01)  # an open pad: nothing to breathe past the door
+    stand(s)
+    assert s.go(20) == ["helmetoff"]
+    for place in ("Pyro5_Outpost", "Nyx1"):  # air, but no hangar
+        s = parked_at(place, 1.2)
+        stand(s)
+        assert "helmetoff" in s.go(20)
+    s = parked_at("RR_P2_L4", 1.2)
+    s.v.flight.state.is_landed = False  # up and flying, still inside
+    s.go(5)
+    stand(s)
+    assert "helmetoff" in s.go(20)
+
+
+def test_boarding_without_a_helmet_is_said_after_the_greeting():
+    s = Flight()
+    s.helmet = False
+    assert s.go(5) == ["evening", "helmetboard"]
+    s.leave()
+    s.go(5)
+    s.board()  # straight back in
+    assert s.go(20) == ["helmetboard"]
+    s.leave()
+    s.go(60)
+    s.board()  # too soon for a greeting, not for this
+    assert s.go(20) == ["helmetboard"]
+    s.leave()
+    s.go(60)
+    s.board()
+    s.v.flight.state.is_landed = False  # back to the controls in flight
+    assert s.go(20) == ["helmetboard"]
+    s.f.game.state = t.GAME_STATE_LOADING  # a gap in the reports, still in the seat
+    s.go(5)
+    s.f.game.state = t.GAME_STATE_IN_GAME
+    assert s.go(20) == []
+    s.leave()
+    s.go(5)
+    s.board()
+    s.v.flight.state.is_landed = False
+    s.go(1)
+    s.f.game.state = t.GAME_STATE_LOADING  # a gap before it was said
+    s.go(1)
+    s.f.game.state = t.GAME_STATE_IN_GAME
+    assert s.go(20) == ["helmetboard"]
+    for helmet in (True, None):
+        s = Flight()
+        s.helmet = helmet
+        assert s.go(20) == ["evening"]
+    s = Flight()
+    s.helmet = None
+    assert s.go(4) == ["evening"]
+    s.helmet = False  # known a little late
+    assert s.go(5) == ["helmetboard"]
+
+
+def test_the_helmet_reminder_follows_the_greeting_and_gives_up_once_its_on():
+    p = Player()
+    s = Speaker(p)
+    p.ends = 9.0  # something just played, so the greeting has to wait
+    s.add([Callout("evening"), Callout("helmetboard")], {}, 10.0)
+    s.tick(10.0, helmet=False)
+    assert p.said == []
+    s.tick(15.5, helmet=False)
+    assert p.said == ["evening"]
+    p.ends = 18.0
+    s.tick(17.0, helmet=False)
+    assert p.said == ["evening"]
+    s.tick(18.5, helmet=False)
+    assert p.said == ["evening", "helmetboard"]
+    s = Speaker(p := Player())
+    s.add([Callout("evening"), Callout("helmetboard")], {}, 10.0)
+    for now in (10.0, 11.0):
+        s.tick(now, helmet=True)
+    assert p.said == ["evening"]
+    s = Speaker(p := Player())  # no greeting with its switch off: the reminder still comes
+    s.add([Callout("evening"), Callout("helmetboard")], {"greeting": False}, 10.0)
+    s.tick(10.0, helmet=False)
+    assert p.said == ["helmetboard"]
+
+
+def test_the_boarding_reminder_has_its_own_switch():
+    from dudecmd.telemetry.callouts import said_as
+
+    assert said_as("helmetboard", {}, {"helmetboard": False}) is None
+    assert said_as("helmetboard", {}, {"helmetoff": False}) == "helmetboard"
 
 
 def test_lines_that_mention_a_helmet_have_to_be_true():
@@ -1069,7 +1196,7 @@ def test_callout_settings_unlock_with_a_character_voice(service, qapp):  # noqa:
     assert not g.is_dim() and g.body.isEnabled() and d.guide_use.isHidden()
     kept = d.result_config()["feedback"]["callouts"]
     assert kept == DEFAULTS["feedback"]["callouts"]  # your switches are kept
-    assert [k for k, on in kept.items() if not on] == ["armistice"]  # the one off to start with
+    assert all(kept.values())  # every callout starts on
     d.close()
 
 
@@ -1084,7 +1211,19 @@ def test_telemetry_starts_on_for_new_and_updating_players(saved, tmp_path):
     c = load_config(path)
     assert c["feedback"]["pack"] == ("Joe" if saved else "Jeeves")  # a voice with callouts
     assert c["game_link"]["enabled"] and c["game_link"]["actions"] and c["flight_log"]["enabled"]
-    assert [k for k, on in c["feedback"]["callouts"].items() if not on] == ["armistice"]
+    assert all(c["feedback"]["callouts"].values())
+
+
+def test_armistice_zones_turn_on_once_and_then_stay_as_set(tmp_path):
+    from dudecmd.store.config import load_config, save_config
+
+    path = tmp_path / "config.json"
+    path.write_text(json.dumps({"feedback": {"callouts": {"armistice": False}}}), "utf-8")
+    c = load_config(path)  # saved by 0.18.0, where it started off
+    assert c["feedback"]["callouts"]["armistice"]
+    c["feedback"]["callouts"]["armistice"] = False  # the player turns it off
+    save_config(c, path)
+    assert not load_config(path)["feedback"]["callouts"]["armistice"]
 
 
 def test_every_callout_has_a_switch_and_lines():
@@ -1146,7 +1285,7 @@ def test_settings_switches(service, qapp):  # noqa: F811
     d = SettingsDialog(service)
     d.nav_to("Sound")
     assert set(d.callout_switches) == {k for k, *_ in KINDS}
-    assert [k for k, s in d.callout_switches.items() if not s.isChecked()] == ["armistice"]
+    assert all(s.isChecked() for s in d.callout_switches.values())
     # A callout's own page is only made when it's opened.
     assert not {n for _k, n, _h in KINDS} & set(d.subs)
     d.callouts_group.rows[1].chevron.click()
@@ -1372,12 +1511,82 @@ def test_armistice_zones_are_said_from_the_ship():
     zone.armistice_zone = True
     assert s.go(60) == []  # and back in: no news
     zone.armistice_zone = False
-    assert s.go(2) == ["armisticeout"]
+    s.v.flight.instruments.speed = 200
+    assert s.go(4) == ["armisticeout"]
     s.go(40)
     zone.armistice_zone = True
     _travel_now(s)  # a jump makes it old news
     s.v.quantum_travel.state = t.QUANTUM_TRAVEL_STATE_IDLE
     assert s.go(60) == []
+
+
+def _at_port(s, air=0.0):
+    at(s, "RR_P2_L4", air=air)
+    s.v.flight.state.gear = t.VEHICLE_COMPONENT_DEPLOYMENT_STATE_RETRACTED
+
+
+def test_the_armistice_zone_ending_at_your_hangar_door_is_not_news():
+    s = flying()
+    zone, i = s.f.actor.state.location, s.v.flight.instruments
+    _at_port(s)
+    s.go(5)
+    zone.armistice_zone = True
+    assert s.go(2) == ["armisticein"]
+    s.go(60)
+    zone.armistice_zone = False  # through the door
+    i.atmospheric_density, i.speed = 1.2, 20
+    assert s.go(15) == []
+    i.speed, s.v.flight.state.is_landed = 0, True
+    assert _heard(s.go(60)) == ["landedport"]
+    s.v.flight.state.is_landed = False  # and back out of it
+    i.speed = 20
+    assert s.go(10) == []
+    zone.armistice_zone = True
+    assert s.go(60) == []
+    zone.armistice_zone = False
+    i.atmospheric_density, i.speed = 0, 300
+    assert s.go(5) == ["armisticeout"]  # gone for real
+
+
+def test_taking_off_from_the_hangar_you_woke_up_in_is_not_entering_a_zone():
+    s = Flight()
+    _at_port(s, air=1.2)
+    s.go(20)
+    s.v.flight.state.is_landed = False
+    s.v.flight.instruments.speed = 20
+    s.go(5)
+    s.f.actor.state.location.armistice_zone = True
+    assert "armisticein" not in s.go(60)
+
+
+def test_coming_in_to_a_hangar_only_a_crash_is_worth_a_warning():
+    def fall_from(s, *steps):
+        got = []
+        for height, fall in steps:
+            at(s, "Area18", altitude=2000 + height, radar=height, fall=fall)
+            got += s.go(0.5)
+        return got
+
+    normal = ((520, 60), (340, 60), (90, 32), (60, 25))
+    gear = t.VEHICLE_COMPONENT_DEPLOYMENT_STATE_DEPLOYED
+    s = in_air()
+    assert "pullup" in fall_from(s, *normal)  # nothing says you're landing
+    s = in_air()
+    s.hangar = True
+    assert fall_from(s, *normal) == []
+    assert fall_from(s, (100, 90)) == ["pullup"]
+    s = in_air()
+    s.v.flight.state.gear = gear
+    assert fall_from(s, *normal) == []
+    # Once you've landed, the hangar is used up: the next flight is warned as usual.
+    s = in_air()
+    s.hangar = True
+    at(s, "Area18", altitude=2000, radar=2)
+    s.v.flight.state.is_landed = True
+    s.go(5)
+    s.v.flight.state.is_landed = False
+    s.go(5)
+    assert "pullup" in fall_from(s, *normal)
 
 
 def test_the_gravity_key_never_calls_a_small_pull_zero():

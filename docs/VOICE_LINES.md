@@ -31,12 +31,17 @@ What a voice says on its own as you play. A voice speaks up about whatever it ha
 | `night` | Taking the controls, 22:00 to 5:00 | Do you know what time it is? I do. Go to bed. | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
 | `welcomeback` | Back in a ship after 15 minutes to 4 hours away, anywhere | Oh good. You're back. | 20 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
 | `respawn` | Waking up after dying | You died. I'd say I was shocked, but I've seen you fly. | 14 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | 6 |
-| `qtundertwo` | A quantum trip of 1:30 to 2:00 starts (from 1:00 if the player allows it) | Less than two minutes. | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
-| `qtunderthree` | A quantum trip of 2:00 to 3:00 starts | Less than three minutes. | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
-| `qtunderfour` | A quantum trip of 3:00 to 4:00 starts | Less than four minutes. | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
-| `qtunderfive` | A quantum trip of 4:00 to 5:00 starts | Less than five minutes. | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
-| `qtundersix` | A quantum trip of 5:00 to 6:00 starts | Less than six minutes. | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
-| `qtaboutsix` | A quantum trip of 6:00 to 6:30 starts | About six minutes. | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
+| `qtaboutone` | A quantum trip of 1:00 to 1:25 starts (if the player allows it) | About a minute. | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
+| `qtundertwo` | A quantum trip of 1:25 to 1:50 starts | Less than two minutes. | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
+| `qtabouttwo` | A quantum trip of 1:50 to 2:30 starts | About two minutes. | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
+| `qtunderthree` | A quantum trip of 2:30 to 2:50 starts | Less than three minutes. | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
+| `qtaboutthree` | A quantum trip of 2:50 to 3:30 starts | About three minutes. | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
+| `qtunderfour` | A quantum trip of 3:30 to 3:50 starts | Less than four minutes. | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
+| `qtaboutfour` | A quantum trip of 3:50 to 4:30 starts | About four minutes. | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
+| `qtunderfive` | A quantum trip of 4:30 to 4:50 starts | Less than five minutes. | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
+| `qtaboutfive` | A quantum trip of 4:50 to 5:30 starts | About five minutes. | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
+| `qtundersix` | A quantum trip of 5:30 to 5:50 starts | Less than six minutes. | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
+| `qtaboutsix` | A quantum trip of 5:50 to 6:30 starts | About six minutes. | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | `qtaboutseven` | A quantum trip of 6:30 to 7:30 starts | About seven minutes. | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | `qtabouteight` | A quantum trip of 7:30 to 8:30 starts | About eight minutes. | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | `qtaboutnine` | A quantum trip of 8:30 to 9:30 starts | About nine minutes. | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
@@ -74,7 +79,7 @@ What a voice says on its own as you play. A voice speaks up about whatever it ha
 | `heightfivehundred` | Coming down through 500 meters | Five hundred meters. | 2 | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
 | `heightthreehundred` | Coming down through 300 meters | Three hundred meters. | 2 | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
 | `heighthundred` | Coming down through 100 meters | One hundred meters. | 2 | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
-| `gearup` | Under 150 meters and slow with the gear up, after a minute well clear of the ground | Landing gear's still up, genius. | 2 | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
+| `gearup` | Under 50 meters and slow with the gear up, after a minute well clear of the ground | Landing gear's still up, genius. | 2 | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
 | `doorsopen` | Flying over 10 m/s with a door open for 3 seconds | There's a door open. Lovely breeze. Close it. | 2 | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
 | `unlocked` | Up from a landed, unlocked ship for 20 seconds, away from stations and cities | You left the ship unlocked, champ. Free to a good home, are we? | 2 | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
 | `powertrouble` | The power warning light is red for 3 seconds | There's a fault in the power. | 2 | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
@@ -104,8 +109,9 @@ What a voice says on its own as you play. A voice speaks up about whatever it ha
 | `oxygenfalling` | Oxygen is still falling, every 4 seconds | Helmet. | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
 | `oxygencritical` | Oxygen is falling, under 25% | Your oxygen's critical. | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
 | `oxygenstable` | Oxygen has held steady for 1.5 seconds | Oxygen's stable. Let's never do that again. | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
-| `helmetoff` | You leave your seat with your helmet off | Your helmet's off, genius. | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+| `helmetoff` | You leave your seat with your helmet off, except in a hangar | Your helmet's off, genius. | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
 | `helmetair` | Your helmet is off where there's no air to breathe | There's no air here. Helmet on. | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
+| `helmetboard` | You take the controls of a ship with your helmet off, after any greeting | Flying without your helmet, are we? | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
 | `toohot` | On foot in 60 °C or more for 3 seconds | It's dangerously hot out here. Watch your suit. | 4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | `toocold` | On foot in -50 °C or less for 3 seconds | It's dangerously cold out here. Watch your suit. | 4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | `radiation` | On foot in radiation for 3 seconds | There's radiation here. Don't hang around. | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |

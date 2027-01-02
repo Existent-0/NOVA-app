@@ -46,29 +46,31 @@ def at(s, height, speed=20):
 
 def test_gear_is_mentioned_once_after_a_good_while_away(s):
     assert go(s, 70) == []
-    at(s, 140, speed=250)
+    at(s, 45, speed=250)
     assert go(s, 5) == []  # passing over
-    at(s, 140)
+    at(s, 60)
+    assert go(s, 5) == []  # there's still time
+    at(s, 45)
     assert go(s, 5) == ["gearup"]
     at(s, 400)
     go(s, 90)
-    at(s, 100)
+    at(s, 40)
     assert go(s, 5) == []  # never got well clear
     at(s, 3000)
     go(s, 61)
-    at(s, 100)
+    at(s, 40)
     assert go(s, 5) == ["gearup"]
 
 
 def test_gear_that_is_down_or_missing_is_no_news(s):
     go(s, 70)
     s.v.flight.state.gear = DOWN
-    at(s, 100)
+    at(s, 40)
     assert go(s, 5) == []
     s.v.flight.state.ClearField("gear")
     at(s, 3000)
     go(s, 70)
-    at(s, 100)
+    at(s, 40)
     assert go(s, 5) == []
 
 

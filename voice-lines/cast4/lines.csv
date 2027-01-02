@@ -188,21 +188,36 @@ Heckle,respawn,11,[sarcastic] Up you get. I've seen cargo with better survival i
 Heckle,respawn,12,[sarcastic] And what did we learn? Nothing? Great.
 Heckle,respawn,13,[sarcastic] You died. Walk it off. Maybe in a different direction this time.
 Heckle,respawn,14,"[warm, reluctant] You're up. Good. Don't scare me like that. I mean, whatever."
+Heckle,qtaboutone,1,[flat] About a minute.
+Heckle,qtaboutone,2,[sarcastic] About a minute. Even you can't mess that up.
+Heckle,qtaboutone,3,"[dry] About a minute, champ. Hold your applause."
 Heckle,qtundertwo,1,[flat] Less than two minutes.
 Heckle,qtundertwo,2,[dry] Under two minutes. That's two whole minutes of you not steering. Bliss.
 Heckle,qtundertwo,3,[sarcastic] Under two minutes. Try not to touch anything.
 Heckle,qtundertwo,4,"[dry] Less than two minutes, champ. Blink and you'll miss it."
+Heckle,qtabouttwo,1,[flat] About two minutes.
+Heckle,qtabouttwo,2,[sarcastic] About two minutes. Try counting. I'll help with the hard ones.
+Heckle,qtabouttwo,3,"[dry] About two minutes, hotshot. Sit on your hands."
 Heckle,qtunderthree,1,[flat] Less than three minutes.
 Heckle,qtunderthree,2,"[sarcastic] Under three minutes. I'd make small talk, but I've met you."
 Heckle,qtunderthree,3,[sarcastic] Under three minutes. Enjoy the view. It's all blue.
 Heckle,qtunderthree,4,"[dry] Less than three minutes, hotshot. Hands where I can see them."
+Heckle,qtaboutthree,1,[flat] About three minutes.
+Heckle,qtaboutthree,2,"[sarcastic] About three minutes. Finally, some flying without you in it."
+Heckle,qtaboutthree,3,"[dry] About three minutes, sport. Nobody's impressed."
 Heckle,qtunderfour,1,[flat] Less than four minutes.
 Heckle,qtunderfour,2,"[sarcastic] Under four minutes. I do the math, you do the staring."
 Heckle,qtunderfour,3,[sarcastic] Under four minutes. Plenty of time to think about what you've done.
 Heckle,qtunderfour,4,[dry] Less than four minutes. Talk among yourself.
+Heckle,qtaboutfour,1,[flat] About four minutes.
+Heckle,qtaboutfour,2,"[sarcastic] About four minutes. I'd say it'll fly by, but you're here."
+Heckle,qtaboutfour,3,"[dry] About four minutes, champ. Think quiet thoughts."
 Heckle,qtunderfive,1,[flat] Less than five minutes.
 Heckle,qtunderfive,2,[sarcastic] Under five minutes. That's longer than your last plan lasted.
 Heckle,qtunderfive,3,"[sarcastic] Under five minutes. No, I don't know any games."
+Heckle,qtaboutfive,1,[flat] About five minutes.
+Heckle,qtaboutfive,2,"[sarcastic] About five minutes. Your best flying yet, and it's all me."
+Heckle,qtaboutfive,3,"[dry] About five minutes, hotshot. Don't touch that."
 Heckle,qtundersix,1,[flat] Less than six minutes.
 Heckle,qtundersix,2,[dry] Under six minutes. Let's sit in silence and call it a friendship.
 Heckle,qtundersix,3,"[sarcastic] Under six minutes, trapped in here with you. Lovely."
@@ -511,6 +526,11 @@ Heckle,helmetoff,2,[sarcastic] You're not wearing your helmet. Is it the hair?
 Heckle,helmetoff,3,[sarcastic] No helmet? Bold.
 Heckle,helmetoff,4,"[dry] Helmet's off, champ. Your head's the cheap part, but still."
 Heckle,helmetoff,5,"[sarcastic] Forget something? It's round, and it goes on your head."
+Heckle,helmetboard,1,"[sarcastic] Flying without your helmet, are we?"
+Heckle,helmetboard,2,[dry] You haven't put your helmet on. I'm not cleaning that up.
+Heckle,helmetboard,3,"[deadpan] Helmet first, hotshot. Space doesn't do second chances."
+Heckle,helmetboard,4,[sarcastic] No helmet? Planning to hold your breath?
+Heckle,helmetboard,5,"[dry] Your helmet's still off, champ. I can wait. You can't breathe vacuum."
 Heckle,helmetair,1,[deadpan] There's no air here. Helmet on.
 Heckle,helmetair,2,"[deadpan] You can't breathe out here, genius. Helmet."
 Heckle,helmetair,3,[deadpan] Helmet. Now. You can't breathe this.

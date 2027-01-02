@@ -95,21 +95,36 @@ Driftwood,respawn,3,"[Relaxed] Gnarly wipeout, brother. You're okay."
 Driftwood,respawn,4,"[Amused] Heh. Ocean won that one, man."
 Driftwood,respawn,5,"[Easygoing] New body, dude. Same good soul."
 Driftwood,respawn,6,"[Gentle] Breathe, man. Everybody eats it sometimes."
+Driftwood,qtaboutone,1,"[Relaxed] About a minute, man. Blink and we're there."
+Driftwood,qtaboutone,2,"[Lazy drawl] A minute or so, dude. Easy."
+Driftwood,qtaboutone,3,"[Mellow] About a minute, brother. Tiny little ripple."
 Driftwood,qtundertwo,1,"[Relaxed] Quick ride, man. Under two minutes."
 Driftwood,qtundertwo,2,"[Lazy drawl] Less than two minutes, dude. Hang loose."
 Driftwood,qtundertwo,3,[Mellow] Under two minutes. Just a little wave.
 Driftwood,qtundertwo,4,"[Easygoing] We'll be there in under two, brother."
+Driftwood,qtabouttwo,1,"[Relaxed] About two minutes, man. Just coast."
+Driftwood,qtabouttwo,2,"[Lazy drawl] Two minutes or so, dude. No sweat."
+Driftwood,qtabouttwo,3,"[Mellow] About two minutes, brother. Short and sweet."
 Driftwood,qtunderthree,1,"[Relaxed] Under three minutes, man. Nice little cruise."
 Driftwood,qtunderthree,2,"[Lazy drawl] Less than three minutes, dude. Kick back."
 Driftwood,qtunderthree,3,[Mellow] We're there in under three. Enjoy the glide.
 Driftwood,qtunderthree,4,"[Easygoing] Less than three minutes, brother. Just float."
+Driftwood,qtaboutthree,1,"[Relaxed] About three minutes, man. One good song."
+Driftwood,qtaboutthree,2,"[Lazy drawl] Three minutes or so, dude. Ride it out."
+Driftwood,qtaboutthree,3,"[Easygoing] About three minutes, brother. Smooth water."
 Driftwood,qtunderfour,1,"[Relaxed] Under four minutes, man. Let her run."
 Driftwood,qtunderfour,2,"[Lazy drawl] Less than four minutes, dude. Good long wave."
 Driftwood,qtunderfour,3,"[Mellow] We're there in under four. Feet up, brother."
 Driftwood,qtunderfour,4,[Easygoing] Less than four minutes. I'm just watchin' the blue.
+Driftwood,qtaboutfour,1,"[Relaxed] About four minutes, man. Lean back."
+Driftwood,qtaboutfour,2,"[Lazy drawl] Four minutes or so, dude. Soak it up."
+Driftwood,qtaboutfour,3,"[Mellow] About four minutes, brother. It's all downstream."
 Driftwood,qtunderfive,1,"[Relaxed] Under five minutes, man. Easy cruise."
 Driftwood,qtunderfive,2,"[Lazy drawl] Less than five minutes, dude. Lean back."
 Driftwood,qtunderfive,3,"[Mellow] We're there in under five, brother."
+Driftwood,qtaboutfive,1,"[Relaxed] About five minutes, man. Take it slow."
+Driftwood,qtaboutfive,2,"[Lazy drawl] Five minutes or so, dude. Let your mind wander."
+Driftwood,qtaboutfive,3,"[Easygoing] About five minutes, brother. Good day for it."
 Driftwood,qtundersix,1,"[Relaxed] Under six minutes, man. That's a long, sweet ride."
 Driftwood,qtundersix,2,"[Lazy drawl] Less than six minutes, dude. Nap if you want."
 Driftwood,qtundersix,3,"[Mellow] We're there in under six. No hurry, right?"
@@ -374,6 +389,11 @@ Driftwood,helmetoff,2,"[Mellow] Forgettin' something, dude? Helmet."
 Driftwood,helmetoff,3,"[Lazy drawl] You left your helmet off, brother."
 Driftwood,helmetoff,4,"[Easygoing] Whoa, hey. No helmet, man."
 Driftwood,helmetoff,5,"[Gentle] Helmet's not on, dude. Your call."
+Driftwood,helmetboard,1,"[Easygoing] No helmet yet, man. Might wanna grab it."
+Driftwood,helmetboard,2,"[Mellow] Flyin' without your helmet, dude?"
+Driftwood,helmetboard,3,"[Lazy drawl] Hey, brother. Helmet, before we roll."
+Driftwood,helmetboard,4,"[Relaxed] Space has no air, man. Helmet's a good call."
+Driftwood,helmetboard,5,"[Gentle, clear] I'd put that helmet on first, dude."
 Driftwood,helmetair,1,"[Urgent, low] There's no air here, man. Helmet."
 Driftwood,helmetair,2,[Alert] Dude. Can't breathe this stuff. Helmet on.
 Driftwood,helmetair,3,"[Worried] Helmet's off, brother, and there's no air."
@@ -531,21 +551,36 @@ Haze,respawn,3,[Dreamy] You went to the stars and came back.
 Haze,respawn,4,"[Giggly, gentle] Oops. Hehe. You're okay, right?"
 Haze,respawn,5,[Warm] Brand new you. Still cute.
 Haze,respawn,6,[Gentle] Slow breaths. You had a big day.
+Haze,qtaboutone,1,"[Dreamy] About a minute, babe."
+Haze,qtaboutone,2,"[Playful] A minute or so, space cadet. Almost there already."
+Haze,qtaboutone,3,"[Soft] About a minute, friend. So quick."
 Haze,qtundertwo,1,"[Dreamy] Less than two minutes, babe."
 Haze,qtundertwo,2,[Mellow] A tiny trip. Under two minutes.
 Haze,qtundertwo,3,"[Playful] Under two minutes, space cadet. Hold on."
 Haze,qtundertwo,4,"[Giggly] Less than two minutes. Hehe, zoom."
+Haze,qtabouttwo,1,"[Dreamy] About two minutes, babe."
+Haze,qtabouttwo,2,[Mellow] Two minutes or so. Watch the swirls.
+Haze,qtabouttwo,3,"[Soft] About two minutes, friend. Deep breath."
 Haze,qtunderthree,1,"[Dreamy] Less than three minutes, babe."
 Haze,qtunderthree,2,[Mellow] Under three minutes. Look at the pretty lights.
 Haze,qtunderthree,3,"[Soft] We're there in under three, friend."
 Haze,qtunderthree,4,[Relaxed] Less than three minutes. Just enough to daydream.
+Haze,qtaboutthree,1,"[Dreamy] About three minutes, babe. Pretty, huh?"
+Haze,qtaboutthree,2,[Mellow] Three minutes or so. Count the sparkles.
+Haze,qtaboutthree,3,"[Playful] About three minutes, space cadet. Hum me something."
 Haze,qtunderfour,1,"[Dreamy] Less than four minutes, babe."
 Haze,qtunderfour,2,"[Mellow] Under four minutes. Get cozy, friend."
 Haze,qtunderfour,3,"[Playful] Under four minutes, space cadet. Wanna play a game?"
 Haze,qtunderfour,4,[Relaxed] Less than four minutes. I'll put on a song in my head.
+Haze,qtaboutfour,1,"[Dreamy] About four minutes, babe. Get comfy."
+Haze,qtaboutfour,2,"[Soft] Four minutes or so, friend. I like this part."
+Haze,qtaboutfour,3,"[Giggly] About four minutes. Hehe, it tickles."
 Haze,qtunderfive,1,"[Dreamy] Less than five minutes, babe."
 Haze,qtunderfive,2,"[Mellow] Under five minutes. Snuggle in, friend."
 Haze,qtunderfive,3,"[Playful] Under five minutes, space cadet. Count with me."
+Haze,qtaboutfive,1,"[Dreamy] About five minutes, babe. Mmm."
+Haze,qtaboutfive,2,[Mellow] Five minutes or so. Let's just glow.
+Haze,qtaboutfive,3,"[Soft] About five minutes, friend. Cozy time."
 Haze,qtundersix,1,"[Dreamy] Less than six minutes, babe. Mmm, a long one."
 Haze,qtundersix,2,[Sleepy] Under six minutes. Nap time.
 Haze,qtundersix,3,"[Mellow] We're there in under six, friend."
@@ -810,6 +845,11 @@ Haze,helmetoff,2,"[Playful] Helmet, space cadet. You forgot it."
 Haze,helmetoff,3,"[Warm] Um, friend? No helmet."
 Haze,helmetoff,4,"[Dreamy] Your hair looks great. Helmet's off, though."
 Haze,helmetoff,5,"[Mellow] You're not wearing your helmet, babe."
+Haze,helmetboard,1,"[Soft] You haven't put your helmet on yet, babe."
+Haze,helmetboard,2,"[Playful] Flying without your helmet, space cadet?"
+Haze,helmetboard,3,"[Warm] Helmet first, friend. Then the stars."
+Haze,helmetboard,4,"[Dreamy] Your helmet's still off. Space is, like, really airless."
+Haze,helmetboard,5,"[Mellow] Put your helmet on for me, babe?"
 Haze,helmetair,1,"[Worried, clear] Babe, there's no air here. Helmet."
 Haze,helmetair,2,"[Alert] You can't breathe this. Helmet on, friend."
 Haze,helmetair,3,"[Urgent, soft] Helmet's off and there's no air. Please."
@@ -958,21 +998,36 @@ Jeeves,respawn,3,"[Dry] That was inelegant, sir."
 Jeeves,respawn,4,"[Calm] Do take a moment, sir. Death is tiring."
 Jeeves,respawn,5,[Dry wit] I'd cancelled your appointments. I'll restore them.
 Jeeves,respawn,6,"[Refined] A fresh body, sir. Freshly pressed."
+Jeeves,qtaboutone,1,"[Polished] About a minute, sir."
+Jeeves,qtaboutone,2,[Calm] We'll arrive in about a minute.
+Jeeves,qtaboutone,3,"[Dry] About a minute, sir. Do keep your coat on."
 Jeeves,qtundertwo,1,"[Polished] Under two minutes, sir."
 Jeeves,qtundertwo,2,[Dry] Less than two minutes. Hardly worth sitting down.
 Jeeves,qtundertwo,3,[Calm] We'll arrive in under two minutes.
 Jeeves,qtundertwo,4,"[Courteous] A brief journey, sir. Under two minutes."
+Jeeves,qtabouttwo,1,"[Polished] About two minutes, sir."
+Jeeves,qtabouttwo,2,[Calm] We'll arrive in about two minutes.
+Jeeves,qtabouttwo,3,"[Dry] About two minutes. Scarcely time to be bored, sir."
 Jeeves,qtunderthree,1,"[Polished] Under three minutes, sir."
 Jeeves,qtunderthree,2,[Dry] Less than three minutes. Time to straighten one's collar.
 Jeeves,qtunderthree,3,[Calm] We'll arrive in under three minutes.
 Jeeves,qtunderthree,4,"[Courteous] Less than three minutes, sir. Do relax."
+Jeeves,qtaboutthree,1,"[Polished] About three minutes, sir."
+Jeeves,qtaboutthree,2,"[Courteous] Three minutes or so, sir. All is well."
+Jeeves,qtaboutthree,3,"[Dry] About three minutes. A soft-boiled egg, precisely."
 Jeeves,qtunderfour,1,"[Polished] Under four minutes, sir."
 Jeeves,qtunderfour,2,[Dry] Less than four minutes. The perfect steep for tea.
 Jeeves,qtunderfour,3,[Calm] We'll arrive in under four minutes.
 Jeeves,qtunderfour,4,"[Courteous] Less than four minutes, sir. I shall mind the drive."
+Jeeves,qtaboutfour,1,"[Polished] About four minutes, sir."
+Jeeves,qtaboutfour,2,[Calm] We'll arrive in about four minutes.
+Jeeves,qtaboutfour,3,[Dry] About four minutes. I shall polish something.
 Jeeves,qtunderfive,1,"[Polished] Under five minutes, sir."
 Jeeves,qtunderfive,2,[Calm] We'll arrive in under five minutes.
 Jeeves,qtunderfive,3,[Dry] Less than five minutes. Time for half a crossword.
+Jeeves,qtaboutfive,1,"[Polished] About five minutes, sir."
+Jeeves,qtaboutfive,2,"[Courteous] Five minutes or so, sir. Do make yourself at ease."
+Jeeves,qtaboutfive,3,"[Dry] About five minutes. Shall we discuss the weather, sir?"
 Jeeves,qtundersix,1,"[Polished] Under six minutes, sir."
 Jeeves,qtundersix,2,[Dry] Less than six minutes. I do hope you brought a book.
 Jeeves,qtundersix,3,[Calm] We'll arrive in under six minutes.
@@ -1237,6 +1292,11 @@ Jeeves,helmetoff,2,"[Dry] Without the helmet, sir? How bold."
 Jeeves,helmetoff,3,"[Polished] You've left your helmet off, sir."
 Jeeves,helmetoff,4,"[Understated] A small matter, sir. Your helmet."
 Jeeves,helmetoff,5,"[Calm] Sir, you aren't wearing your helmet."
+Jeeves,helmetboard,1,"[Courteous] I notice you haven't put your helmet on yet, sir."
+Jeeves,helmetboard,2,"[Dry] Flying without your helmet, are we, sir?"
+Jeeves,helmetboard,3,"[Polite] Your helmet, sir, before we depart."
+Jeeves,helmetboard,4,"[Dry] Might I suggest the helmet, sir? Space is so very airless."
+Jeeves,helmetboard,5,"[Courteous] We're ready when your helmet is on, sir."
 Jeeves,helmetair,1,"[Urgent, composed] There's no air here, sir. Your helmet."
 Jeeves,helmetair,2,"[Alert] You can't breathe this, sir. Helmet on."
 Jeeves,helmetair,3,"[Urgent, composed] Helmet, sir. The air here won't do."
@@ -1384,21 +1444,36 @@ Officer,respawn,3,"[Composed] You died, Captain. Take a moment."
 Officer,respawn,4,[Crisp] Casualty report withdrawn.
 Officer,respawn,5,"[Dry] I'd started the paperwork, Captain."
 Officer,respawn,6,"[Firm] Back on your feet, Captain."
+Officer,qtaboutone,1,[Crisp] Arrival in about one minute.
+Officer,qtaboutone,2,"[Professional] About one minute, Captain."
+Officer,qtaboutone,3,[Calm] About a minute to destination.
 Officer,qtundertwo,1,[Crisp] Arrival in under two minutes.
 Officer,qtundertwo,2,"[Professional] Under two minutes, Captain."
 Officer,qtundertwo,3,[Brisk] Short transit. Under two minutes.
 Officer,qtundertwo,4,[Calm] Less than two minutes to destination.
+Officer,qtabouttwo,1,[Crisp] Arrival in about two minutes.
+Officer,qtabouttwo,2,"[Professional] About two minutes, Captain."
+Officer,qtabouttwo,3,"[Brisk] Transit time, about two minutes."
 Officer,qtunderthree,1,[Crisp] Arrival in under three minutes.
 Officer,qtunderthree,2,"[Professional] Under three minutes, Captain."
 Officer,qtunderthree,3,"[Brisk] Transit time, under three minutes."
 Officer,qtunderthree,4,[Calm] Less than three minutes. Course is steady.
+Officer,qtaboutthree,1,[Crisp] Arrival in about three minutes.
+Officer,qtaboutthree,2,"[Professional] About three minutes, Captain."
+Officer,qtaboutthree,3,[Calm] About three minutes. All stations steady.
 Officer,qtunderfour,1,[Crisp] Arrival in under four minutes.
 Officer,qtunderfour,2,"[Professional] Under four minutes, Captain."
 Officer,qtunderfour,3,"[Brisk] Transit time, under four minutes."
 Officer,qtunderfour,4,[Calm] Less than four minutes. All stations at ease.
+Officer,qtaboutfour,1,[Crisp] Arrival in about four minutes.
+Officer,qtaboutfour,2,"[Professional] About four minutes, Captain."
+Officer,qtaboutfour,3,"[Brisk] Transit time, about four minutes."
 Officer,qtunderfive,1,[Crisp] Arrival in under five minutes.
 Officer,qtunderfive,2,"[Professional] Under five minutes, Captain."
 Officer,qtunderfive,3,[Calm] Less than five minutes. Course is good.
+Officer,qtaboutfive,1,[Crisp] Arrival in about five minutes.
+Officer,qtaboutfive,2,"[Professional] About five minutes, Captain."
+Officer,qtaboutfive,3,[Calm] About five minutes. The ship is in good order.
 Officer,qtundersix,1,[Crisp] Arrival in under six minutes.
 Officer,qtundersix,2,"[Professional] Under six minutes, Captain."
 Officer,qtundersix,3,[Brisk] Long transit. Under six minutes.
@@ -1663,6 +1738,11 @@ Officer,helmetoff,2,"[Professional] Helmet's off, Captain."
 Officer,helmetoff,3,[Crisp] You're not wearing your helmet.
 Officer,helmetoff,4,[Composed] Helmet check. Yours is off.
 Officer,helmetoff,5,"[Efficient] No helmet on, Captain."
+Officer,helmetboard,1,"[Professional] Helmet on before departure, Captain."
+Officer,helmetboard,2,"[Firm] Captain, you're not wearing your helmet."
+Officer,helmetboard,3,[Professional] Preflight check. Your helmet is off.
+Officer,helmetboard,4,"[Calm] Recommend you put on your helmet, Captain."
+Officer,helmetboard,5,"[Firm] Your helmet, Captain. Then we launch."
 Officer,helmetair,1,"[Urgent, controlled] No breathable air. Helmet on."
 Officer,helmetair,2,"[Firm] Captain, you can't breathe here. Helmet."
 Officer,helmetair,3,"[Urgent, controlled] Helmet off, no air. Seal up."
@@ -1814,21 +1894,36 @@ Vanguard,respawn,3,[Stern] You died. Learn from it.
 Vanguard,respawn,4,"[Low, firm] On your feet, warrior."
 Vanguard,respawn,5,[Proud] You died well. Now live better.
 Vanguard,respawn,6,[Low growl] Someone owes us for that.
+Vanguard,qtaboutone,1,[Deep] About a minute. Be ready.
+Vanguard,qtaboutone,2,"[Low, firm] We arrive in about a minute."
+Vanguard,qtaboutone,3,[Stern] About a minute. Keep your guard up.
 Vanguard,qtundertwo,1,[Deep] Less than two minutes. Ready yourself.
 Vanguard,qtundertwo,2,[Commanding] We strike in under two minutes.
 Vanguard,qtundertwo,3,"[Low, firm] Under two minutes to our destination."
 Vanguard,qtundertwo,4,[Stern] Less than two minutes. Stay sharp.
+Vanguard,qtabouttwo,1,[Deep] About two minutes. Steel yourself.
+Vanguard,qtabouttwo,2,"[Low, firm] We arrive in about two minutes."
+Vanguard,qtabouttwo,3,[Commanding] About two minutes. Weapons close at hand.
 Vanguard,qtunderthree,1,[Deep] Less than three minutes. Sharpen your mind.
 Vanguard,qtunderthree,2,[Commanding] Under three minutes. Check your weapons.
 Vanguard,qtunderthree,3,"[Low, firm] We arrive in under three minutes."
 Vanguard,qtunderthree,4,[Stern] Less than three minutes. Hold steady.
+Vanguard,qtaboutthree,1,[Deep] About three minutes. The path is clear.
+Vanguard,qtaboutthree,2,"[Low, firm] We arrive in about three minutes."
+Vanguard,qtaboutthree,3,[Stern] About three minutes. Stay focused.
 Vanguard,qtunderfour,1,[Deep] Less than four minutes. The march is short.
 Vanguard,qtunderfour,2,[Commanding] Under four minutes. Prepare.
 Vanguard,qtunderfour,3,"[Low, firm] We arrive in under four minutes."
 Vanguard,qtunderfour,4,[Grim] Less than four minutes of peace. Use them.
+Vanguard,qtaboutfour,1,"[Deep] About four minutes. Patience, warrior."
+Vanguard,qtaboutfour,2,"[Low, firm] We arrive in about four minutes."
+Vanguard,qtaboutfour,3,[Grim] About four minutes. The void is quiet.
 Vanguard,qtunderfive,1,[Deep] Less than five minutes. Be ready.
 Vanguard,qtunderfive,2,"[Low, firm] We arrive in under five minutes."
 Vanguard,qtunderfive,3,[Commanding] Under five minutes. Steel yourself.
+Vanguard,qtaboutfive,1,[Deep] About five minutes. Save your strength.
+Vanguard,qtaboutfive,2,"[Low, firm] We arrive in about five minutes."
+Vanguard,qtaboutfive,3,[Commanding] About five minutes. See to your gear.
 Vanguard,qtundersix,1,[Deep] Less than six minutes. A long march.
 Vanguard,qtundersix,2,[Commanding] Under six minutes. Rest while you can.
 Vanguard,qtundersix,3,"[Low, firm] We arrive in under six minutes."
@@ -2093,6 +2188,11 @@ Vanguard,helmetoff,2,[Stern] You walk without your helmet.
 Vanguard,helmetoff,3,"[Low, firm] Your head is bare. Take your helmet."
 Vanguard,helmetoff,4,"[Commanding] Helmet, warrior."
 Vanguard,helmetoff,5,[Grim] No helmet. Bold. Or foolish.
+Vanguard,helmetboard,1,[Stern] Put on your helmet. Then we fly.
+Vanguard,helmetboard,2,"[Low, firm] You would face the void without a helmet?"
+Vanguard,helmetboard,3,[Stern] No warrior launches without a helmet.
+Vanguard,helmetboard,4,"[Low] Your helmet, warrior. The void shows no mercy."
+Vanguard,helmetboard,5,[Grave] Your helmet is off. We are not ready.
 Vanguard,helmetair,1,[Commanding] There is no air here. Helmet.
 Vanguard,helmetair,2,"[Deep, urgent] You cannot breathe here. Seal your helmet."
 Vanguard,helmetair,3,[Stern] This air will kill you. Helmet.
@@ -2250,21 +2350,36 @@ Joe,respawn,3,"[Flat] Well, that didn't work."
 Joe,respawn,4,[Neutral] You died. Happens. Take a second.
 Joe,respawn,5,[Casual] New body. Same job.
 Joe,respawn,6,[Flat] Let's not do that again.
+Joe,qtaboutone,1,[Matter-of-fact] About a minute.
+Joe,qtaboutone,2,[Casual] We'll be there in about a minute.
+Joe,qtaboutone,3,[Flat] About a minute. Real quick one.
 Joe,qtundertwo,1,[Matter-of-fact] Less than two minutes. Short one.
 Joe,qtundertwo,2,[Casual] We'll be there in under two minutes.
 Joe,qtundertwo,3,[Neutral] Under two minutes to go.
 Joe,qtundertwo,4,[Flat] Less than two minutes. Don't get comfortable.
+Joe,qtabouttwo,1,[Matter-of-fact] About two minutes.
+Joe,qtabouttwo,2,[Casual] We'll be there in about two minutes.
+Joe,qtabouttwo,3,[Flat] About two minutes. Won't take long.
 Joe,qtunderthree,1,[Matter-of-fact] Less than three minutes.
 Joe,qtunderthree,2,[Casual] We'll be there in under three minutes.
 Joe,qtunderthree,3,[Neutral] Under three minutes. Not bad.
 Joe,qtunderthree,4,[Flat] Less than three minutes. Stretch or something.
+Joe,qtaboutthree,1,[Matter-of-fact] About three minutes.
+Joe,qtaboutthree,2,[Casual] Three minutes or so. Easy trip.
+Joe,qtaboutthree,3,[Neutral] We'll be there in about three minutes.
 Joe,qtunderfour,1,[Matter-of-fact] Less than four minutes.
 Joe,qtunderfour,2,[Casual] We'll be there in under four minutes.
 Joe,qtunderfour,3,[Neutral] Under four minutes to go.
 Joe,qtunderfour,4,[Flat] Less than four minutes. Check your messages.
+Joe,qtaboutfour,1,[Matter-of-fact] About four minutes.
+Joe,qtaboutfour,2,[Casual] We'll be there in about four minutes.
+Joe,qtaboutfour,3,[Flat] About four minutes. Good time for a coffee.
 Joe,qtunderfive,1,[Matter-of-fact] Less than five minutes.
 Joe,qtunderfive,2,[Casual] We'll be there in under five minutes.
 Joe,qtunderfive,3,[Flat] Under five minutes. Sit tight.
+Joe,qtaboutfive,1,[Matter-of-fact] About five minutes.
+Joe,qtaboutfive,2,[Casual] Five minutes or so. Sit back.
+Joe,qtaboutfive,3,[Neutral] We'll be there in about five minutes.
 Joe,qtundersix,1,[Matter-of-fact] Less than six minutes.
 Joe,qtundersix,2,[Casual] Under six minutes. Go grab a snack.
 Joe,qtundersix,3,[Neutral] We'll be there in under six minutes.
@@ -2529,6 +2644,11 @@ Joe,helmetoff,2,"[Casual] Hey, you forgot your helmet."
 Joe,helmetoff,3,[Flat] Helmet's off. Just so you know.
 Joe,helmetoff,4,[Neutral] You're not wearing your helmet.
 Joe,helmetoff,5,"[Casual] No helmet on, by the way."
+Joe,helmetboard,1,[Casual] You don't have your helmet on yet.
+Joe,helmetboard,2,"[Flat] Helmet, before we go."
+Joe,helmetboard,3,[Casual] Flying without a helmet today?
+Joe,helmetboard,4,[Matter-of-fact] Might want your helmet on first.
+Joe,helmetboard,5,[Flat] Ship's ready. Your helmet's still off.
 Joe,helmetair,1,[Firm] There's no air here. Helmet on.
 Joe,helmetair,2,"[Urgent, controlled] You can't breathe here. Helmet."
 Joe,helmetair,3,[Firm] Helmet's off and there's no air.
@@ -2682,21 +2802,36 @@ Duchess,respawn,3,"[Dry] Well, that was dramatic, dear."
 Duchess,respawn,4,"[Amused] A new body. It suits you, darling."
 Duchess,respawn,5,"[Brisk] Up you get, love. No harm done."
 Duchess,respawn,6,[Dry wit] Do warn me next time. I'd have worn black.
+Duchess,qtaboutone,1,"[Bright, posh] About a minute, darling."
+Duchess,qtaboutone,2,"[Warm] A minute or so, love. Nearly nothing."
+Duchess,qtaboutone,3,[Amused] About a minute. Don't even sit down.
 Duchess,qtundertwo,1,"[Bright, posh] Under two minutes, darling."
 Duchess,qtundertwo,2,[Brisk] A little hop. Less than two minutes.
 Duchess,qtundertwo,3,"[Warm] We'll be there in under two, love."
 Duchess,qtundertwo,4,[Amused] Less than two minutes. Don't unpack.
+Duchess,qtabouttwo,1,"[Bright, posh] About two minutes, darling."
+Duchess,qtabouttwo,2,"[Warm] Two minutes or so, love."
+Duchess,qtabouttwo,3,"[Polished] We arrive in about two minutes, dear."
 Duchess,qtunderthree,1,"[Bright, posh] Under three minutes, darling."
 Duchess,qtunderthree,2,"[Warm] We'll be there in under three, love."
 Duchess,qtunderthree,3,[Amused] Less than three minutes. Time to fix your hair.
 Duchess,qtunderthree,4,"[Polished] Less than three minutes, dear. All very smooth."
+Duchess,qtaboutthree,1,"[Bright, posh] About three minutes, darling."
+Duchess,qtaboutthree,2,"[Warm] Three minutes or so, love. Quite painless."
+Duchess,qtaboutthree,3,[Dry] About three minutes. I've had longer introductions.
 Duchess,qtunderfour,1,"[Bright, posh] Under four minutes, darling."
 Duchess,qtunderfour,2,"[Warm] We'll be there in under four, love."
 Duchess,qtunderfour,3,[Amused] Less than four minutes. Just long enough for gossip.
 Duchess,qtunderfour,4,"[Polished] Less than four minutes, dear. Do sit back."
+Duchess,qtaboutfour,1,"[Bright, posh] About four minutes, darling."
+Duchess,qtaboutfour,2,"[Polished] We arrive in about four minutes, dear."
+Duchess,qtaboutfour,3,[Amused] About four minutes. Just enough for some gossip.
 Duchess,qtunderfive,1,"[Bright, posh] Under five minutes, darling."
 Duchess,qtunderfive,2,"[Warm] We'll be there in under five, love."
 Duchess,qtunderfive,3,[Amused] Less than five minutes. Behave yourself.
+Duchess,qtaboutfive,1,"[Bright, posh] About five minutes, darling."
+Duchess,qtaboutfive,2,"[Warm] Five minutes or so, love. Do relax."
+Duchess,qtaboutfive,3,[Dry] About five minutes. Try to look fascinated.
 Duchess,qtundersix,1,"[Bright, posh] Under six minutes, darling."
 Duchess,qtundersix,2,"[Warm] We'll be there in under six, love."
 Duchess,qtundersix,3,[Amused] Less than six minutes. I'll pour.
@@ -2961,6 +3096,11 @@ Duchess,helmetoff,2,"[Warm] You've forgotten your helmet, love."
 Duchess,helmetoff,3,"[Brisk] Helmet, dear. It isn't on."
 Duchess,helmetoff,4,[Amused] Lovely hair. Where's the helmet?
 Duchess,helmetoff,5,"[Polished] You're not wearing your helmet, darling."
+Duchess,helmetboard,1,"[Warm] You haven't put your helmet on yet, darling."
+Duchess,helmetboard,2,"[Dry] Flying without your helmet, are we, love?"
+Duchess,helmetboard,3,"[Bright] Helmet first, dear. Then we'll be off."
+Duchess,helmetboard,4,"[Dry] Do wear the helmet, darling. Space is murder on the skin."
+Duchess,helmetboard,5,"[Warm] Pop your helmet on before we go, love."
 Duchess,helmetair,1,"[Urgent, clipped] There's no air here, darling. Helmet."
 Duchess,helmetair,2,"[Alert, clipped] You can't breathe that, love. Helmet on."
 Duchess,helmetair,3,"[Urgent, clipped] Helmet, dear. There's no air."
@@ -3108,70 +3248,85 @@ Tactical,respawn,3,[Terse] Took a dirt nap. You're good.
 Tactical,respawn,4,"[Tactical] Man down, now man up. Move."
 Tactical,respawn,5,[Flat] New body. Same mission.
 Tactical,respawn,6,[Clipped] Shake it off. Back in the fight.
-Tactical,qtundertwo,1,[Clipped] Under two mikes.
+Tactical,qtaboutone,1,[Stern] About one minute. Be ready.
+Tactical,qtaboutone,2,[Firm] We arrive in about one minute.
+Tactical,qtaboutone,3,[Grave] About one minute. Stay alert.
+Tactical,qtundertwo,1,[Firm] We arrive in under two minutes.
 Tactical,qtundertwo,2,[Tactical] E.T.A. under two minutes.
 Tactical,qtundertwo,3,[Terse] Short hop. Under two.
 Tactical,qtundertwo,4,[Flat] Less than two minutes out.
-Tactical,qtunderthree,1,[Clipped] Under three mikes.
+Tactical,qtabouttwo,1,[Stern] About two minutes. Prepare yourself.
+Tactical,qtabouttwo,2,[Firm] We arrive in about two minutes.
+Tactical,qtabouttwo,3,[Grave] About two minutes. Do not relax yet.
+Tactical,qtunderthree,1,[Firm] We arrive in under three minutes.
 Tactical,qtunderthree,2,[Tactical] E.T.A. under three minutes.
 Tactical,qtunderthree,3,[Terse] Less than three. Check gear.
 Tactical,qtunderthree,4,[Flat] Less than three minutes out.
-Tactical,qtunderfour,1,[Clipped] Under four mikes.
+Tactical,qtaboutthree,1,[Stern] About three minutes. Remain at your post.
+Tactical,qtaboutthree,2,[Firm] We arrive in about three minutes.
+Tactical,qtaboutthree,3,[Grave] About three minutes. I see no threats.
+Tactical,qtunderfour,1,[Firm] We arrive in under four minutes.
 Tactical,qtunderfour,2,[Tactical] E.T.A. under four minutes.
 Tactical,qtunderfour,3,[Terse] Less than four. Load up.
 Tactical,qtunderfour,4,[Flat] Less than four minutes out.
-Tactical,qtunderfive,1,[Clipped] Under five mikes.
+Tactical,qtaboutfour,1,[Stern] About four minutes. Check your weapons.
+Tactical,qtaboutfour,2,[Firm] We arrive in about four minutes.
+Tactical,qtaboutfour,3,[Grave] About four minutes. Patience.
+Tactical,qtunderfive,1,[Firm] We arrive in under five minutes.
 Tactical,qtunderfive,2,[Tactical] E.T.A. under five minutes.
 Tactical,qtunderfive,3,[Terse] Less than five. Stay ready.
-Tactical,qtundersix,1,[Clipped] Under six mikes.
+Tactical,qtaboutfive,1,[Stern] About five minutes. Use them well.
+Tactical,qtaboutfive,2,[Firm] We arrive in about five minutes.
+Tactical,qtaboutfive,3,[Grave] About five minutes. I will keep watch.
+Tactical,qtundersix,1,[Firm] We arrive in under six minutes.
 Tactical,qtundersix,2,[Tactical] E.T.A. under six minutes.
 Tactical,qtundersix,3,[Terse] Long haul. Under six.
 Tactical,qtundersix,4,[Flat] Less than six. Rack out if you can.
-Tactical,qtaboutsix,1,[Clipped] About six mikes.
+Tactical,qtaboutsix,1,[Firm] We arrive in about six minutes.
 Tactical,qtaboutsix,2,[Tactical] E.T.A. about six minutes.
 Tactical,qtaboutsix,3,[Terse] About six minutes. Check your kit.
-Tactical,qtaboutseven,1,[Clipped] About seven mikes.
+Tactical,qtaboutseven,1,[Firm] We arrive in about seven minutes.
 Tactical,qtaboutseven,2,[Tactical] E.T.A. about seven minutes.
 Tactical,qtaboutseven,3,[Flat] About seven minutes out.
-Tactical,qtabouteight,1,[Clipped] About eight mikes.
+Tactical,qtabouteight,1,[Firm] We arrive in about eight minutes.
 Tactical,qtabouteight,2,[Tactical] E.T.A. about eight minutes.
 Tactical,qtabouteight,3,[Terse] About eight minutes. Hydrate.
-Tactical,qtaboutnine,1,[Clipped] About nine mikes.
+Tactical,qtaboutnine,1,[Firm] We arrive in about nine minutes.
 Tactical,qtaboutnine,2,[Tactical] E.T.A. about nine minutes.
 Tactical,qtaboutnine,3,[Flat] About nine minutes out.
-Tactical,qtaboutten,1,[Clipped] About ten mikes.
+Tactical,qtaboutten,1,[Firm] We arrive in about ten minutes.
 Tactical,qtaboutten,2,[Tactical] E.T.A. about ten minutes.
 Tactical,qtaboutten,3,[Terse] About ten minutes. Clean your weapon.
-Tactical,qtabouteleven,1,[Clipped] About eleven mikes.
+Tactical,qtabouteleven,1,[Firm] We arrive in about eleven minutes.
 Tactical,qtabouteleven,2,[Tactical] E.T.A. about eleven minutes.
 Tactical,qtabouteleven,3,[Flat] About eleven minutes out.
-Tactical,qtabouttwelve,1,[Clipped] About twelve mikes.
+Tactical,qtabouttwelve,1,[Firm] We arrive in about twelve minutes.
 Tactical,qtabouttwelve,2,[Tactical] E.T.A. about twelve minutes.
 Tactical,qtabouttwelve,3,[Terse] About twelve minutes. Eat something.
-Tactical,qtaboutthirteen,1,[Clipped] About thirteen mikes.
+Tactical,qtaboutthirteen,1,[Firm] We arrive in about thirteen minutes.
 Tactical,qtaboutthirteen,2,[Tactical] E.T.A. about thirteen minutes.
 Tactical,qtaboutthirteen,3,[Flat] About thirteen minutes out.
-Tactical,qtaboutfourteen,1,[Clipped] About fourteen mikes.
+Tactical,qtaboutfourteen,1,[Firm] We arrive in about fourteen minutes.
 Tactical,qtaboutfourteen,2,[Tactical] E.T.A. about fourteen minutes.
 Tactical,qtaboutfourteen,3,[Terse] About fourteen minutes. Get some rack time.
-Tactical,qtaboutfifteen,1,[Clipped] About fifteen mikes.
+Tactical,qtaboutfifteen,1,[Firm] We arrive in about fifteen minutes.
 Tactical,qtaboutfifteen,2,[Tactical] E.T.A. about fifteen minutes.
 Tactical,qtaboutfifteen,3,[Flat] About fifteen minutes out. Long haul.
-Tactical,qtfive,1,[Clipped] Five mikes.
+Tactical,qtfive,1,[Firm] Five minutes remain.
 Tactical,qtfive,2,[Tactical] E.T.A. five minutes.
 Tactical,qtfive,3,[Terse] Five minutes out.
 Tactical,qtfive,4,[Flat] Five minutes. On course.
-Tactical,qtfive,5,[Clipped] Five mikes. Stay frosty.
-Tactical,qtthree,1,[Clipped] Three mikes.
+Tactical,qtfive,5,[Stern] Five minutes. Stay sharp.
+Tactical,qtthree,1,[Firm] Three minutes remain.
 Tactical,qtthree,2,[Tactical] E.T.A. three minutes.
 Tactical,qtthree,3,[Terse] Three minutes out.
 Tactical,qtthree,4,[Flat] Three minutes. No contacts.
-Tactical,qtthree,5,[Clipped] Three mikes. Gear check.
-Tactical,qtone,1,[Clipped] One mike.
+Tactical,qtthree,5,[Stern] Three minutes. Check your gear.
+Tactical,qtone,1,[Firm] One minute remains.
 Tactical,qtone,2,[Tactical] E.T.A. one minute.
 Tactical,qtone,3,[Terse] One minute out.
 Tactical,qtone,4,[Flat] One minute. Look alive.
-Tactical,qtone,5,[Clipped] One mike. Weapons ready.
+Tactical,qtone,5,[Stern] One minute. Weapons ready.
 Tactical,arrived,1,[Clipped] On station.
 Tactical,arrived,2,[Tactical] Objective reached.
 Tactical,arrived,3,[Terse] We're here.
@@ -3324,9 +3479,9 @@ Tactical,armisticeout,2,[Terse] Out of the armistice zone. Eyes up.
 Tactical,armisticeout,3,[Tactical] Armistice is over. Check your sectors.
 Tactical,objectivedone,1,[Clipped] Objective complete.
 Tactical,objectivedone,2,[Flat] One down. Next.
-Tactical,contractten,1,[Clipped] Ten mikes on the contract.
+Tactical,contractten,1,[Firm] Ten minutes left on the contract.
 Tactical,contractten,2,[Terse] Contract ends in ten minutes.
-Tactical,contracttwo,1,[Sharp] Two mikes on the contract.
+Tactical,contracttwo,1,[Stern] Two minutes left on the contract.
 Tactical,contracttwo,2,[Terse] Contract ends in two minutes. Move.
 Tactical,fuellow,1,[Clipped] Hydrogen below twenty-five percent.
 Tactical,fuellow,2,[Tactical] Joker fuel. Hydrogen's low.
@@ -3389,6 +3544,11 @@ Tactical,helmetoff,2,[Terse] Be advised. No helmet.
 Tactical,helmetoff,3,[Tactical] Gear check. Helmet's off.
 Tactical,helmetoff,4,[Flat] You're not wearing a helmet.
 Tactical,helmetoff,5,[Clipped] Check headgear. Helmet's off.
+Tactical,helmetboard,1,"[Flat, clear] Preflight. Helmet's off."
+Tactical,helmetboard,2,[Clipped] Helmet on before launch.
+Tactical,helmetboard,3,[Flat] Be advised. You have no helmet on.
+Tactical,helmetboard,4,"[Clipped] Secure your helmet, then launch."
+Tactical,helmetboard,5,[Flat] Not flight ready. Helmet's off.
 Tactical,helmetair,1,"[Urgent, terse] No air. Helmet on."
 Tactical,helmetair,2,"[Sharp] Air's bad. Helmet, now."
 Tactical,helmetair,3,"[Urgent, terse] Not breathable. Helmet on."
@@ -3486,21 +3646,36 @@ Burnout,respawn,3,"[Drowsy] You died. That's a bummer, dude."
 Burnout,respawn,4,"[Relaxed] Okay… new body. Weird, right?"
 Burnout,respawn,5,"[Gentle] Take it slow, man. You were dead."
 Burnout,respawn,6,"[Hazy] What was it like, dude? Actually… don't tell me."
+Burnout,qtaboutone,1,"[Relaxed] About a minute, man."
+Burnout,qtaboutone,2,"[Hazy] A minute or so. Whoa, that's quick."
+Burnout,qtaboutone,3,"[Mellow] About a minute, dude. Don't even blink."
 Burnout,qtundertwo,1,"[Relaxed] Less than two minutes, man."
 Burnout,qtundertwo,2,"[Hazy] Under two minutes. That's, like… nothing."
 Burnout,qtundertwo,3,"[Mellow] Less than two minutes, dude. Blink a lot."
 Burnout,qtundertwo,4,[Drowsy] We're there in under two… I think.
+Burnout,qtabouttwo,1,"[Relaxed] About two minutes, man."
+Burnout,qtabouttwo,2,"[Mellow] Two minutes or so, dude. No rush."
+Burnout,qtabouttwo,3,[Drowsy] About two minutes. I'll rest one eye.
 Burnout,qtunderthree,1,"[Relaxed] Less than three minutes, man."
 Burnout,qtunderthree,2,[Hazy] Under three minutes. Whoa… look at the tunnel.
 Burnout,qtunderthree,3,"[Mellow] We're there in under three, dude."
 Burnout,qtunderthree,4,[Drowsy] Less than three minutes. Micro nap.
+Burnout,qtaboutthree,1,"[Relaxed] About three minutes, man."
+Burnout,qtaboutthree,2,"[Hazy] Three minutes or so. Time's weird, dude."
+Burnout,qtaboutthree,3,"[Mellow] About three minutes, dude. Just chill."
 Burnout,qtunderfour,1,"[Relaxed] Less than four minutes, man."
 Burnout,qtunderfour,2,[Hazy] Under four minutes. What even is a minute?
 Burnout,qtunderfour,3,"[Mellow] We're there in under four, dude. Chill."
 Burnout,qtunderfour,4,[Drowsy] Less than four minutes. Wake me up.
+Burnout,qtaboutfour,1,"[Relaxed] About four minutes, man."
+Burnout,qtaboutfour,2,"[Mellow] Four minutes or so, dude. Sink into the seat."
+Burnout,qtaboutfour,3,[Drowsy] About four minutes. Wake me up.
 Burnout,qtunderfive,1,"[Relaxed] Less than five minutes, man."
 Burnout,qtunderfive,2,"[Mellow] We're there in under five, dude."
 Burnout,qtunderfive,3,"[Hazy] Under five minutes. Or, like, a hand of minutes."
+Burnout,qtaboutfive,1,"[Relaxed] About five minutes, man."
+Burnout,qtaboutfive,2,[Hazy] Five minutes or so. Whoa. So shiny.
+Burnout,qtaboutfive,3,"[Mellow] About five minutes, dude. It's all good."
 Burnout,qtundersix,1,"[Relaxed] Less than six minutes, man."
 Burnout,qtundersix,2,[Hazy] Under six minutes. I'm gonna forget we left.
 Burnout,qtundersix,3,"[Mellow] We're there in under six, dude. Sink into it."
@@ -3765,6 +3940,11 @@ Burnout,helmetoff,2,"[Mellow] You forgot your helmet, man."
 Burnout,helmetoff,3,"[Drowsy] Uh, helmet, dude. It's not on."
 Burnout,helmetoff,4,"[Relaxed] No helmet, man. Breezy."
 Burnout,helmetoff,5,"[Hazy] Your head's just, like, out there, dude."
+Burnout,helmetboard,1,"[Mellow] Dude, you, like, need your helmet to fly."
+Burnout,helmetboard,2,"[Hazy] Flying without your helmet, man? Whoa."
+Burnout,helmetboard,3,"[Sleepy] Helmet first, dude. Then, like, space."
+Burnout,helmetboard,4,"[Mellow] Your helmet's still off, man."
+Burnout,helmetboard,5,"[Hazy] There's no air up there, dude. Grab your helmet."
 Burnout,helmetair,1,"[Alert] Dude, there's no air here. Helmet."
 Burnout,helmetair,2,"[Alarmed] Whoa. You can't breathe this, man. Helmet."
 Burnout,helmetair,3,"[Worried] Helmet's off, dude. And there's no air."

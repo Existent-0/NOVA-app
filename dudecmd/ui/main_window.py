@@ -961,9 +961,9 @@ class MainWindow(QMainWindow):
         self.log_timer.stop()
         self.log_watch = None
         channel = self.service.config.get("active_channel")
-        board, prices, scans, helmet = self._log_readers()
+        board, prices, scans, callouts = self._log_readers()
         self.service.in_armistice = False
-        if not channel or not (board or prices or scans or helmet):
+        if not channel or not (board or prices or scans or callouts):
             return
         self.game_data = game_data_for(channel)
         self.log_watch = LogWatch(
@@ -980,15 +980,16 @@ class MainWindow(QMainWindow):
 
     def _log_readers(self) -> tuple[bool, bool, bool, bool]:
         """Who wants the game log: the Contract Board, UEX Lookup (your star system),
-        Mining Signatures (armistice zones, where its search slows down), and the Helmet off
-        callout."""
+        Mining Signatures (armistice zones, where its search slows down), and the callouts
+        about your helmet and the ground (when you're given a hangar)."""
         c = self.service.config
         s = c.get("screen") or {}
+        callouts = c["feedback"].get("callouts") or {}
         return (
             bool((c.get("contracts") or {}).get("enabled", True)),
             bool((c.get("prices") or {}).get("enabled")),
             bool(s.get("enabled") and s.get("scan")),
-            bool((c["feedback"].get("callouts") or {}).get("helmet", True)),
+            any(callouts.get(k, True) for k in ("helmet", "falling", "height")),
         )
 
     def _armistice_changed(self, inside: bool) -> None:
@@ -1077,19 +1078,22 @@ class MainWindow(QMainWindow):
             now = time.monotonic()
             link = self.service.game_link
             fb = self.service.config["feedback"]
+            log = self.log_watch
+            helmet = log.helmet.worn() if log is not None else None
             found = self.callouts.update(
                 self.service.game_frame(),
                 now,
                 respawns=link.respawns if link is not None else 0,
-                helmet=self.log_watch.helmet.worn() if self.log_watch is not None else None,
+                helmet=helmet,
                 times=fb.get("callout_times"),
                 contract=link.contract if link is not None else None,
+                hangar=log is not None and log.hangar_given(),
             )
             player.docked = self.callouts.docked
             self.speaker.add(
                 found, fb.get("callouts") or {}, now, notices=fb.get("callout_notices")
             )
-            self.speaker.tick(now, listening=self.service.state == LISTENING)
+            self.speaker.tick(now, listening=self.service.state == LISTENING, helmet=helmet)
         except Exception:  # a report that reads oddly never takes the app down
             logging.getLogger(__name__).exception("Callouts")
             player.docked = False

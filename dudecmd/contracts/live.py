@@ -59,6 +59,9 @@ def game_data_for(channel: str | Path | None, cache_root: Path | None = None) ->
         return GameData.empty()
 
 
+HANGAR_GIVEN_S = 180.0  # time enough to fly in
+
+
 class LogWatch:
     def __init__(
         self,
@@ -80,6 +83,7 @@ class LogWatch:
         self.on_armistice = on_armistice
         self.on_read = on_read  # a contract just got its cargo and SCU from a mobiGlas page
         self.helmet = Helmet()
+        self.hangar_at: datetime | None = None  # the last hangar you were given, in log time
         self.system = ""  # the star system of the last place the log named
         self.store = store
         self.game = game
@@ -102,9 +106,18 @@ class LogWatch:
     def _new_session(self) -> None:
         self.parser.reset()
         self.helmet.reset()
+        self.hangar_at = None
         self.tracker = ContractTracker()
         self._start_session()
         self._set_armistice(False)
+
+    def hangar_given(self, now: datetime | None = None) -> bool:
+        """Landing services gave you a hangar in the last few minutes. By the log's own clock:
+        opening NOVA reads back through the whole session."""
+        if self.hangar_at is None:
+            return False
+        since = ((now or datetime.now(UTC)) - self.hangar_at).total_seconds()
+        return -5 <= since < HANGAR_GIVEN_S
 
     def _set_armistice(self, inside: bool) -> None:
         if inside != self.armistice:
@@ -241,6 +254,9 @@ class LogWatch:
                 self.login_at, self.login_seen = event.time, time.monotonic()
             if event.kind == "armistice":
                 self._set_armistice(event.fields.get("armistice") == "Entering")
+                continue
+            if event.kind == "hangar":
+                self.hangar_at = event.time
                 continue
             if event.kind == "location":
                 system = system_of(event.fields.get("location", ""))

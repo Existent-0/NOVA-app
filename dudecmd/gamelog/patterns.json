@@ -52,6 +52,11 @@
       "name": "armistice",
       "why": "Entering or leaving an armistice zone (stations, cities, landing zones). Nothing can be mined there, so the mining scan search slows down. The game doesn't always say so for the zone you spawn in.",
       "regex": "Added notification \"(?P<armistice>Entering|Leaving) Armistice Zone"
+    },
+    {
+      "name": "hangar",
+      "why": "Landing services gave you a hangar: the ground callouts hold back while you fly in. Other log tools look for this line; it isn't checked against our own logs yet.",
+      "regex": "Added notification \"Hangar Request Completed"
     }
   ]
 }

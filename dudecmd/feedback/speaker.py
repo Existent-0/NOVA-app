@@ -21,6 +21,7 @@ LATE_CLIP_S = {"targeted": 3.0, "missilelock": 2.0, "sinking": 3.0, "pullup": 1.
 HEIGHTS = ("heightkilometer", "heightfivehundred", "heightthreehundred", "heighthundred")
 LATE_CLIP_S |= dict.fromkeys(HEIGHTS, 1.5)
 LATE_CLIP_S["gearup"] = 4.0
+LATE_CLIP_S["helmetboard"] = 16.0  # it waits for the greeting, which can take its time
 HELMET_THEN_AIR_S = 4.0  # "you can't breathe here" already says why the oxygen falls
 GAP_S = 6.0  # quiet before a routine line
 # Newer news about these replaces the old: "hull at half", not "hull hit".
@@ -96,15 +97,21 @@ class Speaker:
             groups, self.report = self.report, []
             self.player.say_together(groups)
 
-    def tick(self, now: float, listening: bool = False) -> Callout | None:
-        """Say the next line if it's time to. Returns what was said."""
+    def tick(
+        self, now: float, listening: bool = False, helmet: bool | None = None
+    ) -> Callout | None:
+        """Say the next line if it's time to. Returns what was said. helmet: as it is now."""
         if self.report:
             self._say_report(now, listening)
         self.waiting = [
             (t, c) for t, c in self.waiting if now - t <= LATE_CLIP_S.get(c.clip, LATE_S[c.urgency])
         ]
         self.waiting = [w for w in self.waiting if not self.player.asked_lately(w[1].clip, now)]
+        if helmet:  # you put it on in the meantime
+            self.waiting = [w for w in self.waiting if w[1].kind != "helmet"]
         settled = [w for w in self.waiting if now - w[0] >= SETTLE_S.get(w[1].clip, 0.0)]
+        if any(c.kind == "greeting" for _t, c in self.waiting):  # hello comes first
+            settled = [w for w in settled if w[1].clip != "helmetboard"]
         if not settled:
             return None
         item = max(settled, key=lambda w: (w[1].urgency, -w[0]))
