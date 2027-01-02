@@ -252,7 +252,7 @@ def _delete(folder: Path) -> bool:
         if func not in (os.unlink, os.rmdir):
             return
         try:
-            os.chmod(path, stat.S_IWRITE)
+            os.chmod(path, os.stat(path).st_mode | stat.S_IWRITE)
             func(path)
         except OSError:
             pass
