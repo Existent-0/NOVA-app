@@ -22,6 +22,7 @@ from dudecmd.feedback.packs import (
     VoicePack,
     read_clip,
 )
+from dudecmd.feedback.rotation import Rotation
 
 REPORT_PAIR_S, REPORT_GAP_S = 0.08, 0.32  # inside "Shields: down", and after it
 SILENT = "silent"  # a command's reply: say nothing
@@ -110,8 +111,10 @@ ABOUT = {
 
 
 class FeedbackPlayer:
-    def __init__(self, settings: FeedbackSettings) -> None:
+    def __init__(self, settings: FeedbackSettings, rotation: Rotation | None = None) -> None:
+        """rotation: whose turn it is among a voice's callout lines, kept between runs."""
         self.settings = settings
+        self.rotation = rotation or Rotation()
         self._cache: dict[Path, Clip] = {}
         self._packs: dict[str, VoicePack] = {}  # by name, for per-command voices
         self.on_played: Callable[[str], None] = lambda text: None  # captions
@@ -210,7 +213,9 @@ class FeedbackPlayer:
         path = None
         if self.has(clip):
             path = pack.pick_from(
-                *lines_for(clip, pack.clips.get), fits=lambda text: helmet_fits(text, helmet)
+                *lines_for(clip, pack.clips.get),
+                fits=lambda text: helmet_fits(text, helmet),
+                rotation=self.rotation,
             )
         if path is None:
             return

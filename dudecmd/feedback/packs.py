@@ -20,6 +20,8 @@ from pathlib import Path
 
 import numpy as np
 
+from dudecmd.feedback.rotation import Rotation
+
 CONFIRMED = "confirmed"
 REPEAT = "repeat"
 UNAVAILABLE = "unavailable"
@@ -77,6 +79,7 @@ class VoicePack:
     clips: dict[str, list[Path]] = field(default_factory=dict)
     captions: dict[str, str] = field(default_factory=dict)  # file name -> the words
     _last: dict[str, Path] = field(default_factory=dict, repr=False, compare=False)
+    _rotation: Rotation = field(default_factory=Rotation, repr=False, compare=False)
 
     @classmethod
     def load(cls, folder: Path) -> VoicePack:
@@ -124,21 +127,27 @@ class VoicePack:
         return self.pick(clip)
 
     def pick_from(
-        self, *clips: str | None, fits: Callable[[str], bool] | None = None
+        self,
+        *clips: str | None,
+        fits: Callable[[str], bool] | None = None,
+        rotation: Rotation | None = None,
     ) -> Path | None:
-        """A random line from several clips taken together, never the last one again.
-        fits: leave out lines whose words don't, if any others are left."""
+        """The next line from several clips taken together: all of them in turn, shuffled.
+        fits: leave out lines whose words don't, if any others are left. rotation: whose turn
+        it is, when that's kept between runs."""
         names = [c for c in clips if c]
         files = [f for c in names for f in self.clips.get(c) or []]
-        if fits is not None:
-            files = [f for f in files if fits(self.caption(f, ""))] or files
-        heard = [self._last.get(c) for c in names]
-        choices = [f for f in files if f not in heard] or files
-        if not choices:
+        by_name = {f.name: f for f in files}
+        ok = {n for n, f in by_name.items() if fits is None or fits(self.caption(f, ""))}
+        # A line two moments share isn't said twice running, whichever asks for it.
+        last = {f.name for c in names if (f := self._last.get(c)) is not None}
+        ok = (ok - last) or ok or set(by_name)
+        key = f"{self.folder.name}/{'+'.join(names)}"
+        chosen = (rotation or self._rotation).pick(key, list(by_name), ok.__contains__)
+        if chosen is None:
             return None
-        chosen = random.choice(choices)
-        self._last.update(dict.fromkeys(names, chosen))
-        return chosen
+        self._last.update(dict.fromkeys(names, by_name[chosen]))
+        return by_name[chosen]
 
     def pick(self, clip: str, rng: random.Random | None = None) -> Path | None:
         """A random variant of the clip, following the fallbacks; None means silence."""

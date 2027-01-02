@@ -18,6 +18,7 @@ from dudecmd.importer.model import ActionIndex, Bind
 from dudecmd.pipeline import ActivityLog, LogEntry, VoicePipeline
 from dudecmd.store.commands import CommandSet, active_set_path, load_commands, save_commands
 from dudecmd.store.config import active_wake_phrases, clean_wake_phrases, save_config
+from dudecmd.store.files import data_root
 
 log = logging.getLogger(__name__)
 
@@ -271,12 +272,13 @@ class VoiceService:
         listen=False: only press keys, for the Macro Pad helper (helper=True), which has no
         speech model, microphone, triggers, screen reading or Game Link."""
         from dudecmd.feedback.player import FeedbackPlayer, FeedbackSettings
+        from dudecmd.feedback.rotation import FILE_NAME, Rotation
         from dudecmd.input.activation import TimingSettings
         from dudecmd.matching.matcher import PRESETS, Matcher
 
         rec = self.config["recognition"]
         self.matcher = Matcher(threshold=PRESETS[rec["sensitivity"]], fillers=tuple(rec["fillers"]))
-        self.feedback = FeedbackPlayer(FeedbackSettings(None))
+        self.feedback = FeedbackPlayer(FeedbackSettings(None), Rotation(data_root() / FILE_NAME))
         self._apply_feedback()
         sender, guard, timer = self._sender()
         self.pipeline = VoicePipeline(

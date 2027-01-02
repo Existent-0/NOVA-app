@@ -1,6 +1,6 @@
 # Cast 4: Heckle
 
-One character, 610 lines. Written January 1, 2027, and recorded the same day.
+One character, 628 lines. Written and recorded January 1, 2027, with 18 more station landing lines on January 2.
 
 Heckle is the friend who never lets you off the hook: dry, smug, and rude about your flying. He'd never admit he likes you, but it slips out now and then. The lines work whether he turns out to be a person or a robot, so don't add any that settle it until the voice is picked.
 

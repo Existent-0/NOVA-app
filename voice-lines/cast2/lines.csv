@@ -194,6 +194,30 @@ Driftwood,landedport,3,"[Lazy drawl] Parked up. Rinse the salt off, brother."
 Driftwood,landedport,4,"[Easygoing] We're in. Stock up, chill out."
 Driftwood,landedport,5,"[Amused] Heh. Civilization, man. Weird, right?"
 Driftwood,landedport,6,"[Content] Good harbor, dude. Take your time."
+Driftwood,landedport,7,"[Relaxed] We're in, man. Solid ground, good vibes."
+Driftwood,landedport,8,"[Mellow] Parked, dude. Nobody's chasing us in here."
+Driftwood,landedport,9,"[Lazy drawl] Home for now, brother. Kick your boots off."
+Driftwood,landedport,10,[Amused] Heh. Free parking. I think.
+Driftwood,landedport,11,"[Easygoing] We made it in, man. No rush getting out."
+Driftwood,landedport,12,"[Content] Nice and snug, dude. Go wander."
+Driftwood,landedport,13,[Relaxed] We're in. Smells like noodles already.
+Driftwood,landedport,14,"[Mellow] Parked up, brother. Say hi to somebody."
+Driftwood,landedport,15,[Lazy drawl] Aaand we're parked. Take the long way around.
+Driftwood,landedport,16,"[Easygoing] Good stop, man. Get some real food."
+Driftwood,landedport,17,"[Amused] We're in, dude. I'll just float here."
+Driftwood,landedport,18,[Content] Ship's happy. You happy? Cool.
+Driftwood,landedport,19,"[Relaxed] All parked, man. The day's all yours."
+Driftwood,landedport,20,"[Mellow] We're in, brother. Let the engines nap."
+Driftwood,landedport,21,"[Lazy drawl] Easy does it. We're parked, dude."
+Driftwood,landedport,22,"[Amused] Heh. Look at us, all civilized."
+Driftwood,landedport,23,"[Easygoing] We're in, man. Grab a coffee, watch the ships."
+Driftwood,landedport,24,"[Content] Sweet little berth, dude. Nice find."
+Driftwood,landedport,25,"[Mellow] We're in, dude. Everybody here looks so busy."
+Driftwood,landedport,26,"[Amused] Heh. Dry land, brother. Kinda."
+Driftwood,landedport,27,"[Relaxed] Parked, man. Trade something, meet someone."
+Driftwood,landedport,28,"[Lazy drawl] We're here. Stretch it out, dude."
+Driftwood,landedport,29,"[Easygoing] Good spot, brother. I could stay a week."
+Driftwood,landedport,30,"[Content] We're in, man. That's the good life."
 Driftwood,landedwild,1,"[Relaxed] We're down, man. Got the whole beach to ourselves."
 Driftwood,landedwild,2,"[Mellow] Down and quiet, dude. Watch the rocks."
 Driftwood,landedwild,3,"[Lazy drawl] We're out in the sticks, brother. Love it."
@@ -650,6 +674,30 @@ Haze,landedport,3,"[Cheerful, slow] Ooh. I bet they have snacks here."
 Haze,landedport,4,"[Playful] We're in, space cadet. Go be a people."
 Haze,landedport,5,"[Relaxed] Parked. Have a shower, get cozy."
 Haze,landedport,6,[Dreamy] So many lights here. Pretty.
+Haze,landedport,7,"[Dreamy] We're in, babe. It's all glowy."
+Haze,landedport,8,"[Warm] Parked, friend. You did so good."
+Haze,landedport,9,"[Playful] We're here, space cadet. Go explore."
+Haze,landedport,10,[Mellow] All tucked in. Nice and cozy.
+Haze,landedport,11,[Soft] We're in. Listen to all that humming.
+Haze,landedport,12,[Giggly] Hehe. We parked a whole spaceship.
+Haze,landedport,13,"[Relaxed] Parked, babe. Find something soft to sit on."
+Haze,landedport,14,[Dreamy] Mmm. I smell something yummy.
+Haze,landedport,15,"[Cheerful, slow] We're in. Bring me back a sticker."
+Haze,landedport,16,"[Warm] Safe and sound, friend. Go say hi."
+Haze,landedport,17,[Playful] Parked. Last one to the snacks loses.
+Haze,landedport,18,"[Mellow] We're in, babe. No hurry at all."
+Haze,landedport,19,[Soft] The ship's gonna nap now. Shh.
+Haze,landedport,20,"[Giggly] We're in. Hehe, hello, little people."
+Haze,landedport,21,"[Relaxed] Parked. Maybe find some tea, friend."
+Haze,landedport,22,[Dreamy] We're here. I like it here. I think.
+Haze,landedport,23,"[Cheerful, slow] Yay. We're in. Treat yourself."
+Haze,landedport,24,"[Warm] All parked, babe. I'll wait right here."
+Haze,landedport,25,"[Playful] We're in, babe. Race you to the elevator."
+Haze,landedport,26,[Dreamy] Mmm. The ship feels so still.
+Haze,landedport,27,"[Soft] We're here, friend. You can breathe out now."
+Haze,landedport,28,"[Giggly] Parked. Hehe, I wanna push all the buttons."
+Haze,landedport,29,[Mellow] We're in. Just follow the pretty signs.
+Haze,landedport,30,"[Warm] Home for a little while, babe."
 Haze,landedwild,1,"[Dreamy] We're down, babe. It's just us and the sky."
 Haze,landedwild,2,"[Soft] Helmet on first, okay, friend?"
 Haze,landedwild,3,[Mellow] So quiet out here.
@@ -1097,6 +1145,30 @@ Jeeves,landedport,3,"[Dry] Civilisation, sir. Or near enough."
 Jeeves,landedport,4,[Calm] We're in. A good moment to resupply.
 Jeeves,landedport,5,"[Dry wit] Mind your pockets in there, sir."
 Jeeves,landedport,6,"[Refined] I shall wait with the ship, sir."
+Jeeves,landedport,7,"[Courteous] We've arrived, sir. I trust you'll find it tolerable."
+Jeeves,landedport,8,"[Dry] We've arrived, sir. I'd avoid the noodles."
+Jeeves,landedport,9,"[Polished] We are in, sir. The ship is at rest."
+Jeeves,landedport,10,"[Refined] Welcome ashore, sir."
+Jeeves,landedport,11,"[Dry wit] We're in, sir. Do try not to adopt anything."
+Jeeves,landedport,12,"[Calm] All is secure, sir. Take whatever time you need."
+Jeeves,landedport,13,"[Courteous] Parked, sir. I shall see to the ship."
+Jeeves,landedport,14,[Dry] We're in. I believe the locals call it ambience.
+Jeeves,landedport,15,"[Polished] Safely in port, sir. A bath might be in order."
+Jeeves,landedport,16,"[Understated] In, and only slightly behind schedule."
+Jeeves,landedport,17,"[Refined] We have a berth, sir. A modest one."
+Jeeves,landedport,18,"[Dry wit] We're parked, sir. Kindly resist the gift shop."
+Jeeves,landedport,19,"[Calm] We're in, sir. Nothing requires your attention."
+Jeeves,landedport,20,"[Courteous] Port at last, sir. I recommend a hot meal."
+Jeeves,landedport,21,[Dry] We're in. I shall count the spoons while you're out.
+Jeeves,landedport,22,"[Polished] Arrived and settled, sir. Your evening is your own."
+Jeeves,landedport,23,"[Understated] We're in, sir. It will do."
+Jeeves,landedport,24,"[Refined] The ship is in good hands, sir. Mine."
+Jeeves,landedport,25,"[Dry wit] We're in, sir. I've told the other ships you're important."
+Jeeves,landedport,26,"[Polished] Port, sir. Do mind the step."
+Jeeves,landedport,27,"[Courteous] We've arrived, sir. I shall have her ready for your return."
+Jeeves,landedport,28,"[Dry] Parked, sir. The neighbours look frightfully industrial."
+Jeeves,landedport,29,"[Calm] We're in, sir. All is as it should be."
+Jeeves,landedport,30,"[Understated] A tidy arrival, sir. One might even say good."
 Jeeves,landedwild,1,"[Courteous] Your helmet, sir, before the door."
 Jeeves,landedwild,2,"[Dry] We've landed nowhere in particular, sir."
 Jeeves,landedwild,3,"[Polished] We're down, sir. Do tread carefully."
@@ -1543,6 +1615,30 @@ Officer,landedport,3,[Composed] Shore leave granted. Keep it short.
 Officer,landedport,4,[Efficient] In port. Resupply available.
 Officer,landedport,5,"[Calm] I have the ship, Captain."
 Officer,landedport,6,"[Dry] Shore leave, Captain. Stay out of the brig."
+Officer,landedport,7,[Crisp] In port and secure.
+Officer,landedport,8,"[Professional] Arrival logged, Captain."
+Officer,landedport,9,"[Composed] Welcome in, Captain. Ship is stable."
+Officer,landedport,10,[Efficient] Berth secured. Services are available.
+Officer,landedport,11,"[Calm] We're in, Captain. No issues to report."
+Officer,landedport,12,[Brisk] In port. Crew may stand down.
+Officer,landedport,13,"[Dry] In port, Captain. Try to come back on time."
+Officer,landedport,14,"[Crisp] Ship secure. You're relieved, Captain."
+Officer,landedport,15,[Professional] Port arrival complete. Engines at idle.
+Officer,landedport,16,[Composed] We're in. I'll keep the watch.
+Officer,landedport,17,[Efficient] In port. Good time for cargo and supplies.
+Officer,landedport,18,"[Calm] All quiet, Captain. Enjoy the break."
+Officer,landedport,19,[Brisk] Arrival complete. Carry on.
+Officer,landedport,20,"[Dry] We're in, Captain. The paperwork can wait."
+Officer,landedport,21,"[Crisp] Berthed and steady, Captain."
+Officer,landedport,22,"[Professional] Safe arrival, Captain. Well flown."
+Officer,landedport,23,"[Composed] In port. Get some rest, Captain."
+Officer,landedport,24,[Efficient] We're in. Restock while you have the chance.
+Officer,landedport,25,[Crisp] We're in port. All stations secure.
+Officer,landedport,26,"[Composed] Arrival confirmed, Captain. The ship is yours to leave."
+Officer,landedport,27,[Dry] In port. I'll pretend I didn't see the approach.
+Officer,landedport,28,[Brisk] We're in. Be ready to move on short notice.
+Officer,landedport,29,"[Calm] Port side is quiet, Captain."
+Officer,landedport,30,"[Professional] We're berthed, Captain. Time to restock."
 Officer,landedwild,1,"[Professional] Unsecured ground. Stay alert, Captain."
 Officer,landedwild,2,[Firm] Helmet check before you disembark.
 Officer,landedwild,3,[Composed] We're down. No support in range.
@@ -1993,6 +2089,30 @@ Vanguard,landedport,3,"[Low, firm] We are in. Rearm. Resupply."
 Vanguard,landedport,4,"[Commanding] Rest here, warrior. I will guard the ship."
 Vanguard,landedport,5,[Grim] A place of merchants. Be brief.
 Vanguard,landedport,6,[Heavy] Even warriors must eat. Go.
+Vanguard,landedport,7,[Deep] We are in port. Walk tall.
+Vanguard,landedport,8,[Stern] We have arrived. Keep your wits.
+Vanguard,landedport,9,"[Low, firm] The ship is secure. Go."
+Vanguard,landedport,10,[Commanding] Port is ours. See to your needs.
+Vanguard,landedport,11,[Grim] Too many faces here. Watch them all.
+Vanguard,landedport,12,[Heavy] Rest your sword arm. You have earned it.
+Vanguard,landedport,13,[Deep] The journey pauses here.
+Vanguard,landedport,14,[Stern] We are in. Waste no coin.
+Vanguard,landedport,15,"[Low, firm] Safe harbor. For now."
+Vanguard,landedport,16,[Proud] We enter with honor.
+Vanguard,landedport,17,[Commanding] Eat. Arm yourself. Return.
+Vanguard,landedport,18,[Grim] Soft beds make slow warriors.
+Vanguard,landedport,19,[Heavy] The engines rest. So should you.
+Vanguard,landedport,20,[Deep] We are in port. The hunt can wait.
+Vanguard,landedport,21,[Stern] Speak little here. Listen well.
+Vanguard,landedport,22,"[Low, firm] We have arrived. I stand watch."
+Vanguard,landedport,23,[Proud] Another port has earned our presence.
+Vanguard,landedport,24,[Commanding] Go. The ship will be ready.
+Vanguard,landedport,25,[Grim] We are among strangers. Stay close to your blade.
+Vanguard,landedport,26,[Deep] The gates have opened. Enter.
+Vanguard,landedport,27,[Proud] We arrive whole. Let them see it.
+Vanguard,landedport,28,[Stern] We are in port. Finish your business.
+Vanguard,landedport,29,[Heavy] The ship sleeps. I do not.
+Vanguard,landedport,30,[Commanding] Gather supplies. The road is long.
 Vanguard,landedwild,1,[Deep] Wild ground. Tread with care.
 Vanguard,landedwild,2,[Stern] Seal your helmet. Then open the door.
 Vanguard,landedwild,3,"[Low, firm] No allies here. Only us."
@@ -2449,6 +2569,30 @@ Joe,landedport,3,[Neutral] Parked. I'll watch the ship.
 Joe,landedport,4,[Flat] We're parked. Grab me a burrito. Kidding.
 Joe,landedport,5,"[Casual] Okay, we're in. Take a break."
 Joe,landedport,6,[Matter-of-fact] We're here. Good place to restock.
+Joe,landedport,7,[Casual] We're in. Go do your thing.
+Joe,landedport,8,[Matter-of-fact] Parked. Nobody hit anything.
+Joe,landedport,9,[Neutral] We're here. Take your time.
+Joe,landedport,10,"[Flat] We're in. I'd kill for a coffee. Can't drink it, though."
+Joe,landedport,11,[Casual] Parked. Go see what's for sale.
+Joe,landedport,12,[Matter-of-fact] All set. Ship's fine.
+Joe,landedport,13,[Neutral] We're in. I'll keep the lights on.
+Joe,landedport,14,[Flat] Parked. Same as the last place.
+Joe,landedport,15,[Casual] Made it. Go grab some lunch.
+Joe,landedport,16,[Matter-of-fact] We're in. That's one more trip done.
+Joe,landedport,17,"[Neutral] Okay, parked. Remember where we are."
+Joe,landedport,18,[Flat] We're in. Lines are probably long.
+Joe,landedport,19,[Casual] We're here. Go take a walk.
+Joe,landedport,20,[Matter-of-fact] Ship's parked. You're off the clock.
+Joe,landedport,21,[Neutral] We're in. Nothing needs you right now.
+Joe,landedport,22,[Flat] Parked. Don't lose the keys.
+Joe,landedport,23,[Casual] And we're in. Not bad at all.
+Joe,landedport,24,[Matter-of-fact] In and parked. Go stock up.
+Joe,landedport,25,"[Casual] Parked. Go stretch, get some air."
+Joe,landedport,26,[Flat] We're in. It's a port. It's fine.
+Joe,landedport,27,[Neutral] We're here. Let me know when you're ready to go.
+Joe,landedport,28,[Matter-of-fact] Parked and locked in. Good to go.
+Joe,landedport,29,[Casual] We're in. Say hi to people or don't. Up to you.
+Joe,landedport,30,[Flat] Parked. I've seen worse spots.
 Joe,landedwild,1,[Casual] We're down. Watch your step.
 Joe,landedwild,2,[Matter-of-fact] We're down. Helmet on before you go out.
 Joe,landedwild,3,[Neutral] Landed. Not much around here.
@@ -2901,6 +3045,30 @@ Duchess,landedport,3,"[Cheerful] Ooh, civilisation."
 Duchess,landedport,4,"[Dry] We're in, dear. Don't talk to strangers."
 Duchess,landedport,5,"[Polished] Freshen up, darling. We have standards."
 Duchess,landedport,6,[Amused] Bring me back something sparkly.
+Duchess,landedport,7,"[Bright, posh] Here we are, darling. Do make an entrance."
+Duchess,landedport,8,"[Warm] Safely in, love. Go and enjoy yourself."
+Duchess,landedport,9,"[Dry] We're in, dear. It's seen better days. So have I."
+Duchess,landedport,10,"[Polished] Arrived, darling. Shoulders back."
+Duchess,landedport,11,[Amused] We're parked. Try not to buy the whole place.
+Duchess,landedport,12,[Cheerful] In we are. I do love an outing.
+Duchess,landedport,13,"[Warm] Tea first, love. Then trouble."
+Duchess,landedport,14,"[Bright, posh] We're in, darling. Simply marvellous."
+Duchess,landedport,15,"[Dry] Parked, dear. One does what one can with the view."
+Duchess,landedport,16,"[Polished] We've arrived. Fashionably late, I trust."
+Duchess,landedport,17,"[Amused] Go on, darling. Cause a small scandal."
+Duchess,landedport,18,[Cheerful] Lovely. We've even got a good spot.
+Duchess,landedport,19,"[Warm] Off you pop, love. I'll be here."
+Duchess,landedport,20,"[Bright, posh] Home sweet wherever this is, darling."
+Duchess,landedport,21,[Dry] We're in. I've stayed in worse. Once.
+Duchess,landedport,22,"[Polished] All settled, dear. You may take my arm."
+Duchess,landedport,23,"[Amused] We're parked, darling. Back before midnight, please."
+Duchess,landedport,24,[Cheerful] Arrived. Find us something delicious.
+Duchess,landedport,25,"[Amused] We're in, darling. Everyone's staring. Naturally."
+Duchess,landedport,26,"[Dry] We've arrived. Do lower your expectations, dear."
+Duchess,landedport,27,"[Warm] There we are, love. Stretch those legs."
+Duchess,landedport,28,"[Polished] In port, darling. Best foot forward."
+Duchess,landedport,29,[Cheerful] We're here. Shall we see who's about?
+Duchess,landedport,30,"[Bright, posh] Parked to perfection, darling."
 Duchess,landedwild,1,[Dry] How very rural.
 Duchess,landedwild,2,"[Warm] Mind how you go, love."
 Duchess,landedwild,3,"[Brisk] Helmet on, darling. No arguments."
@@ -3347,6 +3515,30 @@ Tactical,landedport,3,[Terse] We're in. Restock.
 Tactical,landedport,4,[Flat] In port. Chow's that way.
 Tactical,landedport,5,[Clipped] Base secure. Take ten.
 Tactical,landedport,6,[Tactical] We're in. I've got the ship.
+Tactical,landedport,7,[Stern] We are in port. Stay sharp.
+Tactical,landedport,8,[Firm] Ship secure. You are clear to go.
+Tactical,landedport,9,[Grave] We have arrived. Trust no one.
+Tactical,landedport,10,[Firm] We are in. I will guard the ship.
+Tactical,landedport,11,[Stern] In port. Keep your weapon close.
+Tactical,landedport,12,[Firm] Arrival complete. No damage taken.
+Tactical,landedport,13,[Flat] We are in. Eat something.
+Tactical,landedport,14,[Stern] Do your business. Then we leave.
+Tactical,landedport,15,[Firm] The area is secure. For now.
+Tactical,landedport,16,[Grave] In port. I do not like crowds.
+Tactical,landedport,17,[Firm] We have arrived. Resupply and return.
+Tactical,landedport,18,[Stern] We are in. Do not be late.
+Tactical,landedport,19,[Flat] Parked. Nothing to report.
+Tactical,landedport,20,[Firm] Good flying. Get some rest.
+Tactical,landedport,21,[Stern] In port. Check your gear before you go.
+Tactical,landedport,22,[Grave] We are in. Watch the exits.
+Tactical,landedport,23,[Firm] Ship is ready when you are.
+Tactical,landedport,24,[Flat] We have arrived. It is loud here.
+Tactical,landedport,25,[Firm] We are in. Take what we need. Nothing more.
+Tactical,landedport,26,[Stern] In port. Discipline does not stop at the door.
+Tactical,landedport,27,[Grave] We have arrived. Someone is always watching.
+Tactical,landedport,28,[Firm] Ship is secure. Move out.
+Tactical,landedport,29,[Flat] We are in. I will wait here.
+Tactical,landedport,30,[Stern] In port. Keep it brief.
 Tactical,landedwild,1,[Clipped] L.Z. is cold. Watch it.
 Tactical,landedwild,2,[Tactical] Boots on the ground.
 Tactical,landedwild,3,"[Terse] Helmet, then door."
@@ -3745,6 +3937,30 @@ Burnout,landedport,3,"[Mellow] Parked. I'll, like… stay here."
 Burnout,landedport,4,"[Drowsy] We're in, man. Find a bench."
 Burnout,landedport,5,"[Amused] Parked, dude. Remember which one's ours."
 Burnout,landedport,6,"[Relaxed] We're in. Get, like… supplies."
+Burnout,landedport,7,"[Relaxed] We're in, man. That was a whole trip."
+Burnout,landedport,8,[Hazy] Whoa. Is this the same place as last time?
+Burnout,landedport,9,"[Mellow] Parked, dude. Good job, us."
+Burnout,landedport,10,[Drowsy] We're in. Wake me when you're back.
+Burnout,landedport,11,"[Amused] Heh. We parked. Like, on purpose."
+Burnout,landedport,12,"[Relaxed] We're here, man. Follow the food smell."
+Burnout,landedport,13,"[Hazy] So many signs, dude. So many arrows."
+Burnout,landedport,14,"[Mellow] All good, man. Ship's just chilling."
+Burnout,landedport,15,[Drowsy] Mmm. Parked. My favorite part.
+Burnout,landedport,16,"[Amused] We're in, dude. Act normal."
+Burnout,landedport,17,[Relaxed] Parked. You got this. Whatever it is.
+Burnout,landedport,18,[Hazy] We're in. What did we come here for?
+Burnout,landedport,19,"[Mellow] Easy, dude. Nobody's in a hurry here."
+Burnout,landedport,20,"[Drowsy] We made it, man. Nap o'clock."
+Burnout,landedport,21,[Amused] Parked. Think they've got pizza?
+Burnout,landedport,22,"[Relaxed] We're in, man. I'll guard the couch."
+Burnout,landedport,23,[Hazy] Whoa. The floor's not moving.
+Burnout,landedport,24,"[Mellow] Nice spot, dude. Let's never leave."
+Burnout,landedport,25,"[Drowsy] We're in, dude. This seat's so comfy, though."
+Burnout,landedport,26,"[Hazy] Parked. Did I do that, or did you?"
+Burnout,landedport,27,"[Relaxed] We're here, man. Take it easy out there."
+Burnout,landedport,28,[Amused] Heh. We found it. First try-ish.
+Burnout,landedport,29,[Mellow] We're in. Bring me back a vibe.
+Burnout,landedport,30,[Hazy] Whoa. They've got plants in here. Maybe.
 Burnout,landedwild,1,"[Hazy] Whoa. There's nobody out here, man."
 Burnout,landedwild,2,"[Mellow] We're down, dude. Don't get lost."
 Burnout,landedwild,3,[Relaxed] Down in the middle of nowhere. Peaceful.

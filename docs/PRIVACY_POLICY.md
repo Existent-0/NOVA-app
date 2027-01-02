@@ -1,6 +1,6 @@
 # NOVA Privacy Policy
 
-Last updated: December 30, 2026
+Last updated: January 2, 2027
 
 NOVA runs on your PC. It has no accounts, advertising, analytics, or usage
 tracking, and it does not collect or send what you say, what your camera sees, what appears on your
@@ -107,6 +107,7 @@ it or close the window.
 | Voices you make from your own sound files | `%APPDATA%\NOVA\voices` | `~/.config/NOVA/voices` |
 | Contracts from the game's log, mobiGlas pages, and your edits; the last 20 finished contracts; and your stop order | `%APPDATA%\NOVA\contracts.json` | `~/.config/NOVA/contracts.json` |
 | UEX prices, commodity, item, vehicle, and location lists, and distances, with the time each was fetched, so they work offline | `%APPDATA%\NOVA\market.sqlite` | `~/.config/NOVA/market.sqlite` |
+| Which of your voice's callout lines have played, so they take turns | `%APPDATA%\NOVA\line_rotation.json` | `~/.config/NOVA/line_rotation.json` |
 | Flight Log: each session's ships, places, landings, deaths, quantum trips, top speed, contract titles, CrimeStat rises, and aUEC balance and changes | `%APPDATA%\NOVA\flight_log` | `~/.config/NOVA/flight_log` |
 | Update downloads, the update log, and a single rollback backup | `%LOCALAPPDATA%\NOVA\updates` | A partial download beside the AppImage while updating |
 | Macro Pad connection files | `%LOCALAPPDATA%\NOVA` | Not used |

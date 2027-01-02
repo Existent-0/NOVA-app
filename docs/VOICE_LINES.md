@@ -56,7 +56,7 @@ What a voice says on its own as you play. A voice speaks up about whatever it ha
 | `qtone` | One minute of quantum travel left. Off to start with | One minute left. | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
 | `arrived` | Quantum travel ends at its destination, after 90 seconds or more | We're here. | 16 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
 | `landed` | Down for 3 seconds after a flight, anywhere. Not twice in 90 seconds | We're down. | 12 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | 6 |
-| `landedport` | The same, at a station or city (mixed with `landed`) | We're parked. Try not to buy anything stupid. | 12 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | 6 |
+| `landedport` | The same, at a station or city (mixed with `landed`) | We're parked. Try not to buy anything stupid. | 30 | 30 | 30 | 30 | 30 | 30 | 30 | 30 | 30 | 30 | 30 |
 | `landedwild` | The same, out on a planet or moon (mixed with `landed`) | We're down in the middle of nowhere. Nice pick. | 12 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | 6 |
 | `needrepair` | Down at a station or city with the hull under 95% | We've landed. The hull needs repairs. I'm not naming names, Captain Crash. | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
 | `needfuel` | Down at a station or city with hydrogen or quantum under 50% | We've landed. We're under half a tank, because somebody's got a heavy foot. Fill it up. | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
