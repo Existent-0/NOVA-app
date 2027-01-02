@@ -1275,9 +1275,9 @@ class SettingsDialog(QDialog):
             "Checks GitHub when NOVA starts. Nothing downloads until you click Update, "
             "and your commands and settings are kept."
         )
-        check = QPushButton("Check Now")
-        check.clicked.connect(self._check_now)
-        buttons = [check]
+        self.update_button = QPushButton("Check Now")
+        self.update_button.clicked.connect(self._update_step)
+        buttons = [self.update_button]
         back = client.rollback_version() if client.install_root() else None
         if back:
             undo = QPushButton(f"Roll Back to {back}")
@@ -1291,10 +1291,51 @@ class SettingsDialog(QDialog):
             keywords="check for updates version github roll back",
         )
         self.update_info = row.hint_label
+        banner = getattr(self.parent(), "update_banner", None)
+        if banner is not None:
+
+            def drop() -> None:
+                try:
+                    banner.changed.disconnect(self._show_update)
+                except (RuntimeError, TypeError):
+                    pass
+
+            banner.changed.connect(self._show_update)
+            self.destroyed.connect(drop)
+            self._show_update()
         self.show_whats_new = Switch(
             "Show what's new after each update", self.cfg.get("ui", {}).get("whats_new", True)
         )
         g.row("Show what's new after each update", "", self.show_whats_new)
+
+    def _show_update(self) -> None:
+        """Check Now turns into the next step of an update that was found: Update, Cancel,
+        then Restart Now. The same steps as on the banner in the main window."""
+        banner = self.parent().update_banner
+        key, text = banner.step()
+        self.update_button.setText(text or "Check Now")
+        primary = "primary" if key in ("update", "restart") else ""
+        if self.update_button.objectName() != primary:
+            self.update_button.setObjectName(primary)
+            self.update_button.style().unpolish(self.update_button)
+            self.update_button.style().polish(self.update_button)
+        if key:
+            said = banner.text.text()
+            if key == "cancel":
+                said += f" {banner.bar.value() // 10}%"
+            self.update_info.setText(said)
+
+    def _update_step(self) -> None:
+        banner = getattr(self.parent(), "update_banner", None)
+        key = banner.step()[0] if banner is not None else ""
+        if not key:
+            self._check_now()
+            return
+        if key == "restart":
+            self.reject()  # saves; stays open if something needs fixing first
+            if self.isVisible():
+                return
+        banner.buttons[key].click()
 
     def _check_now(self) -> None:
         from dudecmd.update import client

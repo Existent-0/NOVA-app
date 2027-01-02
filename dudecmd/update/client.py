@@ -12,8 +12,10 @@ import json
 import logging
 import os
 import shutil
+import stat
 import subprocess
 import sys
+import time
 import urllib.request
 import zipfile
 from collections.abc import Callable
@@ -226,8 +228,8 @@ def download(
         if progress:
             progress(done, total)
         zips.append((name, dest))
-    if staged.exists():
-        shutil.rmtree(staged)
+    if staged.exists() and not _delete(staged):  # left by a failed try, and held
+        staged = folder / f"staged-{time.time_ns()}"
     for name, z in zips:
         with zipfile.ZipFile(z) as zf:
             for info in zf.infolist():
@@ -240,6 +242,41 @@ def download(
             if not f.is_file() or _sha256(f) != h:
                 raise UpdateError(f"The {name} download is missing or has a bad {rel}.")
     return staged
+
+
+def _delete(folder: Path) -> bool:
+    """Delete a folder, read-only files too. False if something in it is held: the rest
+    goes, and the next start tries again."""
+
+    def writable(func, path, _exc) -> None:
+        if func not in (os.unlink, os.rmdir):
+            return
+        try:
+            os.chmod(path, stat.S_IWRITE)
+            func(path)
+        except OSError:
+            pass
+
+    shutil.rmtree(folder, onexc=writable)
+    return not folder.exists()
+
+
+def _backups() -> list[Path]:
+    """Every backup folder, newest first. Until 0.18.2 there was one, named "backup"."""
+    found = [(d.name.partition("-")[2], d) for d in updates_root().glob("backup*") if d.is_dir()]
+    found.sort(key=lambda f: int(f[0]) if f[0].isdecimal() else 0, reverse=True)
+    return [d for _when, d in found]
+
+
+def new_backup() -> Path:
+    """A folder no update has used. Reusing one meant deleting the last backup first, and
+    Windows refusing that stopped the whole update."""
+    return updates_root() / f"backup-{time.time_ns()}"
+
+
+def last_backup() -> Path | None:
+    """The newest backup that's complete (rollback.json is written last)."""
+    return next((d for d in _backups() if (d / "rollback.json").is_file()), None)
 
 
 def prepare(offer: Offer, staged: Path, root: Path, *, restart: bool = True) -> Path:
@@ -269,7 +306,7 @@ def prepare(offer: Offer, staged: Path, root: Path, *, restart: bool = True) -> 
         "add": add,
         "remove": remove,
         "install_json": install_record(offer.version, new_components),
-        "backup": str(folder / "backup"),
+        "backup": str(new_backup()),
         "restart": restart,
         "exe": APP_EXE,
         "log": str(folder / "updater.log"),
@@ -281,9 +318,11 @@ def prepare(offer: Offer, staged: Path, root: Path, *, restart: bool = True) -> 
 
 def rollback_version() -> str | None:
     """The version a rollback would go back to, if a backup exists."""
-    info = updates_root() / "backup" / "rollback.json"
+    backup = last_backup()
+    if backup is None:
+        return None
     try:
-        return json.loads(info.read_text(encoding="utf-8")).get("version")
+        return json.loads((backup / "rollback.json").read_text(encoding="utf-8")).get("version")
     except (OSError, ValueError):
         return None
 
@@ -295,7 +334,7 @@ def prepare_rollback(root: Path) -> Path:
         "install_dir": str(root),
         "pid": os.getpid(),
         "version": rollback_version(),
-        "backup": str(folder / "backup"),
+        "backup": str(last_backup() or folder / "backup"),
         "restart": True,
         "exe": APP_EXE,
         "log": str(folder / "updater.log"),
@@ -327,13 +366,19 @@ def launch_updater(pending: Path, root: Path) -> None:
 
 def cleanup(current: str = __version__) -> None:
     """On start: drop downloads for versions already installed (a newer one's partial
-    download is kept so it can resume). Only one backup ever exists."""
+    download is kept so it can resume). Only the last backup is kept."""
     root = updates_root()
     if not root.is_dir():
         return
+    keep = last_backup()
+    swapping = (root / "pending.json").exists()  # NOVA opened mid-update, or one cut short
+    for d in _backups():
+        if d != keep and not swapping:
+            (d / "rollback.json").unlink(missing_ok=True)  # never offered again, even if held
+            _delete(d)
     for d in root.iterdir():
-        if d.is_dir() and d.name not in ("backup",) and not newer(d.name, current):
-            shutil.rmtree(d, ignore_errors=True)
+        if d.is_dir() and not d.name.startswith("backup") and not newer(d.name, current):
+            _delete(d)
     for name in (UPDATER_EXE, OLD_UPDATER_EXE, "pending.json"):
         try:
             (root / name).unlink()

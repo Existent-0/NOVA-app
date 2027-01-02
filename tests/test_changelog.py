@@ -8,6 +8,8 @@ from pathlib import Path
 from dudecmd import __version__, changelog
 
 ROOT = Path(__file__).resolve().parents[1]
+# The version whose notes are checked: a small update (0.18.2.1) can go without its own.
+NOTED = ".".join(__version__.split(".")[:3])
 
 SAMPLE = """# Changelog
 
@@ -70,8 +72,8 @@ def test_the_real_changelog_reads_and_this_version_has_an_entry():
     rs = changelog.parse((ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
     versions = [r.version for r in rs]
     assert versions == sorted(versions, key=changelog.version_key, reverse=True)
-    entry = changelog.find(rs, __version__)
-    assert entry is not None, f"CHANGELOG.md needs a {__version__} entry"
+    entry = changelog.find(rs, NOTED)
+    assert entry is not None, f"CHANGELOG.md needs a {NOTED} entry"
     assert entry.summary and len(entry.highlights) <= changelog.MAX_HIGHLIGHTS
     for r in rs:
         assert set(r.sections) <= set(changelog.SECTIONS), r.version
@@ -87,9 +89,12 @@ def _release_tool():
 def test_release_needs_a_changelog_entry_and_the_page_shows_it():
     tool = _release_tool()
     assert any("CHANGELOG.md" in p for p in tool.release_blockers("0.99.0"))
-    notes = tool.release_notes(__version__, "owner/repo")
-    assert notes.index("## Download") < notes.index(f"## What's New in {__version__}")
-    entry = changelog.find(changelog.load(), __version__)
+    assert not tool.release_blockers("0.99.0.1")  # a small update: no notes needed
+    assert "What's New" not in tool.release_notes("0.99.0.1", "owner/repo")
+    assert tool.discord_message("0.99.0.1", "owner/repo") is None
+    notes = tool.release_notes(NOTED, "owner/repo")
+    assert notes.index("## Download") < notes.index(f"## What's New in {NOTED}")
+    entry = changelog.find(changelog.load(), NOTED)
     # The first line of the entry, whichever section it's in (a fix-only release has
     # no Highlights).
     bullets = [b for name in changelog.SECTIONS for b in entry.sections.get(name, [])]
@@ -98,9 +103,9 @@ def test_release_needs_a_changelog_entry_and_the_page_shows_it():
 
 def test_discord_patch_notes_fit_one_embed_and_ping_nobody(monkeypatch):
     tool = _release_tool()
-    msg = tool.discord_message(__version__, "owner/repo")
+    msg = tool.discord_message(NOTED, "owner/repo")
     embed = msg["embeds"][0]
-    assert __version__ in embed["title"] and embed["url"].endswith(f"/v{__version__}")
+    assert NOTED in embed["title"] and embed["url"].endswith(f"/v{NOTED}")
     assert 0 < len(embed["description"]) <= tool.EMBED_LIMIT
     assert msg["allowed_mentions"] == {"parse": []}
     assert tool.discord_message("0.0.1", "owner/repo") is None
@@ -118,6 +123,6 @@ def test_release_page_lists_only_the_downloads_with_checksums(tmp_path):
         "NOVA-1.0.0-x86_64.AppImage",
         "NOVA-Setup-1.0.0.exe",
     ]
-    notes = tool.release_notes(__version__, "owner/repo", files)
-    assert notes.index(f"## What's New in {__version__}") < notes.index("## Checksums")
+    notes = tool.release_notes(NOTED, "owner/repo", files)
+    assert notes.index(f"## What's New in {NOTED}") < notes.index("## Checksums")
     assert "  NOVA-Setup-1.0.0.exe" in notes and "update.json" not in notes

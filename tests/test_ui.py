@@ -894,6 +894,75 @@ def test_main_window_update_banner_and_about(service, qapp, monkeypatch):
     w.close()
 
 
+def test_settings_can_update_from_check_to_restart(service, qapp, monkeypatch, tmp_path):
+    """Check Now found an update, but there was no way to get it without closing Settings."""
+    import dudecmd.ui.update_banner as ub
+    from dudecmd import system
+    from dudecmd.ui.bridge import Bridge
+    from dudecmd.ui.main_window import MainWindow
+    from dudecmd.ui.settings import SettingsDialog
+    from dudecmd.ui.theme import load_theme
+    from dudecmd.update import client
+    from dudecmd.update.client import Offer
+
+    monkeypatch.setattr(system, "IN_PLACE_UPDATES", True)
+    monkeypatch.setattr(client, "install_root", lambda: tmp_path)
+    monkeypatch.setattr(client, "rollback_version", lambda: None)
+    w = MainWindow(service, Bridge(service), load_theme("nova"))
+    d = SettingsDialog(service, w)
+    d.ensure_all()
+    button, banner = d.update_button, w.update_banner
+    jobs = []
+    monkeypatch.setattr(ub, "run_in_thread", lambda fn, done: jobs.append((fn, done)))
+
+    def finish():
+        fn, done = jobs.pop()
+        done(*_call(fn))
+
+    monkeypatch.setattr(client, "check", lambda: None)
+    button.click()
+    finish()
+    assert button.text() == "Check Now" and "latest version" in d.update_info.text()
+
+    offer = Offer("9.9.9", "0.8.0", "", {"components": {"app": {"size": 4_800_000}}}, ["app"])
+    monkeypatch.setattr(client, "check", lambda: offer)
+    button.click()
+    finish()
+    assert button.text() == "Update" and "9.9.9 is available" in d.update_info.text()
+
+    def broken(*_a, **_k):
+        raise client.UpdateError("No network.")
+
+    monkeypatch.setattr(client, "download", broken)
+    button.click()
+    finish()
+    assert button.text() == "Try Again" and "No network." in d.update_info.text()
+
+    monkeypatch.setattr(client, "download", lambda *a, **k: tmp_path / "staged")
+    button.click()
+    banner._progress(430)
+    assert button.text() == "Cancel" and "43%" in d.update_info.text()
+    button.click()
+    assert banner._cancel
+    finish()
+    assert button.text() == "Restart Now" and "ready" in d.update_info.text()
+    banner.check()  # the regular check, hours later, doesn't undo that
+    finish()
+    assert button.text() == "Restart Now"
+    later = SettingsDialog(service, w)  # opened again: still the next step
+    later.ensure_all()
+    assert later.update_button.text() == "Restart Now"
+    later.reject()
+
+    ran = []
+    monkeypatch.setattr(client, "prepare", lambda *a, **k: tmp_path / "pending.json")
+    monkeypatch.setattr(client, "launch_updater", lambda *a: ran.append("updater"))
+    monkeypatch.setattr(w, "quit_app", lambda: ran.append("quit"))
+    button.click()
+    assert ran == ["updater", "quit"]
+    w.close()
+
+
 def test_settings_update_switch_and_wizard_question(service, qapp):
     from dudecmd.ui.settings import SettingsDialog
     from dudecmd.ui.wizard import SetupWizard

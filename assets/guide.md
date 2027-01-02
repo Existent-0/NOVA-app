@@ -323,7 +323,7 @@ Settings has eight pages. Each setting has its name on the left and its switch o
 ### General
 
 - **Keep running in system tray when closed** keeps NOVA listening in the tray when you close the window. **Start with Windows** starts it when you log in.
-- **Automatic updates** looks for a new version when NOVA starts; **Check Now** looks straight away. **Show what's new** shows the changes after an update.
+- **Automatic updates** looks for a new version when NOVA starts; **Check Now** looks straight away, and turns into **Update** when there is one. **Show what's new** shows the changes after an update.
 - **Star Citizen:** **Game folders** is where you add your LIVE folder (the one with Data.p4k), plus PTU if you play it. **Active install** is the one your keybinds are read from. They refresh on their own when you change them in the game, or click **Refresh Binds**. **Use Telemetry** lets NOVA receive telemetry from the game, which improves features like Mining Signatures and UEX Lookup (see **Game Link**).
 - **Hotkeys:** an **Abort Hotkey** stops a running sequence or long hold straight away and lets go of its keys. If the key is also push-to-talk, a Mute key, or bound to something in Star Citizen, a warning says so as soon as you add it. **Mute keys** switch voice commands off until you press one again; add as many as you like.
 - **Open folder** opens your command sets, settings, or logs.

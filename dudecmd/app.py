@@ -128,6 +128,31 @@ def self_test(out: str | None) -> int:
     return 0 if ok else 1
 
 
+def update_failed(window) -> None:
+    """The update was undone: say so, and offer the installer, which works either way."""
+    import webbrowser
+
+    from PySide6.QtWidgets import QMessageBox
+
+    from dudecmd.update import REPO
+
+    box = QMessageBox(
+        QMessageBox.Icon.Warning,
+        "NOVA",
+        "The update couldn't be installed, so the previous version was kept.\n\n"
+        "Restart your PC and try again, or get the installer and run it. It keeps your "
+        "settings and command sets.\n\n"
+        "Details are in the updater log in %LOCALAPPDATA%\\NOVA\\updates.",
+        QMessageBox.StandardButton.Close,
+        window,
+    )
+    get = box.addButton("Get the Installer", QMessageBox.ButtonRole.AcceptRole)
+    box.setDefaultButton(get)
+    box.exec()
+    if box.clickedButton() is get:
+        webbrowser.open(f"https://github.com/{REPO}/releases/latest")
+
+
 def start_updates(window, config) -> None:
     """After an update: say how it went and tidy up. Then the background check, which
     only runs in the installed app, after the window is up, and only if it's turned on."""
@@ -136,12 +161,7 @@ def start_updates(window, config) -> None:
     if "--updated" in sys.argv:
         window._message(f"Updated to {__version__}.")
     elif "--update-failed" in sys.argv:
-        QMessageBox.warning(
-            window,
-            "NOVA",
-            "The update couldn't be installed, so the previous version was kept. "
-            "Details are in the updater log in %LOCALAPPDATA%\\NOVA\\updates.",
-        )
+        update_failed(window)
     if client.install_root() is None:
         return
     try:

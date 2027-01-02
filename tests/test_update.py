@@ -327,6 +327,124 @@ def test_failed_swap_puts_everything_back(release, monkeypatch):
     assert "failed" in (client.updates_root() / "updater.log").read_text()
 
 
+def _hold(monkeypatch, *names):
+    """Windows, with these files held open by another program: they can't be deleted,
+    and no folder they're in can be deleted or moved."""
+    real = {n: getattr(os, n) for n in ("unlink", "rmdir", "rename", "replace")}
+
+    def guard(name):
+        def call(path, *args, **kw):
+            if name == "unlink" and Path(path).name in names:
+                raise PermissionError(13, "Access is denied", str(path))
+            if name in ("rename", "replace") and Path(path).is_dir():
+                if any(p.name in names for p in Path(path).rglob("*")):
+                    raise PermissionError(13, "Access is denied", str(path))
+            return real[name](path, *args, **kw)
+
+        return call
+
+    for n in real:
+        monkeypatch.setattr(os, n, guard(n))
+
+
+def test_a_held_backup_does_not_stop_the_update(release, monkeypatch):
+    """A file held in the last update's backup stopped the update to 0.18.2."""
+    installed, root = release["installed"], client.updates_root()
+    old = root / "backup"
+    (old / "files").mkdir(parents=True)
+    (old / "files" / "held.ogg").write_text("held")
+    (old / "files" / "free.ogg").write_text("free")
+    (old / "rollback.json").write_text(json.dumps({"version": "0.9.0"}))
+    with monkeypatch.context() as m:
+        _hold(m, "held.ogg")
+        offer = _check(release)
+        staged = client.download(offer, opener=release["opener"])
+        pending = client.prepare(offer, staged, installed, restart=False)
+        assert swap.run(pending, wait=False, start_app=False)
+        assert (installed / "NOVA.exe").read_text() == "app v2"
+        assert client.rollback_version() == "1.0.0"  # the new backup, not the held one
+        client.cleanup("2.0.0")  # still held: what can go goes, and it's never offered
+        assert [p.name for p in old.rglob("*") if p.is_file()] == ["held.ogg"]
+        assert client.rollback_version() == "1.0.0"
+    client.cleanup("2.0.0")  # a later start, once nothing holds it
+    assert not old.exists() and client.rollback_version() == "1.0.0"
+    assert swap.run(client.prepare_rollback(installed), wait=False, start_app=False)
+    assert (installed / "NOVA.exe").read_text() == "app v1"
+    assert client.rollback_version() is None
+
+
+@pytest.mark.skipif(os.name != "nt", reason="only Windows refuses to delete an open file")
+def test_a_really_held_backup_on_windows(release):
+    installed, root = release["installed"], client.updates_root()
+    old = root / "backup"
+    (old / "files").mkdir(parents=True)
+    (old / "rollback.json").write_text("{}")
+    with open(old / "files" / "held.ogg", "w") as held:
+        held.write("held")
+        offer = _check(release)
+        staged = client.download(offer, opener=release["opener"])
+        pending = client.prepare(offer, staged, installed, restart=False)
+        assert swap.run(pending, wait=False, start_app=False)
+        client.cleanup("2.0.0")
+        assert old.exists() and client.rollback_version() == "1.0.0"
+    client.cleanup("2.0.0")
+    assert not old.exists() and client.rollback_version() == "1.0.0"
+
+
+def test_a_fourth_number_is_a_small_update():
+    assert newer("0.18.2.1", "0.18.2") and newer("0.18.2.1", "0.18.0")
+    assert newer("0.18.3", "0.18.2.1") and not newer("0.18.2", "0.18.2.1")
+
+
+def test_trying_again_works_with_the_last_try_still_held(release, monkeypatch):
+    installed = release["installed"]
+    offer = _check(release)
+    first = client.download(offer, opener=release["opener"])
+    with monkeypatch.context() as m:
+        _hold(m, "new.png")
+        again = client.download(offer, opener=release["opener"])
+        assert again != first
+    pending = client.prepare(offer, again, installed, restart=False)
+    assert swap.run(pending, wait=False, start_app=False)
+    assert (installed / "themes/void/new.png").exists()
+
+
+def test_cleanup_keeps_only_the_last_backup(release):
+    root = client.updates_root()
+    for name in ("backup", "backup-100", "backup-200", "backup-300"):
+        (root / name).mkdir(parents=True)
+        if name != "backup-300":  # cut short: no rollback.json
+            (root / name / "rollback.json").write_text(json.dumps({"version": name}))
+    assert client.rollback_version() == "backup-200"
+    (root / "pending.json").write_text("{}")
+    client.cleanup("2.0.0")  # opened while an update is swapping files: hands off
+    assert len(list(root.glob("backup*"))) == 4
+    client.cleanup("2.0.0")
+    assert [p.name for p in root.glob("backup*")] == ["backup-200"]
+
+
+def test_a_failed_update_offers_the_installer(monkeypatch):
+    from PySide6.QtWidgets import QApplication, QMessageBox
+
+    from dudecmd import app
+
+    _app = QApplication.instance() or QApplication([])
+    opened, press = [], []
+    monkeypatch.setattr("webbrowser.open", opened.append)
+
+    monkeypatch.setattr(QMessageBox, "exec", lambda box: 0)
+    monkeypatch.setattr(
+        QMessageBox,
+        "clickedButton",
+        lambda box: next(b for b in box.buttons() if press[0] in b.text()),
+    )
+    for press[:] in (["Close"], ["Get the Installer"]):
+        app.update_failed(None)
+    from dudecmd.update import REPO as real
+
+    assert opened == [f"https://github.com/{real}/releases/latest"]
+
+
 def test_download_resumes_and_rejects_damage(release):
     offer = _check(release)
     comp = offer.manifest["components"]["app"]
@@ -363,6 +481,7 @@ def test_cleanup_keeps_a_newer_partial_download(tmp_path, monkeypatch):
     root = client.updates_root()
     for d in ("0.7.0", "0.8.0", "9.9.9", "backup"):
         (root / d).mkdir(parents=True)
+    (root / "backup" / "rollback.json").write_text("{}")
     client.cleanup("0.8.0")
     assert sorted(p.name for p in root.iterdir()) == ["9.9.9", "backup"]
 
@@ -548,7 +667,7 @@ def test_the_backup_holds_no_program_anything_could_start(release):
     staged = client.download(offer, opener=release["opener"])
     assert swap.run(client.prepare(offer, staged, installed, restart=False), wait=False,
                     start_app=False)  # fmt: skip
-    backup = client.updates_root() / "backup" / "files"
+    backup = client.last_backup() / "files"
     assert not list(backup.rglob("*.exe"))
     assert (backup / "NOVA.exe.old").read_text() == "app v1"
     assert swap.run(client.prepare_rollback(installed), wait=False, start_app=False)
@@ -561,7 +680,7 @@ def test_a_backup_from_before_still_rolls_back(release):
     staged = client.download(offer, opener=release["opener"])
     assert swap.run(client.prepare(offer, staged, installed, restart=False), wait=False,
                     start_app=False)  # fmt: skip
-    backup = client.updates_root() / "backup" / "files"
+    backup = client.last_backup() / "files"
     (backup / "NOVA.exe.old").rename(backup / "NOVA.exe")  # the old layout
     assert swap.run(client.prepare_rollback(installed), wait=False, start_app=False)
     assert (installed / "NOVA.exe").read_text() == "app v1"

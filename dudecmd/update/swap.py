@@ -33,7 +33,7 @@ import sys
 import time
 from pathlib import Path
 
-RETRIES = 20  # antivirus or Explorer can hold a file for a moment
+RETRIES = 40  # of 0.25 s: antivirus or Explorer can hold a file for a moment
 OLD = ".old"  # a backed-up program's extra extension: nothing starts a .exe.old
 OTHERS_WAIT_S = 20.0  # other processes from the install folder (the Macro Pad helper)
 
@@ -183,9 +183,7 @@ def apply_update(pending: dict) -> None:
     backup = Path(pending["backup"])
     add: list[str] = pending["add"]
     remove: list[str] = pending["remove"]
-    if backup.exists():
-        shutil.rmtree(backup)
-    backup.mkdir(parents=True)
+    backup.mkdir(parents=True)  # a new folder each time: see client.new_backup
     moved: list[str] = []
     placed: list[str] = []
     old_install = root / "install.json"
@@ -318,7 +316,8 @@ def run(pending_path: Path, *, wait: bool = True, start_app: bool = True) -> boo
         _log(pending, f"{action} done")
     except Exception as exc:
         ok = False
-        _log(pending, f"{action} failed: {exc!r}")
+        where = f" at {exc.filename}" if getattr(exc, "filename", None) else ""
+        _log(pending, f"{action} failed: {exc!r}{where}")
     finally:
         try:
             Path(pending_path).unlink()

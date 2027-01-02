@@ -68,3 +68,7 @@ Write the entry while the work is fresh, in the same commit as the feature or at
 - The current version has an entry, with no more than five Highlights.
 - The banner shows once after an update, not on a first install, and not again after it's dismissed.
 - Skipped versions are all shown, newest first.
+
+## Small updates
+
+A version with a fourth number, like 0.18.2.1, can go out without a `CHANGELOG.md` entry. Then nothing shows in What's New, the release page has only the downloads, and nothing is posted to Discord.

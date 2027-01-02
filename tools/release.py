@@ -56,6 +56,11 @@ DEFAULT_MODELS = ("tiny.en", "base.en")  # Light and Standard; Accurate is too b
 # -- stage ------------------------------------------------------------------------------
 
 
+def is_small(version: str) -> bool:
+    """A fourth number, like 0.18.2.1: a small update that can go out without notes."""
+    return version.count(".") > 2
+
+
 def release_blockers(version: str = __version__) -> list[str]:
     """Things that must be done before this version can ship."""
     import dudecmd
@@ -63,7 +68,9 @@ def release_blockers(version: str = __version__) -> list[str]:
 
     out = []
     entry = changelog.find(changelog.parse((ROOT / "CHANGELOG.md").read_text("utf-8")), version)
-    if entry is None:
+    if entry is None and is_small(version):
+        pass  # no patch notes: nothing in What's New or on Discord
+    elif entry is None:
         out.append(f"Add a {version} entry to CHANGELOG.md (see docs/WHATS_NEW.md).")
     elif len(entry.highlights) > changelog.MAX_HIGHLIGHTS:
         out.append(

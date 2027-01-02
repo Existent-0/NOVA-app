@@ -55,10 +55,10 @@ The app holds the matching Ed25519 public key. Each component entry also has `zi
 5. **Apply on restart.** The app can't overwrite its own running files, so:
    - The app writes `pending.json` and starts `NOVAUpdater.exe`, then quits. The updater is a tiny one-file program (standard library only) installed next to the app; the app runs a copy of it from the updates folder, so the updater can replace itself.
    - The updater waits for the app process to exit.
-   - For each changed file, it moves the old file to `updates\backup\<old version>\` and puts the new one in place.
+   - For each changed file, it moves the old file to a new `updates\backup-<number>\` folder and puts the new one in place.
    - It writes the new `install.json` and starts the app again.
-   - If any step fails, it puts the backup back and starts the old version with a message.
-6. **Clean up.** After the new version starts once successfully, delete the downloaded zips and keep only the last backup, for a "Roll back to 1.2.0" button in Settings → General.
+   - If any step fails, it puts the backup back and starts the old version with a message that offers the installer.
+6. **Clean up.** After the new version starts once successfully, delete the downloaded zips and keep only the last backup (an older one that Windows won't delete is left for the next start), for a "Roll back to 1.2.0" button in Settings → General.
 
 The user can also choose **Install when I close NOVA**. The swap then happens at exit, so a game session is never interrupted.
 
@@ -67,7 +67,7 @@ The user can also choose **Install when I close NOVA**. The swap then happens at
 Settings → General:
 
 - [x] Check for updates when NOVA starts. The first-run wizard asks about this, and it's on by default.
-- The installed version, and a **Check now** button.
+- The installed version, and a **Check Now** button. When there's an update it becomes **Update**, then **Cancel** while it downloads, then **Restart Now**.
 - **Roll back** to the previous version, when a backup exists.
 
 The update check is the app's only network call, and it can be turned off.

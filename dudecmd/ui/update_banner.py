@@ -9,7 +9,7 @@ from __future__ import annotations
 import logging
 import webbrowser
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QProgressBar, QPushButton
 
 from dudecmd import __version__, system
@@ -22,7 +22,18 @@ RETRY_AFTER_S = (60, 300)  # when a check fails: no network yet, GitHub busy
 RECHECK_S = 12 * 3600  # while the app stays open
 
 
+# The banner's main button, as Settings shows it: the first of these on the banner.
+STEPS = {
+    "restart": "Restart Now",
+    "update": "Update",
+    "installer": "Get the Installer" if system.IN_PLACE_UPDATES else "Get the New Version",
+    "cancel": "Cancel",
+}
+
+
 class UpdateBanner(QFrame):
+    changed = Signal()  # the words or buttons: Settings shows the same
+
     def __init__(self, window) -> None:
         super().__init__()
         self.window = window
@@ -33,6 +44,8 @@ class UpdateBanner(QFrame):
         self.pending_on_exit = None  # pending.json to apply when the app closes
         self.appimage = None  # Linux: the AppImage, once the new one is swapped in
         self._cancel = False
+        self._downloading = False
+        self._on: tuple[str, ...] = ()  # buttons that apply now, even with the banner hidden
         self._qt = QtCall()
         h = QHBoxLayout(self)
         h.setContentsMargins(14, 6, 10, 6)
@@ -73,7 +86,17 @@ class UpdateBanner(QFrame):
         for k, b in self.buttons.items():
             b.setVisible(k in buttons)
         self.bar.setVisible(progress)
+        self._on = buttons
         self.show()
+        self.changed.emit()
+
+    def step(self) -> tuple[str, str]:
+        """What to do next, as (button, its words). ("", "") when there's no update."""
+        for key, text in STEPS.items():
+            if key in self._on:
+                again = key == "update" and self.buttons["update"].text() == "Try again"
+                return key, "Try Again" if again else text
+        return "", ""
 
     # -- checking --
     def start_checking(self) -> None:
@@ -130,8 +153,13 @@ class UpdateBanner(QFrame):
                 return
             if silent and offer.version == skipped:
                 return
+            if self._downloading or "restart" in self._on:  # already on its way
+                if report:
+                    report(self.text.text())
+                return
             new = self.offer is None or self.offer.version != offer.version
             self.offer = offer
+            self.buttons["update"].setText("Update")
             if report:
                 report(f"Version {offer.version} is available.")
             elif new:
@@ -170,7 +198,9 @@ class UpdateBanner(QFrame):
             from dudecmd.store.config import save_config
 
             save_config(self.service.config)
+        self._on = ()
         self.hide()
+        self.changed.emit()
 
     def _download(self) -> None:
         from dudecmd.update import client
@@ -179,13 +209,14 @@ class UpdateBanner(QFrame):
         if offer is None:
             return
         self._cancel = False
+        self._downloading = True
         self.bar.setRange(0, 1000)
         self.bar.setValue(0)
         self._show(f"Downloading version {offer.version}…", ("cancel",), progress=True)
 
         def progress(done: int, total: int) -> None:
             pct = int(done * 1000 / total) if total else 1000
-            self._qt.call(lambda: self.bar.setValue(pct))
+            self._qt.call(lambda: self._progress(pct))
 
         linux = offer.appimage is not None
 
@@ -194,12 +225,13 @@ class UpdateBanner(QFrame):
             return fetch(offer, progress, cancelled=lambda: self._cancel)
 
         def done(result, err):
+            self._downloading = False
             if err is not None:
+                self.buttons["update"].setText("Try again")
                 self._show(
                     f"The update didn't download: {err}",
-                    ("update", "installer", "close") if linux else ("update", "close"),
+                    ("update", "installer", "close"),
                 )
-                self.buttons["update"].setText("Try again")
                 return
             if linux:
                 self.appimage = result
@@ -215,6 +247,10 @@ class UpdateBanner(QFrame):
             )
 
         run_in_thread(work, done)
+
+    def _progress(self, value: int) -> None:
+        self.bar.setValue(value)
+        self.changed.emit()
 
     def _cancel_download(self) -> None:
         self._cancel = True
